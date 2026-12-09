@@ -2965,7 +2965,7 @@ async function saveToStorage(){
   }
   const now = new Date();
   const fmt = now.toLocaleDateString('pt-BR')+' '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  const payload = {data:rawData, date:fmt, total:rawData.length};
+  const payload = {data:rawData, date:fmt, total:rawData.length, baseSig:_embSig()};
 
   // Salvar no localStorage (sessão local)
   try{
@@ -3236,12 +3236,26 @@ function renderRegularity(){
 // ════════════════════════════════════════════
 function filterTable(){searchQ=document.getElementById('search').value.toLowerCase();renderTable(1);}
 
+// Assinatura da base embutida (EMBEDDED): muda quando o HTML é republicado com dados diferentes.
+function _embSig(){
+  try{
+    const s=JSON.stringify(EMBEDDED);let h=2166136261;
+    for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+    return s.length+':'+h.toString(16);
+  }catch(e){return '';}
+}
 function loadFromStorage(){
   // Apenas localStorage — zero chamadas de rede ao abrir a página
   try{
     const stored = localStorage.getItem(STORAGE_KEY);
     if(stored && stored.length > 10){
       const obj = JSON.parse(stored);
+      // A cópia salva no navegador só vale se foi salva sobre esta mesma base embutida.
+      // Se o HTML foi republicado com dados novos, ou a cópia é antiga (sem assinatura), a base embutida prevalece.
+      if(!obj || obj.baseSig !== _embSig()){
+        try{ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(STORAGE_DATE); }catch(e){}
+        return false;
+      }
       const parsed = obj.data || obj;
       const storedDate = obj.date || localStorage.getItem(STORAGE_DATE);
       if(parsed && parsed.length > 0){
