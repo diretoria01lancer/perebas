@@ -214,6 +214,7 @@ tr:hover td{background:rgba(22,163,74,.05)}
   #hdr-controls{ flex-direction:column; gap:.35rem; align-items:stretch; }
   #hdr-filters{ display:grid; grid-template-columns:1fr 1fr; gap:.35rem; }
   #hdr-filters > *{ width:100%; font-size:.72rem; }
+  #fPago{ grid-column:1 / -1; }
   #anoBtnLabel{ min-width:0 !important; font-size:.72rem; }
 
   /* Ações: linha com todos os botões sem quebra */
@@ -656,7 +657,7 @@ tr:hover td{background:rgba(22,163,74,.05)}
             </div>
           </div>
         </div>
-        <select id="fJog" onchange="applyFilters()" style="width:100%"><option value="">👤 Todos os jogadores</option><option>Alberlan</option><option>Aldo</option><option>Bruno Marcel</option><option>Carluxo</option><option>Chico Gol</option><option>David Pereira</option><option>Denilson</option><option>Diogo Leão</option><option>Dênio</option><option>Eduardo</option><option>Elvis</option><option>Emanuel</option><option>Floriano</option><option>Flávio Augusto</option><option>Gabriel Canuto</option><option>Geromel</option><option>Goleiro - Alan</option><option>Goleiro - Berg</option><option>Goleiro - Bruno</option><option>Goleiro - Douglas Irmão Ricardo</option><option>Goleiro - Muralha</option><option>Goleiro - Nubank</option><option>Goleiro - Wesley</option><option>Goleiro - Zé Cabeleira</option><option>Guedes</option><option>Gutemberg</option><option>Jorge</option><option>José Augusto - Guto</option><option>Jubrant</option><option>Juliano</option><option>Júnior</option><option>Leandro Bittencourt</option><option>Leandro Sampaio</option><option>Leilton</option><option>Leudes</option><option>MM</option><option>Marcelo</option><option>Marcos Correia</option><option>Marcos SR</option><option>Mauricinho</option><option>Nestor</option><option>Netinho</option><option>Neto</option><option>Pedro</option><option>Reims</option><option>Ronaldo</option><option>Régis</option><option>Sodré</option><option>Sérgio</option><option>Theo</option><option>Ugo</option><option>Vagner Paes</option><option>Victor Uchôa</option><option>Vinicius</option><option>Wagner Melo</option><option>Álvaro</option></select>
+        <select id="fJog" onchange="applyFilters()" style="width:100%"><option value="">👤 Todos os jogadores</option><option>Alberlan</option><option>Aldo</option><option>Bruno Marcel</option><option>Carluxo</option><option>Chico Gol</option><option>David Pereira</option><option>Denilson</option><option>Diogo Leão</option><option>Dênio</option><option>Eduardo</option><option>Elvis</option><option>Emanuel</option><option>Floriano</option><option>Flávio Augusto</option><option>Gabriel Canuto</option><option>Geromel</option><option>Goleiro - Alan</option><option>Goleiro - Berg</option><option>Goleiro - Bruno</option><option>Goleiro - Douglas Irmão Ricardo</option><option>Goleiro - Muralha</option><option>Goleiro - Nubank</option><option>Goleiro - Wesley</option><option>Goleiro - Zé Cabeleira</option><option>Guedes</option><option>Gutemberg</option><option>Jorge</option><option>José Augusto - Guto</option><option>Jubrant</option><option>Juliano</option><option>Júnior</option><option>Leandro Bittencourt</option><option>Leandro Sampaio</option><option>Leilton</option><option>Leudes</option><option>MM</option><option>Marcelo</option><option>Marcos Correia</option><option>Marcos SR</option><option>Mauricinho</option><option>Nestor</option><option>Netinho</option><option>Neto</option><option>Pedro</option><option>Reims</option><option>Ronaldo</option><option>Régis</option><option>Sodré</option><option>Sérgio</option><option>Theo</option><option>Ugo</option><option>Vagner Paes</option><option>Victor Uchôa</option><option>Vinicius</option><option>Wagner Melo</option><option>Álvaro</option></select><select id="fPago" onchange="applyFilters()" style="width:100%" disabled title="Importe a planilha com a coluna $ para habilitar este filtro"><option value="">$ Situação: sem dados</option></select>
       </div>
       <!-- Ações -->
       <div id="hdr-actions">
@@ -1126,107 +1127,268 @@ tr:hover td{background:rgba(22,163,74,.05)}
 // EMBEDDED DATA — Parebas 2024 · 2025 · 2026
 // ════════════════════════════════════════════
 const EMBEDDED=[
-{ano:2024,col:10,nome:"Álvaro",pos:"ZAG",pts:240,g:7,as:3,gas:10,zmv:2,v4:160,e2:36,d1:41,pj:99,pg:40,aprov:59.8,cam:2,caz:1,cav:0,h715:9,men:2,gpp:0.07},
-{ano:2024,col:6,nome:"Bruno Marcel",pos:"ATA",pts:318,g:67,as:40,gas:107,zmv:0,v4:208,e2:48,d1:52,pj:127,pg:52,aprov:60.6,cam:2,caz:0,cav:0,h715:13,men:1,gpp:0.53},
-{ano:2024,col:27,nome:"Carluxo",pos:"ZAG",pts:70,g:1,as:1,gas:2,zmv:8,v4:32,e2:18,d1:17,pj:33,pg:8,aprov:50.8,cam:0,caz:0,cav:0,h715:6,men:3,gpp:0.03},
-{ano:2024,col:4,nome:"Chico Gol",pos:"ATA",pts:344,g:104,as:28,gas:132,zmv:0,v4:212,e2:52,d1:54,pj:132,pg:54,aprov:60.2,cam:0,caz:0,cav:0,h715:26,men:0,gpp:0.79},
-{ano:2024,col:32,nome:"Dênio",pos:"ATA",pts:62,g:4,as:3,gas:7,zmv:0,v4:36,e2:10,d1:13,pj:26,pg:9,aprov:56.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.15},
-{ano:2024,col:31,nome:"Diogo Leão",pos:"MEI",pts:63,g:3,as:7,gas:10,zmv:0,v4:44,e2:6,d1:9,pj:23,pg:11,aprov:64.1,cam:1,caz:0,cav:0,h715:6,men:1,gpp:0.13},
-{ano:2024,col:11,nome:"Eduardo",pos:"ZAG",pts:239,g:10,as:21,gas:31,zmv:10,v4:140,e2:38,d1:42,pj:95,pg:36,aprov:57.9,cam:2,caz:0,cav:0,h715:21,men:0,gpp:0.11},
-{ano:2024,col:3,nome:"Elvis",pos:"ATA",pts:359,g:68,as:54,gas:122,zmv:0,v4:232,e2:52,d1:47,pj:130,pg:59,aprov:63.7,cam:0,caz:0,cav:0,h715:29,men:1,gpp:0.52},
-{ano:2024,col:15,nome:"Emanuel",pos:"MEI",pts:181,g:4,as:13,gas:17,zmv:11,v4:128,e2:30,d1:20,pj:67,pg:31,aprov:66.4,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.06},
-{ano:2024,col:25,nome:"Flávio Augusto",pos:"MEI",pts:83,g:3,as:1,gas:4,zmv:2,v4:52,e2:16,d1:17,pj:38,pg:14,aprov:55.9,cam:2,caz:0,cav:0,h715:4,men:4,gpp:0.08},
-{ano:2024,col:24,nome:"Floriano",pos:"MEI",pts:85,g:9,as:6,gas:15,zmv:0,v4:60,e2:12,d1:12,pj:32,pg:14,aprov:65.6,cam:0,caz:0,cav:0,h715:5,men:4,gpp:0.28},
-{ano:2024,col:37,nome:"Gabriel Canuto",pos:"ATA",pts:23,g:4,as:3,gas:7,zmv:0,v4:16,e2:2,d1:4,pj:9,pg:4,aprov:61.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.44},
-{ano:2024,col:2,nome:"Geromel",pos:"ZAG",pts:359,g:17,as:10,gas:27,zmv:22,v4:224,e2:56,d1:53,pj:135,pg:56,aprov:61.7,cam:4,caz:0,cav:0,h715:31,men:1,gpp:0.13},
-{ano:2024,col:16,nome:"Goleiro - Alan",pos:"GOL",pts:158,g:0,as:4,gas:4,zmv:0,v4:96,e2:34,d1:19,pj:60,pg:24,aprov:62.1,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0},
-{ano:2024,col:39,nome:"Goleiro - Berg",pos:"GOL",pts:17,g:0,as:0,gas:0,zmv:0,v4:16,e2:0,d1:1,pj:4,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0},
-{ano:2024,col:38,nome:"Goleiro - Bruno",pos:"GOL",pts:18,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:3,pj:7,pg:3,aprov:60.7,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0},
-{ano:2024,col:40,nome:"Goleiro - Douglas Irmão Ricardo",pos:"GOL",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0},
-{ano:2024,col:9,nome:"Goleiro - Muralha",pos:"GOL",pts:247,g:0,as:3,gas:3,zmv:0,v4:140,e2:50,d1:40,pj:99,pg:35,aprov:58.1,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0},
-{ano:2024,col:34,nome:"Goleiro - Nubank",pos:"GOL",pts:56,g:0,as:0,gas:0,zmv:0,v4:32,e2:14,d1:8,pj:23,pg:8,aprov:58.7,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0},
-{ano:2024,col:7,nome:"Goleiro - Wesley",pos:"GOL",pts:305,g:0,as:2,gas:2,zmv:0,v4:192,e2:46,d1:48,pj:118,pg:49,aprov:60.6,cam:1,caz:0,cav:0,h715:20,men:0,gpp:0},
-{ano:2024,col:23,nome:"Goleiro - Zé Cabeleira",pos:"GOL",pts:98,g:0,as:1,gas:1,zmv:0,v4:60,e2:14,d1:18,pj:40,pg:16,aprov:57.5,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0},
-{ano:2024,col:12,nome:"Guedes",pos:"ZAG",pts:198,g:1,as:4,gas:5,zmv:12,v4:104,e2:30,d1:32,pj:73,pg:27,aprov:56.8,cam:1,caz:0,cav:0,h715:34,men:1,gpp:0.01},
-{ano:2024,col:1,nome:"Jubrant",pos:"ALA",pts:374,g:30,as:58,gas:88,zmv:20,v4:232,e2:60,d1:54,pj:142,pg:60,aprov:60.9,cam:4,caz:0,cav:0,h715:32,men:0,gpp:0.21},
-{ano:2024,col:21,nome:"Juliano",pos:"ALA",pts:136,g:3,as:6,gas:9,zmv:9,v4:80,e2:24,d1:23,pj:55,pg:20,aprov:57.7,cam:3,caz:0,cav:0,h715:15,men:3,gpp:0.05},
-{ano:2024,col:29,nome:"Leandro Bittencourt",pos:"MEI",pts:68,g:8,as:7,gas:15,zmv:0,v4:44,e2:8,d1:11,pj:26,pg:11,aprov:60.6,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.31},
-{ano:2024,col:36,nome:"Leandro Sampaio",pos:"ZAG",pts:39,g:1,as:2,gas:3,zmv:1,v4:24,e2:2,d1:8,pj:15,pg:7,aprov:56.7,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.07},
-{ano:2024,col:35,nome:"Leilton",pos:"ZAG",pts:45,g:2,as:2,gas:4,zmv:4,v4:28,e2:8,d1:7,pj:18,pg:8,aprov:59.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.11},
-{ano:2024,col:19,nome:"Marcos Correia",pos:"MEI",pts:143,g:13,as:7,gas:20,zmv:0,v4:88,e2:34,d1:18,pj:57,pg:22,aprov:61.4,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.23},
-{ano:2024,col:18,nome:"Marcos SR",pos:"ALA",pts:150,g:1,as:12,gas:13,zmv:7,v4:68,e2:30,d1:31,pj:63,pg:19,aprov:51.2,cam:1,caz:0,cav:0,h715:23,men:1,gpp:0.02},
-{ano:2024,col:20,nome:"Mauricinho",pos:"MEI",pts:139,g:21,as:17,gas:38,zmv:0,v4:64,e2:38,d1:24,pj:59,pg:17,aprov:53.4,cam:0,caz:0,cav:0,h715:17,men:4,gpp:0.36},
-{ano:2024,col:22,nome:"MM",pos:"ATA",pts:114,g:18,as:14,gas:32,zmv:0,v4:64,e2:22,d1:26,pj:53,pg:16,aprov:52.8,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0.34},
-{ano:2024,col:8,nome:"Nestor",pos:"ZAG",pts:259,g:7,as:9,gas:16,zmv:1,v4:144,e2:56,d1:35,pj:99,pg:37,aprov:59.3,cam:0,caz:0,cav:0,h715:24,men:0,gpp:0.07},
-{ano:2024,col:28,nome:"Régis",pos:"ZAG",pts:68,g:0,as:4,gas:4,zmv:3,v4:48,e2:6,d1:12,pj:27,pg:13,aprov:61.1,cam:1,caz:0,cav:0,h715:4,men:1,gpp:0},
-{ano:2024,col:14,nome:"Ronaldo",pos:"ATA",pts:190,g:28,as:20,gas:48,zmv:0,v4:112,e2:30,d1:31,pj:74,pg:31,aprov:58.4,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0.38},
-{ano:2024,col:33,nome:"Sérgio",pos:"ATA",pts:59,g:7,as:1,gas:8,zmv:0,v4:32,e2:16,d1:10,pj:26,pg:7,aprov:55.8,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0.27},
-{ano:2024,col:17,nome:"Sodré",pos:"ATA",pts:151,g:22,as:29,gas:51,zmv:3,v4:92,e2:26,d1:28,pj:64,pg:23,aprov:57,cam:0,caz:0,cav:0,h715:10,men:5,gpp:0.34},
-{ano:2024,col:5,nome:"Theo",pos:"MEI",pts:324,g:36,as:40,gas:76,zmv:5,v4:204,e2:46,d1:47,pj:121,pg:51,aprov:61.4,cam:1,caz:0,cav:0,h715:28,men:0,gpp:0.3},
-{ano:2024,col:26,nome:"Ugo",pos:"ZAG",pts:80,g:2,as:4,gas:6,zmv:10,v4:52,e2:18,d1:10,pj:32,pg:13,aprov:62.5,cam:3,caz:1,cav:0,h715:5,men:0,gpp:0.06},
-{ano:2024,col:13,nome:"Victor Uchôa",pos:"ZAG",pts:195,g:3,as:7,gas:10,zmv:12,v4:108,e2:32,d1:38,pj:81,pg:28,aprov:54.9,cam:2,caz:0,cav:0,h715:19,men:0,gpp:0.04},
-{ano:2024,col:30,nome:"Vinicius",pos:"ZAG",pts:64,g:5,as:1,gas:6,zmv:1,v4:28,e2:14,d1:16,pj:30,pg:8,aprov:48.3,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.17},
-{ano:2025,col:12,nome:"Alberlan",pos:"ALA",pts:195,g:19,as:5,gas:24,zmv:6,v4:108,e2:36,d1:33,pj:77,pg:26,aprov:57.5,cam:2,caz:0,cav:0,h715:20,men:0,gpp:0.25},
-{ano:2025,col:22,nome:"Aldo",pos:"ATA",pts:142,g:34,as:10,gas:44,zmv:0,v4:92,e2:20,d1:26,pj:59,pg:23,aprov:58.5,cam:2,caz:0,cav:0,h715:7,men:1,gpp:0.58},
-{ano:2025,col:17,nome:"Álvaro",pos:"ZAG",pts:169,g:1,as:1,gas:2,zmv:11,v4:88,e2:32,d1:39,pj:77,pg:21,aprov:51.6,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0.01},
-{ano:2025,col:7,nome:"Bruno Marcel",pos:"ATA",pts:259,g:54,as:43,gas:97,zmv:0,v4:140,e2:48,d1:48,pj:106,pg:34,aprov:55.7,cam:0,caz:0,cav:0,h715:23,men:0,gpp:0.51},
-{ano:2025,col:38,nome:"Carluxo",pos:"ZAG",pts:29,g:0,as:3,gas:3,zmv:5,v4:16,e2:6,d1:4,pj:11,pg:4,aprov:59.1,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0},
-{ano:2025,col:10,nome:"Chico Gol",pos:"ATA",pts:223,g:59,as:22,gas:81,zmv:0,v4:116,e2:36,d1:48,pj:95,pg:28,aprov:52.6,cam:1,caz:0,cav:0,h715:24,men:0,gpp:0.62},
-{ano:2025,col:33,nome:"David Pereira",pos:"ATA",pts:70,g:5,as:2,gas:7,zmv:6,v4:48,e2:10,d1:7,pj:25,pg:12,aprov:65,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.2},
-{ano:2025,col:37,nome:"Dênio",pos:"ATA",pts:33,g:3,as:1,gas:4,zmv:0,v4:16,e2:12,d1:3,pj:13,pg:3,aprov:59.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.23},
-{ano:2025,col:26,nome:"Diogo Leão",pos:"MEI",pts:111,g:9,as:8,gas:17,zmv:0,v4:64,e2:24,d1:21,pj:49,pg:15,aprov:55.6,cam:0,caz:0,cav:0,h715:5,men:3,gpp:0.18},
-{ano:2025,col:5,nome:"Eduardo",pos:"ZAG",pts:283,g:9,as:26,gas:35,zmv:20,v4:164,e2:48,d1:48,pj:111,pg:40,aprov:58.6,cam:2,caz:0,cav:0,h715:25,men:0,gpp:0.08},
-{ano:2025,col:1,nome:"Elvis",pos:"ATA",pts:354,g:84,as:48,gas:132,zmv:0,v4:236,e2:56,d1:36,pj:123,pg:58,aprov:66.7,cam:1,caz:0,cav:0,h715:28,men:1,gpp:0.68},
-{ano:2025,col:29,nome:"Emanuel",pos:"MEI",pts:92,g:4,as:6,gas:10,zmv:2,v4:64,e2:16,d1:14,pj:38,pg:15,aprov:61.8,cam:1,caz:0,cav:0,h715:1,men:2,gpp:0.11},
-{ano:2025,col:39,nome:"Flávio Augusto",pos:"MEI",pts:26,g:2,as:0,gas:2,zmv:2,v4:12,e2:8,d1:3,pj:10,pg:3,aprov:57.5,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.2},
-{ano:2025,col:6,nome:"Geromel",pos:"ZAG",pts:283,g:9,as:10,gas:19,zmv:25,v4:172,e2:58,d1:30,pj:101,pg:42,aprov:64.4,cam:1,caz:0,cav:0,h715:24,men:0,gpp:0.09},
-{ano:2025,col:11,nome:"Guedes",pos:"ZAG",pts:209,g:1,as:1,gas:2,zmv:19,v4:104,e2:44,d1:35,pj:83,pg:26,aprov:55.1,cam:0,caz:0,cav:0,h715:26,men:0,gpp:0.01},
-{ano:2025,col:34,nome:"Gutemberg",pos:"ATA",pts:53,g:2,as:2,gas:4,zmv:7,v4:36,e2:8,d1:6,pj:19,pg:9,aprov:65.8,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.11},
-{ano:2025,col:35,nome:"Jorge",pos:"ZAG",pts:52,g:0,as:1,gas:1,zmv:6,v4:28,e2:12,d1:9,pj:22,pg:7,aprov:55.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0},
-{ano:2025,col:40,nome:"José Augusto - Guto",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0},
-{ano:2025,col:2,nome:"Jubrant",pos:"ALA",pts:345,g:17,as:33,gas:50,zmv:23,v4:220,e2:54,d1:45,pj:127,pg:55,aprov:62.8,cam:3,caz:0,cav:0,h715:30,men:1,gpp:0.13},
-{ano:2025,col:21,nome:"Juliano",pos:"ALA",pts:155,g:0,as:2,gas:2,zmv:14,v4:88,e2:28,d1:25,pj:61,pg:22,aprov:57.8,cam:2,caz:0,cav:0,h715:16,men:0,gpp:0},
-{ano:2025,col:19,nome:"Júnior",pos:"MEI",pts:159,g:4,as:7,gas:11,zmv:10,v4:68,e2:52,d1:24,pj:66,pg:16,aprov:54.5,cam:0,caz:0,cav:0,h715:15,men:0,gpp:0.06},
-{ano:2025,col:36,nome:"Leandro Bittencourt",pos:"MEI",pts:50,g:5,as:8,gas:13,zmv:0,v4:20,e2:24,d1:8,pj:24,pg:5,aprov:54.2,cam:0,caz:0,cav:0,h715:5,men:7,gpp:0.21},
-{ano:2025,col:9,nome:"Leandro Sampaio",pos:"ZAG",pts:234,g:6,as:14,gas:20,zmv:11,v4:136,e2:38,d1:38,pj:90,pg:34,aprov:58.9,cam:1,caz:0,cav:0,h715:25,men:2,gpp:0.07},
-{ano:2025,col:16,nome:"Leudes",pos:"MEI",pts:178,g:38,as:11,gas:49,zmv:0,v4:128,e2:26,d1:16,pj:60,pg:32,aprov:70.8,cam:1,caz:0,cav:0,h715:10,men:1,gpp:0.63},
-{ano:2025,col:18,nome:"Marcos SR",pos:"ALA",pts:162,g:4,as:11,gas:15,zmv:13,v4:80,e2:34,d1:29,pj:65,pg:19,aprov:55,cam:0,caz:0,cav:0,h715:20,men:1,gpp:0.06},
-{ano:2025,col:20,nome:"Mauricinho",pos:"MEI",pts:157,g:24,as:23,gas:47,zmv:0,v4:88,e2:36,d1:20,pj:59,pg:21,aprov:61,cam:1,caz:0,cav:0,h715:15,men:1,gpp:0.41},
-{ano:2025,col:8,nome:"MM",pos:"ATA",pts:240,g:30,as:24,gas:54,zmv:0,v4:152,e2:52,d1:27,pj:90,pg:37,aprov:64.2,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0.33},
-{ano:2025,col:13,nome:"Nestor",pos:"ZAG",pts:194,g:2,as:2,gas:4,zmv:13,v4:116,e2:32,d1:31,pj:75,pg:28,aprov:59.7,cam:0,caz:0,cav:0,h715:15,men:0,gpp:0.03},
-{ano:2025,col:27,nome:"Netinho",pos:"MEI",pts:110,g:11,as:20,gas:31,zmv:0,v4:72,e2:20,d1:15,pj:43,pg:18,aprov:62.2,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.26},
-{ano:2025,col:4,nome:"Neto",pos:"ATA",pts:309,g:32,as:31,gas:63,zmv:6,v4:180,e2:58,d1:40,pj:114,pg:45,aprov:61,cam:0,caz:0,cav:0,h715:31,men:0,gpp:0.28},
-{ano:2025,col:30,nome:"Pedro",pos:"ATA",pts:82,g:4,as:12,gas:16,zmv:0,v4:44,e2:18,d1:16,pj:35,pg:10,aprov:55.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.11},
-{ano:2025,col:24,nome:"Régis",pos:"ZAG",pts:125,g:3,as:12,gas:15,zmv:11,v4:72,e2:30,d1:15,pj:48,pg:17,aprov:60.9,cam:1,caz:0,cav:0,h715:9,men:0,gpp:0.06},
-{ano:2025,col:23,nome:"Reims",pos:"MEI",pts:136,g:30,as:13,gas:43,zmv:0,v4:80,e2:22,d1:27,pj:58,pg:20,aprov:55.6,cam:0,caz:0,cav:0,h715:12,men:5,gpp:0.52},
-{ano:2025,col:14,nome:"Sodré",pos:"ATA",pts:188,g:35,as:32,gas:67,zmv:0,v4:124,e2:36,d1:22,pj:70,pg:31,aprov:65,cam:0,caz:0,cav:0,h715:10,men:4,gpp:0.5},
-{ano:2025,col:3,nome:"Theo",pos:"MEI",pts:343,g:41,as:29,gas:70,zmv:14,v4:200,e2:62,d1:52,pj:134,pg:50,aprov:58.6,cam:2,caz:0,cav:0,h715:31,men:0,gpp:0.31},
-{ano:2025,col:31,nome:"Ugo",pos:"ZAG",pts:73,g:2,as:6,gas:8,zmv:13,v4:48,e2:22,d1:5,pj:28,pg:12,aprov:67,cam:3,caz:0,cav:0,h715:2,men:1,gpp:0.07},
-{ano:2025,col:15,nome:"Vagner Paes",pos:"ATA",pts:188,g:20,as:21,gas:41,zmv:0,v4:112,e2:42,d1:26,pj:74,pg:27,aprov:60.8,cam:4,caz:0,cav:0,h715:13,men:1,gpp:0.27},
-{ano:2025,col:32,nome:"Victor Uchôa",pos:"ZAG",pts:71,g:3,as:3,gas:6,zmv:8,v4:40,e2:14,d1:14,pj:31,pg:10,aprov:54.8,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.1},
-{ano:2025,col:28,nome:"Vinicius",pos:"ZAG",pts:108,g:1,as:0,gas:1,zmv:8,v4:60,e2:24,d1:15,pj:42,pg:15,aprov:58.9,cam:1,caz:0,cav:0,h715:10,men:0,gpp:0.02},
-{ano:2025,col:25,nome:"Wagner Melo",pos:"ATA",pts:122,g:25,as:13,gas:38,zmv:0,v4:88,e2:20,d1:8,pj:39,pg:21,aprov:74.4,cam:1,caz:0,cav:0,h715:10,men:3,gpp:0.64},
-{ano:2026,col:1,nome:"Bruno Marcel",pos:"ATA",pts:357,g:96,as:55,gas:151,zmv:0,v4:248,e2:40,d1:55,pj:135,pg:62,aprov:63.5,cam:0,caz:0,cav:0,h715:14,men:0,gpp:0.71},
-{ano:2026,col:2,nome:"Elvis",pos:"ATA",pts:336,g:88,as:66,gas:154,zmv:0,v4:224,e2:38,d1:59,pj:132,pg:57,aprov:60.8,cam:0,caz:0,cav:0,h715:16,men:1,gpp:0.67},
-{ano:2026,col:3,nome:"Theo",pos:"MEI",pts:284,g:21,as:20,gas:41,zmv:12,v4:192,e2:40,d1:40,pj:106,pg:48,aprov:64.2,cam:0,caz:0,cav:0,h715:14,men:2,gpp:0.2},
-{ano:2026,col:4,nome:"Geromel",pos:"ZAG",pts:255,g:6,as:8,gas:14,zmv:29,v4:176,e2:36,d1:29,pj:90,pg:43,aprov:66.9,cam:3,caz:1,cav:0,h715:20,men:1,gpp:0.07},
-{ano:2026,col:5,nome:"Jubrant",pos:"ALA",pts:233,g:12,as:12,gas:24,zmv:8,v4:152,e2:24,d1:44,pj:95,pg:38,aprov:57.9,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.13},
-{ano:2026,col:6,nome:"MM",pos:"ATA",pts:232,g:41,as:19,gas:60,zmv:0,v4:140,e2:38,d1:46,pj:99,pg:35,aprov:56.6,cam:0,caz:0,cav:0,h715:8,men:0,gpp:0.41},
-{ano:2026,col:7,nome:"Nestor",pos:"ZAG",pts:213,g:0,as:0,gas:0,zmv:13,v4:132,e2:34,d1:35,pj:85,pg:33,aprov:59.1,cam:1,caz:0,cav:0,h715:13,men:0,gpp:0},
-{ano:2026,col:8,nome:"Júnior",pos:"MEI",pts:195,g:10,as:9,gas:19,zmv:6,v4:120,e2:28,d1:35,pj:79,pg:30,aprov:57.9,cam:2,caz:0,cav:0,h715:14,men:0,gpp:0.13},
-{ano:2026,col:9,nome:"Carluxo",pos:"ZAG",pts:194,g:1,as:2,gas:3,zmv:14,v4:132,e2:24,d1:27,pj:72,pg:33,aprov:63.5,cam:3,caz:1,cav:0,h715:17,men:1,gpp:0.01},
-{ano:2026,col:10,nome:"Juliano",pos:"ALA",pts:172,g:4,as:4,gas:8,zmv:14,v4:120,e2:22,d1:17,pj:56,pg:30,aprov:71,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.07},
-{ano:2026,col:11,nome:"Álvaro",pos:"ZAG",pts:155,g:0,as:1,gas:1,zmv:5,v4:96,e2:16,d1:44,pj:74,pg:24,aprov:52.7,cam:0,caz:0,cav:1,h715:2,men:0,gpp:0},
-{ano:2026,col:12,nome:"Marcos SR",pos:"ALA",pts:139,g:3,as:4,gas:7,zmv:6,v4:88,e2:24,d1:20,pj:54,pg:23,aprov:61.1,cam:0,caz:0,cav:0,h715:8,men:1,gpp:0.06},
-{ano:2026,col:13,nome:"Aldo",pos:"ATA",pts:135,g:40,as:8,gas:48,zmv:0,v4:88,e2:16,d1:27,pj:56,pg:21,aprov:58.5,cam:0,caz:0,cav:0,h715:5,men:1,gpp:0.71},
-{ano:2026,col:14,nome:"Chico Gol",pos:"ATA",pts:133,g:36,as:17,gas:53,zmv:0,v4:88,e2:18,d1:21,pj:52,pg:22,aprov:61.1,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.69},
-{ano:2026,col:15,nome:"Vagner Paes",pos:"ATA",pts:123,g:12,as:14,gas:26,zmv:0,v4:80,e2:20,d1:24,pj:54,pg:20,aprov:57.4,cam:0,caz:0,cav:0,h715:4,men:5,gpp:0.22},
-{ano:2026,col:16,nome:"Denilson",pos:"ALA",pts:120,g:23,as:7,gas:30,zmv:0,v4:68,e2:14,d1:32,pj:54,pg:18,aprov:52.8,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.43},
-{ano:2026,col:17,nome:"Marcelo",pos:"MEI",pts:103,g:3,as:9,gas:12,zmv:0,v4:68,e2:10,d1:20,pj:43,pg:18,aprov:57,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.07},
-{ano:2026,col:18,nome:"Leandro Sampaio",pos:"ZAG",pts:77,g:4,as:2,gas:6,zmv:4,v4:52,e2:8,d1:14,pj:30,pg:13,aprov:61.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.13},
-{ano:2026,col:19,nome:"Flávio Augusto",pos:"ATA",pts:66,g:0,as:4,gas:4,zmv:0,v4:36,e2:12,d1:17,pj:32,pg:9,aprov:50.8,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0},
-{ano:2026,col:20,nome:"Pedro",pos:"ATA",pts:58,g:7,as:7,gas:14,zmv:0,v4:44,e2:6,d1:7,pj:21,pg:11,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33},
-{ano:2026,col:21,nome:"Régis",pos:"ZAG",pts:38,g:0,as:1,gas:1,zmv:1,v4:20,e2:8,d1:9,pj:17,pg:5,aprov:54.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0}
+{ano:2024,col:1,nome:"Jubrant",pos:"ALA",pts:374,g:30,as:58,gas:88,zmv:20,v4:232,e2:60,d1:54,pj:142,pg:60,aprov:60.9,cam:4,caz:0,cav:0,h715:32,men:0,gpp:0.21,pago:1},
+{ano:2024,col:2,nome:"Geromel",pos:"ZAG",pts:359,g:17,as:10,gas:27,zmv:22,v4:224,e2:56,d1:53,pj:135,pg:56,aprov:61.7,cam:4,caz:0,cav:0,h715:31,men:1,gpp:0.13,pago:1},
+{ano:2024,col:3,nome:"Elvis",pos:"ATA",pts:359,g:68,as:54,gas:122,zmv:0,v4:232,e2:52,d1:47,pj:130,pg:59,aprov:63.7,cam:0,caz:0,cav:0,h715:29,men:1,gpp:0.52,pago:1},
+{ano:2024,col:4,nome:"Chico Gol",pos:"ATA",pts:344,g:104,as:28,gas:132,zmv:0,v4:212,e2:52,d1:54,pj:132,pg:54,aprov:60.2,cam:0,caz:0,cav:0,h715:26,men:0,gpp:0.79,pago:1},
+{ano:2024,col:5,nome:"Theo",pos:"MEI",pts:324,g:36,as:40,gas:76,zmv:5,v4:204,e2:46,d1:47,pj:121,pg:51,aprov:61.4,cam:1,caz:0,cav:0,h715:28,men:0,gpp:0.3,pago:1},
+{ano:2024,col:6,nome:"Bruno Marcel",pos:"ATA",pts:318,g:67,as:40,gas:107,zmv:0,v4:208,e2:48,d1:52,pj:127,pg:52,aprov:60.6,cam:2,caz:0,cav:0,h715:13,men:1,gpp:0.53,pago:1},
+{ano:2024,col:7,nome:"Goleiro - Wesley",pos:"GOL",pts:305,g:0,as:2,gas:2,zmv:0,v4:192,e2:46,d1:48,pj:118,pg:49,aprov:60.6,cam:1,caz:0,cav:0,h715:20,men:0,gpp:0,pago:1},
+{ano:2024,col:8,nome:"Moisés Friass",pos:"MEI",pts:266,g:45,as:30,gas:75,zmv:1,v4:184,e2:54,d1:23,pj:95,pg:45,aprov:68.7,cam:1,caz:0,cav:0,h715:16,men:10,gpp:0.47,pago:0},
+{ano:2024,col:9,nome:"Marcondes",pos:"MEI",pts:264,g:35,as:20,gas:55,zmv:0,v4:168,e2:56,d1:34,pj:104,pg:43,aprov:62,cam:0,caz:0,cav:0,h715:16,men:10,gpp:0.34,pago:0},
+{ano:2024,col:10,nome:"Nestor",pos:"ZAG",pts:259,g:7,as:9,gas:16,zmv:1,v4:144,e2:56,d1:35,pj:99,pg:37,aprov:59.3,cam:0,caz:0,cav:0,h715:24,men:0,gpp:0.07,pago:1},
+{ano:2024,col:11,nome:"Roberto",pos:"ATA",pts:248,g:50,as:25,gas:75,zmv:0,v4:164,e2:28,d1:38,pj:92,pg:41,aprov:62.5,cam:0,caz:0,cav:0,h715:18,men:0,gpp:0.54,pago:0},
+{ano:2024,col:12,nome:"Goleiro - Muralha",pos:"GOL",pts:247,g:0,as:3,gas:3,zmv:0,v4:140,e2:50,d1:40,pj:99,pg:35,aprov:58.1,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0,pago:1},
+{ano:2024,col:13,nome:"Álvaro",pos:"ZAG",pts:240,g:7,as:3,gas:10,zmv:2,v4:160,e2:36,d1:41,pj:99,pg:40,aprov:59.8,cam:2,caz:1,cav:0,h715:9,men:2,gpp:0.07,pago:1},
+{ano:2024,col:14,nome:"Eduardo",pos:"ZAG",pts:239,g:10,as:21,gas:31,zmv:10,v4:140,e2:38,d1:42,pj:95,pg:36,aprov:57.9,cam:2,caz:0,cav:0,h715:21,men:0,gpp:0.11,pago:1},
+{ano:2024,col:15,nome:"Jorge",pos:"ZAG",pts:213,g:6,as:6,gas:12,zmv:21,v4:120,e2:46,d1:33,pj:86,pg:30,aprov:57.8,cam:1,caz:0,cav:0,h715:16,men:1,gpp:0.07,pago:0},
+{ano:2024,col:16,nome:"Guedes",pos:"ZAG",pts:198,g:1,as:4,gas:5,zmv:12,v4:104,e2:30,d1:32,pj:73,pg:27,aprov:56.8,cam:1,caz:0,cav:0,h715:34,men:1,gpp:0.01,pago:1},
+{ano:2024,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:195,g:3,as:7,gas:10,zmv:12,v4:108,e2:32,d1:38,pj:81,pg:28,aprov:54.9,cam:2,caz:0,cav:0,h715:19,men:0,gpp:0.04,pago:1},
+{ano:2024,col:18,nome:"Ronaldo",pos:"ATA",pts:190,g:28,as:20,gas:48,zmv:0,v4:112,e2:30,d1:31,pj:74,pg:31,aprov:58.4,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0.38,pago:1},
+{ano:2024,col:19,nome:"Emanuel",pos:"MEI",pts:181,g:4,as:13,gas:17,zmv:11,v4:128,e2:30,d1:20,pj:67,pg:31,aprov:66.4,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.06,pago:1},
+{ano:2024,col:20,nome:"Rodrigo - Ranufo",pos:"ATA",pts:167,g:19,as:20,gas:39,zmv:0,v4:112,e2:18,d1:24,pj:61,pg:27,aprov:63.1,cam:0,caz:0,cav:0,h715:13,men:0,gpp:0.31,pago:0},
+{ano:2024,col:21,nome:"Goleiro - Alan",pos:"GOL",pts:158,g:0,as:4,gas:4,zmv:0,v4:96,e2:34,d1:19,pj:60,pg:24,aprov:62.1,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0,pago:1},
+{ano:2024,col:22,nome:"Diogo",pos:"ATA",pts:154,g:23,as:12,gas:35,zmv:0,v4:108,e2:22,d1:20,pj:58,pg:26,aprov:64.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.4,pago:0},
+{ano:2024,col:23,nome:"Cláudio",pos:"ATA",pts:151,g:15,as:6,gas:21,zmv:0,v4:96,e2:24,d1:22,pj:58,pg:25,aprov:61.2,cam:4,caz:0,cav:0,h715:14,men:1,gpp:0.26,pago:0},
+{ano:2024,col:24,nome:"Sodré",pos:"ATA",pts:151,g:22,as:29,gas:51,zmv:3,v4:92,e2:26,d1:28,pj:64,pg:23,aprov:57,cam:0,caz:0,cav:0,h715:10,men:5,gpp:0.34,pago:1},
+{ano:2024,col:25,nome:"Marcos SR",pos:"ALA",pts:150,g:1,as:12,gas:13,zmv:7,v4:68,e2:30,d1:31,pj:63,pg:19,aprov:51.2,cam:1,caz:0,cav:0,h715:23,men:1,gpp:0.02,pago:1},
+{ano:2024,col:26,nome:"Mateus Friass",pos:"ALA",pts:149,g:21,as:8,gas:29,zmv:0,v4:108,e2:26,d1:13,pj:53,pg:27,aprov:69.3,cam:1,caz:0,cav:0,h715:7,men:4,gpp:0.4,pago:0},
+{ano:2024,col:27,nome:"Marcos Correia",pos:"MEI",pts:143,g:13,as:7,gas:20,zmv:0,v4:88,e2:34,d1:18,pj:57,pg:22,aprov:61.4,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.23,pago:1},
+{ano:2024,col:28,nome:"Aldo",pos:"ATA",pts:143,g:39,as:7,gas:46,zmv:0,v4:92,e2:16,d1:27,pj:58,pg:23,aprov:58.2,cam:1,caz:0,cav:0,h715:12,men:3,gpp:0.67,pago:0},
+{ano:2024,col:29,nome:"Mauricinho",pos:"MEI",pts:139,g:21,as:17,gas:38,zmv:0,v4:64,e2:38,d1:24,pj:59,pg:17,aprov:53.4,cam:0,caz:0,cav:0,h715:17,men:4,gpp:0.36,pago:1},
+{ano:2024,col:30,nome:"Juju",pos:"ALA",pts:136,g:3,as:6,gas:9,zmv:9,v4:80,e2:24,d1:23,pj:55,pg:20,aprov:57.7,cam:3,caz:0,cav:0,h715:15,men:3,gpp:0.05,pago:1},
+{ano:2024,col:31,nome:"MM",pos:"ATA",pts:114,g:18,as:14,gas:32,zmv:0,v4:64,e2:22,d1:26,pj:53,pg:16,aprov:52.8,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0.34,pago:1},
+{ano:2024,col:32,nome:"Moacyr",pos:"ZAG",pts:106,g:2,as:8,gas:10,zmv:6,v4:64,e2:22,d1:14,pj:41,pg:15,aprov:61,cam:2,caz:0,cav:0,h715:8,men:0,gpp:0.05,pago:0},
+{ano:2024,col:33,nome:"Goleiro - Zé Cabeleira",pos:"GOL",pts:98,g:0,as:1,gas:1,zmv:0,v4:60,e2:14,d1:18,pj:40,pg:16,aprov:57.5,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0,pago:1},
+{ano:2024,col:34,nome:"Floriano",pos:"MEI",pts:85,g:9,as:6,gas:15,zmv:0,v4:60,e2:12,d1:12,pj:32,pg:14,aprov:65.6,cam:0,caz:0,cav:0,h715:5,men:4,gpp:0.28,pago:1},
+{ano:2024,col:35,nome:"Flávio Augusto",pos:"ATA",pts:83,g:3,as:1,gas:4,zmv:2,v4:52,e2:16,d1:17,pj:38,pg:14,aprov:55.9,cam:2,caz:0,cav:0,h715:4,men:4,gpp:0.08,pago:1},
+{ano:2024,col:36,nome:"Ugo",pos:"ZAG",pts:80,g:2,as:4,gas:6,zmv:10,v4:52,e2:18,d1:10,pj:32,pg:13,aprov:62.5,cam:3,caz:1,cav:0,h715:5,men:0,gpp:0.06,pago:1},
+{ano:2024,col:37,nome:"Carluxo",pos:"ZAG",pts:70,g:1,as:1,gas:2,zmv:8,v4:32,e2:18,d1:17,pj:33,pg:8,aprov:50.8,cam:0,caz:0,cav:0,h715:6,men:3,gpp:0.03,pago:1},
+{ano:2024,col:38,nome:"Régis",pos:"ZAG",pts:68,g:0,as:4,gas:4,zmv:3,v4:48,e2:6,d1:12,pj:27,pg:13,aprov:61.1,cam:1,caz:0,cav:0,h715:4,men:1,gpp:0,pago:1},
+{ano:2024,col:39,nome:"Leandro Bittencourt",pos:"MEI",pts:68,g:8,as:7,gas:15,zmv:0,v4:44,e2:8,d1:11,pj:26,pg:11,aprov:60.6,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.31,pago:1},
+{ano:2024,col:40,nome:"Vinicius",pos:"ZAG",pts:64,g:5,as:1,gas:6,zmv:1,v4:28,e2:14,d1:16,pj:30,pg:8,aprov:48.3,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.17,pago:1},
+{ano:2024,col:41,nome:"Diogo Leão",pos:"MEI",pts:63,g:3,as:7,gas:10,zmv:0,v4:44,e2:6,d1:9,pj:23,pg:11,aprov:64.1,cam:1,caz:0,cav:0,h715:6,men:1,gpp:0.13,pago:1},
+{ano:2024,col:42,nome:"Denio",pos:"ATA",pts:62,g:4,as:3,gas:7,zmv:0,v4:36,e2:10,d1:13,pj:26,pg:9,aprov:56.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.15,pago:1},
+{ano:2024,col:43,nome:"Sérgio",pos:"ATA",pts:59,g:7,as:1,gas:8,zmv:0,v4:32,e2:16,d1:10,pj:26,pg:7,aprov:55.8,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0.27,pago:1},
+{ano:2024,col:44,nome:"Goleiro - Nubank",pos:"GOL",pts:56,g:0,as:0,gas:0,zmv:0,v4:32,e2:14,d1:8,pj:23,pg:8,aprov:58.7,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0,pago:1},
+{ano:2024,col:45,nome:"Ricardo",pos:"ZAG",pts:56,g:0,as:2,gas:2,zmv:6,v4:36,e2:8,d1:8,pj:21,pg:9,aprov:61.9,cam:0,caz:0,cav:0,h715:8,men:4,gpp:0,pago:0},
+{ano:2024,col:46,nome:"Davi Friass",pos:"MEI",pts:45,g:5,as:5,gas:10,zmv:0,v4:32,e2:4,d1:9,pj:19,pg:8,aprov:59.2,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.26,pago:0},
+{ano:2024,col:47,nome:"Leilton",pos:"ZAG",pts:45,g:2,as:2,gas:4,zmv:4,v4:28,e2:8,d1:7,pj:18,pg:8,aprov:59.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.11,pago:1},
+{ano:2024,col:48,nome:"Lucas Gameleira",pos:"ATA",pts:44,g:3,as:1,gas:4,zmv:3,v4:32,e2:4,d1:4,pj:14,pg:8,aprov:71.4,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.21,pago:0},
+{ano:2024,col:49,nome:"James",pos:"ZAG",pts:42,g:2,as:7,gas:9,zmv:1,v4:28,e2:2,d1:9,pj:17,pg:8,aprov:57.4,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0.12,pago:0},
+{ano:2024,col:50,nome:"Bebeto",pos:"ATA",pts:40,g:3,as:2,gas:5,zmv:0,v4:28,e2:6,d1:4,pj:14,pg:6,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.21,pago:0},
+{ano:2024,col:51,nome:"Tuk",pos:"ZAG",pts:36,g:0,as:4,gas:4,zmv:3,v4:28,e2:0,d1:4,pj:11,pg:7,aprov:72.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0,pago:0},
+{ano:2024,col:52,nome:"Bruninho - Dudu",pos:"ATA",pts:32,g:3,as:0,gas:3,zmv:0,v4:12,e2:12,d1:6,pj:15,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.2,pago:0},
+{ano:2024,col:53,nome:"Wlade",pos:"ATA",pts:26,g:3,as:1,gas:4,zmv:0,v4:16,e2:6,d1:3,pj:10,pg:4,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.3,pago:0},
+{ano:2024,col:54,nome:"Cláudio - Geromel",pos:"ATA",pts:24,g:7,as:1,gas:8,zmv:0,v4:16,e2:4,d1:3,pj:9,pg:4,aprov:63.9,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.78,pago:0},
+{ano:2024,col:55,nome:"Talvanes - Convidado",pos:"ATA",pts:24,g:1,as:5,gas:6,zmv:0,v4:20,e2:2,d1:1,pj:7,pg:5,aprov:82.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.14,pago:0},
+{ano:2024,col:56,nome:"Gabriel Canuto",pos:"MEI",pts:23,g:4,as:3,gas:7,zmv:0,v4:16,e2:2,d1:4,pj:9,pg:4,aprov:61.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.44,pago:1},
+{ano:2024,col:57,nome:"Matheus Cláudio",pos:"ALA",pts:23,g:2,as:3,gas:5,zmv:1,v4:16,e2:4,d1:2,pj:8,pg:4,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
+{ano:2024,col:58,nome:"Wagner",pos:"ATA",pts:22,g:3,as:6,gas:9,zmv:0,v4:12,e2:6,d1:3,pj:9,pg:4,aprov:58.3,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:0},
+{ano:2024,col:59,nome:"Rodrigo - Denio",pos:"ATA",pts:21,g:2,as:3,gas:5,zmv:0,v4:16,e2:4,d1:4,pj:9,pg:4,aprov:66.7,cam:1,caz:0,cav:0,h715:0,men:2,gpp:0.22,pago:0},
+{ano:2024,col:60,nome:"Lucas Falcão",pos:"ATA",pts:21,g:1,as:0,gas:1,zmv:1,v4:16,e2:2,d1:3,pj:8,pg:3,aprov:65.6,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.13,pago:0},
+{ano:2024,col:61,nome:"Tomás",pos:"MEI",pts:20,g:3,as:2,gas:5,zmv:0,v4:8,e2:4,d1:7,pj:11,pg:2,aprov:43.2,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.27,pago:0},
+{ano:2024,col:62,nome:"Zé Luis",pos:"ATA",pts:20,g:0,as:0,gas:0,zmv:0,v4:12,e2:4,d1:3,pj:8,pg:3,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:63,nome:"Chiburú",pos:"ZAG",pts:18,g:2,as:1,gas:3,zmv:0,v4:8,e2:8,d1:1,pj:7,pg:2,aprov:60.7,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.29,pago:0},
+{ano:2024,col:64,nome:"Goleiro - Bruno",pos:"GOL",pts:18,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:3,pj:7,pg:3,aprov:60.7,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:65,nome:"Henrique",pos:"ATA",pts:18,g:0,as:1,gas:1,zmv:1,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:66,nome:"Goleiro - Berg",pos:"GOL",pts:17,g:0,as:0,gas:0,zmv:0,v4:16,e2:0,d1:1,pj:4,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:67,nome:"Hugo - Theo",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:68,nome:"Pedro",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:2,v4:8,e2:4,d1:3,pj:7,pg:2,aprov:53.6,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0,pago:0},
+{ano:2024,col:69,nome:"Arthur",pos:"ZAG",pts:15,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:3,pj:6,pg:3,aprov:62.5,cam:0,caz:0,cav:0,h715:2,men:2,gpp:0.5,pago:0},
+{ano:2024,col:70,nome:"Edson - Convidado",pos:"ALA",pts:14,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:1,pj:4,pg:3,aprov:81.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.75,pago:0},
+{ano:2024,col:71,nome:"Lucas Mirindiba",pos:"MEI",pts:13,g:3,as:2,gas:5,zmv:0,v4:8,e2:0,d1:7,pj:9,pg:2,aprov:41.7,cam:0,caz:0,cav:1,h715:1,men:0,gpp:0.33,pago:0},
+{ano:2024,col:72,nome:"Valdir - Elvis",pos:"ATA",pts:13,g:0,as:0,gas:0,zmv:0,v4:12,e2:0,d1:0,pj:3,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:73,nome:"Day - Eduardo",pos:"ATA",pts:11,g:2,as:2,gas:4,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:0},
+{ano:2024,col:74,nome:"Isael - Convidado",pos:"ATA",pts:11,g:1,as:0,gas:1,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.25,pago:0},
+{ano:2024,col:75,nome:"Domni - Dudu",pos:"ALA",pts:11,g:0,as:1,gas:1,zmv:0,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:76,nome:"Elisson - Régis",pos:"ZAG",pts:11,g:0,as:0,gas:0,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:77,nome:"Luiz irmão Sérgio",pos:"MEI",pts:11,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:4,pj:4,pg:0,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:78,nome:"Biru Biru - Convidado",pos:"ATA",pts:10,g:2,as:4,gas:6,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
+{ano:2024,col:79,nome:"Danilo Guedes",pos:"ZAG",pts:10,g:1,as:0,gas:1,zmv:0,v4:4,e2:4,d1:1,pj:4,pg:1,aprov:56.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
+{ano:2024,col:80,nome:"Branco",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:1,aprov:62.5,cam:1,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:81,nome:"Lhuan - Convidado",pos:"MEI",pts:9,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:4,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:82,nome:"Mateus Pirulito",pos:"ALA",pts:9,g:0,as:2,gas:2,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:83,nome:"Fábio",pos:"MEI",pts:8,g:2,as:0,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
+{ano:2024,col:84,nome:"Paulinho",pos:"MEI",pts:8,g:2,as:4,gas:6,zmv:0,v4:4,e2:4,d1:2,pj:5,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.4,pago:0},
+{ano:2024,col:85,nome:"Gabriel - Convidado",pos:"MEI",pts:8,g:1,as:2,gas:3,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
+{ano:2024,col:86,nome:"Raphael Kapazi",pos:"ZAG",pts:8,g:1,as:0,gas:1,zmv:1,v4:0,e2:4,d1:3,pj:5,pg:0,aprov:35,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.2,pago:0},
+{ano:2024,col:87,nome:"Daniel Filho Nestor",pos:"ZAG",pts:8,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:88,nome:"Lucas Maranhão",pos:"ATA",pts:8,g:0,as:1,gas:1,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:89,nome:"Douglas - Eduardo",pos:"ALA",pts:7,g:2,as:1,gas:3,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:0},
+{ano:2024,col:90,nome:"Men - Roberto",pos:"MEI",pts:7,g:1,as:0,gas:1,zmv:0,v4:4,e2:0,d1:3,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:0},
+{ano:2024,col:91,nome:"André - Piseiro",pos:"ZAG",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:92,nome:"Ewerton - Convidado",pos:"MEI",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:93,nome:"Macinho",pos:"MEI",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:94,nome:"Falcão",pos:"ATA",pts:6,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:75,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
+{ano:2024,col:95,nome:"Luan - Mauricinho",pos:"MEI",pts:6,g:1,as:1,gas:2,zmv:0,v4:0,e2:2,d1:3,pj:4,pg:0,aprov:31.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
+{ano:2024,col:96,nome:"Deninho",pos:"ATA",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:2,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:3,gpp:0,pago:0},
+{ano:2024,col:97,nome:"Franklin - Convidado",pos:"MEI",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:98,nome:"Silvio",pos:"ATA",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:99,nome:"Gilson - Geromel",pos:"ZAG",pts:5,g:4,as:0,gas:4,zmv:0,v4:0,e2:4,d1:1,pj:3,pg:0,aprov:41.7,cam:0,caz:0,cav:0,h715:0,men:0,gpp:1.33,pago:0},
+{ano:2024,col:100,nome:"Pedrinho",pos:"ATA",pts:5,g:2,as:0,gas:2,zmv:0,v4:0,e2:0,d1:4,pj:4,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:0},
+{ano:2024,col:101,nome:"Veras",pos:"ATA",pts:5,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:102,nome:"Goleiro - Douglas Irmão Ricardo",pos:"GOL",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:103,nome:"Lucas - Bruno",pos:"MEI",pts:4,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:104,nome:"Mascarenhas",pos:"ALA",pts:4,g:0,as:0,gas:0,zmv:1,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:105,nome:"Rafael - Roberto",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:106,nome:"Soteldo",pos:"ATA",pts:1,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:2,pj:2,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2024,col:107,nome:"Marcão Irmão Moisés",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:108,nome:"Leandro Sampaio",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:109,nome:"Gilson",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:110,nome:"Heloísio",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:111,nome:"Mateus Maranhão",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:112,nome:"Zé Vaqueiro",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:1,nome:"Elvis",pos:"ATA",pts:354,g:84,as:48,gas:132,zmv:0,v4:236,e2:56,d1:36,pj:123,pg:58,aprov:66.7,cam:1,caz:0,cav:0,h715:28,men:1,gpp:0.68,pago:1},
+{ano:2025,col:2,nome:"Jubrant",pos:"ZAG",pts:345,g:17,as:33,gas:50,zmv:23,v4:220,e2:54,d1:45,pj:127,pg:55,aprov:62.8,cam:3,caz:0,cav:0,h715:30,men:1,gpp:0.13,pago:1},
+{ano:2025,col:3,nome:"Theo",pos:"MEI",pts:343,g:41,as:29,gas:70,zmv:14,v4:200,e2:62,d1:52,pj:134,pg:50,aprov:58.6,cam:2,caz:0,cav:0,h715:31,men:0,gpp:0.31,pago:1},
+{ano:2025,col:4,nome:"Neto",pos:"ATA",pts:309,g:32,as:31,gas:63,zmv:6,v4:180,e2:58,d1:40,pj:114,pg:45,aprov:61,cam:0,caz:0,cav:0,h715:31,men:0,gpp:0.28,pago:1},
+{ano:2025,col:5,nome:"Eduardo",pos:"ZAG",pts:283,g:9,as:26,gas:35,zmv:20,v4:164,e2:48,d1:48,pj:111,pg:40,aprov:58.6,cam:2,caz:0,cav:0,h715:25,men:0,gpp:0.08,pago:1},
+{ano:2025,col:6,nome:"Geromel",pos:"ZAG",pts:283,g:9,as:10,gas:19,zmv:25,v4:172,e2:58,d1:30,pj:101,pg:42,aprov:64.4,cam:1,caz:0,cav:0,h715:24,men:0,gpp:0.09,pago:1},
+{ano:2025,col:7,nome:"Bruno Marcel",pos:"ATA",pts:259,g:54,as:43,gas:97,zmv:0,v4:140,e2:48,d1:48,pj:106,pg:34,aprov:55.7,cam:0,caz:0,cav:0,h715:23,men:0,gpp:0.51,pago:1},
+{ano:2025,col:8,nome:"MM",pos:"ATA",pts:240,g:30,as:24,gas:54,zmv:0,v4:152,e2:52,d1:27,pj:90,pg:37,aprov:64.2,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0.33,pago:1},
+{ano:2025,col:9,nome:"Leandro Sampaio",pos:"ZAG",pts:234,g:6,as:14,gas:20,zmv:11,v4:136,e2:38,d1:38,pj:90,pg:34,aprov:58.9,cam:1,caz:0,cav:0,h715:25,men:2,gpp:0.07,pago:1},
+{ano:2025,col:10,nome:"Chico Gol",pos:"ATA",pts:223,g:59,as:22,gas:81,zmv:0,v4:116,e2:36,d1:48,pj:95,pg:28,aprov:52.6,cam:1,caz:0,cav:0,h715:24,men:0,gpp:0.62,pago:1},
+{ano:2025,col:11,nome:"Guedes",pos:"ZAG",pts:209,g:1,as:1,gas:2,zmv:19,v4:104,e2:44,d1:35,pj:83,pg:26,aprov:55.1,cam:0,caz:0,cav:0,h715:26,men:0,gpp:0.01,pago:1},
+{ano:2025,col:12,nome:"Alberlan",pos:"ALA",pts:195,g:19,as:5,gas:24,zmv:6,v4:108,e2:36,d1:33,pj:77,pg:26,aprov:57.5,cam:2,caz:0,cav:0,h715:20,men:0,gpp:0.25,pago:1},
+{ano:2025,col:13,nome:"Nestor",pos:"ZAG",pts:194,g:2,as:2,gas:4,zmv:13,v4:116,e2:32,d1:31,pj:75,pg:28,aprov:59.7,cam:0,caz:0,cav:0,h715:15,men:0,gpp:0.03,pago:1},
+{ano:2025,col:14,nome:"Sodré",pos:"ATA",pts:188,g:35,as:32,gas:67,zmv:0,v4:124,e2:36,d1:22,pj:70,pg:31,aprov:65,cam:0,caz:0,cav:0,h715:10,men:4,gpp:0.5,pago:1},
+{ano:2025,col:15,nome:"Vagner Paes",pos:"ATA",pts:188,g:20,as:21,gas:41,zmv:0,v4:112,e2:42,d1:26,pj:74,pg:27,aprov:60.8,cam:4,caz:0,cav:0,h715:13,men:1,gpp:0.27,pago:1},
+{ano:2025,col:16,nome:"Leudes",pos:"MEI",pts:178,g:38,as:11,gas:49,zmv:0,v4:128,e2:26,d1:16,pj:60,pg:32,aprov:70.8,cam:1,caz:0,cav:0,h715:10,men:1,gpp:0.63,pago:1},
+{ano:2025,col:17,nome:"Álvaro",pos:"ZAG",pts:169,g:1,as:1,gas:2,zmv:11,v4:88,e2:32,d1:39,pj:77,pg:21,aprov:51.6,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0.01,pago:1},
+{ano:2025,col:18,nome:"Marcos SR",pos:"ZAG",pts:162,g:4,as:11,gas:15,zmv:13,v4:80,e2:34,d1:29,pj:65,pg:19,aprov:55,cam:0,caz:0,cav:0,h715:20,men:1,gpp:0.06,pago:1},
+{ano:2025,col:19,nome:"Júnior",pos:"MEI",pts:159,g:4,as:7,gas:11,zmv:10,v4:68,e2:52,d1:24,pj:66,pg:16,aprov:54.5,cam:0,caz:0,cav:0,h715:15,men:0,gpp:0.06,pago:1},
+{ano:2025,col:20,nome:"Mauricinho",pos:"MEI",pts:157,g:24,as:23,gas:47,zmv:0,v4:88,e2:36,d1:20,pj:59,pg:21,aprov:61,cam:1,caz:0,cav:0,h715:15,men:1,gpp:0.41,pago:1},
+{ano:2025,col:21,nome:"Juliano",pos:"ALA",pts:155,g:0,as:2,gas:2,zmv:14,v4:88,e2:28,d1:25,pj:61,pg:22,aprov:57.8,cam:2,caz:0,cav:0,h715:16,men:0,gpp:0,pago:1},
+{ano:2025,col:22,nome:"Aldo",pos:"ATA",pts:142,g:34,as:10,gas:44,zmv:0,v4:92,e2:20,d1:26,pj:59,pg:23,aprov:58.5,cam:2,caz:0,cav:0,h715:7,men:1,gpp:0.58,pago:1},
+{ano:2025,col:23,nome:"Reims",pos:"MEI",pts:136,g:30,as:13,gas:43,zmv:0,v4:80,e2:22,d1:27,pj:58,pg:20,aprov:55.6,cam:0,caz:0,cav:0,h715:12,men:5,gpp:0.52,pago:1},
+{ano:2025,col:24,nome:"Régis",pos:"ZAG",pts:125,g:3,as:12,gas:15,zmv:11,v4:72,e2:30,d1:15,pj:48,pg:17,aprov:60.9,cam:1,caz:0,cav:0,h715:9,men:0,gpp:0.06,pago:1},
+{ano:2025,col:25,nome:"Wagner Melo",pos:"ATA",pts:122,g:25,as:13,gas:38,zmv:0,v4:88,e2:20,d1:8,pj:39,pg:21,aprov:74.4,cam:1,caz:0,cav:0,h715:10,men:3,gpp:0.64,pago:1},
+{ano:2025,col:26,nome:"Diogo Leão",pos:"MEI",pts:111,g:9,as:8,gas:17,zmv:0,v4:64,e2:24,d1:21,pj:49,pg:15,aprov:55.6,cam:0,caz:0,cav:0,h715:5,men:3,gpp:0.18,pago:1},
+{ano:2025,col:27,nome:"Netinho",pos:"MEI",pts:110,g:11,as:20,gas:31,zmv:0,v4:72,e2:20,d1:15,pj:43,pg:18,aprov:62.2,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.26,pago:1},
+{ano:2025,col:28,nome:"Vinicius",pos:"ZAG",pts:108,g:1,as:0,gas:1,zmv:8,v4:60,e2:24,d1:15,pj:42,pg:15,aprov:58.9,cam:1,caz:0,cav:0,h715:10,men:0,gpp:0.02,pago:1},
+{ano:2025,col:29,nome:"Emanuel",pos:"MEI",pts:92,g:4,as:6,gas:10,zmv:2,v4:64,e2:16,d1:14,pj:38,pg:15,aprov:61.8,cam:1,caz:0,cav:0,h715:1,men:2,gpp:0.11,pago:1},
+{ano:2025,col:30,nome:"Pedro",pos:"ATA",pts:82,g:4,as:12,gas:16,zmv:0,v4:44,e2:18,d1:16,pj:35,pg:10,aprov:55.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.11,pago:1},
+{ano:2025,col:31,nome:"Ugo",pos:"ZAG",pts:73,g:2,as:6,gas:8,zmv:13,v4:48,e2:22,d1:5,pj:28,pg:12,aprov:67,cam:3,caz:0,cav:0,h715:2,men:1,gpp:0.07,pago:1},
+{ano:2025,col:32,nome:"Victor Uchôa",pos:"ZAG",pts:71,g:3,as:3,gas:6,zmv:8,v4:40,e2:14,d1:14,pj:31,pg:10,aprov:54.8,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.1,pago:1},
+{ano:2025,col:33,nome:"David Pereira",pos:"ATA",pts:70,g:5,as:2,gas:7,zmv:6,v4:48,e2:10,d1:7,pj:25,pg:12,aprov:65,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.2,pago:1},
+{ano:2025,col:34,nome:"Gutemberg",pos:"ATA",pts:53,g:2,as:2,gas:4,zmv:7,v4:36,e2:8,d1:6,pj:19,pg:9,aprov:65.8,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.11,pago:1},
+{ano:2025,col:35,nome:"Jorge",pos:"ZAG",pts:52,g:0,as:1,gas:1,zmv:6,v4:28,e2:12,d1:9,pj:22,pg:7,aprov:55.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0,pago:1},
+{ano:2025,col:36,nome:"Leandro Bittencourt",pos:"MEI",pts:50,g:5,as:8,gas:13,zmv:0,v4:20,e2:24,d1:8,pj:24,pg:5,aprov:54.2,cam:0,caz:0,cav:0,h715:5,men:7,gpp:0.21,pago:1},
+{ano:2025,col:37,nome:"Dênio",pos:"ATA",pts:33,g:3,as:1,gas:4,zmv:0,v4:16,e2:12,d1:3,pj:13,pg:3,aprov:59.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.23,pago:1},
+{ano:2025,col:38,nome:"Carluxo",pos:"ZAG",pts:29,g:0,as:3,gas:3,zmv:5,v4:16,e2:6,d1:4,pj:11,pg:4,aprov:59.1,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0,pago:1},
+{ano:2025,col:39,nome:"Flávio Augusto",pos:"ATA",pts:26,g:2,as:0,gas:2,zmv:2,v4:12,e2:8,d1:3,pj:10,pg:3,aprov:57.5,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.2,pago:1},
+{ano:2025,col:40,nome:"José Augusto - Guto",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:41,nome:"James",pos:"ZAG",pts:100,g:1,as:6,gas:7,zmv:8,v4:68,e2:14,d1:14,pj:38,pg:17,aprov:63.2,cam:1,caz:0,cav:0,h715:5,men:0,gpp:0.03,pago:0},
+{ano:2025,col:42,nome:"Bebeto",pos:"ATA",pts:87,g:12,as:3,gas:15,zmv:0,v4:68,e2:10,d1:8,pj:30,pg:15,aprov:71.7,cam:0,caz:0,cav:1,h715:4,men:0,gpp:0.4,pago:0},
+{ano:2025,col:43,nome:"Marcondes",pos:"MEI",pts:66,g:5,as:3,gas:8,zmv:0,v4:44,e2:16,d1:8,pj:27,pg:11,aprov:63,cam:0,caz:0,cav:0,h715:2,men:4,gpp:0.19,pago:0},
+{ano:2025,col:44,nome:"Bruninho",pos:"ATA",pts:49,g:12,as:4,gas:16,zmv:1,v4:36,e2:4,d1:6,pj:17,pg:9,aprov:67.6,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.71,pago:0},
+{ano:2025,col:45,nome:"Marcão",pos:"ZAG",pts:47,g:0,as:1,gas:1,zmv:3,v4:20,e2:16,d1:13,pj:26,pg:5,aprov:47.1,cam:1,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2025,col:46,nome:"Moisés",pos:"MEI",pts:46,g:7,as:5,gas:12,zmv:0,v4:36,e2:6,d1:4,pj:16,pg:9,aprov:71.9,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.44,pago:0},
+{ano:2025,col:47,nome:"Tamerson",pos:"ZAG",pts:37,g:1,as:0,gas:1,zmv:4,v4:24,e2:8,d1:3,pj:13,pg:6,aprov:67.3,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.08,pago:0},
+{ano:2025,col:48,nome:"Lucas Falcão",pos:"ATA",pts:40,g:6,as:5,gas:11,zmv:0,v4:20,e2:6,d1:8,pj:16,pg:5,aprov:53.1,cam:1,caz:0,cav:0,h715:7,men:0,gpp:0.38,pago:0},
+{ano:2025,col:49,nome:"Diogo Prata",pos:"ALA",pts:21,g:2,as:2,gas:4,zmv:0,v4:12,e2:8,d1:2,pj:9,pg:3,aprov:61.1,cam:2,caz:0,cav:0,h715:1,men:0,gpp:0.22,pago:0},
+{ano:2025,col:50,nome:"Cláudio Pirulito",pos:"ATA",pts:19,g:0,as:0,gas:0,zmv:0,v4:8,e2:8,d1:3,pj:9,pg:2,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0,pago:0},
+{ano:2025,col:51,nome:"Rodrigo Bonfim",pos:"ALA",pts:19,g:1,as:0,gas:1,zmv:0,v4:8,e2:10,d1:1,pj:8,pg:2,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.13,pago:0},
+{ano:2025,col:52,nome:"Ramon",pos:"ZAG",pts:17,g:0,as:1,gas:1,zmv:0,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:53,nome:"Ronaldo",pos:"ATA",pts:14,g:0,as:1,gas:1,zmv:0,v4:8,e2:4,d1:2,pj:6,pg:2,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:54,nome:"Falcão",pos:"ATA",pts:20,g:6,as:0,gas:6,zmv:0,v4:12,e2:2,d1:5,pj:9,pg:3,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:0},
+{ano:2025,col:55,nome:"Sérgio Ludmer",pos:"ATA",pts:13,g:1,as:2,gas:3,zmv:0,v4:8,e2:2,d1:3,pj:7,pg:2,aprov:46.4,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.14,pago:0},
+{ano:2025,col:56,nome:"Moacyr",pos:"ZAG",pts:10,g:0,as:1,gas:1,zmv:1,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:57,nome:"Pedrinho",pos:"ATA",pts:18,g:4,as:0,gas:4,zmv:0,v4:16,e2:2,d1:2,pj:7,pg:4,aprov:71.4,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.57,pago:0},
+{ano:2025,col:58,nome:"Bruno Sardinha",pos:"MEI",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:59,nome:"Zé Pressão",pos:"ATA",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:60,nome:"Floriano",pos:"MEI",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:61,nome:"Matheus irmão Marcão",pos:"MEI",pts:3,g:1,as:0,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
+{ano:2025,col:62,nome:"Tuk",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2025,col:63,nome:"Davi irmão Marcão",pos:"MEI",pts:2,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2025,col:64,nome:"Marcos Correia",pos:"MEI",pts:2,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2025,col:65,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:66,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:67,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:68,nome:"Rapahel Kapazi",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:69,nome:"Ricardo",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:70,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:71,nome:"Rodrigo Uchôa",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:1,nome:"Bruno Marcel",pos:"ATA",pts:357,g:96,as:55,gas:151,zmv:0,v4:248,e2:40,d1:55,pj:135,pg:62,aprov:63.5,cam:0,caz:0,cav:0,h715:14,men:0,gpp:0.71,pago:1},
+{ano:2026,col:2,nome:"Elvis",pos:"ATA",pts:336,g:88,as:66,gas:154,zmv:0,v4:224,e2:38,d1:59,pj:132,pg:57,aprov:60.8,cam:0,caz:0,cav:0,h715:16,men:1,gpp:0.67,pago:1},
+{ano:2026,col:3,nome:"Theo",pos:"MEI",pts:284,g:21,as:20,gas:41,zmv:12,v4:192,e2:40,d1:40,pj:106,pg:48,aprov:64.2,cam:0,caz:0,cav:0,h715:14,men:2,gpp:0.2,pago:1},
+{ano:2026,col:4,nome:"Leudes",pos:"MEI",pts:282,g:55,as:26,gas:81,zmv:5,v4:204,e2:34,d1:34,pj:101,pg:51,aprov:67.3,cam:0,caz:0,cav:0,h715:11,men:1,gpp:0.54,pago:0},
+{ano:2026,col:5,nome:"Geromel",pos:"ZAG",pts:255,g:6,as:8,gas:14,zmv:29,v4:176,e2:36,d1:29,pj:90,pg:43,aprov:66.9,cam:3,caz:1,cav:0,h715:20,men:1,gpp:0.07,pago:1},
+{ano:2026,col:6,nome:"Jubrant",pos:"ALA",pts:233,g:12,as:12,gas:24,zmv:8,v4:152,e2:24,d1:44,pj:95,pg:38,aprov:57.9,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.13,pago:1},
+{ano:2026,col:7,nome:"MM",pos:"ATA",pts:232,g:41,as:19,gas:60,zmv:0,v4:140,e2:38,d1:46,pj:99,pg:35,aprov:56.6,cam:0,caz:0,cav:0,h715:8,men:0,gpp:0.41,pago:1},
+{ano:2026,col:8,nome:"Nestor",pos:"ZAG",pts:213,g:0,as:0,gas:0,zmv:13,v4:132,e2:34,d1:35,pj:85,pg:33,aprov:59.1,cam:1,caz:0,cav:0,h715:13,men:0,gpp:0,pago:1},
+{ano:2026,col:9,nome:"Júnior",pos:"MEI",pts:195,g:10,as:9,gas:19,zmv:6,v4:120,e2:28,d1:35,pj:79,pg:30,aprov:57.9,cam:2,caz:0,cav:0,h715:14,men:0,gpp:0.13,pago:1},
+{ano:2026,col:10,nome:"Carluxo",pos:"ZAG",pts:194,g:1,as:2,gas:3,zmv:14,v4:132,e2:24,d1:27,pj:72,pg:33,aprov:63.5,cam:3,caz:1,cav:0,h715:17,men:1,gpp:0.01,pago:1},
+{ano:2026,col:11,nome:"Moisés",pos:"MEI",pts:191,g:33,as:25,gas:58,zmv:0,v4:136,e2:22,d1:26,pj:70,pg:34,aprov:65.7,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.47,pago:0},
+{ano:2026,col:12,nome:"Neto",pos:"MEI",pts:191,g:13,as:13,gas:26,zmv:1,v4:132,e2:30,d1:18,pj:66,pg:32,aprov:68.2,cam:0,caz:0,cav:0,h715:11,men:0,gpp:0.2,pago:0},
+{ano:2026,col:13,nome:"Mauricinho",pos:"MEI",pts:181,g:28,as:28,gas:56,zmv:0,v4:108,e2:32,d1:37,pj:80,pg:26,aprov:55.3,cam:0,caz:0,cav:0,h715:6,men:2,gpp:0.35,pago:0},
+{ano:2026,col:14,nome:"Juliano",pos:"ALA",pts:172,g:4,as:4,gas:8,zmv:14,v4:120,e2:22,d1:17,pj:56,pg:30,aprov:71,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.07,pago:1},
+{ano:2026,col:15,nome:"Álvaro",pos:"ZAG",pts:155,g:0,as:1,gas:1,zmv:5,v4:96,e2:16,d1:44,pj:74,pg:24,aprov:52.7,cam:0,caz:0,cav:1,h715:2,men:0,gpp:0,pago:1},
+{ano:2026,col:16,nome:"Eduardo",pos:"ZAG",pts:152,g:0,as:9,gas:9,zmv:11,v4:92,e2:24,d1:26,pj:60,pg:23,aprov:59.2,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0,pago:0},
+{ano:2026,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:145,g:3,as:2,gas:5,zmv:11,v4:92,e2:22,d1:24,pj:56,pg:23,aprov:61.6,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.05,pago:0},
+{ano:2026,col:18,nome:"Marcão",pos:"ZAG",pts:141,g:9,as:3,gas:12,zmv:11,v4:104,e2:14,d1:24,pj:57,pg:26,aprov:62.3,cam:0,caz:0,cav:0,h715:2,men:3,gpp:0.16,pago:0},
+{ano:2026,col:19,nome:"Marcos SR",pos:"ALA",pts:139,g:3,as:4,gas:7,zmv:6,v4:88,e2:24,d1:20,pj:54,pg:23,aprov:61.1,cam:0,caz:0,cav:0,h715:8,men:1,gpp:0.06,pago:1},
+{ano:2026,col:20,nome:"Aldo",pos:"ATA",pts:135,g:40,as:8,gas:48,zmv:0,v4:88,e2:16,d1:27,pj:56,pg:21,aprov:58.5,cam:0,caz:0,cav:0,h715:5,men:1,gpp:0.71,pago:1},
+{ano:2026,col:21,nome:"Chico Gol",pos:"ATA",pts:133,g:36,as:17,gas:53,zmv:0,v4:88,e2:18,d1:21,pj:52,pg:22,aprov:61.1,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.69,pago:1},
+{ano:2026,col:22,nome:"Sodré",pos:"ATA",pts:130,g:31,as:30,gas:61,zmv:2,v4:108,e2:10,d1:13,pj:45,pg:27,aprov:72.8,cam:0,caz:0,cav:0,h715:5,men:6,gpp:0.69,pago:0},
+{ano:2026,col:23,nome:"Ugo",pos:"ZAG",pts:126,g:6,as:4,gas:10,zmv:15,v4:108,e2:16,d1:9,pj:44,pg:27,aprov:75.6,cam:2,caz:0,cav:2,h715:3,men:2,gpp:0.14,pago:0},
+{ano:2026,col:24,nome:"Vagner Paes",pos:"ATA",pts:123,g:12,as:14,gas:26,zmv:0,v4:80,e2:20,d1:24,pj:54,pg:20,aprov:57.4,cam:0,caz:0,cav:0,h715:4,men:5,gpp:0.22,pago:1},
+{ano:2026,col:25,nome:"Denilson",pos:"ALA",pts:120,g:23,as:7,gas:30,zmv:0,v4:68,e2:14,d1:32,pj:54,pg:18,aprov:52.8,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.43,pago:1},
+{ano:2026,col:26,nome:"Marcondes",pos:"MEI",pts:113,g:7,as:7,gas:14,zmv:0,v4:84,e2:12,d1:15,pj:42,pg:21,aprov:66.1,cam:0,caz:0,cav:0,h715:3,men:1,gpp:0.17,pago:0},
+{ano:2026,col:27,nome:"Matheus irmão Marcão",pos:"MEI",pts:106,g:13,as:16,gas:29,zmv:0,v4:80,e2:16,d1:9,pj:38,pg:20,aprov:69.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.34,pago:0},
+{ano:2026,col:28,nome:"Lucas Falcão",pos:"ATA",pts:104,g:10,as:10,gas:20,zmv:0,v4:64,e2:12,d1:23,pj:46,pg:16,aprov:53.8,cam:1,caz:0,cav:0,h715:7,men:1,gpp:0.22,pago:0},
+{ano:2026,col:29,nome:"Marcelo",pos:"MEI",pts:103,g:3,as:9,gas:12,zmv:0,v4:68,e2:10,d1:20,pj:43,pg:18,aprov:57,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.07,pago:1},
+{ano:2026,col:30,nome:"Emanuel",pos:"MEI",pts:102,g:3,as:8,gas:11,zmv:1,v4:76,e2:10,d1:19,pj:43,pg:19,aprov:61,cam:0,caz:0,cav:0,h715:1,men:4,gpp:0.07,pago:0},
+{ano:2026,col:31,nome:"Emanuel - Theo",pos:"MEI",pts:82,g:5,as:3,gas:8,zmv:0,v4:60,e2:10,d1:10,pj:30,pg:15,aprov:66.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.17,pago:0},
+{ano:2026,col:32,nome:"Leandro Sampaio",pos:"ZAG",pts:77,g:4,as:2,gas:6,zmv:4,v4:52,e2:8,d1:14,pj:30,pg:13,aprov:61.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.13,pago:1},
+{ano:2026,col:33,nome:"Alberlan",pos:"ALA",pts:77,g:7,as:3,gas:10,zmv:3,v4:52,e2:8,d1:12,pj:28,pg:13,aprov:64.3,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.25,pago:0},
+{ano:2026,col:34,nome:"Flávio Augusto",pos:"ATA",pts:66,g:0,as:4,gas:4,zmv:0,v4:36,e2:12,d1:17,pj:32,pg:9,aprov:50.8,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:1},
+{ano:2026,col:35,nome:"Pedro",pos:"ATA",pts:58,g:7,as:7,gas:14,zmv:0,v4:44,e2:6,d1:7,pj:21,pg:11,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:1},
+{ano:2026,col:36,nome:"Gutemberg",pos:"ATA",pts:49,g:5,as:6,gas:11,zmv:1,v4:32,e2:10,d1:15,pj:28,pg:8,aprov:50.9,cam:0,caz:0,cav:0,h715:1,men:9,gpp:0.18,pago:0},
+{ano:2026,col:37,nome:"Diogo Leão",pos:"MEI",pts:47,g:2,as:0,gas:2,zmv:0,v4:36,e2:2,d1:7,pj:17,pg:9,aprov:66.2,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.12,pago:0},
+{ano:2026,col:38,nome:"Vinicius",pos:"ZAG",pts:44,g:1,as:1,gas:2,zmv:4,v4:28,e2:6,d1:6,pj:16,pg:7,aprov:62.5,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.06,pago:0},
+{ano:2026,col:39,nome:"Wagner Melo",pos:"ATA",pts:41,g:14,as:5,gas:19,zmv:0,v4:20,e2:10,d1:17,pj:27,pg:5,aprov:43.5,cam:0,caz:0,cav:0,h715:4,men:10,gpp:0.52,pago:0},
+{ano:2026,col:40,nome:"Régis",pos:"ZAG",pts:38,g:0,as:1,gas:1,zmv:1,v4:20,e2:8,d1:9,pj:17,pg:5,aprov:54.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2026,col:41,nome:"David Pereira",pos:"ATA",pts:36,g:0,as:0,gas:0,zmv:2,v4:24,e2:4,d1:7,pj:15,pg:5,aprov:58.3,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:0},
+{ano:2026,col:42,nome:"Arthur",pos:"ALA",pts:35,g:0,as:0,gas:0,zmv:0,v4:16,e2:10,d1:7,pj:16,pg:4,aprov:51.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0,pago:0},
+{ano:2026,col:43,nome:"Jefferson",pos:"ATA",pts:35,g:4,as:6,gas:10,zmv:0,v4:28,e2:2,d1:5,pj:12,pg:8,aprov:72.9,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:0},
+{ano:2026,col:44,nome:"Guedes",pos:"ZAG",pts:29,g:0,as:0,gas:0,zmv:2,v4:12,e2:6,d1:6,pj:12,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:6,men:1,gpp:0,pago:0},
+{ano:2026,col:45,nome:"James",pos:"ZAG",pts:22,g:0,as:0,gas:0,zmv:2,v4:20,e2:2,d1:1,pj:6,pg:5,aprov:91.7,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:46,nome:"Rodrigo Uchôa",pos:"MEI",pts:15,g:3,as:0,gas:3,zmv:0,v4:4,e2:6,d1:4,pj:8,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.38,pago:0},
+{ano:2026,col:47,nome:"Henrique Vasconcellos",pos:"ZAG",pts:13,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0,pago:0},
+{ano:2026,col:48,nome:"Bebeto",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2026,col:49,nome:"Bruninho",pos:"ATA",pts:8,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.25,pago:0},
+{ano:2026,col:50,nome:"Falcão",pos:"ATA",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:51,nome:"Reims",pos:"MEI",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2026,col:52,nome:"Dênio",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2026,col:53,nome:"Zé Pressão",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:54,nome:"Wlade",pos:"ATA",pts:4,g:1,as:0,gas:1,zmv:0,v4:0,e2:0,d1:3,pj:3,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.33,pago:0},
+{ano:2026,col:55,nome:"Moacyr",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:56,nome:"Bruno Sardinha",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:57,nome:"Cláudio Pirulito",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:58,nome:"Davi irmão Marcão",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:59,nome:"Davi Noca",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:60,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:61,nome:"Diogo Prata",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:62,nome:"Floriano",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:63,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:64,nome:"Jorge",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:65,nome:"José Augusto - Guto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:67,nome:"Leandro Miranda",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:68,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:69,nome:"Marcos Correia",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:70,nome:"Netinho",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:71,nome:"Pedrinho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:72,nome:"Ramon",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:73,nome:"Rapahel Kapazi",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:74,nome:"Ricardo",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:75,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:76,nome:"Ronaldo",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:77,nome:"Sérgio Ludmer",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:78,nome:"Tamerson",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:79,nome:"Tuk",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2026,col:80,nome:"Rodrigo Bonfim",pos:"ALA",pts:-1,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0}
 ];
 
 // ════════════════════════════════════════════
@@ -1277,7 +1439,7 @@ function loadFile(file){
   if(file.name.endsWith('.csv'))r.readAsText(file,'UTF-8');else r.readAsArrayBuffer(file);
 }
 function parseUpload(rows){
-  return rows.map(r=>{const k=Object.keys(r);const n=x=>+String(x).replace(',','.').replace('%','').trim()||0;return{ano:+r[k[0]]||+r['Ano dos dados']||0,col:n(r['Colocação']),nome:r['Jogador']||r['Nome']||'',pts:n(r['Pontos']),g:n(r['G']),as:n(r['AS']),gas:n(r['G+AS']),pos:r['pos']||r['Posição']||'',zmv:n(r['ZMV']),v4:n(r['V + 4']||r['V+4']),e2:n(r['E + 2']||r['E+2']),d1:n(r['D + 1']||r['D+1']),pj:n(r['PJ']),pg:n(r['PG']),aprov:n(r['%']),cam:n(r['CAM - 1']),caz:n(r['CAZ - 2']),cav:n(r['CAV - 3']||r['CAV - 2']),h715:n(r['7h15 + 1']),men:n(r['MEN - 1']),gpp:n(r['Gols/Partida'])};}).filter(r=>r.ano>0&&r.nome);
+  return rows.map(r=>{const k=Object.keys(r);const n=x=>+String(x).replace(',','.').replace('%','').trim()||0;return{ano:+r[k[0]]||+r['Ano dos dados']||0,col:n(r['Colocação']),nome:r['Jogador']||r['Nome']||'',pts:n(r['Pontos']),g:n(r['G']),as:n(r['AS']),gas:n(r['G+AS']),pos:r['pos']||r['Posição']||'',zmv:n(r['ZMV']),v4:n(r['V + 4']||r['V+4']),e2:n(r['E + 2']||r['E+2']),d1:n(r['D + 1']||r['D+1']),pj:n(r['PJ']),pg:n(r['PG']),aprov:n(r['%']),cam:n(r['CAM - 1']),caz:n(r['CAZ - 2']),cav:n(r['CAV - 3']||r['CAV - 2']),h715:n(r['7h15 + 1']),men:n(r['MEN - 1']),gpp:n(r['Gols/Partida']),...(Object.prototype.hasOwnProperty.call(r,'$')?{pago:/\$/.test(String(r['$']))?1:0}:{})};}).filter(r=>r.ano>0&&r.nome);
 }
 function init(){
   // Normalizar campo ano em rawData para sempre ser inteiro
@@ -1292,8 +1454,35 @@ function init(){
   document.getElementById('rp2').innerHTML='<option value="">— Comparar com —</option>'+nomes.map(n=>`<option>${n}</option>`).join('');
   document.getElementById('uploadScreen').style.display='none';
   document.getElementById('dash').style.display='block';
+  buildPagoFilter();
   buildAllBtns();
   renderAll();
+}
+// ── Filtro $ (coluna $ da planilha): ad = adimplentes (pago=1) · in = inadimplentes (pago=0) ──
+function _filtroPago(){const el=document.getElementById('fPago');return (el&&!el.disabled)?el.value:'';}
+function _okPago(r){const sp=_filtroPago();return !sp||(sp==='ad'?r.pago===1:r.pago===0);}
+// Colocação dentro do filtro $: a coluna Colocação da planilha é o ranking global do ano (todos os jogadores).
+// Com o filtro ativo, recontamos só entre os jogadores do filtro, preservando a ordem da planilha.
+function _colPop(row){
+  if(!_filtroPago()) return row.col;
+  let n=1;rawData.forEach(r=>{if(+r.ano===+row.ano&&r.col<row.col&&_okPago(r))n++;});
+  return n;
+}
+const PAGO_PADRAO='ad'; // filtro $ ao abrir: 'ad' = Adimplentes · '' = Todos · 'in' = Inadimplentes
+function buildPagoFilter(){
+  const el=document.getElementById('fPago');if(!el)return;
+  const tem=rawData.some(r=>r.pago===0||r.pago===1);
+  if(!tem){
+    el.innerHTML='<option value="">$ Situação: sem dados</option>';
+    el.disabled=true;el.title='Importe a planilha com a coluna $ para habilitar este filtro';return;
+  }
+  const ad=rawData.filter(r=>r.pago===1).length,inn=rawData.filter(r=>r.pago===0).length;
+  el.innerHTML='<option value="">$ Todos</option>'
+    +'<option value="ad">$ Adimplentes ('+ad+')</option>'
+    +'<option value="in">Inadimplentes ('+inn+')</option>';
+  el.disabled=false;el.value=PAGO_PADRAO;
+  if(PAGO_PADRAO) filteredData=rawData.filter(r=>_okPago(r));
+  el.title='Coluna $ da planilha: com $ = adimplente · vazia = inadimplente (contagem em registros jogador/ano)';
 }
 function applyFilters(){
   const selectedAnos=getSelectedAnos();
@@ -1302,7 +1491,7 @@ function applyFilters(){
     // Comparar como string para garantir compatibilidade (rawData.ano pode ser Number ou String)
     const anoOk = selectedAnos.length===0 || selectedAnos.includes(String(Math.round(+r.ano||0))) || selectedAnos.includes(String(r.ano));
     const jogOk = !j || r.nome===j;
-    return anoOk && jogOk;
+    return anoOk && jogOk && _okPago(r);
   });
   dc();
   // rAF duplo: 1º frame aplica visibilidade, 2º frame renderiza com dimensões corretas
@@ -1368,7 +1557,7 @@ function renderKPIs(a){
     : [...new Set(rawData.map(r=>+r.ano))].sort();
 
   // Base para KPIs = rawData filtrado por ano (sem filtro de jogador)
-  const baseKPI = rawData.filter(r => anosNum.includes(+r.ano));
+  const baseKPI = rawData.filter(r => anosNum.includes(+r.ano) && _okPago(r));
   // aggData já recalcula aprov com (v4+e2+d1)/(pj*4)*100 — igual aos outros indicadores
   const aKPI = aggData(baseKPI);
 
@@ -1496,7 +1685,7 @@ function chartEvol(){
     const h=wrap.getBoundingClientRect().height;
     if(h<10) wrap.style.height='400px';
   }
-  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return row?row.col:null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#7aab84':'#166534',font:{size:10}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
+  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return (row&&_okPago(row))?_colPop(row):null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#7aab84':'#166534',font:{size:10}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
   // Forçar resize para garantir renderização correta em mobile
   if(ch) requestAnimationFrame(()=>{ try{ch.resize();}catch(e){} });
 }
@@ -1674,7 +1863,7 @@ function renderTab(tab){
 let _pendingImport = null; // dados prontos aguardando confirmação
 
 const VAL_COLS_REQUIRED = ['ano','nome','pts','g','as','gas','pj','pg','aprov','gpp'];
-const VAL_COLS_POS = ['pos']; // campo de posição — texto, tratado separado
+const VAL_COLS_POS = ['pos','pago']; // campo de posição — texto, tratado separado
 const VAL_COLS_OPTIONAL = ['col','zmv','v4','e2','d1','cam','caz','cav','h715','men'];
 const VAL_COLS_ALL = [...VAL_COLS_REQUIRED, ...VAL_COLS_OPTIONAL, ...VAL_COLS_POS];
 
@@ -1707,6 +1896,8 @@ function importCSV(input){
   const ext = file.name.split('.').pop().toLowerCase();
   // Mapa de aliases: todos em minúsculas (o header já é .toLowerCase() antes de mapear)
   const COL_MAP = {
+    // Situação de pagamento: célula com o símbolo $ = adimplente; vazia = inadimplente
+    '$':'pago', 'r$':'pago', 'pago':'pago', 'adimplente':'pago',
     // Ano
     'ano':'ano', 'ano dos dados':'ano', 'year':'ano',
     // Colocação (ranking numérico)
@@ -1755,6 +1946,7 @@ function importCSV(input){
     if(val === null || val === undefined) return '';
     let v = String(val).trim();
 
+    if(key === 'pago') return v; // coluna $: preservar o texto, sem conversões
     // Traço sozinho ("-", "–", "—") → zero (campos numéricos)
     if(/^[-–—]+$/.test(v)) return '0';
 
@@ -2011,6 +2203,9 @@ function validateRows(headers, rows){
     clean.ano  = ano;
     // pos: campo texto — sempre preservar como string, nunca converter para número
     clean.pos  = String(row['pos'] || row['posição'] || row['posicao'] || '').trim().toUpperCase() || '';
+    // Situação de pagamento (coluna $): contém o símbolo $ = adimplente (1); vazia ou sem $ = inadimplente (0).
+    // Sem a coluna na planilha, o campo não é criado e o filtro $ fica desabilitado.
+    if(headers.includes('pago')) clean.pago = /\$/.test(String(row.pago === undefined || row.pago === null ? '' : row.pago)) ? 1 : 0;
     // Campos numéricos
     const NUM_COLS = [...VAL_COLS_REQUIRED.filter(c=>c!=='nome'&&c!=='ano'), ...VAL_COLS_OPTIONAL];
     NUM_COLS.forEach(col => {
@@ -2214,7 +2409,7 @@ function downloadModelo(){
     [2025,   1, 'Elvis',           354,  84,  48, 132,   0, 236,  56,  36, 123,  58, 67.00,   1,  0,  0,  28,  1, 0.68],
     [2026,   1, 'Bruno Marcel',    219,  50,  40,  90,   0, 144,  30,  36,  87,  36, 60.00,   0,  0,  0,   9,  0, 0.57],
   ];
-  const lines=[header.join(sep),...exemplos.map(r=>r.join(sep))];
+  const lines=[[...header,'$'].join(sep),...exemplos.map((r,i)=>[...r,i%2===0?'$':''].join(sep))];
   const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
@@ -2794,7 +2989,7 @@ async function saveToStorage(){
       +',zmv:'+fv(r.zmv)+',v4:'+fv(r.v4)+',e2:'+fv(r.e2)+',d1:'+fv(r.d1)
       +',pj:'+fv(r.pj)+',pg:'+fv(r.pg)+',aprov:'+fv(r.aprov)
       +',cam:'+fv(r.cam)+',caz:'+fv(r.caz)+',cav:'+fv(r.cav)
-      +',h715:'+fv(r.h715)+',men:'+fv(r.men)+',gpp:'+fv(r.gpp)+'}';
+      +',h715:'+fv(r.h715)+',men:'+fv(r.men)+',gpp:'+fv(r.gpp)+((r.pago===0||r.pago===1)?',pago:'+r.pago:'')+'}';
   });
   const novoEmbedded = 'const EMBEDDED=[\n' + linhas.join(',\n') + '\n];';
 
@@ -2851,7 +3046,7 @@ function renderKPIs(a){
     : [...new Set(rawData.map(r=>+r.ano))].sort();
 
   // Base para KPIs = rawData filtrado por ano (sem filtro de jogador)
-  const baseKPI = rawData.filter(r => anosNum.includes(+r.ano));
+  const baseKPI = rawData.filter(r => anosNum.includes(+r.ano) && _okPago(r));
   // aggData já recalcula aprov com (v4+e2+d1)/(pj*4)*100 — igual aos outros indicadores
   const aKPI = aggData(baseKPI);
 
@@ -2976,7 +3171,7 @@ function chartEvol(){
   const cd=gc();
   const wrap=document.getElementById('cEvolWrap');
   if(wrap){const h=wrap.getBoundingClientRect().height;if(h<10)wrap.style.height='400px';}
-  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return row?row.col:null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#7aab84':'#166534',font:{size:10}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
+  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return (row&&_okPago(row))?_colPop(row):null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#7aab84':'#166534',font:{size:10}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
   if(ch) requestAnimationFrame(()=>{ try{ch.resize();}catch(e){} });
 }
 function chartPtsYear(){
@@ -3319,7 +3514,7 @@ function gerarAnalise(a, secao){
     base.forEach((p, i) => {
       const cols = anos.map(ano => {
         const row = rawData.find(r=>r.nome===p.nome&&r.ano===ano);
-        return row ? `${ano}:${row.col}º` : null;
+        return (row&&_okPago(row)) ? `${ano}:${_colPop(row)}º` : null;
       }).filter(Boolean);
       const trend = cols.length>=2 ? (()=>{
         const first = parseInt(cols[0].split(':')[1]);
@@ -3383,7 +3578,7 @@ function buildReportHTML(modo){
 
   // ── 10 KPIs (idênticos ao dashboard) ──
   const anosNum = anos.map(Number);
-  const baseK   = rawData.filter(r=>anosNum.includes(+r.ano));
+  const baseK   = rawData.filter(r=>anosNum.includes(+r.ano)&&_okPago(r));
   const aK      = aggData(baseK);
   const sk      = (arr,f)=>[...arr].sort(f)[0];
   const maxPJ   = {};
