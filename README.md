@@ -5,13 +5,18 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5/900.css">
 <style>
-:root{--grass:#16a34a;--grass-l:#22c55e;--pitch:#0c1a0f;--surf:#162318;--surf2:#1e3025;--border:#2d4a35;--text:#f0faf2;--muted:#7aab84;}
-html:not(.dark){--pitch:#f0fdf4;--surf:#ffffff;--surf2:#f0fdf4;--border:#bbf7d0;--text:#052e16;--muted:#166534;}
+:root{--grass:#5aa81a;--grass-l:#7ed321;--pitch:#050816;--surf:#0b1233;--surf2:#121b4a;--border:#26337a;--text:#eef1ff;--muted:#8d9be0;}
+html:not(.dark){--pitch:#eef1fb;--surf:#ffffff;--surf2:#eef1fb;--border:#c9d1f3;--text:#0b1233;--muted:#2b3a8c;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--pitch);color:var(--text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;transition:background .3s,color .3s}
 .card{background:var(--surf);border:1px solid var(--border);border-radius:14px;transition:background .3s,border .3s}
-.card:hover{border-color:var(--grass);box-shadow:0 0 0 1px var(--grass),0 6px 28px rgba(22,163,74,.15);transform:translateY(-1px);transition:all .2s}
+.card:hover{border-color:var(--grass);box-shadow:0 0 0 1px var(--grass),0 6px 28px rgba(91,108,255,.15);transform:translateY(-1px);transition:all .2s}
 .kpi{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;cursor:default;transition:all .2s}
 .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .kpi-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-top:2px}
@@ -35,7 +40,7 @@ input:focus,select:focus{border-color:var(--grass)}
 table{width:100%;border-collapse:collapse;font-size:.79rem}
 th{background:var(--surf2);color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.65rem;padding:9px 10px;text-align:left;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border)}
 td{padding:8px 10px;border-bottom:1px solid var(--border)}
-tr:hover td{background:rgba(22,163,74,.05)}
+tr:hover td{background:rgba(91,108,255,.05)}
 .rb{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:900;flex-shrink:0}
 .r1{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
 .r2{background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff}
@@ -63,25 +68,25 @@ tr:hover td{background:rgba(22,163,74,.05)}
 #valFoot{padding:.85rem 1.2rem;border-top:1px solid var(--border);display:flex;gap:.5rem;justify-content:flex-end}
 .val-section{margin-bottom:1rem;border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .val-sec-head{padding:.5rem .85rem;font-size:.75rem;font-weight:800;letter-spacing:.03em}
-.val-sec-ok{background:#16a34a18;border-bottom:1px solid #16a34a30;color:#16a34a}
+.val-sec-ok{background:#5aa81a18;border-bottom:1px solid #5aa81a30;color:#5aa81a}
 .val-sec-warn{background:#f59e0b18;border-bottom:1px solid #f59e0b30;color:#d97706}
-.val-sec-err{background:#ef444418;border-bottom:1px solid #ef444430;color:#ef4444}
+.val-sec-err{background:#e63c4118;border-bottom:1px solid #e63c4130;color:#e63c41}
 .val-row{display:flex;align-items:center;gap:.5rem;padding:.45rem .85rem;font-size:.78rem;border-bottom:1px solid var(--border)}
 .val-row:last-child{border-bottom:none}
 .val-chip{padding:2px 7px;border-radius:12px;font-size:.66rem;font-weight:700;white-space:nowrap;flex-shrink:0}
-.val-badge-e{background:#ef444422;color:#ef4444}
+.val-badge-e{background:#e63c4122;color:#e63c41}
 .val-badge-w{background:#f59e0b22;color:#d97706}
 .val-line{color:var(--muted);font-size:.7rem;white-space:nowrap;flex-shrink:0}
 .ano-check-item{display:flex;align-items:center;gap:.45rem;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:.79rem;font-weight:600;transition:background .15s}
 .ano-check-item:hover{background:var(--surf2)}
 .ano-check-item input[type=checkbox]{accent-color:var(--grass);width:14px;height:14px;cursor:pointer;flex-shrink:0}
 .drop-zone{border:2px dashed var(--border);border-radius:16px;padding:3rem 2rem;text-align:center;transition:all .2s;cursor:pointer}
-.drop-zone.drag,.drop-zone:hover{border-color:var(--grass);background:rgba(22,163,74,.05)}
+.drop-zone.drag,.drop-zone:hover{border-color:var(--grass);background:rgba(91,108,255,.05)}
 
 /* ─── INFO TOOLTIP ─── */
 .info-wrap{position:relative;display:inline-flex;align-items:center}
 .info-btn{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--muted);font-size:.68rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:all .2s;flex-shrink:0}
-.info-btn:hover{border-color:var(--grass);color:var(--grass);background:rgba(22,163,74,.08)}
+.info-btn:hover{border-color:var(--grass);color:var(--grass);background:rgba(91,108,255,.08)}
 .info-tip{display:none;position:absolute;top:calc(100% + 6px);right:0;width:300px;background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:.75rem .9rem;font-size:.75rem;line-height:1.55;color:var(--text);z-index:300;box-shadow:0 8px 28px #0007;pointer-events:none}
 .info-tip strong{color:var(--grass);font-size:.73rem;text-transform:uppercase;letter-spacing:.05em}
 .info-tip p{margin-top:.35rem}
@@ -96,8 +101,8 @@ tr:hover td{background:rgba(22,163,74,.05)}
 #pwdBox p{font-size:.78rem;color:var(--muted);text-align:center;margin-top:-.4rem}
 #pwdInput{width:100%;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--surf2);color:var(--text);font-size:.9rem;outline:none;text-align:center;letter-spacing:.12em;transition:border .2s}
 #pwdInput:focus{border-color:var(--grass)}
-#pwdInput.err{border-color:#ef4444;animation:shake .3s}
-#pwdErr{font-size:.74rem;color:#ef4444;text-align:center;min-height:16px}
+#pwdInput.err{border-color:#e63c41;animation:shake .3s}
+#pwdErr{font-size:.74rem;color:#e63c41;text-align:center;min-height:16px}
 #pwdActions{display:flex;gap:.5rem}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
@@ -112,11 +117,11 @@ tr:hover td{background:rgba(22,163,74,.05)}
 .leg-table th{background:var(--surf2);color:var(--muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;text-align:left;border-bottom:1px solid var(--border)}
 .leg-table td{padding:4px 8px;border-bottom:1px solid var(--border);vertical-align:top}
 .leg-table tr:last-child td{border-bottom:none}
-.leg-table tr:hover td{background:rgba(22,163,74,.05)}
+.leg-table tr:hover td{background:rgba(91,108,255,.05)}
 .leg-cod{font-weight:900;color:var(--grass);white-space:nowrap}
 .leg-pts{font-weight:800;text-align:center}
-.leg-pts-pos{color:#16a34a}
-.leg-pts-neg{color:#ef4444}
+.leg-pts-pos{color:#5aa81a}
+.leg-pts-neg{color:#e63c41}
 .leg-obs{font-size:.68rem;color:var(--muted);line-height:1.4}
 /* ─── DATA ATUALIZAÇÃO ─── */
 .upd-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:.68rem;font-weight:600;background:var(--surf2);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
@@ -125,9 +130,9 @@ tr:hover td{background:rgba(22,163,74,.05)}
 
 /* ─── SAVE / STORAGE ─── */
 .save-btn{background:var(--surf2);color:var(--muted);border:1px solid var(--border)}
-.save-btn.saved{background:#16a34a22;color:#16a34a;border-color:#16a34a}
+.save-btn.saved{background:#5aa81a22;color:#5aa81a;border-color:#5aa81a}
 .save-btn:hover{border-color:var(--grass);color:var(--grass)}
-.storage-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:.68rem;font-weight:600;background:#16a34a18;border:1px solid #16a34a40;color:#16a34a;white-space:nowrap;cursor:default}
+.storage-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:.68rem;font-weight:600;background:#5aa81a18;border:1px solid #5aa81a40;color:#5aa81a;white-space:nowrap;cursor:default}
 
 
 
@@ -327,11 +332,11 @@ tr:hover td{background:rgba(22,163,74,.05)}
 /* ─── SELEÇÃO PEREBAS — CAMPO FUT7 ─── */
 .sel-ranking{display:flex;flex-direction:column;gap:.35rem;max-height:480px;overflow-y:auto;}
 .sel-rank-item{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;border-radius:8px;background:var(--surf2);border:1px solid var(--border);transition:all .2s;}
-.sel-rank-item:hover{background:rgba(22,163,74,.1);border-color:var(--grass);}
+.sel-rank-item:hover{background:rgba(91,108,255,.1);border-color:var(--grass);}
 .sel-rank-pos{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;flex-shrink:0;}
 .sel-rank-nome{font-size:.76rem;font-weight:700;flex:1;}
 .sel-rank-score{font-size:.7rem;font-weight:800;color:var(--grass);}
-.sel-rank-badge{padding:2px 6px;border-radius:10px;font-size:.6rem;font-weight:700;background:rgba(22,163,74,.15);color:var(--grass);}
+.sel-rank-badge{padding:2px 6px;border-radius:10px;font-size:.6rem;font-weight:700;background:rgba(91,108,255,.15);color:var(--grass);}
 /* Campo Fut7 */
 .campo-wrapper{
   position:relative;
@@ -371,11 +376,11 @@ tr:hover td{background:rgba(22,163,74,.05)}
 .jcard:hover .jcard-avatar{transform:scale(1.15);box-shadow:0 8px 24px rgba(0,0,0,.8);}
 .jcard-num{position:absolute;top:-5px;right:-5px;width:17px;height:17px;border-radius:50%;background:#fff;color:#111;font-size:.5rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.5);}
 .jcard-nome{font-size:.57rem;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.95);white-space:nowrap;max-width:72px;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.65);border-radius:4px;padding:1px 4px;display:inline-block;margin-top:2px;}
-.jcard-pos{font-size:.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#bbf7d0;text-shadow:0 1px 3px rgba(0,0,0,.9);background:rgba(0,0,0,.5);border-radius:3px;padding:0 3px;display:inline-block;margin-top:1px;}
+.jcard-pos{font-size:.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#c9d1f3;text-shadow:0 1px 3px rgba(0,0,0,.9);background:rgba(0,0,0,.5);border-radius:3px;padding:0 3px;display:inline-block;margin-top:1px;}
 .jcard-stat{font-size:.46rem;font-weight:700;color:#fef9c3;text-shadow:0 1px 3px rgba(0,0,0,.9);background:rgba(0,0,0,.5);border-radius:3px;padding:0 3px;display:inline-block;margin-top:1px;}
 .jcard.zag  .jcard-avatar{background:linear-gradient(145deg,#0369a1,#0ea5e9);}
 .jcard.meia .jcard-avatar{background:linear-gradient(145deg,#b45309,#f59e0b);}
-.jcard.ata  .jcard-avatar{background:linear-gradient(145deg,#b91c1c,#ef4444);}
+.jcard.ata  .jcard-avatar{background:linear-gradient(145deg,#b91c1c,#e63c41);}
 .jcard.gol  .jcard-avatar{background:linear-gradient(145deg,#7c3aed,#a78bfa);}
 @media(max-width:768px){
   .campo-wrapper{max-width:100%;}
@@ -460,14 +465,14 @@ body:not(.jg-admin-on) .jg-adm{display:none !important}
 body.jg-admin-on .jg-pub{display:none !important}
 body.jg-no-scroll{overflow:hidden}
 .jg-status{font-size:.7rem;padding:3px 10px;border-radius:20px;background:var(--surf2);border:1px solid var(--border);color:var(--muted);max-width:100%}
-.jg-status.ok{color:#16a34a;border-color:#16a34a55;background:#16a34a14}
+.jg-status.ok{color:#5aa81a;border-color:#5aa81a55;background:#5aa81a14}
 .jg-status.warn{color:#d97706;border-color:#d9770655;background:#d9770614}
-.jg-status.err{color:#ef4444;border-color:#ef444455;background:#ef444414}
+.jg-status.err{color:#e63c41;border-color:#e63c4155;background:#e63c4114}
 .jg-bar{display:flex;gap:.45rem;flex-wrap:wrap;margin:.1rem 0 .8rem}
 .jg-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border .15s,background .15s}
 .jg-btn:hover{border-color:var(--grass)}
 .jg-pri{background:var(--grass) !important;border-color:var(--grass) !important;color:#fff !important}
-.jg-perigo{color:#ef4444 !important;border-color:#ef444466 !important}
+.jg-perigo{color:#e63c41 !important;border-color:#e63c4166 !important}
 .jg-grande{width:100%;min-height:52px;font-size:.95rem}
 .jg-mini{min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:700;font-size:.74rem;cursor:pointer}
 .jg-mini:hover{border-color:var(--grass)}
@@ -479,16 +484,16 @@ body.jg-no-scroll{overflow:hidden}
 .jg-card-v{font-size:1.05rem;font-weight:900;overflow-wrap:anywhere}
 .jg-card-l{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:2px}
 .jg-aviso{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.6rem .8rem;border-radius:10px;font-size:.78rem;margin:.5rem 0;border:1px solid var(--border);background:var(--surf2);line-height:1.45}
-.jg-aviso.ok{border-color:#16a34a55;background:#16a34a12}
+.jg-aviso.ok{border-color:#5aa81a55;background:#5aa81a12}
 .jg-aviso.warn{border-color:#d9770666;background:#d9770612}
-.jg-aviso.err{border-color:#ef444466;background:#ef444412}
+.jg-aviso.err{border-color:#e63c4166;background:#e63c4112}
 .jg-vazio{padding:1.4rem .8rem;text-align:center;color:var(--muted);font-size:.85rem;border:1px dashed var(--border);border-radius:10px}
 .jg-sec{margin-top:1.1rem}
 .jg-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.55rem}
 .jg-dica{font-size:.7rem;color:var(--muted)}
 .jg-ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:.6rem}
 .jg-ctrl select{width:100%;min-height:42px}
-.jg-insight{font-size:.78rem;line-height:1.5;padding:.55rem .75rem;border-radius:10px;background:#16a34a12;border:1px solid #16a34a40;margin:.4rem 0}
+.jg-insight{font-size:.78rem;line-height:1.5;padding:.55rem .75rem;border-radius:10px;background:#5aa81a12;border:1px solid #5aa81a40;margin:.4rem 0}
 .jg-chart{position:relative;height:220px;margin:.5rem 0}
 .jg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px}
 .jg-tab{width:max-content;min-width:100%;border-collapse:collapse;font-size:.74rem}
@@ -497,7 +502,7 @@ body.jg-no-scroll{overflow:hidden}
 .jg-tab .jg-sticky{position:sticky;left:0;background:var(--surf);text-align:left;z-index:2;min-width:104px;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 0 var(--border)}
 .jg-tab thead .jg-sticky{background:var(--surf2)}
 .jg-dim{opacity:.55}
-.jg-best{font-weight:900;box-shadow:inset 0 0 0 1px #16a34a}
+.jg-best{font-weight:900;box-shadow:inset 0 0 0 1px #5aa81a}
 .jg-nd{color:var(--muted)}
 .jg-mel{color:var(--muted);font-weight:700}
 .jg-grupo th,.jg-grupo td{font-weight:800}
@@ -512,7 +517,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 .jg-p{border:1px solid var(--border);border-radius:10px;padding:.5rem .65rem;margin:.45rem 0;background:var(--surf2)}
 .jg-p-h{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.25rem}
 .jg-res{white-space:nowrap;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid var(--border)}
-.jg-res.rA{color:#0ea5e9;border-color:#0ea5e988}.jg-res.rB{color:#f97316;border-color:#f9731688}.jg-res.rE{color:#a3a3a3}.jg-res.rN{color:#ef4444}
+.jg-res.rA{color:#0ea5e9;border-color:#0ea5e988}.jg-res.rB{color:#f97316;border-color:#f9731688}.jg-res.rE{color:#a3a3a3}.jg-res.rN{color:#e63c41}
 .jg-pl{font-weight:900;font-size:.8rem}
 .jg-times{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
 .jg-t{font-size:.72rem;line-height:1.45;padding:.35rem .5rem;border-radius:8px;overflow-wrap:anywhere}
@@ -535,8 +540,8 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 .jg-lb{display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin:.7rem 0 .25rem;text-transform:uppercase;letter-spacing:.05em}
 .jg-in{width:100%;min-height:46px;font-size:16px !important;padding:0 12px;border-radius:10px;margin:.2rem 0}
 .jg-2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.jg-erro{color:#ef4444;font-size:.78rem;min-height:1.1em;margin-top:.4rem;line-height:1.4}
-.jg-ok{color:#16a34a;font-size:.78rem;margin:.4rem 0;line-height:1.4}
+.jg-erro{color:#e63c41;font-size:.78rem;min-height:1.1em;margin-top:.4rem;line-height:1.4}
+.jg-ok{color:#5aa81a;font-size:.78rem;margin:.4rem 0;line-height:1.4}
 .jg-alerta{color:#d97706;font-weight:700}
 .jg-bl{border:1px solid var(--border);border-radius:12px;padding:.65rem .75rem;margin:.65rem 0;background:var(--surf)}
 .jg-blA{border-left:4px solid #0ea5e9}.jg-blB{border-left:4px solid #f97316}
@@ -582,6 +587,372 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 .jg-lt:disabled{opacity:.35;cursor:not-allowed}
 .jg-emp{border-color:#d9770699;background:#d9770614}
 .jg-emp small{color:#d97706;font-weight:800}
+
+/* ══════════════════════════════════════════
+   TIPOGRAFIA E LAYOUT v2 — leitura confortável em todas as abas
+   Escala: base 18px no desktop, 16px no celular; nada abaixo de 12px
+══════════════════════════════════════════ */
+html{font-size:112.5%;-webkit-text-size-adjust:100%}
+@media (max-width:1099px){html{font-size:106.25%}}
+@media (max-width:768px){html{font-size:100%}}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* piso para tamanhos inline minúsculos (inclui o que o JS gera) */
+[style*="font-size:.56rem"],[style*="font-size:.58rem"],[style*="font-size:.6rem"],[style*="font-size:.62rem"],[style*="font-size:.63rem"],[style*="font-size:.64rem"],[style*="font-size:.65rem"],[style*="font-size:.66rem"],[style*="font-size:.67rem"],[style*="font-size:.68rem"]{font-size:.78rem !important}
+[style*="font-size:.69rem"],[style*="font-size:.7rem"],[style*="font-size:.71rem"],[style*="font-size:.72rem"],[style*="font-size:.73rem"],[style*="font-size:.74rem"]{font-size:.85rem !important}
+[style*="font-size:.75rem"],[style*="font-size:.76rem"],[style*="font-size:.77rem"],[style*="font-size:.78rem"],[style*="font-size:.79rem"],[style*="font-size:.8rem"]{font-size:.92rem !important}
+
+[style*="font-size:1.3rem"]{font-size:1.75rem !important}
+/* cabeçalho */
+#dashHeader{border-radius:18px;padding:.85rem 1.1rem;gap:.7rem;box-shadow:0 6px 28px rgba(0,0,0,.25)}
+#hdr-logo{height:58px;width:58px;border-radius:12px}
+#hdr-title{font-size:1.3rem;letter-spacing:-.025em}
+#hdr-sub{font-size:.82rem;margin-top:3px}
+.leg-btn,.upd-badge,.storage-badge{font-size:.82rem;padding:5px 12px}
+#themeBtn{font-size:1.05rem}
+#hdr-controls{flex-wrap:wrap;gap:.6rem}
+#hdr-filters{flex:1 1 640px}
+#hdr-filters > *{min-width:190px;white-space:nowrap;text-overflow:ellipsis}
+#hdr-actions{flex-wrap:wrap}
+#anoBtnLabel{white-space:nowrap}
+@media (min-width:769px){#dash > div[style*="overflow-x"]{flex-wrap:wrap !important;gap:.35rem !important}.tab-btn{flex:1 1 auto;text-align:center}}
+/* cards, KPIs, badges */
+.card{border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#kpiGrid{grid-template-columns:repeat(auto-fit,minmax(172px,1fr)) !important;gap:.9rem !important}
+.kpi{padding:.85rem 1rem;border-radius:16px}
+@media (min-width:1100px){#kpiGrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}}
+.kpi-lbl{font-size:.74rem;letter-spacing:.08em;margin-top:6px}
+.kpi-name{font-size:1.12rem;margin-top:3px}
+.badge{font-size:.82rem;padding:3px 11px}
+.sec{font-size:1.08rem;font-weight:800}
+/* navegação e controles */
+.tab-btn{font-size:.92rem;padding:10px 10px;border-radius:12px}
+input,select{font-size:.95rem;padding:9px 13px;border-radius:10px}
+.btn{font-size:.9rem;padding:9px 16px;border-radius:10px}
+.cf{gap:.7rem;margin-bottom:1rem;padding-bottom:.9rem}
+.cf-label{font-size:.82rem}
+.tn{font-size:.85rem;padding:5px 13px;border-radius:8px}
+.info-btn{width:26px;height:26px;font-size:.85rem}
+.info-tip{font-size:.9rem;width:340px;line-height:1.6}
+.info-tip strong{font-size:.82rem}
+/* tabelas */
+table{font-size:.98rem}
+th{font-size:.78rem;padding:13px 12px;letter-spacing:.06em}
+td{padding:12px 12px}
+.rb{width:32px;height:32px;font-size:.88rem}
+.hcell{width:64px;height:32px;font-size:.88rem;border-radius:7px}
+.pbar{height:7px;max-width:130px}
+.row-item{padding:.6rem .7rem;gap:.7rem;font-size:.98rem}
+.ano-check-item{font-size:.92rem;padding:6px 8px}
+.ano-check-item input[type=checkbox]{width:17px;height:17px}
+#ptable th,#ptable td{padding-left:8px;padding-right:8px}
+#ptable table{font-size:.92rem}
+/* legenda de scouts */
+.leg-panel{min-width:560px;padding:.9rem}
+.leg-table{font-size:.88rem}
+.leg-table th{font-size:.76rem;padding:7px 10px}
+.leg-table td{padding:6px 10px}
+.leg-obs{font-size:.8rem}
+/* modais */
+#valHead{padding:1.2rem 1.4rem}
+.val-sec-head{font-size:.9rem}
+.val-row{font-size:.9rem;padding:.55rem 1rem}
+.val-chip,.val-badge-e,.val-badge-w{font-size:.78rem}
+.val-line{font-size:.82rem}
+#pwdBox h2{font-size:1.2rem}
+#pwdBox p,#pwdErr{font-size:.9rem}
+#printMenu button{font-size:.95rem}
+/* Seleção Perebas */
+.sel-rank-item{padding:.55rem .8rem;gap:.7rem}
+.sel-rank-pos{width:28px;height:28px;font-size:.8rem}
+.sel-rank-nome{font-size:.98rem}
+.sel-rank-score{font-size:.88rem}
+.sel-rank-badge{font-size:.76rem;padding:3px 9px}
+.campo-wrapper{max-width:520px}
+#jZagE .jcard-avatar,#jZagC .jcard-avatar,#jZagD .jcard-avatar{width:54px !important;height:54px !important}
+#jMeiE .jcard-avatar,#jMeiD .jcard-avatar{width:62px !important;height:62px !important}
+#jAtaE .jcard-avatar,#jAtaD .jcard-avatar,#jGol .jcard-avatar{width:66px !important;height:66px !important}
+.jcard-avatar{font-size:.66rem !important}
+.jcard-num{width:22px;height:22px;font-size:.7rem}
+.jcard-nome{font-size:.8rem !important;max-width:110px}
+.jcard{width:max-content;display:flex;flex-direction:column;align-items:center}
+.jcard-avatar{word-break:normal !important;white-space:nowrap}
+.jcard-nome,.jcard-pos,.jcard-stat{display:block !important;white-space:nowrap;text-align:center}
+.jcard-pos,.jcard-stat{font-size:.64rem}
+/* gráficos mais altos para os rótulos maiores */
+@media (min-width:769px){
+  div[style*="position:relative;height:400px"]{height:450px !important}
+  div[style*="position:relative;height:350px"]{height:400px !important}
+}
+/* ── Jogos do ano ── */
+.jg-status{font-size:.82rem}
+.jg-card-v{font-size:1.2rem}
+.jg-card-l{font-size:.74rem}
+.jg-dica{font-size:.84rem}
+.jg-insight{font-size:.92rem}
+.jg-tab{font-size:.9rem}
+.jg-tab thead th{font-size:.76rem}
+.jg-nota{font-size:.82rem;line-height:1.55}
+.jg-dif{font-size:.84rem}
+.jg-lin{font-size:.92rem}
+.jg-t{font-size:.88rem}
+.jg-ch{font-size:.86rem}
+.jg-res{font-size:.78rem}
+.jg-pl{font-size:1rem}
+.jg-vazio{font-size:.98rem}
+.jg-lb{font-size:.82rem}
+.jg-gr{font-size:.78rem}
+.jg-li span{font-size:1.02rem}
+.jg-li em{font-size:.78rem}
+.jg-li small{font-size:.76rem}
+.jg-nm{font-size:1rem}
+.jg-ol{font-size:.92rem}
+.jg-erro,.jg-ok{font-size:.9rem}
+.jg-bl-h b{font-size:.95rem}
+.jg-sh-h b{font-size:1.08rem}
+/* ══ celular ══ */
+@media (max-width:768px){
+  #hdr-filters{flex:0 0 auto}
+  #hdr-filters > *{min-width:0;white-space:normal}
+  #dashHeader{padding:.7rem .8rem;border-radius:14px}
+  #hdr-logo{height:44px;width:44px}
+  #hdr-title{font-size:1.02rem}
+  #hdr-sub{font-size:.74rem}
+  .upd-badge{font-size:.74rem !important;padding:3px 9px !important}
+  .leg-btn{font-size:.76rem !important;padding:4px 10px !important}
+  #hdr-filters > *{font-size:.9rem !important}
+  #anoBtnLabel{font-size:.9rem !important}
+  #hdr-actions .btn{font-size:.78rem !important;padding:8px 4px !important}
+  #themeBtn{font-size:1rem !important}
+  #kpiGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:.55rem !important}
+  .kpi{padding:.75rem .8rem}
+  .kpi-lbl{font-size:.7rem !important}
+  .kpi-name{font-size:1rem !important}
+  .badge{font-size:.74rem !important;padding:2px 8px !important}
+  [style*="font-size:1.3rem"]{font-size:1.55rem !important}
+  #dash > div[style*="overflow-x"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:.35rem !important}
+  .tab-btn{font-size:.82rem !important;padding:9px 4px !important;border-radius:10px}
+  .tn{font-size:.78rem !important;padding:4px 9px !important}
+  .cf-label{font-size:.78rem !important}
+  .sec{font-size:1rem !important}
+  .info-btn{width:28px;height:28px}
+  table{font-size:.86rem}
+  th,td{padding:8px 8px}
+  th{font-size:.72rem}
+  #ptable table{font-size:.84rem}
+  #ptable th,#ptable td{padding:9px 7px}
+  #ptable th{font-size:.7rem}
+  #ptable th:nth-child(1),#ptable td:nth-child(1){min-width:44px;max-width:44px;width:44px}
+  #ptable th:nth-child(2),#ptable td:nth-child(2){left:44px;min-width:120px;max-width:132px}
+  #ptable #search{font-size:16px !important}
+  #heatmap th,#heatmap td{font-size:.72rem !important;padding:6px 3px !important}
+  .hcell{font-size:.7rem !important;height:26px;min-width:34px;max-width:52px}
+  .row-item{font-size:.92rem;padding:.5rem .55rem}
+  .rb{width:28px;height:28px;font-size:.8rem}
+  .leg-table{font-size:.8rem}
+  .leg-table th{font-size:.7rem}
+  .leg-obs{font-size:.74rem}
+  .info-tip{font-size:.84rem;width:250px}
+  #rp1,#rp2{font-size:.86rem}
+  .campo-wrapper{max-width:100%}
+  #jZagE .jcard-avatar,#jZagC .jcard-avatar,#jZagD .jcard-avatar{width:44px !important;height:44px !important}
+  #jMeiE .jcard-avatar,#jMeiD .jcard-avatar{width:50px !important;height:50px !important}
+  #jAtaE .jcard-avatar,#jAtaD .jcard-avatar,#jGol .jcard-avatar{width:54px !important;height:54px !important}
+  .jcard-avatar{font-size:.5rem !important}
+  .jcard-nome{font-size:.7rem !important;max-width:84px}
+  .jcard-pos{font-size:.6rem}
+  .jcard-stat{display:none !important}
+  .jcard-num{width:18px;height:18px;font-size:.58rem}
+  .sel-rank-nome{font-size:.92rem}
+  div[style*="position:relative;height:400px"]{height:300px !important}
+  div[style*="position:relative;height:500px"]{height:340px !important}
+  div[style*="position:relative;height:350px"]{height:280px !important}
+  div[style*="position:relative;height:460px"]{height:320px !important}
+  div[style*="position:relative;height:330px"]{height:260px !important}
+  div[style*="position:relative;height:310px"]{height:260px !important}
+  div[style*="position:relative;height:420px"]{height:300px !important}
+  #cEvolWrap,#cPtsYearWrap{min-height:320px !important;height:320px !important}
+  .jg-card-v{font-size:1.05rem}
+  .jg-tab{font-size:.84rem}
+  .jg-tab thead th{font-size:.72rem}
+}
+@media (max-width:420px){
+  .tab-btn{font-size:.78rem !important}
+  .kpi-name{font-size:.94rem !important}
+  .kpi-lbl{font-size:.66rem !important}
+  #hdr-title{font-size:.95rem}
+  #hdr-sub{font-size:.7rem}
+  table{font-size:.82rem}
+  #hdr-actions .btn{font-size:.72rem !important}
+}
+
+/* ── Análise individual (aba Análise de Desempenho) ── */
+.ana-ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-bottom:1rem}
+.ana-ctrl select{width:100%}
+.ana-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
+.ana-sub{font-size:.82rem;color:var(--muted);margin-top:2px}
+.ana-chart{margin:.4rem 0 1rem}
+.ana-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.ana-tab{min-width:880px}
+.ana-tab th,.ana-tab td{white-space:nowrap}
+.ana-tab tr.ana-best td{background:rgba(91,108,255,.10)}
+.ana-tab tr.ana-worst td{background:rgba(230,60,65,.10)}
+.ana-off td{color:var(--muted)}
+.ana-dim{color:#d97706;font-weight:800}
+.ana-nota{font-size:.82rem;color:var(--muted);margin:.6rem 0 1rem;line-height:1.55}
+.ana-com{background:var(--surf2);border:1px solid var(--border);border-radius:14px;padding:1rem 1.2rem}
+.ana-com ul{margin:.6rem 0 0 1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.ana-com li{font-size:.95rem;line-height:1.6}
+.ana-vazio{padding:1.6rem 1rem;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px;font-size:.95rem;line-height:1.6}
+@media (max-width:768px){
+  .ana-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ana-chart{height:300px !important}
+  .ana-com li{font-size:.9rem}
+  .ana-ctrl{grid-template-columns:1fr}
+  .ana-ctrl select{font-size:16px !important}
+}
+.ana-tab td.ana-best{background:rgba(91,108,255,.18)}
+.ana-tab td.ana-worst{background:rgba(230,60,65,.18)}
+.ana-tab tr.ana-tot td{border-top:2px solid var(--border);background:var(--surf2)}
+.ana-dim2{font-size:.78rem;color:var(--muted);margin-left:2px}
+/* ══════════════════════════════════════════════════════════════
+   TEMA PEREBAS FUTURO — cores da logomarca (azul, vermelho, verde, branco e preto)
+   Azul #3F4AA8 (escudo) · Vermelho #E63C41 (listras) · Verde #4F9D16 (gramado)
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --b-blue:#4f63e8;--b-blue-d:#3f4aa8;--b-blue-l:#7385ff;--b-red:#e63c41;--b-red-l:#ff5a5f;--b-green:#5aa81a;--b-green-l:#7ed321;
+  --pitch:#050816;--surf:#0b1233;--surf2:#121b4a;--border:#26337a;--text:#eef1ff;--muted:#8d9be0;
+  --grass:#4f63e8;--grass-l:#7385ff;
+  --card-a:rgba(20,30,84,.86);--card-b:rgba(7,12,38,.94);--edge:rgba(115,133,255,.30);--sombra:0 10px 34px rgba(0,0,14,.5);
+  --fonte-titulo:Orbitron,"DejaVu Sans","Segoe UI",system-ui,sans-serif;
+  --fonte-tech:Rajdhani,"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+}
+html:not(.dark){
+  --pitch:#eaeefb;--surf:#ffffff;--surf2:#eef1fb;--border:#c9d1f3;--text:#0b1233;--muted:#2b3a8c;
+  --grass:#3f4aa8;--grass-l:#5468e0;
+  --card-a:#ffffff;--card-b:#f3f5ff;--edge:rgba(63,74,168,.24);--sombra:0 8px 26px rgba(40,50,120,.13);
+}
+html{color-scheme:dark}
+html:not(.dark){color-scheme:light}
+body{font-family:"Inter Variable",Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  background-color:var(--pitch);
+  background-image:
+    radial-gradient(1100px 560px at 6% -8%,rgba(79,99,232,.30),transparent 62%),
+    radial-gradient(900px 480px at 102% 0%,rgba(230,60,65,.17),transparent 58%),
+    radial-gradient(1000px 600px at 50% 118%,rgba(79,157,22,.13),transparent 62%),
+    linear-gradient(rgba(130,150,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(130,150,255,.05) 1px,transparent 1px);
+  background-size:auto,auto,auto,46px 46px,46px 46px;background-attachment:fixed}
+html:not(.dark) body{background-image:
+    radial-gradient(1000px 520px at 6% -8%,rgba(79,99,232,.16),transparent 62%),
+    radial-gradient(800px 420px at 102% 0%,rgba(230,60,65,.10),transparent 58%),
+    linear-gradient(rgba(63,74,168,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(63,74,168,.06) 1px,transparent 1px);
+  background-size:auto,auto,46px 46px,46px 46px}
+*{scrollbar-width:thin;scrollbar-color:#3b4bb8 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#4f63e8,#3f4aa8);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::selection{background:rgba(230,60,65,.55);color:#fff}
+
+/* ── cabeçalho ── */
+#dashHeader{position:sticky;background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--edge);border-radius:20px;
+  box-shadow:var(--sombra),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#dashHeader::before{content:"";position:absolute;left:26px;right:26px;top:-1px;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,var(--b-blue) 0%,#fff 50%,var(--b-red) 100%);box-shadow:0 0 18px rgba(79,99,232,.85)}
+#hdr-logo{border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 26px rgba(79,99,232,.75),0 0 54px rgba(230,60,65,.28)}
+#hdr-title{font-family:var(--fonte-titulo);font-weight:900;font-size:1.12rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;
+  background:linear-gradient(90deg,#fff 0%,#b9c3ff 55%,#ff8b8f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+html:not(.dark) #hdr-title{background:linear-gradient(90deg,#0b1233,#3f4aa8 60%,#e63c41);-webkit-background-clip:text;background-clip:text}
+#hdr-sub{font-family:var(--fonte-tech);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-size:.9rem}
+.leg-btn,.upd-badge,.storage-badge{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.05em;border-color:var(--edge);background:rgba(79,99,232,.12)}
+.upd-badge span{color:var(--b-green-l)}
+
+/* ── cartões e indicadores ── */
+.card{position:relative;background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid var(--edge);border-radius:20px;
+  box-shadow:var(--sombra),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card::before{content:"";position:absolute;top:-1px;left:24px;width:72px;height:3px;border-radius:0 0 4px 4px;pointer-events:none;
+  background:linear-gradient(90deg,var(--b-blue),var(--b-red));box-shadow:0 0 14px rgba(79,99,232,.85)}
+.card:hover{border-color:rgba(130,148,255,.7);box-shadow:var(--sombra),0 0 0 1px rgba(115,133,255,.55),0 0 36px rgba(79,99,232,.28);transform:none}
+.kpi{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--card-a),var(--card-b));border:1px solid var(--edge);border-radius:18px;
+  box-shadow:0 6px 22px rgba(0,0,14,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+html:not(.dark) .kpi{box-shadow:0 6px 18px rgba(40,50,120,.10)}
+.kpi::before{content:"";position:absolute;left:0;top:16%;bottom:16%;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--b-blue-l),var(--b-red));box-shadow:0 0 12px rgba(115,133,255,.8)}
+.kpi::after{content:"";position:absolute;right:-34px;top:-34px;width:110px;height:110px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(79,99,232,.34),transparent 70%)}
+.kpi>*{position:relative;z-index:1}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(130,148,255,.75);box-shadow:0 14px 34px rgba(0,0,14,.55),0 0 28px rgba(79,99,232,.35)}
+.kpi-lbl{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.16em;font-size:.82rem}
+.kpi-name{font-family:var(--fonte-tech);font-weight:700;font-size:1.4rem;letter-spacing:.02em;line-height:1.15}
+.badge{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.05em;border:1px solid rgba(255,255,255,.12);font-size:.9rem}
+.sec{font-family:var(--fonte-tech);font-weight:700;font-size:1.3rem;letter-spacing:.07em;text-transform:uppercase}
+.cf{border-bottom:1px solid var(--edge)}
+.cf-label{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── navegação e controles ── */
+#dash > div[style*="overflow-x"]{background:linear-gradient(180deg,var(--card-a),var(--card-b)) !important;border:1px solid var(--edge) !important;border-radius:18px !important;box-shadow:var(--sombra)}
+.tab-btn{position:relative;font-family:var(--fonte-tech);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:1.02rem;color:var(--muted)}
+.tab-btn:hover:not(.active){background:rgba(79,99,232,.18);color:var(--text)}
+.tab-btn.active{color:#fff;background:linear-gradient(135deg,#5b6cff 0%,#3f4aa8 100%);box-shadow:0 0 24px rgba(79,99,232,.7),inset 0 1px 0 rgba(255,255,255,.28)}
+.tab-btn.active::after{content:"";position:absolute;left:28%;right:28%;bottom:3px;height:2px;border-radius:2px;background:var(--b-red-l);box-shadow:0 0 9px var(--b-red-l)}
+input,select{background:rgba(79,99,232,.10);border:1px solid var(--edge);color:var(--text);font-weight:500}
+html:not(.dark) input,html:not(.dark) select{background:#fff}
+input:focus,select:focus{border-color:var(--b-blue-l);box-shadow:0 0 0 3px rgba(79,99,232,.30)}
+select option{background:#0b1233;color:#eef1ff}
+html:not(.dark) select option{background:#fff;color:#0b1233}
+.btn{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.98rem}
+.bp{background:linear-gradient(135deg,#5b6cff,#3f4aa8);color:#fff;box-shadow:0 4px 18px rgba(79,99,232,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.bp:hover{background:linear-gradient(135deg,#7385ff,#4f63e8);box-shadow:0 6px 24px rgba(79,99,232,.65)}
+.bg2{background:rgba(79,99,232,.12);border:1px solid var(--edge);color:var(--text)}
+.bg2:hover{border-color:var(--b-blue-l);color:#fff;background:rgba(79,99,232,.28)}
+#printBtn{background:linear-gradient(135deg,#ff5a5f,#c42a30) !important;box-shadow:0 4px 18px rgba(230,60,65,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+#hdr-actions .btn[onclick*="importar"],#hdr-actions .btn[style*="#5aa81a"],#hdr-actions label.btn{box-shadow:0 4px 16px rgba(79,157,22,.4)}
+.tn{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.04em;background:rgba(79,99,232,.12);border-color:var(--edge)}
+.tn.on{background:linear-gradient(135deg,#5b6cff,#3f4aa8);border-color:transparent;box-shadow:0 0 14px rgba(79,99,232,.6);color:#fff}
+.info-btn{border-color:var(--b-blue-l);color:var(--b-blue-l)}
+
+/* ── tabelas, barras e listas ── */
+th{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.1em;background:rgba(18,27,74,.96);color:#aab6ff;border-bottom:2px solid var(--edge)}
+html:not(.dark) th{background:#e8ecfb;color:#2b3a8c}
+td{border-bottom:1px solid rgba(115,133,255,.16)}
+tr:hover td{background:rgba(79,99,232,.12)}
+.pfill{background:linear-gradient(90deg,var(--b-blue),var(--b-green-l));box-shadow:0 0 10px rgba(126,211,33,.35)}
+.row-item:hover{background:rgba(79,99,232,.14)}
+.rn{background:rgba(79,99,232,.18);color:#aab6ff}
+.r1{box-shadow:0 0 14px rgba(245,158,11,.6)}
+
+/* ── painéis auxiliares ── */
+.leg-panel,.info-tip,#valBox,#pwdBox,#printMenu,.jg-sheet{background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid var(--edge);box-shadow:0 18px 50px rgba(0,0,14,.7),0 0 30px rgba(79,99,232,.2);backdrop-filter:blur(14px)}
+html:not(.dark) .leg-panel,html:not(.dark) .info-tip,html:not(.dark) #valBox,html:not(.dark) #pwdBox{background:#fff}
+.leg-cod{color:var(--b-blue-l)}
+.info-tip strong{color:#aab6ff}
+html:not(.dark) .info-tip strong{color:#3f4aa8}
+
+/* ── seleção, análise e jogos do ano ── */
+.campo-wrapper{box-shadow:0 14px 46px rgba(0,0,14,.7),0 0 0 2px rgba(115,133,255,.55),0 0 40px rgba(79,99,232,.35)}
+.sel-rank-item{background:rgba(79,99,232,.10);border-color:var(--edge)}
+.sel-rank-item:hover{background:rgba(79,99,232,.22);border-color:var(--b-blue-l)}
+.sel-rank-score{color:var(--b-green-l)}
+.jg-ano.on,.jg-btn.on{background:linear-gradient(135deg,#5b6cff,#3f4aa8);color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(79,99,232,.55)}
+.ana-com{background:linear-gradient(160deg,rgba(79,99,232,.14),rgba(230,60,65,.06));border-color:var(--edge)}
+.ana-com li::marker{color:var(--b-red-l)}
+.ana-tab tr.ana-tot td{background:rgba(79,99,232,.14)}
+.drop-zone:hover,.drop-zone.drag{border-color:var(--b-blue-l);background:rgba(79,99,232,.10)}
+#uploadScreen h1,#uploadScreen h2{font-family:var(--fonte-titulo);letter-spacing:.06em}
+
+/* ── celular ── */
+@media (max-width:768px){
+  #dashHeader{border-radius:16px}
+  #hdr-title{font-size:.82rem;letter-spacing:.06em}
+  #hdr-sub{font-size:.68rem;letter-spacing:.03em}
+  #hdr-actions{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  #hdr-actions .btn,#hdr-actions .btn *{letter-spacing:0 !important;font-size:.74rem !important;padding:8px 2px !important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #hdr-filters > *,#anoBtnLabel{letter-spacing:0 !important;text-transform:none !important;font-family:inherit !important;font-size:.84rem !important}
+  #printBtn{grid-column:1 / -1;padding:10px 6px !important}
+  .tab-btn{letter-spacing:.01em !important;text-transform:none !important;font-size:.84rem !important}
+  .kpi-name{font-size:1.2rem !important}
+  .kpi-lbl{font-size:.74rem !important;letter-spacing:.12em}
+  .sec{font-size:1.12rem !important}
+  .card{border-radius:16px}
+  .kpi{border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -621,7 +992,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 
     <!-- ABAS: método de conexão -->
     <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.75rem">
-      <button id="tabDireto" onclick="setLinkTab('direto')" style="flex:1;padding:7px 4px;border:none;cursor:pointer;font-weight:700;background:#16a34a;color:#fff;transition:.2s">
+      <button id="tabDireto" onclick="setLinkTab('direto')" style="flex:1;padding:7px 4px;border:none;cursor:pointer;font-weight:700;background:#5aa81a;color:#fff;transition:.2s">
         📋 Link do Sheets
       </button>
       <button id="tabScript" onclick="setLinkTab('script')" style="flex:1;padding:7px 4px;border:none;cursor:pointer;font-weight:600;background:var(--surf2);color:var(--muted);transition:.2s">
@@ -670,7 +1041,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
   out.setMimeType(ContentService.MimeType.JAVASCRIPT);
   return out;
 }</div>
-        <span class="copied-msg" style="font-size:.68rem;color:#16a34a;opacity:0;transition:.3s">✅ Copiado!</span>
+        <span class="copied-msg" style="font-size:.68rem;color:#5aa81a;opacity:0;transition:.3s">✅ Copiado!</span>
         3. Substitua <code>COLE_O_ID_DA_PLANILHA_AQUI</code> pelo ID da sua planilha<br>
         <span style="color:var(--muted);font-size:.7rem">(O ID fica entre /d/ e /edit na URL da planilha)</span><br>
         4. Clique em <strong>Implantar → Nova implantação → App da Web</strong><br>
@@ -707,8 +1078,8 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
     <!-- Botões -->
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
       <button class="btn bg2" style="flex:1;min-width:100px" onclick="closeLinkImport()">Fechar</button>
-      <button id="liDesvinculaBtn" class="btn" style="flex:1;min-width:100px;display:none;background:#ef444415;color:#ef4444;border:1px solid #ef444430" onclick="desvincularLink()">🗑️ Desvincular</button>
-      <button id="linkImportBtn" class="btn" style="flex:2;min-width:140px;background:#16a34a;color:#fff;font-weight:700" onclick="confirmLinkImport()">🔗 Vincular e Importar</button>
+      <button id="liDesvinculaBtn" class="btn" style="flex:1;min-width:100px;display:none;background:#e63c4115;color:#e63c41;border:1px solid #e63c4130" onclick="desvincularLink()">🗑️ Desvincular</button>
+      <button id="linkImportBtn" class="btn" style="flex:2;min-width:140px;background:#5aa81a;color:#fff;font-weight:700" onclick="confirmLinkImport()">🔗 Vincular e Importar</button>
     </div>
   </div>
 </div>
@@ -742,10 +1113,10 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <p style="font-size:.76rem;color:var(--muted);margin-top:.25rem">Digite a senha para importar uma base de dados</p>
     </div>
     <input id="pwdInput" type="password" placeholder="••••••••" maxlength="30" style="width: 100%; padding: 9px 12px; border-radius: 8px; border-top-style: ; border-top-width: ; border-right-style: ; border-right-width: ; border-bottom-style: ; border-bottom-width: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; background: var(--surf2); color: var(--text); font-size: 0.95rem; outline: none; text-align: center; letter-spacing: 0.15em; box-sizing: border-box; border-color: rgb(239, 68, 68); animation: 0.3s ease 0s 1 normal none running pwdShake;" onkeydown="if(event.key==='Enter')checkPwd();else if(event.key==='Escape')closePwd()">
-    <div id="pwdErr" style="font-size:.74rem;color:#ef4444;text-align:center;min-height:18px">❌ Senha incorreta. Tente novamente.</div>
+    <div id="pwdErr" style="font-size:.74rem;color:#e63c41;text-align:center;min-height:18px">❌ Senha incorreta. Tente novamente.</div>
     <div style="display:flex;gap:.5rem">
       <button class="btn bg2" style="flex:1" onclick="closePwd()">Cancelar</button>
-      <button class="btn" style="flex:1;background:#16a34a;color:#fff;font-weight:700" onclick="checkPwd()">✅ Confirmar</button>
+      <button class="btn" style="flex:1;background:#5aa81a;color:#fff;font-weight:700" onclick="checkPwd()">✅ Confirmar</button>
     </div>
   </div>
 </div>
@@ -766,7 +1137,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <div class="val-sec-head val-sec-warn">⚠️ Avisos (100) — registros mantidos, mas confira</div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Álvaro" — Aproveitamento declarado (59.85%) difere do calculado (40.4%)</span><span class="val-line">linha 2</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Bruno Marcel" — Aproveitamento declarado (60.63%) difere do calculado (40.9%)</span><span class="val-line">linha 3</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Carluxo" — Aproveitamento declarado (50.76%) difere do calculado (24.2%)</span><span class="val-line">linha 4</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Chico Gol" — Aproveitamento declarado (60.23%) difere do calculado (40.9%)</span><span class="val-line">linha 5</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Dênio" — Aproveitamento declarado (56.73%) difere do calculado (34.6%)</span><span class="val-line">linha 6</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Diogo Leão" — Aproveitamento declarado (64.13%) difere do calculado (47.8%)</span><span class="val-line">linha 7</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Eduardo" — Aproveitamento declarado (57.89%) difere do calculado (37.9%)</span><span class="val-line">linha 8</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Elvis" — Aproveitamento declarado (63.65%) difere do calculado (45.4%)</span><span class="val-line">linha 9</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Emanuel" — Aproveitamento declarado (66.42%) difere do calculado (46.3%)</span><span class="val-line">linha 10</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Flávio Augusto" — Aproveitamento declarado (55.92%) difere do calculado (36.8%)</span><span class="val-line">linha 11</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Floriano" — Aproveitamento declarado (65.62%) difere do calculado (43.8%)</span><span class="val-line">linha 12</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Gabriel Canuto" — Aproveitamento declarado (61.11%) difere do calculado (44.4%)</span><span class="val-line">linha 13</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Geromel" — Aproveitamento declarado (61.67%) difere do calculado (41.5%)</span><span class="val-line">linha 14</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Alan" — Aproveitamento declarado (62.08%) difere do calculado (40.0%)</span><span class="val-line">linha 15</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Berg" — Aproveitamento declarado (100%) difere do calculado (75.0%)</span><span class="val-line">linha 16</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Bruno" — Aproveitamento declarado (60.71%) difere do calculado (42.9%)</span><span class="val-line">linha 17</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Douglas Irmão Ricardo" — Aproveitamento declarado (62.5%) difere do calculado (50.0%)</span><span class="val-line">linha 18</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Muralha" — Aproveitamento declarado (58.08%) difere do calculado (35.4%)</span><span class="val-line">linha 19</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Nubank" — Aproveitamento declarado (58.7%) difere do calculado (34.8%)</span><span class="val-line">linha 20</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Wesley" — Aproveitamento declarado (60.59%) difere do calculado (41.5%)</span><span class="val-line">linha 21</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Goleiro - Zé Cabeleira" — Aproveitamento declarado (57.5%) difere do calculado (40.0%)</span><span class="val-line">linha 22</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Guedes" — Aproveitamento declarado (56.85%) difere do calculado (37.0%)</span><span class="val-line">linha 23</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Jubrant" — Aproveitamento declarado (60.92%) difere do calculado (42.3%)</span><span class="val-line">linha 24</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Juliano" — Aproveitamento declarado (57.73%) difere do calculado (36.4%)</span><span class="val-line">linha 25</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leandro Bittencourt" — Aproveitamento declarado (60.58%) difere do calculado (42.3%)</span><span class="val-line">linha 26</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leandro Sampaio" — Aproveitamento declarado (56.67%) difere do calculado (46.7%)</span><span class="val-line">linha 27</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leilton" — Aproveitamento declarado (59.72%) difere do calculado (44.4%)</span><span class="val-line">linha 28</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Marcos Correia" — Aproveitamento declarado (61.4%) difere do calculado (38.6%)</span><span class="val-line">linha 29</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Marcos SR" — Aproveitamento declarado (51.19%) difere do calculado (30.2%)</span><span class="val-line">linha 30</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Mauricinho" — Aproveitamento declarado (53.39%) difere do calculado (28.8%)</span><span class="val-line">linha 31</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"MM" — Aproveitamento declarado (52.83%) difere do calculado (30.2%)</span><span class="val-line">linha 32</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Nestor" — Aproveitamento declarado (59.34%) difere do calculado (37.4%)</span><span class="val-line">linha 33</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Régis" — Aproveitamento declarado (61.11%) difere do calculado (48.1%)</span><span class="val-line">linha 34</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Ronaldo" — Aproveitamento declarado (58.45%) difere do calculado (41.9%)</span><span class="val-line">linha 35</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Sérgio" — Aproveitamento declarado (55.77%) difere do calculado (26.9%)</span><span class="val-line">linha 36</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Sodré" — Aproveitamento declarado (57.03%) difere do calculado (35.9%)</span><span class="val-line">linha 37</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Theo" — Aproveitamento declarado (61.36%) difere do calculado (42.1%)</span><span class="val-line">linha 38</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Ugo" — Aproveitamento declarado (62.5%) difere do calculado (40.6%)</span><span class="val-line">linha 39</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Victor Uchôa" — Aproveitamento declarado (54.94%) difere do calculado (34.6%)</span><span class="val-line">linha 40</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Vinicius" — Aproveitamento declarado (48.33%) difere do calculado (26.7%)</span><span class="val-line">linha 41</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Alberlan" — Aproveitamento declarado (57.47%) difere do calculado (33.8%)</span><span class="val-line">linha 42</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Aldo" — Aproveitamento declarado (58.47%) difere do calculado (39.0%)</span><span class="val-line">linha 43</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Álvaro" — Aproveitamento declarado (51.62%) difere do calculado (27.3%)</span><span class="val-line">linha 44</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Bruno Marcel" — Aproveitamento declarado (55.66%) difere do calculado (32.1%)</span><span class="val-line">linha 45</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Carluxo" — Aproveitamento declarado (59.09%) difere do calculado (36.4%)</span><span class="val-line">linha 46</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Chico Gol" — Aproveitamento declarado (52.63%) difere do calculado (29.5%)</span><span class="val-line">linha 47</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"David Pereira" — Aproveitamento declarado (65%) difere do calculado (48.0%)</span><span class="val-line">linha 48</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Dênio" — Aproveitamento declarado (59.62%) difere do calculado (23.1%)</span><span class="val-line">linha 49</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Diogo Leão" — Aproveitamento declarado (55.61%) difere do calculado (30.6%)</span><span class="val-line">linha 50</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Eduardo" — Aproveitamento declarado (58.56%) difere do calculado (36.0%)</span><span class="val-line">linha 51</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Elvis" — Aproveitamento declarado (66.67%) difere do calculado (47.2%)</span><span class="val-line">linha 52</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Emanuel" — Aproveitamento declarado (61.84%) difere do calculado (39.5%)</span><span class="val-line">linha 53</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Flávio Augusto" — Aproveitamento declarado (57.5%) difere do calculado (30.0%)</span><span class="val-line">linha 54</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Geromel" — Aproveitamento declarado (64.36%) difere do calculado (41.6%)</span><span class="val-line">linha 55</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Guedes" — Aproveitamento declarado (55.12%) difere do calculado (31.3%)</span><span class="val-line">linha 56</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Gutemberg" — Aproveitamento declarado (65.79%) difere do calculado (47.4%)</span><span class="val-line">linha 57</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Jorge" — Aproveitamento declarado (55.68%) difere do calculado (31.8%)</span><span class="val-line">linha 58</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Jubrant" — Aproveitamento declarado (62.8%) difere do calculado (43.3%)</span><span class="val-line">linha 60</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Juliano" — Aproveitamento declarado (57.79%) difere do calculado (36.1%)</span><span class="val-line">linha 61</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Júnior" — Aproveitamento declarado (54.55%) difere do calculado (24.2%)</span><span class="val-line">linha 62</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leandro Bittencourt" — Aproveitamento declarado (54.17%) difere do calculado (20.8%)</span><span class="val-line">linha 63</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leandro Sampaio" — Aproveitamento declarado (58.89%) difere do calculado (37.8%)</span><span class="val-line">linha 64</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leudes" — Aproveitamento declarado (70.83%) difere do calculado (53.3%)</span><span class="val-line">linha 65</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Marcos SR" — Aproveitamento declarado (55%) difere do calculado (29.2%)</span><span class="val-line">linha 66</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Mauricinho" — Aproveitamento declarado (61.02%) difere do calculado (35.6%)</span><span class="val-line">linha 67</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"MM" — Aproveitamento declarado (64.17%) difere do calculado (41.1%)</span><span class="val-line">linha 68</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Nestor" — Aproveitamento declarado (59.67%) difere do calculado (37.3%)</span><span class="val-line">linha 69</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Netinho" — Aproveitamento declarado (62.21%) difere do calculado (41.9%)</span><span class="val-line">linha 70</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Neto" — Aproveitamento declarado (60.96%) difere do calculado (39.5%)</span><span class="val-line">linha 71</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Pedro" — Aproveitamento declarado (55.71%) difere do calculado (28.6%)</span><span class="val-line">linha 72</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Régis" — Aproveitamento declarado (60.94%) difere do calculado (35.4%)</span><span class="val-line">linha 73</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Reims" — Aproveitamento declarado (55.6%) difere do calculado (34.5%)</span><span class="val-line">linha 74</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Sodré" — Aproveitamento declarado (65%) difere do calculado (44.3%)</span><span class="val-line">linha 75</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Theo" — Aproveitamento declarado (58.58%) difere do calculado (37.3%)</span><span class="val-line">linha 76</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Ugo" — Aproveitamento declarado (66.96%) difere do calculado (42.9%)</span><span class="val-line">linha 77</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Vagner Paes" — Aproveitamento declarado (60.81%) difere do calculado (36.5%)</span><span class="val-line">linha 78</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Victor Uchôa" — Aproveitamento declarado (54.84%) difere do calculado (32.3%)</span><span class="val-line">linha 79</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Vinicius" — Aproveitamento declarado (58.93%) difere do calculado (35.7%)</span><span class="val-line">linha 80</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Wagner Melo" — Aproveitamento declarado (74.36%) difere do calculado (53.8%)</span><span class="val-line">linha 81</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Bruno Marcel" — Aproveitamento declarado (0.6351851851851852%) difere do calculado (45.9%)</span><span class="val-line">linha 82</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Elvis" — Aproveitamento declarado (0.6079545454545454%) difere do calculado (43.2%)</span><span class="val-line">linha 83</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Theo" — Aproveitamento declarado (0.6415094339622641%) difere do calculado (45.3%)</span><span class="val-line">linha 84</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Geromel" — Aproveitamento declarado (0.6694444444444444%) difere do calculado (47.8%)</span><span class="val-line">linha 85</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Jubrant" — Aproveitamento declarado (0.5789473684210527%) difere do calculado (40.0%)</span><span class="val-line">linha 86</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"MM" — Aproveitamento declarado (0.5656565656565656%) difere do calculado (35.4%)</span><span class="val-line">linha 87</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Nestor" — Aproveitamento declarado (0.5911764705882353%) difere do calculado (38.8%)</span><span class="val-line">linha 88</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Júnior" — Aproveitamento declarado (0.5791139240506329%) difere do calculado (38.0%)</span><span class="val-line">linha 89</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Carluxo" — Aproveitamento declarado (0.6354166666666666%) difere do calculado (45.8%)</span><span class="val-line">linha 90</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Juliano" — Aproveitamento declarado (0.7098214285714286%) difere do calculado (53.6%)</span><span class="val-line">linha 91</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Álvaro" — Aproveitamento declarado (0.527027027027027%) difere do calculado (32.4%)</span><span class="val-line">linha 92</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Marcos SR" — Aproveitamento declarado (0.6111111111111112%) difere do calculado (42.6%)</span><span class="val-line">linha 93</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Aldo" — Aproveitamento declarado (0.5848214285714286%) difere do calculado (37.5%)</span><span class="val-line">linha 94</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Chico Gol" — Aproveitamento declarado (0.6105769230769231%) difere do calculado (42.3%)</span><span class="val-line">linha 95</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Vagner Paes" — Aproveitamento declarado (0.5740740740740741%) difere do calculado (37.0%)</span><span class="val-line">linha 96</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Denilson" — Aproveitamento declarado (0.5277777777777778%) difere do calculado (33.3%)</span><span class="val-line">linha 97</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Marcelo" — Aproveitamento declarado (0.5697674418604651%) difere do calculado (41.9%)</span><span class="val-line">linha 98</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Leandro Sampaio" — Aproveitamento declarado (0.6166666666666667%) difere do calculado (43.3%)</span><span class="val-line">linha 99</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Flávio Augusto" — Aproveitamento declarado (0.5078125%) difere do calculado (28.1%)</span><span class="val-line">linha 100</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Pedro" — Aproveitamento declarado (0.6785714285714286%) difere do calculado (52.4%)</span><span class="val-line">linha 101</span></div><div class="val-row"><span class="val-chip val-badge-w">aprov</span><span style="flex:1">"Régis" — Aproveitamento declarado (0.5441176470588235%) difere do calculado (29.4%)</span><span class="val-line">linha 102</span></div></div></div>
     <div id="valFoot">
       <button class="btn bg2" onclick="closeVal()">Cancelar</button>
-      <button class="btn" id="valImportBtn" onclick="confirmImport()" style="background:#16a34a;color:#fff;font-weight:700;display:none">✅ Importar mesmo assim</button>
+      <button class="btn" id="valImportBtn" onclick="confirmImport()" style="background:#5aa81a;color:#fff;font-weight:700;display:none">✅ Importar mesmo assim</button>
       <button class="btn" id="valOkBtn" onclick="confirmImport()" style="background: rgb(22, 163, 74); color: rgb(255, 255, 255); font-weight: 700; display: inline-flex;">✅ Importar base</button>
     </div>
   </div>
@@ -850,21 +1221,21 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <div id="hdr-actions">
         <button class="btn bg2" onclick="downloadModelo()" title="Baixar modelo CSV">📄 Modelo CSV</button>
         
-        <button class="btn" style="background:#16a34a;color:#fff;font-weight:700;border:none" onclick="openPwd()">📂 Importar Base</button>
+        <button class="btn" style="background:#5aa81a;color:#fff;font-weight:700;border:none" onclick="openPwd()">📂 Importar Base</button>
         <input type="file" id="importFileInput" accept=".csv,.xlsx,.xls" style="display:none" onchange="importCSV(this)">
         <button class="btn save-btn" id="saveBtn" onclick="saveToStorage()" title="Gerar HTML publicável com base embutida">💾 Salvar</button>
         <button class="btn" style="background:#7c3aed;color:#fff;font-weight:700;border:none;position:relative" onclick="openPrintMenu(event)" id="printBtn" title="Imprimir Relatório em PDF">🖨️ Imprimir Relatório ▾</button>
       </div>
     </div>
   </header>
-  <div id="kpiGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1.1rem"><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🏆</span><span class="badge" style="background:#f59e0b22;color:#f59e0b">1049 pts</span></div><p class="kpi-lbl" style="margin-top:5px">Líder</p><p class="kpi-name" style="color:#f59e0b">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">⚽</span><span class="badge" style="background:#16a34a22;color:#16a34a">240 gols</span></div><p class="kpi-lbl" style="margin-top:5px">Artilheiro</p><p class="kpi-name" style="color:#16a34a">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🎯</span><span class="badge" style="background:#60a5fa22;color:#60a5fa">168 assists</span></div><p class="kpi-lbl" style="margin-top:5px">Assistências</p><p class="kpi-name" style="color:#60a5fa">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🔥</span><span class="badge" style="background:#f9731622;color:#f97316">408 partic.</span></div><p class="kpi-lbl" style="margin-top:5px">Melhor G+AS</p><p class="kpi-name" style="color:#f97316">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🛡️</span><span class="badge" style="background:#22d3ee22;color:#22d3ee">76 jogos</span></div><p class="kpi-lbl" style="margin-top:5px">Melhor ZMV</p><p class="kpi-name" style="color:#22d3ee">Geromel</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">📈</span><span class="badge" style="background:#a855f722;color:#a855f7">64%</span></div><p class="kpi-lbl" style="margin-top:5px">Aproveitamento</p><p class="kpi-name" style="color:#a855f7">Geromel</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">⭐</span><span class="badge" style="background:#ec489922;color:#ec4899">0.62/j</span></div><p class="kpi-lbl" style="margin-top:5px">Gols/Jogo</p><p class="kpi-name" style="color:#ec4899">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">👏</span><span class="badge" style="background:#14b8a622;color:#14b8a6">76 pts</span></div><p class="kpi-lbl" style="margin-top:5px">Presença</p><p class="kpi-name" style="color:#14b8a6">Jubrant</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🤝</span><span class="badge" style="background:#84cc1622;color:#84cc16">Zero</span></div><p class="kpi-lbl" style="margin-top:5px">Fair Play</p><p class="kpi-name" style="color:#84cc16">Neto</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🎖️</span><span class="badge" style="background:#f59e0b22;color:#f59e0b">IEG 79</span></div><p class="kpi-lbl" style="margin-top:5px">MVP / IEG</p><p class="kpi-name" style="color:#f59e0b">Elvis</p></div></div>
+  <div id="kpiGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1.1rem"><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🏆</span><span class="badge" style="background:#f59e0b22;color:#f59e0b">1049 pts</span></div><p class="kpi-lbl" style="margin-top:5px">Líder</p><p class="kpi-name" style="color:#f59e0b">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">⚽</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">240 gols</span></div><p class="kpi-lbl" style="margin-top:5px">Artilheiro</p><p class="kpi-name" style="color:#5aa81a">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🎯</span><span class="badge" style="background:#60a5fa22;color:#60a5fa">168 assists</span></div><p class="kpi-lbl" style="margin-top:5px">Assistências</p><p class="kpi-name" style="color:#60a5fa">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🔥</span><span class="badge" style="background:#f9731622;color:#f97316">408 partic.</span></div><p class="kpi-lbl" style="margin-top:5px">Melhor G+AS</p><p class="kpi-name" style="color:#f97316">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🛡️</span><span class="badge" style="background:#22d3ee22;color:#22d3ee">76 jogos</span></div><p class="kpi-lbl" style="margin-top:5px">Melhor ZMV</p><p class="kpi-name" style="color:#22d3ee">Geromel</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">📈</span><span class="badge" style="background:#a855f722;color:#a855f7">64%</span></div><p class="kpi-lbl" style="margin-top:5px">Aproveitamento</p><p class="kpi-name" style="color:#a855f7">Geromel</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">⭐</span><span class="badge" style="background:#ec489922;color:#ec4899">0.62/j</span></div><p class="kpi-lbl" style="margin-top:5px">Gols/Jogo</p><p class="kpi-name" style="color:#ec4899">Elvis</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">👏</span><span class="badge" style="background:#14b8a622;color:#14b8a6">76 pts</span></div><p class="kpi-lbl" style="margin-top:5px">Presença</p><p class="kpi-name" style="color:#14b8a6">Jubrant</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🤝</span><span class="badge" style="background:#84cc1622;color:#84cc16">Zero</span></div><p class="kpi-lbl" style="margin-top:5px">Fair Play</p><p class="kpi-name" style="color:#84cc16">Neto</p></div><div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">🎖️</span><span class="badge" style="background:#f59e0b22;color:#f59e0b">IEG 79</span></div><p class="kpi-lbl" style="margin-top:5px">MVP / IEG</p><p class="kpi-name" style="color:#f59e0b">Elvis</p></div></div>
   <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem;background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:.4rem .55rem;overflow-x:auto;-webkit-overflow-scrolling:touch">
     <button class="tab-btn active" onclick="switchTab('overview',this)">📊 Visão Geral</button>
     <button class="tab-btn" onclick="switchTab('attack',this)">⚽ Ataque</button>
     <button class="tab-btn" onclick="switchTab('defense',this)">🛡️ Defesa</button>
     <button class="tab-btn" onclick="switchTab('discipline',this)">🟨 Disciplina</button>
     <button class="tab-btn" onclick="switchTab('evolution',this)">📈 Evolução</button>
-    <button class="tab-btn" onclick="switchTab('profile',this)">👤 Radar</button>
+    <button class="tab-btn" onclick="switchTab('profile',this)">👤 Análise de Desempenho</button>
     <button class="tab-btn" onclick="switchTab('table',this)">📋 Tabela</button>
     <button class="tab-btn" onclick="switchTab('selecao',this)">🏆 Seleção</button>
     <button class="tab-btn" onclick="switchTab('jogos',this)">🗓️ Jogos do ano</button>
@@ -877,7 +1248,6 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
     <div id="ov-row2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
       <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📊 Origem dos Pontos</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Origem dos Pontos</strong><p>Decomposição da pontuação de cada jogador em suas origens positivas e negativas.</p><p><b>Positivo:</b> Vitórias (V×4), Empates (E×2), Derrotas (D×1), Presença 7h15, Gols (valor bruto ×2).</p><p><b>Negativo (barra à esquerda):</b> Punições = CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDist"><button class="tn" data-key="Dist" data-n="5" onclick="setTop('Dist',5,this)">5</button><button class="tn" data-key="Dist" data-n="8" onclick="setTop('Dist',8,this)">8</button><button class="tn on" data-key="Dist" data-n="10" onclick="setTop('Dist',10,this)">10</button><button class="tn" data-key="Dist" data-n="15" onclick="setTop('Dist',15,this)">15</button><button class="tn" data-key="Dist" data-n="20" onclick="setTop('Dist',20,this)">20</button><button class="tn" data-key="Dist" data-n="0" onclick="setTop('Dist',0,this)">Todos</button></div></div></div><div style="position:relative;height:500px"><canvas id="cDist" style="box-sizing: border-box; display: block; height: 500px; width: 1530px;" width="1530" height="500"></canvas></div></div>
     </div>
-    <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🗺️ Heatmap de Desempenho</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Heatmap de Desempenho</strong><p>Mapa de calor com 6 métricas por jogador. Cores relativas ao melhor valor da base filtrada.</p><p>🟢 Escuro ≥ 75% do máximo · 🟢 Médio ≥ 50% · 🟡 ≥ 25% · 🟨 &lt; 25%.</p><p><b>Métricas:</b> G (gols), AS (assistências), G+AS (participações), ZMV (jogos sem sofrer gol), Aprov% e Gols/Jogo.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnHeat"><button class="tn" data-key="Heat" data-n="5" onclick="setTop('Heat',5,this)">5</button><button class="tn" data-key="Heat" data-n="8" onclick="setTop('Heat',8,this)">8</button><button class="tn on" data-key="Heat" data-n="10" onclick="setTop('Heat',10,this)">10</button><button class="tn" data-key="Heat" data-n="15" onclick="setTop('Heat',15,this)">15</button><button class="tn" data-key="Heat" data-n="20" onclick="setTop('Heat',20,this)">20</button><button class="tn" data-key="Heat" data-n="0" onclick="setTop('Heat',0,this)">Todos</button></div></div></div><div style="overflow-x:auto" id="heatmap"><table style="min-width:500px"><thead><tr><th style="position:sticky;top:0;background:var(--surf2);text-align:left;padding:7px 12px">Jogador</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">G</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">AS</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">G+AS</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">ZMV</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">Aprov%</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">G/Jogo</th></tr></thead><tbody><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Elvis</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">240</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">168</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">408</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">63.6</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">0.62</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Jubrant</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">59</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">103</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">162</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">51</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">60.8</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.16</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Theo</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">98</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">89</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">187</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">31</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">61.1</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">0.27</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Bruno Marcel</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">217</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">138</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">355</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">60.3</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">0.59</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Geromel</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">32</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">28</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">60</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">76</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">64</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.1</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Chico Gol</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">199</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">67</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">266</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">57.8</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">0.71</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Nestor</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">9</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">11</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">20</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">27</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">59.4</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.03</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">MM</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">89</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">57</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">146</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">58.6</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">0.37</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Álvaro</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">8</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">5</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">13</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">18</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">55.2</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.03</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Eduardo</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">19</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">47</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">66</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">30</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">58.3</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.09</div></td></tr></tbody></table></div></div>
     <div id="ov-row3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
       <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">⭐ Índice de Eficiência (IEG)</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>IEG — Índice de Eficiência Geral</strong><p>Nota de 0 a 100 que combina múltiplos aspectos do desempenho.</p><p><b>Fórmula:</b> (Pontos/Máx × 30%) + (G+AS/Máx × 20%) + (Aprov/100 × 20%) + (ZMV/Máx × 10%) + (1 − Punição/Máx × 10%) + (7h15/Máx × 10%).</p><p>Funciona como um MVP ponderado que equilibra ataque, defesa, presença e disciplina.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnIEG"><button class="tn" data-key="IEG" data-n="5" onclick="setTop('IEG',5,this)">5</button><button class="tn" data-key="IEG" data-n="8" onclick="setTop('IEG',8,this)">8</button><button class="tn on" data-key="IEG" data-n="10" onclick="setTop('IEG',10,this)">10</button><button class="tn" data-key="IEG" data-n="15" onclick="setTop('IEG',15,this)">15</button><button class="tn" data-key="IEG" data-n="20" onclick="setTop('IEG',20,this)">20</button><button class="tn" data-key="IEG" data-n="0" onclick="setTop('IEG',0,this)">Todos</button></div></div></div><div id="iegList" style="display:flex;flex-direction:column;gap:.55rem"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.8rem;font-weight:700;flex:1">Elvis</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">79/100</span><div class="pbar"><div class="pfill" style="width:79%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.8rem;font-weight:700;flex:1">Bruno Marcel</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">70/100</span><div class="pbar"><div class="pfill" style="width:70%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.8rem;font-weight:700;flex:1">Theo</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">68/100</span><div class="pbar"><div class="pfill" style="width:68%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.8rem;font-weight:700;flex:1">Jubrant</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">67/100</span><div class="pbar"><div class="pfill" style="width:67%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.8rem;font-weight:700;flex:1">Geromel</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">61/100</span><div class="pbar"><div class="pfill" style="width:61%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.8rem;font-weight:700;flex:1">Chico Gol</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">61/100</span><div class="pbar"><div class="pfill" style="width:61%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.8rem;font-weight:700;flex:1">Nestor</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">51/100</span><div class="pbar"><div class="pfill" style="width:51%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.8rem;font-weight:700;flex:1">MM</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">47/100</span><div class="pbar"><div class="pfill" style="width:47%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.8rem;font-weight:700;flex:1">Eduardo</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">46/100</span><div class="pbar"><div class="pfill" style="width:46%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcos SR</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">43/100</span><div class="pbar"><div class="pfill" style="width:43%"></div></div></div></div></div>
     </div>
@@ -892,7 +1262,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
   <div id="pdefense" class="panel" style="display:flex;flex-direction:column;gap:1.1rem">
     <div id="df-row1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
       <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🛡️ Ranking ZMV</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Ranking ZMV — Zero, Muro, Venceu</strong><p>Número de jogos em que o time do jogador não sofreu gols e saiu vitorioso.</p><p>É um indicador defensivo coletivo atribuído individualmente. Jogadores que jogam em equipes mais sólidas defensivamente tendem a acumular mais ZMV.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnZMV"><button class="tn" data-key="ZMV" data-n="5" onclick="setTop('ZMV',5,this)">5</button><button class="tn" data-key="ZMV" data-n="8" onclick="setTop('ZMV',8,this)">8</button><button class="tn on" data-key="ZMV" data-n="10" onclick="setTop('ZMV',10,this)">10</button><button class="tn" data-key="ZMV" data-n="15" onclick="setTop('ZMV',15,this)">15</button><button class="tn" data-key="ZMV" data-n="20" onclick="setTop('ZMV',20,this)">20</button><button class="tn" data-key="ZMV" data-n="0" onclick="setTop('ZMV',0,this)">Todos</button></div></div></div><div style="position:relative;height:460px"><canvas id="cZMV" style="box-sizing: border-box; display: block; height: 460px; width: 738px;" width="738" height="460"></canvas></div></div>
-      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📊 Regularidade (Desvio Padrão)</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Regularidade — Desvio Padrão de Pontos</strong><p>Mede a consistência de pontuação entre as temporadas disponíveis.</p><p><b>Fórmula:</b> Desvio padrão (σ) da pontuação anual de cada jogador.</p><p>σ baixo = desempenho consistente entre anos. σ alto = oscilação grande.</p><p>Cor: 🟢 σ &lt; 20 (consistente) · 🟡 σ &lt; 50 · 🔴 σ ≥ 50 (oscilante). Requer ≥ 2 temporadas.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnReg"><button class="tn" data-key="Reg" data-n="5" onclick="setTop('Reg',5,this)">5</button><button class="tn" data-key="Reg" data-n="8" onclick="setTop('Reg',8,this)">8</button><button class="tn on" data-key="Reg" data-n="10" onclick="setTop('Reg',10,this)">10</button><button class="tn" data-key="Reg" data-n="15" onclick="setTop('Reg',15,this)">15</button><button class="tn" data-key="Reg" data-n="20" onclick="setTop('Reg',20,this)">20</button><button class="tn" data-key="Reg" data-n="0" onclick="setTop('Reg',0,this)">Todos</button></div></div></div><div id="regList" style="display:flex;flex-direction:column;gap:.55rem;max-height:430px;overflow-y:auto"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.79rem;font-weight:700;flex:1">Neto</span><span style="font-size:.7rem;color:var(--muted)">Média 309pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.79rem;font-weight:700;flex:1">Goleiro - Wesley</span><span style="font-size:.7rem;color:var(--muted)">Média 305pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.79rem;font-weight:700;flex:1">Goleiro - Muralha</span><span style="font-size:.7rem;color:var(--muted)">Média 247pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.79rem;font-weight:700;flex:1">Alberlan</span><span style="font-size:.7rem;color:var(--muted)">Média 195pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.79rem;font-weight:700;flex:1">Ronaldo</span><span style="font-size:.7rem;color:var(--muted)">Média 190pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.79rem;font-weight:700;flex:1">Leudes</span><span style="font-size:.7rem;color:var(--muted)">Média 178pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.79rem;font-weight:700;flex:1">Goleiro - Alan</span><span style="font-size:.7rem;color:var(--muted)">Média 158pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.79rem;font-weight:700;flex:1">Marcos Correia</span><span style="font-size:.7rem;color:var(--muted)">Média 143pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.79rem;font-weight:700;flex:1">Reims</span><span style="font-size:.7rem;color:var(--muted)">Média 136pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.79rem;font-weight:700;flex:1">Wagner Melo</span><span style="font-size:.7rem;color:var(--muted)">Média 122pts</span><span class="badge" style="background:#16a34a22;color:#16a34a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:100%"></div></div></div></div></div>
+      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📊 Regularidade (Desvio Padrão)</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Regularidade — Desvio Padrão de Pontos</strong><p>Mede a consistência de pontuação entre as temporadas disponíveis.</p><p><b>Fórmula:</b> Desvio padrão (σ) da pontuação anual de cada jogador.</p><p>σ baixo = desempenho consistente entre anos. σ alto = oscilação grande.</p><p>Cor: 🟢 σ &lt; 20 (consistente) · 🟡 σ &lt; 50 · 🔴 σ ≥ 50 (oscilante). Requer ≥ 2 temporadas.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnReg"><button class="tn" data-key="Reg" data-n="5" onclick="setTop('Reg',5,this)">5</button><button class="tn" data-key="Reg" data-n="8" onclick="setTop('Reg',8,this)">8</button><button class="tn on" data-key="Reg" data-n="10" onclick="setTop('Reg',10,this)">10</button><button class="tn" data-key="Reg" data-n="15" onclick="setTop('Reg',15,this)">15</button><button class="tn" data-key="Reg" data-n="20" onclick="setTop('Reg',20,this)">20</button><button class="tn" data-key="Reg" data-n="0" onclick="setTop('Reg',0,this)">Todos</button></div></div></div><div id="regList" style="display:flex;flex-direction:column;gap:.55rem;max-height:430px;overflow-y:auto"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.79rem;font-weight:700;flex:1">Neto</span><span style="font-size:.7rem;color:var(--muted)">Média 309pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.79rem;font-weight:700;flex:1">Goleiro - Wesley</span><span style="font-size:.7rem;color:var(--muted)">Média 305pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.79rem;font-weight:700;flex:1">Goleiro - Muralha</span><span style="font-size:.7rem;color:var(--muted)">Média 247pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.79rem;font-weight:700;flex:1">Alberlan</span><span style="font-size:.7rem;color:var(--muted)">Média 195pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.79rem;font-weight:700;flex:1">Ronaldo</span><span style="font-size:.7rem;color:var(--muted)">Média 190pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.79rem;font-weight:700;flex:1">Leudes</span><span style="font-size:.7rem;color:var(--muted)">Média 178pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.79rem;font-weight:700;flex:1">Goleiro - Alan</span><span style="font-size:.7rem;color:var(--muted)">Média 158pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.79rem;font-weight:700;flex:1">Marcos Correia</span><span style="font-size:.7rem;color:var(--muted)">Média 143pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.79rem;font-weight:700;flex:1">Reims</span><span style="font-size:.7rem;color:var(--muted)">Média 136pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.79rem;font-weight:700;flex:1">Wagner Melo</span><span style="font-size:.7rem;color:var(--muted)">Média 122pts</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">σ 0</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:100%"></div></div></div></div></div>
     </div>
   </div>
   <div id="pdiscipline" class="panel" style="display:flex;flex-direction:column;gap:1.1rem">
@@ -901,13 +1271,23 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🚨 Impacto das Punições</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Impacto das Punições — Pontos Perdidos</strong><p>Total de pontos descontados por infrações disciplinares.</p><p><b>Fórmula:</b> CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p>Cor: 🟢 0–3 pts (leve) · 🟡 4–8 pts (moderado) · 🔴 &gt;8 pts (alto impacto).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDiscImp"><button class="tn" data-key="DiscImp" data-n="5" onclick="setTop('DiscImp',5,this)">5</button><button class="tn" data-key="DiscImp" data-n="8" onclick="setTop('DiscImp',8,this)">8</button><button class="tn on" data-key="DiscImp" data-n="10" onclick="setTop('DiscImp',10,this)">10</button><button class="tn" data-key="DiscImp" data-n="15" onclick="setTop('DiscImp',15,this)">15</button><button class="tn" data-key="DiscImp" data-n="20" onclick="setTop('DiscImp',20,this)">20</button><button class="tn" data-key="DiscImp" data-n="0" onclick="setTop('DiscImp',0,this)">Todos</button></div></div></div><div style="position:relative;height:460px"><canvas id="cDiscImp" style="box-sizing: border-box; display: block; height: 460px; width: 738px;" width="738" height="460"></canvas></div></div>
     </div>
     <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🙃 Gols contra</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Gols contra</strong><p>Quantidade de gols contra por jogador, a partir das partidas lançadas na aba Jogos do ano (2027 em diante).</p><p>Regra do racha: o gol contra não desconta pontos do jogador; tira 1 gol do time dele na partida e soma 1 ao adversário.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnGC"></div></div></div><div id="gcWrap" style="position:relative;height:220px"><canvas id="cGC"></canvas></div><div id="gcNota" class="jg-nota" style="display:none">Nenhum gol contra registrado no período filtrado. O registro de gol contra começa nas partidas lançadas em 2027.</div></div>
-    <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🤝 Fair Play</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Fair Play — Ranking de Disciplina</strong><p>Classifica os jogadores do menos punido ao mais punido (melhor no topo).</p><p>Usa a mesma fórmula de punições: CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p>✅ = zero punições na(s) temporada(s) selecionada(s).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnFP"><button class="tn" data-key="FP" data-n="5" onclick="setTop('FP',5,this)">5</button><button class="tn" data-key="FP" data-n="8" onclick="setTop('FP',8,this)">8</button><button class="tn on" data-key="FP" data-n="10" onclick="setTop('FP',10,this)">10</button><button class="tn" data-key="FP" data-n="15" onclick="setTop('FP',15,this)">15</button><button class="tn" data-key="FP" data-n="20" onclick="setTop('FP',20,this)">20</button><button class="tn" data-key="FP" data-n="0" onclick="setTop('FP',0,this)">Todos</button></div></div></div><div id="fpList" style="display:flex;flex-direction:column;gap:.55rem"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.8rem;font-weight:700;flex:1">Neto</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Muralha</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.8rem;font-weight:700;flex:1">Ronaldo</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Alan</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcos Correia</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.8rem;font-weight:700;flex:1">Denilson</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcelo</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Zé Cabeleira</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.8rem;font-weight:700;flex:1">David Pereira</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.8rem;font-weight:700;flex:1">Leilton</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div></div></div>
+    <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🤝 Fair Play</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Fair Play — Ranking de Disciplina</strong><p>Classifica os jogadores do menos punido ao mais punido (melhor no topo).</p><p>Usa a mesma fórmula de punições: CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p>✅ = zero punições na(s) temporada(s) selecionada(s).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnFP"><button class="tn" data-key="FP" data-n="5" onclick="setTop('FP',5,this)">5</button><button class="tn" data-key="FP" data-n="8" onclick="setTop('FP',8,this)">8</button><button class="tn on" data-key="FP" data-n="10" onclick="setTop('FP',10,this)">10</button><button class="tn" data-key="FP" data-n="15" onclick="setTop('FP',15,this)">15</button><button class="tn" data-key="FP" data-n="20" onclick="setTop('FP',20,this)">20</button><button class="tn" data-key="FP" data-n="0" onclick="setTop('FP',0,this)">Todos</button></div></div></div><div id="fpList" style="display:flex;flex-direction:column;gap:.55rem"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.8rem;font-weight:700;flex:1">Neto</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Muralha</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.8rem;font-weight:700;flex:1">Ronaldo</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Alan</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcos Correia</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.8rem;font-weight:700;flex:1">Denilson</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcelo</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Zé Cabeleira</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.8rem;font-weight:700;flex:1">David Pereira</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.8rem;font-weight:700;flex:1">Leilton</span><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#5aa81a;width:0%"></div></div></div></div></div>
   </div>
   <div id="pevolution" class="panel" style="display:flex;flex-direction:column;gap:1.1rem">
     <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📈 Evolução de Colocação por Ano</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Evolução de Colocação por Ano</strong><p>Linha do tempo da posição final de cada jogador no ranking de cada temporada.</p><p>O eixo Y está invertido: posição 1 fica no topo. Linhas que sobem indicam piora de colocação; linhas que descem mostram melhora.</p><p>Requer dados de pelo menos 2 temporadas.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnEvol"><button class="tn" data-key="Evol" data-n="5" onclick="setTop('Evol',5,this)">5</button><button class="tn on" data-key="Evol" data-n="8" onclick="setTop('Evol',8,this)">8</button><button class="tn" data-key="Evol" data-n="10" onclick="setTop('Evol',10,this)">10</button><button class="tn" data-key="Evol" data-n="15" onclick="setTop('Evol',15,this)">15</button><button class="tn" data-key="Evol" data-n="20" onclick="setTop('Evol',20,this)">20</button><button class="tn" data-key="Evol" data-n="0" onclick="setTop('Evol',0,this)">Todos</button></div></div></div><div style="position:relative;height:400px;min-height:300px" id="cEvolWrap"><canvas id="cEvol" style="box-sizing: border-box; display: block; height: 400px; width: 1530px;" width="1530" height="400"></canvas></div></div>
     <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📊 Pontuação por Ano</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Pontuação por Ano</strong><p>Evolução da pontuação absoluta de cada jogador ao longo das temporadas.</p><p>Ao contrário do gráfico de colocação, aqui linhas que sobem = melhora real de pontuação.</p><p>Útil para ver se um jogador evoluiu mesmo que sua colocação não tenha melhorado (por causa de competição maior).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnPtsYear"><button class="tn" data-key="PtsYear" data-n="5" onclick="setTop('PtsYear',5,this)">5</button><button class="tn on" data-key="PtsYear" data-n="8" onclick="setTop('PtsYear',8,this)">8</button><button class="tn" data-key="PtsYear" data-n="10" onclick="setTop('PtsYear',10,this)">10</button><button class="tn" data-key="PtsYear" data-n="15" onclick="setTop('PtsYear',15,this)">15</button><button class="tn" data-key="PtsYear" data-n="20" onclick="setTop('PtsYear',20,this)">20</button><button class="tn" data-key="PtsYear" data-n="0" onclick="setTop('PtsYear',0,this)">Todos</button></div></div></div><div style="position:relative;height:350px;min-height:280px" id="cPtsYearWrap"><canvas id="cPtsYear" style="box-sizing: border-box; display: block; height: 350px; width: 1530px;" width="1530" height="350"></canvas></div></div>
   </div>
   <div id="pprofile" class="panel">
+    <div class="card ana-card" style="padding:1.1rem;margin-bottom:1.1rem">
+      <div class="cf"><p class="sec">🔎 Análise individual de desempenho</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Análise individual</strong><p>Escolha um jogador para ver a evolução dele por ano (base do dashboard), por mês de um ano ou com os meses de todos os anos lado a lado (partidas da aba Jogos do ano), com o melhor e o pior período, a posição no ranking e comentários.</p><p>A visão por mês só aparece para anos que têm partidas lançadas ou importadas na aba Jogos do ano. O filtro $ do topo vale para os rankings.</p></div></div></div></div>
+      <div class="ana-ctrl">
+        <select id="anaJog" aria-label="Jogador" onchange="renderAnalise()"><option></option></select>
+        <select id="anaModo" aria-label="Visão" onchange="renderAnalise()"><option value="ano">Evolução por ano</option><option value="mes">Evolução por mês (um ano)</option><option value="comp">Meses lado a lado entre anos</option></select>
+        <select id="anaAno" aria-label="Ano" onchange="renderAnalise()" style="display:none"></select>
+        <select id="anaMet" aria-label="Indicador" onchange="renderAnalise()"></select>
+      </div>
+      <div id="anaCorpo"></div>
+    </div>
     <div class="card" style="padding:1.1rem">
       <div class="cf"><p class="sec">👤 Radar de Perfil Comparativo</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Radar de Perfil Comparativo</strong><p>Exibe 8 dimensões de desempenho normalizadas de 0 a 100 (relativo ao melhor da base).</p><p><b>Dimensões:</b> Gols · Assistências · Aproveitamento · ZMV · Pontuação Total · Gols/Jogo · Disciplina (inverso das punições) · Presença 7h15.</p><p>Quanto maior a área, mais completo o perfil. Selecione dois jogadores para comparar lado a lado.</p><p></p></div></div><select id="rp1" style="font-size:.78rem" onchange="renderRadar()"><option selected="">Alberlan</option><option>Aldo</option><option>Bruno Marcel</option><option>Carluxo</option><option>Chico Gol</option><option>David Pereira</option><option>Denilson</option><option>Diogo Leão</option><option>Dênio</option><option>Eduardo</option><option>Elvis</option><option>Emanuel</option><option>Floriano</option><option>Flávio Augusto</option><option>Gabriel Canuto</option><option>Geromel</option><option>Goleiro - Alan</option><option>Goleiro - Berg</option><option>Goleiro - Bruno</option><option>Goleiro - Douglas Irmão Ricardo</option><option>Goleiro - Muralha</option><option>Goleiro - Nubank</option><option>Goleiro - Wesley</option><option>Goleiro - Zé Cabeleira</option><option>Guedes</option><option>Gutemberg</option><option>Jorge</option><option>José Augusto - Guto</option><option>Jubrant</option><option>Juliano</option><option>Júnior</option><option>Leandro Bittencourt</option><option>Leandro Sampaio</option><option>Leilton</option><option>Leudes</option><option>MM</option><option>Marcelo</option><option>Marcos Correia</option><option>Marcos SR</option><option>Mauricinho</option><option>Nestor</option><option>Netinho</option><option>Neto</option><option>Pedro</option><option>Reims</option><option>Ronaldo</option><option>Régis</option><option>Sodré</option><option>Sérgio</option><option>Theo</option><option>Ugo</option><option>Vagner Paes</option><option>Victor Uchôa</option><option>Vinicius</option><option>Wagner Melo</option><option>Álvaro</option></select><select id="rp2" style="font-size:.78rem" onchange="renderRadar()"><option value="">— Comparar com —</option><option>Alberlan</option><option>Aldo</option><option>Bruno Marcel</option><option>Carluxo</option><option>Chico Gol</option><option>David Pereira</option><option>Denilson</option><option>Diogo Leão</option><option>Dênio</option><option>Eduardo</option><option>Elvis</option><option>Emanuel</option><option>Floriano</option><option>Flávio Augusto</option><option>Gabriel Canuto</option><option>Geromel</option><option>Goleiro - Alan</option><option>Goleiro - Berg</option><option>Goleiro - Bruno</option><option>Goleiro - Douglas Irmão Ricardo</option><option>Goleiro - Muralha</option><option>Goleiro - Nubank</option><option>Goleiro - Wesley</option><option>Goleiro - Zé Cabeleira</option><option>Guedes</option><option>Gutemberg</option><option>Jorge</option><option>José Augusto - Guto</option><option>Jubrant</option><option>Juliano</option><option>Júnior</option><option>Leandro Bittencourt</option><option>Leandro Sampaio</option><option>Leilton</option><option>Leudes</option><option>MM</option><option>Marcelo</option><option>Marcos Correia</option><option>Marcos SR</option><option>Mauricinho</option><option>Nestor</option><option>Netinho</option><option>Neto</option><option>Pedro</option><option>Reims</option><option>Ronaldo</option><option>Régis</option><option>Sodré</option><option>Sérgio</option><option>Theo</option><option>Ugo</option><option>Vagner Paes</option><option>Victor Uchôa</option><option>Vinicius</option><option>Wagner Melo</option><option>Álvaro</option></select></div></div>
       <div style="max-width:540px;margin:0 auto;position:relative;height:420px"><canvas id="cRadar" style="box-sizing: border-box; display: block; height: 420px; width: 540px;" width="540" height="420"></canvas></div>
@@ -921,7 +1301,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
         <div class="cf-right"><span class="cf-label">Top</span><div class="tn-group" id="tnTable"><button class="tn" data-key="Table" data-n="5" onclick="setTop('Table',5,this)">5</button><button class="tn" data-key="Table" data-n="8" onclick="setTop('Table',8,this)">8</button><button class="tn" data-key="Table" data-n="10" onclick="setTop('Table',10,this)">10</button><button class="tn" data-key="Table" data-n="15" onclick="setTop('Table',15,this)">15</button><button class="tn" data-key="Table" data-n="20" onclick="setTop('Table',20,this)">20</button><button class="tn on" data-key="Table" data-n="0" onclick="setTop('Table',0,this)">Todos</button></div></div>
         <select id="rpp" onchange="renderTable(1)" style="font-size:.75rem"><option value="10">10/pág</option><option value="20">20/pág</option><option value="50" selected="">50/pág</option></select>
       </div>
-      <div style="overflow-x:auto"><table><thead id="tHead"><tr><th>Col.</th><th>Jogador</th><th>Pos.</th><th>Pts</th><th>G</th><th>AS</th><th>G+AS</th><th>ZMV</th><th>V×4</th><th>E×2</th><th>D×1</th><th>PJ</th><th>PG</th><th>Aprov%</th><th>CAM</th><th>CAZ</th><th>CAV</th><th>7h15</th><th>MEN</th><th>G/Jogo</th><th>Punições</th></tr></thead><tbody id="tBody"><tr><td style="text-align:center"><b>🥇-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb r1">1</div><span style="font-weight:700">Elvis</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">1049</td><td style="text-align:center;font-weight:700;color:var(--grass)">240</td><td style="text-align:center;font-weight:700;color:var(--grass)">168</td><td style="text-align:center;font-weight:700;color:var(--grass)">408</td><td style="text-align:center;">0</td><td style="text-align:center">692</td><td style="text-align:center">146</td><td style="text-align:center">142</td><td style="text-align:center">385</td><td style="text-align:center">174</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">63.6%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">73</td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center">0.62</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>🥈-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb r2">2</div><span style="font-weight:700">Jubrant</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">952</td><td style="text-align:center;font-weight:700;color:var(--grass)">59</td><td style="text-align:center;font-weight:700;color:var(--grass)">103</td><td style="text-align:center;font-weight:700;color:var(--grass)">162</td><td style="text-align:center;font-weight:700;color:#0ea5e9">51</td><td style="text-align:center">604</td><td style="text-align:center">138</td><td style="text-align:center">143</td><td style="text-align:center">364</td><td style="text-align:center">153</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.8%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">8</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">76</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.16</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-9</span></td></tr><tr><td style="text-align:center"><b>🥉-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb r3">3</div><span style="font-weight:700">Theo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">951</td><td style="text-align:center;font-weight:700;color:var(--grass)">98</td><td style="text-align:center;font-weight:700;color:var(--grass)">89</td><td style="text-align:center;font-weight:700;color:var(--grass)">187</td><td style="text-align:center;font-weight:700;color:#0ea5e9">31</td><td style="text-align:center">596</td><td style="text-align:center">148</td><td style="text-align:center">139</td><td style="text-align:center">361</td><td style="text-align:center">149</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61.1%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">73</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0.27</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">4</div><span style="font-weight:700">Bruno Marcel</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">934</td><td style="text-align:center;font-weight:700;color:var(--grass)">217</td><td style="text-align:center;font-weight:700;color:var(--grass)">138</td><td style="text-align:center;font-weight:700;color:var(--grass)">355</td><td style="text-align:center;">0</td><td style="text-align:center">596</td><td style="text-align:center">136</td><td style="text-align:center">155</td><td style="text-align:center">368</td><td style="text-align:center">148</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.3%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">50</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.59</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-3</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">5</div><span style="font-weight:700">Geromel</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">897</td><td style="text-align:center;font-weight:700;color:var(--grass)">32</td><td style="text-align:center;font-weight:700;color:var(--grass)">28</td><td style="text-align:center;font-weight:700;color:var(--grass)">60</td><td style="text-align:center;font-weight:700;color:#0ea5e9">76</td><td style="text-align:center">572</td><td style="text-align:center">150</td><td style="text-align:center">112</td><td style="text-align:center">326</td><td style="text-align:center">141</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">64%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">8</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center">75</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0.1</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-12</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">6</div><span style="font-weight:700">Chico Gol</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">700</td><td style="text-align:center;font-weight:700;color:var(--grass)">199</td><td style="text-align:center;font-weight:700;color:var(--grass)">67</td><td style="text-align:center;font-weight:700;color:var(--grass)">266</td><td style="text-align:center;">0</td><td style="text-align:center">416</td><td style="text-align:center">106</td><td style="text-align:center">123</td><td style="text-align:center">279</td><td style="text-align:center">104</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.8%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">56</td><td style="text-align:center;">0</td><td style="text-align:center">0.71</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">7</div><span style="font-weight:700">Nestor</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">666</td><td style="text-align:center;font-weight:700;color:var(--grass)">9</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:#0ea5e9">27</td><td style="text-align:center">392</td><td style="text-align:center">122</td><td style="text-align:center">101</td><td style="text-align:center">259</td><td style="text-align:center">98</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.4%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">52</td><td style="text-align:center;">0</td><td style="text-align:center">0.03</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">8</div><span style="font-weight:700">MM</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">586</td><td style="text-align:center;font-weight:700;color:var(--grass)">89</td><td style="text-align:center;font-weight:700;color:var(--grass)">57</td><td style="text-align:center;font-weight:700;color:var(--grass)">146</td><td style="text-align:center;">0</td><td style="text-align:center">356</td><td style="text-align:center">112</td><td style="text-align:center">99</td><td style="text-align:center">242</td><td style="text-align:center">88</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.6%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;">0</td><td style="text-align:center">0.37</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">9</div><span style="font-weight:700">Álvaro</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">564</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:#0ea5e9">18</td><td style="text-align:center">344</td><td style="text-align:center">84</td><td style="text-align:center">124</td><td style="text-align:center">250</td><td style="text-align:center">85</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.2%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">22</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0.03</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-10</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">10</div><span style="font-weight:700">Eduardo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">522</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">47</td><td style="text-align:center;font-weight:700;color:var(--grass)">66</td><td style="text-align:center;font-weight:700;color:#0ea5e9">30</td><td style="text-align:center">304</td><td style="text-align:center">86</td><td style="text-align:center">90</td><td style="text-align:center">206</td><td style="text-align:center">76</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.3%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">46</td><td style="text-align:center;">0</td><td style="text-align:center">0.09</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">11</div><span style="font-weight:700">Juliano</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">463</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">12</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:#0ea5e9">37</td><td style="text-align:center">288</td><td style="text-align:center">74</td><td style="text-align:center">65</td><td style="text-align:center">172</td><td style="text-align:center">72</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">62.1%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">6</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">45</td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center">0.04</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">12</div><span style="font-weight:700">Marcos SR</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">451</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:var(--grass)">27</td><td style="text-align:center;font-weight:700;color:var(--grass)">35</td><td style="text-align:center;font-weight:700;color:#0ea5e9">26</td><td style="text-align:center">236</td><td style="text-align:center">88</td><td style="text-align:center">80</td><td style="text-align:center">182</td><td style="text-align:center">61</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.5%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">51</td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center">0.04</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">13</div><span style="font-weight:700">Guedes</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">407</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:#0ea5e9">31</td><td style="text-align:center">208</td><td style="text-align:center">74</td><td style="text-align:center">67</td><td style="text-align:center">156</td><td style="text-align:center">53</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.9%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">60</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.01</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">14</div><span style="font-weight:700">Júnior</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">354</td><td style="text-align:center;font-weight:700;color:var(--grass)">14</td><td style="text-align:center;font-weight:700;color:var(--grass)">16</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;font-weight:700;color:#0ea5e9">16</td><td style="text-align:center">188</td><td style="text-align:center">80</td><td style="text-align:center">59</td><td style="text-align:center">145</td><td style="text-align:center">46</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">56.4%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">29</td><td style="text-align:center;">0</td><td style="text-align:center">0.1</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">15</div><span style="font-weight:700">Leandro Sampaio</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">350</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">18</td><td style="text-align:center;font-weight:700;color:var(--grass)">29</td><td style="text-align:center;font-weight:700;color:#0ea5e9">16</td><td style="text-align:center">212</td><td style="text-align:center">48</td><td style="text-align:center">60</td><td style="text-align:center">135</td><td style="text-align:center">54</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.3%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">35</td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center">0.08</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">16</div><span style="font-weight:700">Sodré</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">339</td><td style="text-align:center;font-weight:700;color:var(--grass)">57</td><td style="text-align:center;font-weight:700;color:var(--grass)">61</td><td style="text-align:center;font-weight:700;color:var(--grass)">118</td><td style="text-align:center;font-weight:700;color:#0ea5e9">3</td><td style="text-align:center">216</td><td style="text-align:center">62</td><td style="text-align:center">50</td><td style="text-align:center">134</td><td style="text-align:center">54</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61.2%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;color:#ef4444;font-weight:700">9</td><td style="text-align:center">0.43</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">17</div><span style="font-weight:700">Vagner Paes</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">311</td><td style="text-align:center;font-weight:700;color:var(--grass)">32</td><td style="text-align:center;font-weight:700;color:var(--grass)">35</td><td style="text-align:center;font-weight:700;color:var(--grass)">67</td><td style="text-align:center;">0</td><td style="text-align:center">192</td><td style="text-align:center">62</td><td style="text-align:center">50</td><td style="text-align:center">128</td><td style="text-align:center">47</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.4%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">17</td><td style="text-align:center;color:#ef4444;font-weight:700">6</td><td style="text-align:center">0.25</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-10</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">18</div><span style="font-weight:700">Neto</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">309</td><td style="text-align:center;font-weight:700;color:var(--grass)">32</td><td style="text-align:center;font-weight:700;color:var(--grass)">31</td><td style="text-align:center;font-weight:700;color:var(--grass)">63</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">180</td><td style="text-align:center">58</td><td style="text-align:center">40</td><td style="text-align:center">114</td><td style="text-align:center">45</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">31</td><td style="text-align:center;">0</td><td style="text-align:center">0.28</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">19</div><span style="font-weight:700">Goleiro - Wesley</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">305</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;">0</td><td style="text-align:center">192</td><td style="text-align:center">46</td><td style="text-align:center">48</td><td style="text-align:center">118</td><td style="text-align:center">49</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.6%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">20</div><span style="font-weight:700">Mauricinho</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">296</td><td style="text-align:center;font-weight:700;color:var(--grass)">45</td><td style="text-align:center;font-weight:700;color:var(--grass)">40</td><td style="text-align:center;font-weight:700;color:var(--grass)">85</td><td style="text-align:center;">0</td><td style="text-align:center">152</td><td style="text-align:center">74</td><td style="text-align:center">44</td><td style="text-align:center">118</td><td style="text-align:center">38</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.2%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">32</td><td style="text-align:center;color:#ef4444;font-weight:700">5</td><td style="text-align:center">0.38</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-6</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">21</div><span style="font-weight:700">Carluxo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">293</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:#0ea5e9">27</td><td style="text-align:center">180</td><td style="text-align:center">48</td><td style="text-align:center">48</td><td style="text-align:center">116</td><td style="text-align:center">45</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.5%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center">27</td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center">0.02</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-10</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">22</div><span style="font-weight:700">Aldo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">277</td><td style="text-align:center;font-weight:700;color:var(--grass)">74</td><td style="text-align:center;font-weight:700;color:var(--grass)">18</td><td style="text-align:center;font-weight:700;color:var(--grass)">92</td><td style="text-align:center;">0</td><td style="text-align:center">180</td><td style="text-align:center">36</td><td style="text-align:center">53</td><td style="text-align:center">115</td><td style="text-align:center">44</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.5%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">12</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0.64</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">23</div><span style="font-weight:700">Emanuel</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">273</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">27</td><td style="text-align:center;font-weight:700;color:#0ea5e9">13</td><td style="text-align:center">192</td><td style="text-align:center">46</td><td style="text-align:center">34</td><td style="text-align:center">105</td><td style="text-align:center">46</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">64.8%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center">0.08</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">24</div><span style="font-weight:700">Victor Uchôa</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">266</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">10</td><td style="text-align:center;font-weight:700;color:var(--grass)">16</td><td style="text-align:center;font-weight:700;color:#0ea5e9">20</td><td style="text-align:center">148</td><td style="text-align:center">46</td><td style="text-align:center">52</td><td style="text-align:center">112</td><td style="text-align:center">38</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">54.9%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">24</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.05</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">25</div><span style="font-weight:700">Goleiro - Muralha</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">247</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;">0</td><td style="text-align:center">140</td><td style="text-align:center">50</td><td style="text-align:center">40</td><td style="text-align:center">99</td><td style="text-align:center">35</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.1%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">17</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">26</div><span style="font-weight:700">Régis</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">231</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;font-weight:700;color:var(--grass)">17</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:#0ea5e9">15</td><td style="text-align:center">140</td><td style="text-align:center">44</td><td style="text-align:center">36</td><td style="text-align:center">92</td><td style="text-align:center">35</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.8%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">14</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.03</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-3</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">27</div><span style="font-weight:700">Alberlan</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">195</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">24</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">108</td><td style="text-align:center">36</td><td style="text-align:center">33</td><td style="text-align:center">77</td><td style="text-align:center">26</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.5%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;">0</td><td style="text-align:center">0.25</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">28</div><span style="font-weight:700">Ronaldo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">190</td><td style="text-align:center;font-weight:700;color:var(--grass)">28</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:var(--grass)">48</td><td style="text-align:center;">0</td><td style="text-align:center">112</td><td style="text-align:center">30</td><td style="text-align:center">31</td><td style="text-align:center">74</td><td style="text-align:center">31</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.4%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">17</td><td style="text-align:center;">0</td><td style="text-align:center">0.38</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">29</div><span style="font-weight:700">Leudes</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">178</td><td style="text-align:center;font-weight:700;color:var(--grass)">38</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">49</td><td style="text-align:center;">0</td><td style="text-align:center">128</td><td style="text-align:center">26</td><td style="text-align:center">16</td><td style="text-align:center">60</td><td style="text-align:center">32</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">70.8%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">10</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.63</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">30</div><span style="font-weight:700">Flávio Augusto</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">175</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">10</td><td style="text-align:center;font-weight:700;color:#0ea5e9">4</td><td style="text-align:center">100</td><td style="text-align:center">36</td><td style="text-align:center">37</td><td style="text-align:center">80</td><td style="text-align:center">26</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">54.1%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">11</td><td style="text-align:center;color:#ef4444;font-weight:700">7</td><td style="text-align:center">0.06</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">31</div><span style="font-weight:700">Diogo Leão</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">174</td><td style="text-align:center;font-weight:700;color:var(--grass)">12</td><td style="text-align:center;font-weight:700;color:var(--grass)">15</td><td style="text-align:center;font-weight:700;color:var(--grass)">27</td><td style="text-align:center;">0</td><td style="text-align:center">108</td><td style="text-align:center">30</td><td style="text-align:center">30</td><td style="text-align:center">72</td><td style="text-align:center">26</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.3%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">11</td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center">0.17</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">32</div><span style="font-weight:700">Vinicius</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">172</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:#0ea5e9">9</td><td style="text-align:center">88</td><td style="text-align:center">38</td><td style="text-align:center">31</td><td style="text-align:center">72</td><td style="text-align:center">23</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">54.5%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">16</td><td style="text-align:center;">0</td><td style="text-align:center">0.08</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">33</div><span style="font-weight:700">Goleiro - Alan</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">158</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;">0</td><td style="text-align:center">96</td><td style="text-align:center">34</td><td style="text-align:center">19</td><td style="text-align:center">60</td><td style="text-align:center">24</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">62.1%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">9</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">34</div><span style="font-weight:700">Ugo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">153</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:var(--grass)">10</td><td style="text-align:center;font-weight:700;color:var(--grass)">14</td><td style="text-align:center;font-weight:700;color:#0ea5e9">23</td><td style="text-align:center">100</td><td style="text-align:center">40</td><td style="text-align:center">15</td><td style="text-align:center">60</td><td style="text-align:center">25</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">64.6%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">6</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center">7</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.07</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">35</div><span style="font-weight:700">Marcos Correia</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">143</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;">0</td><td style="text-align:center">88</td><td style="text-align:center">34</td><td style="text-align:center">18</td><td style="text-align:center">57</td><td style="text-align:center">22</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61.4%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">3</td><td style="text-align:center;">0</td><td style="text-align:center">0.23</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">36</div><span style="font-weight:700">Pedro</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">140</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;">0</td><td style="text-align:center">88</td><td style="text-align:center">24</td><td style="text-align:center">23</td><td style="text-align:center">56</td><td style="text-align:center">21</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.3%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.2</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">37</div><span style="font-weight:700">Reims</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">136</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">43</td><td style="text-align:center;">0</td><td style="text-align:center">80</td><td style="text-align:center">22</td><td style="text-align:center">27</td><td style="text-align:center">58</td><td style="text-align:center">20</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.6%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">12</td><td style="text-align:center;color:#ef4444;font-weight:700">5</td><td style="text-align:center">0.52</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">38</div><span style="font-weight:700">Wagner Melo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">122</td><td style="text-align:center;font-weight:700;color:var(--grass)">25</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">38</td><td style="text-align:center;">0</td><td style="text-align:center">88</td><td style="text-align:center">20</td><td style="text-align:center">8</td><td style="text-align:center">39</td><td style="text-align:center">21</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">74.4%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">10</td><td style="text-align:center;color:#ef4444;font-weight:700">3</td><td style="text-align:center">0.64</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">39</div><span style="font-weight:700">Denilson</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">120</td><td style="text-align:center;font-weight:700;color:var(--grass)">23</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;">0</td><td style="text-align:center">68</td><td style="text-align:center">14</td><td style="text-align:center">32</td><td style="text-align:center">54</td><td style="text-align:center">18</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">52.8%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;">0</td><td style="text-align:center">0.43</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">40</div><span style="font-weight:700">Leandro Bittencourt</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">118</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">15</td><td style="text-align:center;font-weight:700;color:var(--grass)">28</td><td style="text-align:center;">0</td><td style="text-align:center">64</td><td style="text-align:center">32</td><td style="text-align:center">19</td><td style="text-align:center">50</td><td style="text-align:center">16</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.5%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">10</td><td style="text-align:center;color:#ef4444;font-weight:700">7</td><td style="text-align:center">0.26</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-7</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">41</div><span style="font-weight:700">Netinho</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">110</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:var(--grass)">31</td><td style="text-align:center;">0</td><td style="text-align:center">72</td><td style="text-align:center">20</td><td style="text-align:center">15</td><td style="text-align:center">43</td><td style="text-align:center">18</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">62.2%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0.26</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">42</div><span style="font-weight:700">Marcelo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">103</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;font-weight:700;color:var(--grass)">9</td><td style="text-align:center;font-weight:700;color:var(--grass)">12</td><td style="text-align:center;">0</td><td style="text-align:center">68</td><td style="text-align:center">10</td><td style="text-align:center">20</td><td style="text-align:center">43</td><td style="text-align:center">18</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;">0</td><td style="text-align:center">0.07</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">43</div><span style="font-weight:700">Goleiro - Zé Cabeleira</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">98</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;">0</td><td style="text-align:center">60</td><td style="text-align:center">14</td><td style="text-align:center">18</td><td style="text-align:center">40</td><td style="text-align:center">16</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.5%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">44</div><span style="font-weight:700">Dênio</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">95</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;">0</td><td style="text-align:center">52</td><td style="text-align:center">22</td><td style="text-align:center">16</td><td style="text-align:center">39</td><td style="text-align:center">12</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.7%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">7</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0.18</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">45</div><span style="font-weight:700">Floriano</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">85</td><td style="text-align:center;font-weight:700;color:var(--grass)">9</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">15</td><td style="text-align:center;">0</td><td style="text-align:center">60</td><td style="text-align:center">12</td><td style="text-align:center">12</td><td style="text-align:center">32</td><td style="text-align:center">14</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">65.6%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;color:#ef4444;font-weight:700">4</td><td style="text-align:center">0.28</td><td style="text-align:center"><span class="badge" style="background:#ef444422;color:#ef4444">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">46</div><span style="font-weight:700">David Pereira</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">70</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">48</td><td style="text-align:center">10</td><td style="text-align:center">7</td><td style="text-align:center">25</td><td style="text-align:center">12</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">65%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;">0</td><td style="text-align:center">0.2</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">47</div><span style="font-weight:700">Sérgio</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">59</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;">0</td><td style="text-align:center">32</td><td style="text-align:center">16</td><td style="text-align:center">10</td><td style="text-align:center">26</td><td style="text-align:center">7</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.8%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">2</td><td style="text-align:center;">0</td><td style="text-align:center">0.27</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">48</div><span style="font-weight:700">Goleiro - Nubank</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">56</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">32</td><td style="text-align:center">14</td><td style="text-align:center">8</td><td style="text-align:center">23</td><td style="text-align:center">8</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.7%</span></td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">3</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">49</div><span style="font-weight:700">Gutemberg</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(239,68,68,.15);color:#ef4444">ATA</span></td><td style="text-align:center">53</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:#0ea5e9">7</td><td style="text-align:center">36</td><td style="text-align:center">8</td><td style="text-align:center">6</td><td style="text-align:center">19</td><td style="text-align:center">9</td><td style="text-align:center"><span class="badge" style="background:#16a34a22;color:#16a34a">65.8%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">4</td><td style="text-align:center;color:#ef4444;font-weight:700">1</td><td style="text-align:center">0.11</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">50</div><span style="font-weight:700">Jorge</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">52</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">28</td><td style="text-align:center">12</td><td style="text-align:center">9</td><td style="text-align:center">22</td><td style="text-align:center">7</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.7%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;color:#ef4444;font-weight:700">2</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr></tbody></table></div>
+      <div style="overflow-x:auto"><table><thead id="tHead"><tr><th>Col.</th><th>Jogador</th><th>Pos.</th><th>Pts</th><th>G</th><th>AS</th><th>G+AS</th><th>ZMV</th><th>V×4</th><th>E×2</th><th>D×1</th><th>PJ</th><th>PG</th><th>Aprov%</th><th>CAM</th><th>CAZ</th><th>CAV</th><th>7h15</th><th>MEN</th><th>G/Jogo</th><th>Punições</th></tr></thead><tbody id="tBody"><tr><td style="text-align:center"><b>🥇-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb r1">1</div><span style="font-weight:700">Elvis</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">1049</td><td style="text-align:center;font-weight:700;color:var(--grass)">240</td><td style="text-align:center;font-weight:700;color:var(--grass)">168</td><td style="text-align:center;font-weight:700;color:var(--grass)">408</td><td style="text-align:center;">0</td><td style="text-align:center">692</td><td style="text-align:center">146</td><td style="text-align:center">142</td><td style="text-align:center">385</td><td style="text-align:center">174</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">63.6%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">73</td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center">0.62</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>🥈-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb r2">2</div><span style="font-weight:700">Jubrant</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">952</td><td style="text-align:center;font-weight:700;color:var(--grass)">59</td><td style="text-align:center;font-weight:700;color:var(--grass)">103</td><td style="text-align:center;font-weight:700;color:var(--grass)">162</td><td style="text-align:center;font-weight:700;color:#0ea5e9">51</td><td style="text-align:center">604</td><td style="text-align:center">138</td><td style="text-align:center">143</td><td style="text-align:center">364</td><td style="text-align:center">153</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.8%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">8</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">76</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.16</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-9</span></td></tr><tr><td style="text-align:center"><b>🥉-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb r3">3</div><span style="font-weight:700">Theo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">951</td><td style="text-align:center;font-weight:700;color:var(--grass)">98</td><td style="text-align:center;font-weight:700;color:var(--grass)">89</td><td style="text-align:center;font-weight:700;color:var(--grass)">187</td><td style="text-align:center;font-weight:700;color:#0ea5e9">31</td><td style="text-align:center">596</td><td style="text-align:center">148</td><td style="text-align:center">139</td><td style="text-align:center">361</td><td style="text-align:center">149</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61.1%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">73</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0.27</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">4</div><span style="font-weight:700">Bruno Marcel</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">934</td><td style="text-align:center;font-weight:700;color:var(--grass)">217</td><td style="text-align:center;font-weight:700;color:var(--grass)">138</td><td style="text-align:center;font-weight:700;color:var(--grass)">355</td><td style="text-align:center;">0</td><td style="text-align:center">596</td><td style="text-align:center">136</td><td style="text-align:center">155</td><td style="text-align:center">368</td><td style="text-align:center">148</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.3%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">50</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.59</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-3</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">5</div><span style="font-weight:700">Geromel</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">897</td><td style="text-align:center;font-weight:700;color:var(--grass)">32</td><td style="text-align:center;font-weight:700;color:var(--grass)">28</td><td style="text-align:center;font-weight:700;color:var(--grass)">60</td><td style="text-align:center;font-weight:700;color:#0ea5e9">76</td><td style="text-align:center">572</td><td style="text-align:center">150</td><td style="text-align:center">112</td><td style="text-align:center">326</td><td style="text-align:center">141</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">64%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">8</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center">75</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0.1</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-12</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">6</div><span style="font-weight:700">Chico Gol</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">700</td><td style="text-align:center;font-weight:700;color:var(--grass)">199</td><td style="text-align:center;font-weight:700;color:var(--grass)">67</td><td style="text-align:center;font-weight:700;color:var(--grass)">266</td><td style="text-align:center;">0</td><td style="text-align:center">416</td><td style="text-align:center">106</td><td style="text-align:center">123</td><td style="text-align:center">279</td><td style="text-align:center">104</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.8%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">56</td><td style="text-align:center;">0</td><td style="text-align:center">0.71</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">7</div><span style="font-weight:700">Nestor</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">666</td><td style="text-align:center;font-weight:700;color:var(--grass)">9</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:#0ea5e9">27</td><td style="text-align:center">392</td><td style="text-align:center">122</td><td style="text-align:center">101</td><td style="text-align:center">259</td><td style="text-align:center">98</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.4%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">52</td><td style="text-align:center;">0</td><td style="text-align:center">0.03</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">8</div><span style="font-weight:700">MM</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">586</td><td style="text-align:center;font-weight:700;color:var(--grass)">89</td><td style="text-align:center;font-weight:700;color:var(--grass)">57</td><td style="text-align:center;font-weight:700;color:var(--grass)">146</td><td style="text-align:center;">0</td><td style="text-align:center">356</td><td style="text-align:center">112</td><td style="text-align:center">99</td><td style="text-align:center">242</td><td style="text-align:center">88</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.6%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;">0</td><td style="text-align:center">0.37</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">9</div><span style="font-weight:700">Álvaro</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">564</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:#0ea5e9">18</td><td style="text-align:center">344</td><td style="text-align:center">84</td><td style="text-align:center">124</td><td style="text-align:center">250</td><td style="text-align:center">85</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.2%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">22</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0.03</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-10</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">10</div><span style="font-weight:700">Eduardo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">522</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">47</td><td style="text-align:center;font-weight:700;color:var(--grass)">66</td><td style="text-align:center;font-weight:700;color:#0ea5e9">30</td><td style="text-align:center">304</td><td style="text-align:center">86</td><td style="text-align:center">90</td><td style="text-align:center">206</td><td style="text-align:center">76</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.3%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">46</td><td style="text-align:center;">0</td><td style="text-align:center">0.09</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">11</div><span style="font-weight:700">Juliano</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">463</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">12</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:#0ea5e9">37</td><td style="text-align:center">288</td><td style="text-align:center">74</td><td style="text-align:center">65</td><td style="text-align:center">172</td><td style="text-align:center">72</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">62.1%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">6</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">45</td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center">0.04</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">12</div><span style="font-weight:700">Marcos SR</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">451</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:var(--grass)">27</td><td style="text-align:center;font-weight:700;color:var(--grass)">35</td><td style="text-align:center;font-weight:700;color:#0ea5e9">26</td><td style="text-align:center">236</td><td style="text-align:center">88</td><td style="text-align:center">80</td><td style="text-align:center">182</td><td style="text-align:center">61</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.5%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">51</td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center">0.04</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">13</div><span style="font-weight:700">Guedes</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">407</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:#0ea5e9">31</td><td style="text-align:center">208</td><td style="text-align:center">74</td><td style="text-align:center">67</td><td style="text-align:center">156</td><td style="text-align:center">53</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.9%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">60</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.01</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">14</div><span style="font-weight:700">Júnior</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">354</td><td style="text-align:center;font-weight:700;color:var(--grass)">14</td><td style="text-align:center;font-weight:700;color:var(--grass)">16</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;font-weight:700;color:#0ea5e9">16</td><td style="text-align:center">188</td><td style="text-align:center">80</td><td style="text-align:center">59</td><td style="text-align:center">145</td><td style="text-align:center">46</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">56.4%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">29</td><td style="text-align:center;">0</td><td style="text-align:center">0.1</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">15</div><span style="font-weight:700">Leandro Sampaio</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">350</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">18</td><td style="text-align:center;font-weight:700;color:var(--grass)">29</td><td style="text-align:center;font-weight:700;color:#0ea5e9">16</td><td style="text-align:center">212</td><td style="text-align:center">48</td><td style="text-align:center">60</td><td style="text-align:center">135</td><td style="text-align:center">54</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.3%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">35</td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center">0.08</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">16</div><span style="font-weight:700">Sodré</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">339</td><td style="text-align:center;font-weight:700;color:var(--grass)">57</td><td style="text-align:center;font-weight:700;color:var(--grass)">61</td><td style="text-align:center;font-weight:700;color:var(--grass)">118</td><td style="text-align:center;font-weight:700;color:#0ea5e9">3</td><td style="text-align:center">216</td><td style="text-align:center">62</td><td style="text-align:center">50</td><td style="text-align:center">134</td><td style="text-align:center">54</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61.2%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;color:#e63c41;font-weight:700">9</td><td style="text-align:center">0.43</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">17</div><span style="font-weight:700">Vagner Paes</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">311</td><td style="text-align:center;font-weight:700;color:var(--grass)">32</td><td style="text-align:center;font-weight:700;color:var(--grass)">35</td><td style="text-align:center;font-weight:700;color:var(--grass)">67</td><td style="text-align:center;">0</td><td style="text-align:center">192</td><td style="text-align:center">62</td><td style="text-align:center">50</td><td style="text-align:center">128</td><td style="text-align:center">47</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.4%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">17</td><td style="text-align:center;color:#e63c41;font-weight:700">6</td><td style="text-align:center">0.25</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-10</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">18</div><span style="font-weight:700">Neto</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">309</td><td style="text-align:center;font-weight:700;color:var(--grass)">32</td><td style="text-align:center;font-weight:700;color:var(--grass)">31</td><td style="text-align:center;font-weight:700;color:var(--grass)">63</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">180</td><td style="text-align:center">58</td><td style="text-align:center">40</td><td style="text-align:center">114</td><td style="text-align:center">45</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">31</td><td style="text-align:center;">0</td><td style="text-align:center">0.28</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">19</div><span style="font-weight:700">Goleiro - Wesley</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">305</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;">0</td><td style="text-align:center">192</td><td style="text-align:center">46</td><td style="text-align:center">48</td><td style="text-align:center">118</td><td style="text-align:center">49</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.6%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">20</div><span style="font-weight:700">Mauricinho</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">296</td><td style="text-align:center;font-weight:700;color:var(--grass)">45</td><td style="text-align:center;font-weight:700;color:var(--grass)">40</td><td style="text-align:center;font-weight:700;color:var(--grass)">85</td><td style="text-align:center;">0</td><td style="text-align:center">152</td><td style="text-align:center">74</td><td style="text-align:center">44</td><td style="text-align:center">118</td><td style="text-align:center">38</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.2%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">32</td><td style="text-align:center;color:#e63c41;font-weight:700">5</td><td style="text-align:center">0.38</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-6</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">21</div><span style="font-weight:700">Carluxo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">293</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:#0ea5e9">27</td><td style="text-align:center">180</td><td style="text-align:center">48</td><td style="text-align:center">48</td><td style="text-align:center">116</td><td style="text-align:center">45</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.5%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center">27</td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center">0.02</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-10</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">22</div><span style="font-weight:700">Aldo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">277</td><td style="text-align:center;font-weight:700;color:var(--grass)">74</td><td style="text-align:center;font-weight:700;color:var(--grass)">18</td><td style="text-align:center;font-weight:700;color:var(--grass)">92</td><td style="text-align:center;">0</td><td style="text-align:center">180</td><td style="text-align:center">36</td><td style="text-align:center">53</td><td style="text-align:center">115</td><td style="text-align:center">44</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.5%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">12</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0.64</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">23</div><span style="font-weight:700">Emanuel</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">273</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">27</td><td style="text-align:center;font-weight:700;color:#0ea5e9">13</td><td style="text-align:center">192</td><td style="text-align:center">46</td><td style="text-align:center">34</td><td style="text-align:center">105</td><td style="text-align:center">46</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">64.8%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center">0.08</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">24</div><span style="font-weight:700">Victor Uchôa</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">266</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">10</td><td style="text-align:center;font-weight:700;color:var(--grass)">16</td><td style="text-align:center;font-weight:700;color:#0ea5e9">20</td><td style="text-align:center">148</td><td style="text-align:center">46</td><td style="text-align:center">52</td><td style="text-align:center">112</td><td style="text-align:center">38</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">54.9%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">24</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.05</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">25</div><span style="font-weight:700">Goleiro - Muralha</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">247</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;">0</td><td style="text-align:center">140</td><td style="text-align:center">50</td><td style="text-align:center">40</td><td style="text-align:center">99</td><td style="text-align:center">35</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.1%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">17</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">26</div><span style="font-weight:700">Régis</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">231</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;font-weight:700;color:var(--grass)">17</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:#0ea5e9">15</td><td style="text-align:center">140</td><td style="text-align:center">44</td><td style="text-align:center">36</td><td style="text-align:center">92</td><td style="text-align:center">35</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">59.8%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">14</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.03</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-3</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">27</div><span style="font-weight:700">Alberlan</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">195</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">24</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">108</td><td style="text-align:center">36</td><td style="text-align:center">33</td><td style="text-align:center">77</td><td style="text-align:center">26</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.5%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">20</td><td style="text-align:center;">0</td><td style="text-align:center">0.25</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">28</div><span style="font-weight:700">Ronaldo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">190</td><td style="text-align:center;font-weight:700;color:var(--grass)">28</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:var(--grass)">48</td><td style="text-align:center;">0</td><td style="text-align:center">112</td><td style="text-align:center">30</td><td style="text-align:center">31</td><td style="text-align:center">74</td><td style="text-align:center">31</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.4%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">17</td><td style="text-align:center;">0</td><td style="text-align:center">0.38</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">29</div><span style="font-weight:700">Leudes</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">178</td><td style="text-align:center;font-weight:700;color:var(--grass)">38</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">49</td><td style="text-align:center;">0</td><td style="text-align:center">128</td><td style="text-align:center">26</td><td style="text-align:center">16</td><td style="text-align:center">60</td><td style="text-align:center">32</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">70.8%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">10</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.63</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">30</div><span style="font-weight:700">Flávio Augusto</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">175</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">10</td><td style="text-align:center;font-weight:700;color:#0ea5e9">4</td><td style="text-align:center">100</td><td style="text-align:center">36</td><td style="text-align:center">37</td><td style="text-align:center">80</td><td style="text-align:center">26</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">54.1%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">11</td><td style="text-align:center;color:#e63c41;font-weight:700">7</td><td style="text-align:center">0.06</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">31</div><span style="font-weight:700">Diogo Leão</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">174</td><td style="text-align:center;font-weight:700;color:var(--grass)">12</td><td style="text-align:center;font-weight:700;color:var(--grass)">15</td><td style="text-align:center;font-weight:700;color:var(--grass)">27</td><td style="text-align:center;">0</td><td style="text-align:center">108</td><td style="text-align:center">30</td><td style="text-align:center">30</td><td style="text-align:center">72</td><td style="text-align:center">26</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.3%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">11</td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center">0.17</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">32</div><span style="font-weight:700">Vinicius</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">172</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:#0ea5e9">9</td><td style="text-align:center">88</td><td style="text-align:center">38</td><td style="text-align:center">31</td><td style="text-align:center">72</td><td style="text-align:center">23</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">54.5%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">16</td><td style="text-align:center;">0</td><td style="text-align:center">0.08</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">33</div><span style="font-weight:700">Goleiro - Alan</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">158</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;">0</td><td style="text-align:center">96</td><td style="text-align:center">34</td><td style="text-align:center">19</td><td style="text-align:center">60</td><td style="text-align:center">24</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">62.1%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">9</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">34</div><span style="font-weight:700">Ugo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">153</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:var(--grass)">10</td><td style="text-align:center;font-weight:700;color:var(--grass)">14</td><td style="text-align:center;font-weight:700;color:#0ea5e9">23</td><td style="text-align:center">100</td><td style="text-align:center">40</td><td style="text-align:center">15</td><td style="text-align:center">60</td><td style="text-align:center">25</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">64.6%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">6</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center">7</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.07</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-9</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">35</div><span style="font-weight:700">Marcos Correia</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">143</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;">0</td><td style="text-align:center">88</td><td style="text-align:center">34</td><td style="text-align:center">18</td><td style="text-align:center">57</td><td style="text-align:center">22</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">61.4%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">3</td><td style="text-align:center;">0</td><td style="text-align:center">0.23</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">36</div><span style="font-weight:700">Pedro</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">140</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">19</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;">0</td><td style="text-align:center">88</td><td style="text-align:center">24</td><td style="text-align:center">23</td><td style="text-align:center">56</td><td style="text-align:center">21</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">60.3%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.2</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">37</div><span style="font-weight:700">Reims</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">136</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">43</td><td style="text-align:center;">0</td><td style="text-align:center">80</td><td style="text-align:center">22</td><td style="text-align:center">27</td><td style="text-align:center">58</td><td style="text-align:center">20</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.6%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">12</td><td style="text-align:center;color:#e63c41;font-weight:700">5</td><td style="text-align:center">0.52</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-5</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">38</div><span style="font-weight:700">Wagner Melo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">122</td><td style="text-align:center;font-weight:700;color:var(--grass)">25</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">38</td><td style="text-align:center;">0</td><td style="text-align:center">88</td><td style="text-align:center">20</td><td style="text-align:center">8</td><td style="text-align:center">39</td><td style="text-align:center">21</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">74.4%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">10</td><td style="text-align:center;color:#e63c41;font-weight:700">3</td><td style="text-align:center">0.64</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">39</div><span style="font-weight:700">Denilson</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ALA</span></td><td style="text-align:center">120</td><td style="text-align:center;font-weight:700;color:var(--grass)">23</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">30</td><td style="text-align:center;">0</td><td style="text-align:center">68</td><td style="text-align:center">14</td><td style="text-align:center">32</td><td style="text-align:center">54</td><td style="text-align:center">18</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">52.8%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;">0</td><td style="text-align:center">0.43</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">40</div><span style="font-weight:700">Leandro Bittencourt</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">118</td><td style="text-align:center;font-weight:700;color:var(--grass)">13</td><td style="text-align:center;font-weight:700;color:var(--grass)">15</td><td style="text-align:center;font-weight:700;color:var(--grass)">28</td><td style="text-align:center;">0</td><td style="text-align:center">64</td><td style="text-align:center">32</td><td style="text-align:center">19</td><td style="text-align:center">50</td><td style="text-align:center">16</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.5%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">10</td><td style="text-align:center;color:#e63c41;font-weight:700">7</td><td style="text-align:center">0.26</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-7</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">41</div><span style="font-weight:700">Netinho</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">110</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;font-weight:700;color:var(--grass)">20</td><td style="text-align:center;font-weight:700;color:var(--grass)">31</td><td style="text-align:center;">0</td><td style="text-align:center">72</td><td style="text-align:center">20</td><td style="text-align:center">15</td><td style="text-align:center">43</td><td style="text-align:center">18</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">62.2%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0.26</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">42</div><span style="font-weight:700">Marcelo</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">103</td><td style="text-align:center;font-weight:700;color:var(--grass)">3</td><td style="text-align:center;font-weight:700;color:var(--grass)">9</td><td style="text-align:center;font-weight:700;color:var(--grass)">12</td><td style="text-align:center;">0</td><td style="text-align:center">68</td><td style="text-align:center">10</td><td style="text-align:center">20</td><td style="text-align:center">43</td><td style="text-align:center">18</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;">0</td><td style="text-align:center">0.07</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">43</div><span style="font-weight:700">Goleiro - Zé Cabeleira</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">98</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;">0</td><td style="text-align:center">60</td><td style="text-align:center">14</td><td style="text-align:center">18</td><td style="text-align:center">40</td><td style="text-align:center">16</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.5%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">6</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">44</div><span style="font-weight:700">Dênio</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">95</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:var(--grass)">11</td><td style="text-align:center;">0</td><td style="text-align:center">52</td><td style="text-align:center">22</td><td style="text-align:center">16</td><td style="text-align:center">39</td><td style="text-align:center">12</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">57.7%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">7</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0.18</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">45</div><span style="font-weight:700">Floriano</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b">MEI</span></td><td style="text-align:center">85</td><td style="text-align:center;font-weight:700;color:var(--grass)">9</td><td style="text-align:center;font-weight:700;color:var(--grass)">6</td><td style="text-align:center;font-weight:700;color:var(--grass)">15</td><td style="text-align:center;">0</td><td style="text-align:center">60</td><td style="text-align:center">12</td><td style="text-align:center">12</td><td style="text-align:center">32</td><td style="text-align:center">14</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">65.6%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;color:#e63c41;font-weight:700">4</td><td style="text-align:center">0.28</td><td style="text-align:center"><span class="badge" style="background:#e63c4122;color:#e63c41">-4</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">46</div><span style="font-weight:700">David Pereira</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">70</td><td style="text-align:center;font-weight:700;color:var(--grass)">5</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">48</td><td style="text-align:center">10</td><td style="text-align:center">7</td><td style="text-align:center">25</td><td style="text-align:center">12</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">65%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;">0</td><td style="text-align:center">0.2</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">✅</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">47</div><span style="font-weight:700">Sérgio</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">59</td><td style="text-align:center;font-weight:700;color:var(--grass)">7</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">8</td><td style="text-align:center;">0</td><td style="text-align:center">32</td><td style="text-align:center">16</td><td style="text-align:center">10</td><td style="text-align:center">26</td><td style="text-align:center">7</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.8%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">2</td><td style="text-align:center;">0</td><td style="text-align:center">0.27</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">48</div><span style="font-weight:700">Goleiro - Nubank</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(124,58,237,.15);color:#a78bfa">GOL</span></td><td style="text-align:center">56</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">32</td><td style="text-align:center">14</td><td style="text-align:center">8</td><td style="text-align:center">23</td><td style="text-align:center">8</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">58.7%</span></td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">3</td><td style="text-align:center;">0</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">49</div><span style="font-weight:700">Gutemberg</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(230,60,65,.15);color:#e63c41">ATA</span></td><td style="text-align:center">53</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">2</td><td style="text-align:center;font-weight:700;color:var(--grass)">4</td><td style="text-align:center;font-weight:700;color:#0ea5e9">7</td><td style="text-align:center">36</td><td style="text-align:center">8</td><td style="text-align:center">6</td><td style="text-align:center">19</td><td style="text-align:center">9</td><td style="text-align:center"><span class="badge" style="background:#5aa81a22;color:#5aa81a">65.8%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">4</td><td style="text-align:center;color:#e63c41;font-weight:700">1</td><td style="text-align:center">0.11</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-1</span></td></tr><tr><td style="text-align:center"><b>-</b></td><td><div style="display:flex;align-items:center;gap:.35rem"><div class="rb rn">50</div><span style="font-weight:700">Jorge</span></div></td><td style="text-align:center"><span class="badge" style="background:rgba(14,165,233,.15);color:#0ea5e9">ZAG</span></td><td style="text-align:center">52</td><td style="text-align:center;">0</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:var(--grass)">1</td><td style="text-align:center;font-weight:700;color:#0ea5e9">6</td><td style="text-align:center">28</td><td style="text-align:center">12</td><td style="text-align:center">9</td><td style="text-align:center">22</td><td style="text-align:center">7</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">55.7%</span></td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center">5</td><td style="text-align:center;color:#e63c41;font-weight:700">2</td><td style="text-align:center">0</td><td style="text-align:center"><span class="badge" style="background:#f59e0b22;color:#f59e0b">-2</span></td></tr></tbody></table></div>
       <div style="padding:.6rem 1rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
         <span id="tInfo" style="font-size:.72rem;color:var(--muted)">1–50 de 56 jogadores</span>
         <div id="tPag" style="display:flex;gap:.3rem;flex-wrap:wrap"><button class="btn bp" style="padding:4px 8px;font-size:.71rem" onclick="renderTable(1)">1</button><button class="btn bg2" style="padding:4px 8px;font-size:.71rem" onclick="renderTable(2)">2</button></div>
@@ -962,8 +1342,8 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
             <defs>
               <!-- Listras do gramado alternadas -->
               <pattern id="gr" x="0" y="0" width="38" height="520" patternUnits="userSpaceOnUse">
-                <rect width="19" height="520" fill="#16a34a"></rect>
-                <rect x="19" width="19" height="520" fill="#15803d"></rect>
+                <rect width="19" height="520" fill="#5aa81a"></rect>
+                <rect x="19" width="19" height="520" fill="#3f7d10"></rect>
               </pattern>
             </defs>
             <!-- Gramado -->
@@ -1028,56 +1408,56 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
           <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem"><span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a78bfa);display:inline-block"></span>Goleiro</span>
           <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem"><span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#0ea5e9);display:inline-block"></span>Zag/Ala</span>
           <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem"><span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#b45309,#f59e0b);display:inline-block"></span>Meia</span>
-          <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem"><span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#b91c1c,#ef4444);display:inline-block"></span>Atacante</span>
+          <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem"><span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#b91c1c,#e63c41);display:inline-block"></span>Atacante</span>
         </div>
       </div>
 
       <!-- Coluna 2: Ranking IEG -->
       <div class="card" style="padding:1.1rem">
         <div class="cf"><p class="sec">🏅 Ranking IEG — Seleção do Ano</p></div>
-        <div style="background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.2);border-radius:10px;padding:.65rem .8rem;margin-bottom:.75rem;font-size:.72rem;line-height:1.6;color:var(--muted)">
+        <div style="background:rgba(91,108,255,.08);border:1px solid rgba(91,108,255,.2);border-radius:10px;padding:.65rem .8rem;margin-bottom:.75rem;font-size:.72rem;line-height:1.6;color:var(--muted)">
           <p style="font-weight:800;color:var(--grass);margin-bottom:.25rem">📐 Metodologia de Seleção</p>
           <p>IEG: Pontuação (30%) · G+AS (20%) · Aproveit. (20%) · ZMV (10%) · Disciplina (10%) · Presença (10%)</p>
           <p style="margin-top:.3rem">Os <b>7 melhores</b> são escalados automaticamente: <b>3</b> Zag/Ala · <b>2</b> Meias · <b>2</b> Atacantes</p>
         </div>
-        <div class="sel-ranking" id="selRanking"><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+        <div class="sel-ranking" id="selRanking"><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos r1" style="background:#f59e0b;color:#000">1</div>
-      <span class="sel-rank-nome">Elvis</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Elvis</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       <span class="sel-rank-badge">⚡ ATA</span>
       <span class="sel-rank-score">IEG 79</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos r2" style="background:#94a3b8;color:#000">2</div>
-      <span class="sel-rank-nome">Bruno Marcel</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Bruno Marcel</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       <span class="sel-rank-badge">⚡ ATA</span>
       <span class="sel-rank-score">IEG 70</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos r3" style="background:#cd7f32;color:#000">3</div>
       <span class="sel-rank-nome">Theo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(245,158,11,.15);color:#f59e0b;">MEI</span>
       <span class="sel-rank-badge">🎯 MEI</span>
       <span class="sel-rank-score">IEG 68</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">4</div>
       <span class="sel-rank-nome">Jubrant</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(14,165,233,.15);color:#0ea5e9;">ALA</span>
       <span class="sel-rank-badge">🛡️ ALA</span>
       <span class="sel-rank-score">IEG 67</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">5</div>
       <span class="sel-rank-nome">Geromel</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(14,165,233,.15);color:#0ea5e9;">ZAG</span>
       <span class="sel-rank-badge">🛡️ ZAG</span>
       <span class="sel-rank-score">IEG 61</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">6</div>
-      <span class="sel-rank-nome">Chico Gol</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Chico Gol</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 61</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">7</div>
       <span class="sel-rank-nome">Nestor</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(14,165,233,.15);color:#0ea5e9;">ZAG</span>
       <span class="sel-rank-badge">🛡️ ZAG</span>
       <span class="sel-rank-score">IEG 51</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">8</div>
-      <span class="sel-rank-nome">MM</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">MM</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 47</span>
     </div><div class="sel-rank-item" style="">
@@ -1102,10 +1482,10 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 40</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">13</div>
-      <span class="sel-rank-nome">Neto</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Neto</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 39</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">14</div>
       <span class="sel-rank-nome">Júnior</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(245,158,11,.15);color:#f59e0b;">MEI</span>
       <span class="sel-rank-badge">🎯 MEI</span>
@@ -1122,10 +1502,10 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 35</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">17</div>
-      <span class="sel-rank-nome">Sodré</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Sodré</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 33</span>
-    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(22,163,74,.08)">
+    </div><div class="sel-rank-item" style="border-color:var(--grass);background:rgba(91,108,255,.08)">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">18</div>
       <span class="sel-rank-nome">Goleiro - Wesley</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(124,58,237,.15);color:#a78bfa;">GOL</span>
       <span class="sel-rank-badge">🥅 GOL</span>
@@ -1137,7 +1517,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 33</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">20</div>
-      <span class="sel-rank-nome">Aldo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Aldo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 32</span>
     </div><div class="sel-rank-item" style="">
@@ -1147,7 +1527,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 32</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">22</div>
-      <span class="sel-rank-nome">Ronaldo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Ronaldo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 32</span>
     </div><div class="sel-rank-item" style="">
@@ -1192,7 +1572,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 29</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">31</div>
-      <span class="sel-rank-nome">Vagner Paes</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Vagner Paes</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 28</span>
     </div><div class="sel-rank-item" style="">
@@ -1207,17 +1587,17 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 28</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">34</div>
-      <span class="sel-rank-nome">Wagner Melo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Wagner Melo</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 28</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">35</div>
-      <span class="sel-rank-nome">Pedro</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Pedro</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 27</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">36</div>
-      <span class="sel-rank-nome">David Pereira</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">David Pereira</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 27</span>
     </div><div class="sel-rank-item" style="">
@@ -1252,7 +1632,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 25</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">43</div>
-      <span class="sel-rank-nome">Gutemberg</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Gutemberg</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 25</span>
     </div><div class="sel-rank-item" style="">
@@ -1262,7 +1642,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 24</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">45</div>
-      <span class="sel-rank-nome">Dênio</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Dênio</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 24</span>
     </div><div class="sel-rank-item" style="">
@@ -1277,7 +1657,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 24</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">48</div>
-      <span class="sel-rank-nome">Sérgio</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Sérgio</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 23</span>
     </div><div class="sel-rank-item" style="">
@@ -1287,7 +1667,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 23</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">50</div>
-      <span class="sel-rank-nome">Gabriel Canuto</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Gabriel Canuto</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 23</span>
     </div><div class="sel-rank-item" style="">
@@ -1312,7 +1692,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
       <span class="sel-rank-score">IEG 22</span>
     </div><div class="sel-rank-item" style="">
       <div class="sel-rank-pos rn" style="background:var(--grass);color:#fff">55</div>
-      <span class="sel-rank-nome">Flávio Augusto</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;">ATA</span>
+      <span class="sel-rank-nome">Flávio Augusto</span><span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:rgba(230,60,65,.15);color:#e63c41;">ATA</span>
       
       <span class="sel-rank-score">IEG 21</span>
     </div><div class="sel-rank-item" style="">
@@ -1599,7 +1979,7 @@ const EMBEDDED=[
 // ════════════════════════════════════════════
 // CONFIG
 // ════════════════════════════════════════════
-const P=['#16a34a','#22d3ee','#f59e0b','#f97316','#a855f7','#3b82f6','#ec4899','#14b8a6','#84cc16','#ef4444','#0ea5e9','#d946ef','#fb923c','#4ade80','#facc15','#8b5cf6','#fb7185','#34d399','#60a5fa','#c084fc'];
+const P=['#5aa81a','#22d3ee','#f59e0b','#f97316','#a855f7','#3b82f6','#ec4899','#14b8a6','#84cc16','#e63c41','#0ea5e9','#d946ef','#fb923c','#9be34a','#facc15','#8b5cf6','#fb7185','#34d399','#60a5fa','#c084fc'];
 const TOP_OPTS=[5,8,10,15,20,0]; // 0=Todos
 
 // Per-chart top-N state (initial default)
@@ -1610,7 +1990,7 @@ const TN_MAP={tnRanking:'Ranking',tnAprov:'Aprov',tnDist:'Dist',tnHeat:'Heat',tn
 
 let rawData=[],filteredData=[],charts={},searchQ='',curPage=1;
 const isDark=()=>document.documentElement.classList.contains('dark');
-const gc=()=>({color:isDark()?'#f0faf2':'#052e16',plugins:{legend:{labels:{color:isDark()?'#7aab84':'#166534',font:{size:10}}}},scales:{x:{ticks:{color:isDark()?'#7aab84':'#166534',font:{size:10}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}},y:{ticks:{color:isDark()?'#7aab84':'#166534',font:{size:10}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}}}});
+const gc=()=>({color:isDark()?'#eef1ff':'#0b1233',plugins:{legend:{labels:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}}},scales:{x:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}},y:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}}}});
 const mc=(id,cfg)=>{if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,cfg);return charts[id];};
 const dc=()=>{Object.values(charts).forEach(c=>c&&c.destroy());charts={};};
 const sl=(arr,key)=>{const n=TS[key];return n===0?arr:arr.slice(0,n);};
@@ -1806,7 +2186,7 @@ function renderKPIs(a){
 
   const ks=[
     {i:'🏆',l:'Líder',          n:top?.nome,  v:top?.pts+' pts',                         c:'#f59e0b'},
-    {i:'⚽',l:'Artilheiro',     n:art?.nome,  v:art?.g+' gols',                           c:'#16a34a'},
+    {i:'⚽',l:'Artilheiro',     n:art?.nome,  v:art?.g+' gols',                           c:'#5aa81a'},
     {i:'🎯',l:'Assistências',   n:ast?.nome,  v:ast?.as+' assists',                       c:'#60a5fa'},
     {i:'🔥',l:'Melhor G+AS',    n:gasT?.nome, v:gasT?.gas+' partic.',                     c:'#f97316'},
     {i:'🛡️',l:'Melhor ZMV',    n:zmvT?.nome, v:zmvT?.zmv+' jogos',                       c:'#22d3ee'},
@@ -1827,7 +2207,7 @@ function chartRanking(a){
   // Queremos: maior pts no topo → array ordenado desc (maior primeiro = índice 0 = topo)
   const d=sl([...a].sort((x,y)=>y.pts-x.pts),'Ranking');
   const cd=gc();
-  mc('cRanking',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pontos',data:d.map(p=>p.pts),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9,weight:'bold'},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});
+  mc('cRanking',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pontos',data:d.map(p=>p.pts),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11,weight:'bold'},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});
 }
 function chartAprov(a){
   // Anos presentes nos dados filtrados
@@ -1864,25 +2244,25 @@ function chartAprov(a){
   const dByNome={};
   d.forEach(p=>{dByNome[p.nome]=p;});
   const cd=gc();
-  mc('cAprov',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Aproveit. %',data:d.map(p=>p.aprov),backgroundColor:d.map(p=>p.aprov>=75?'#16a34acc':p.aprov>=55?'#f59e0bcc':'#ef4444cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:8},formatter:v=>v+'%'},tooltip:{callbacks:{title:ctx=>ctx[0].label,label:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return'';return`Aproveitamento: ${p.aprov}%`;},afterLabel:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return[];const nV=Math.round((p.v4||0)/4),nE=Math.round((p.e2||0)/2),nD=p.d1||0;const ptsRes=(p.v4||0)+(p.e2||0)+(p.d1||0);return[`────────────────────`,`V: ${nV} × 4 = ${p.v4||0} pts`,`E: ${nE} × 2 = ${p.e2||0} pts`,`D: ${nD} × 1 = ${nD} pts`,`Resultado: ${ptsRes} ÷ ${p.pj*4} × 100`,`PJ: ${p.pj} | Ref: ${anos.map(an=>an+':'+totalPartidasAno[an]).join(' | ')}`];}}}},scales:{x:{...cd.scales.x,beginAtZero:true,max:100},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});
+  mc('cAprov',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Aproveit. %',data:d.map(p=>p.aprov),backgroundColor:d.map(p=>p.aprov>=75?'#5aa81acc':p.aprov>=55?'#f59e0bcc':'#e63c41cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>v+'%'},tooltip:{callbacks:{title:ctx=>ctx[0].label,label:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return'';return`Aproveitamento: ${p.aprov}%`;},afterLabel:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return[];const nV=Math.round((p.v4||0)/4),nE=Math.round((p.e2||0)/2),nD=p.d1||0;const ptsRes=(p.v4||0)+(p.e2||0)+(p.d1||0);return[`────────────────────`,`V: ${nV} × 4 = ${p.v4||0} pts`,`E: ${nE} × 2 = ${p.e2||0} pts`,`D: ${nD} × 1 = ${nD} pts`,`Resultado: ${ptsRes} ÷ ${p.pj*4} × 100`,`PJ: ${p.pj} | Ref: ${anos.map(an=>an+':'+totalPartidasAno[an]).join(' | ')}`];}}}},scales:{x:{...cd.scales.x,beginAtZero:true,max:100},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});
 }
-function chartDist(a){const d=sl([...a].sort((x,y)=>y.pts-x.pts),'Dist');const cd=gc();mc('cDist',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Vitórias',data:d.map(p=>p.v4),backgroundColor:'#16a34acc'},{label:'Empates',data:d.map(p=>p.e2),backgroundColor:'#60a5facc'},{label:'Derrotas',data:d.map(p=>p.d1),backgroundColor:'#ef4444cc'},{label:'Presença',data:d.map(p=>p.h715),backgroundColor:'#f59e0bcc'},{label:'Gols Bônus',data:d.map(p=>p.g*2),backgroundColor:'#a855f7cc'},{label:'Punições',data:d.map(p=>-p.pen),backgroundColor:'#f9731699'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:8,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartScatter(a){const d=sl(a,'Scatter');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cScatter',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.pj,y:p.aprov,r:Math.max(4,p.pts/mxP*26),nome:p.nome,pts:p.pts})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: ${c.raw.pts} pts (${c.parsed.x} PJ, ${c.parsed.y}%)`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'Partidas Jogadas',color:isDark()?'#7aab84':'#166534',font:{size:10}}},y:{...cd.scales.y,title:{display:true,text:'Aproveitamento %',color:isDark()?'#7aab84':'#166534',font:{size:10}},min:0,max:100}}},plugins:[ChartDataLabels]});}
-function chartOff(a){const d=sl([...a].sort((x,y)=>y.gas-x.gas),'Off');const cd=gc();mc('cOff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Gols',data:d.map(p=>p.g),backgroundColor:'#16a34acc',borderRadius:4},{label:'Assistências',data:d.map(p=>p.as),backgroundColor:'#60a5facc',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:8,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartEff(a){const d=sl([...a].filter(p=>p.pj>=3).sort((x,y)=>y.gaspp-x.gaspp),'Eff');const cd=gc();mc('cEff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'(G+AS)/Jogo',data:d.map(p=>p.gaspp),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9},formatter:v=>v.toFixed(2)}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
+function chartDist(a){const d=sl([...a].sort((x,y)=>y.pts-x.pts),'Dist');const cd=gc();mc('cDist',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Vitórias',data:d.map(p=>p.v4),backgroundColor:'#5aa81acc'},{label:'Empates',data:d.map(p=>p.e2),backgroundColor:'#60a5facc'},{label:'Derrotas',data:d.map(p=>p.d1),backgroundColor:'#e63c41cc'},{label:'Presença',data:d.map(p=>p.h715),backgroundColor:'#f59e0bcc'},{label:'Gols Bônus',data:d.map(p=>p.g*2),backgroundColor:'#a855f7cc'},{label:'Punições',data:d.map(p=>-p.pen),backgroundColor:'#f9731699'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:11,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartScatter(a){const d=sl(a,'Scatter');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cScatter',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.pj,y:p.aprov,r:Math.max(4,p.pts/mxP*26),nome:p.nome,pts:p.pts})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: ${c.raw.pts} pts (${c.parsed.x} PJ, ${c.parsed.y}%)`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'Partidas Jogadas',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}},y:{...cd.scales.y,title:{display:true,text:'Aproveitamento %',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},min:0,max:100}}},plugins:[ChartDataLabels]});}
+function chartOff(a){const d=sl([...a].sort((x,y)=>y.gas-x.gas),'Off');const cd=gc();mc('cOff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Gols',data:d.map(p=>p.g),backgroundColor:'#5aa81acc',borderRadius:4},{label:'Assistências',data:d.map(p=>p.as),backgroundColor:'#60a5facc',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:11,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartEff(a){const d=sl([...a].filter(p=>p.pj>=3).sort((x,y)=>y.gaspp-x.gaspp),'Eff');const cd=gc();mc('cEff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'(G+AS)/Jogo',data:d.map(p=>p.gaspp),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>v.toFixed(2)}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
 function chartGoalYear(){
   const anos=[...new Set(filteredData.map(r=>r.ano))].sort();
   const allA=aggData(filteredData);
   const top=sl([...allA].sort((a,b)=>b.g-a.g).filter(p=>p.g>0),'GoalYear').map(p=>p.nome);
-  const cd=gc();mc('cGoalYear',{type:'bar',data:{labels:top,datasets:anos.map((a,i)=>({label:String(a),data:top.map(n=>{const r=filteredData.find(x=>x.nome===n&&x.ano===a);return r?r.g:0;}),backgroundColor:P[i]+'cc',borderRadius:4}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'top',font:{size:8,weight:'bold'},formatter:v=>v>0?v:''}},scales:{x:{...cd.scales.x,ticks:{...cd.scales.x.ticks,maxRotation:35,font:{size:9}}},y:{...cd.scales.y,beginAtZero:true}}},plugins:[ChartDataLabels]});
+  const cd=gc();mc('cGoalYear',{type:'bar',data:{labels:top,datasets:anos.map((a,i)=>({label:String(a),data:top.map(n=>{const r=filteredData.find(x=>x.nome===n&&x.ano===a);return r?r.g:0;}),backgroundColor:P[i]+'cc',borderRadius:4}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'top',font:{size:11,weight:'bold'},formatter:v=>v>0?v:''}},scales:{x:{...cd.scales.x,ticks:{...cd.scales.x.ticks,maxRotation:35,font:{size:11}}},y:{...cd.scales.y,beginAtZero:true}}},plugins:[ChartDataLabels]});
 }
-function chartZMV(a){const d=sl([...a].filter(p=>p.zmv>0).sort((x,y)=>y.zmv-x.zmv),'ZMV');const cd=gc();mc('cZMV',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'ZMV',data:d.map(p=>p.zmv),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartMatrix(a){const d=sl(a,'Matrix');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cMatrix',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.gas,y:p.zmv,r:Math.max(5,p.pts/mxP*22),nome:p.nome})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: G+AS=${c.parsed.x}, ZMV=${c.parsed.y}`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'G+AS (Ataque)',color:isDark()?'#7aab84':'#166534',font:{size:10}}},y:{...cd.scales.y,title:{display:true,text:'ZMV (Defesa)',color:isDark()?'#7aab84':'#166534',font:{size:10}}}}},plugins:[ChartDataLabels]});}
-function chartDisc(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'Disc');const cd=gc();mc('cDisc',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Amarelo',data:d.map(p=>p.cam),backgroundColor:'#f59e0bcc',borderRadius:3},{label:'Azul',data:d.map(p=>p.caz),backgroundColor:'#60a5facc',borderRadius:3},{label:'Vermelho',data:d.map(p=>p.cav),backgroundColor:'#ef4444cc',borderRadius:3},{label:'MEN',data:d.map(p=>p.men),backgroundColor:'#a855f7cc',borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:8,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartDiscImp(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'DiscImp');const cd=gc();mc('cDiscImp',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pts Perdidos',data:d.map(p=>p.pen),backgroundColor:d.map(p=>p.pen>8?'#ef4444cc':p.pen>3?'#f59e0bcc':'#16a34acc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9},formatter:v=>'-'+v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
+function chartZMV(a){const d=sl([...a].filter(p=>p.zmv>0).sort((x,y)=>y.zmv-x.zmv),'ZMV');const cd=gc();mc('cZMV',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'ZMV',data:d.map(p=>p.zmv),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartMatrix(a){const d=sl(a,'Matrix');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cMatrix',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.gas,y:p.zmv,r:Math.max(5,p.pts/mxP*22),nome:p.nome})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: G+AS=${c.parsed.x}, ZMV=${c.parsed.y}`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'G+AS (Ataque)',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}},y:{...cd.scales.y,title:{display:true,text:'ZMV (Defesa)',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}}}},plugins:[ChartDataLabels]});}
+function chartDisc(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'Disc');const cd=gc();mc('cDisc',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Amarelo',data:d.map(p=>p.cam),backgroundColor:'#f59e0bcc',borderRadius:3},{label:'Azul',data:d.map(p=>p.caz),backgroundColor:'#60a5facc',borderRadius:3},{label:'Vermelho',data:d.map(p=>p.cav),backgroundColor:'#e63c41cc',borderRadius:3},{label:'MEN',data:d.map(p=>p.men),backgroundColor:'#a855f7cc',borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:11,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartDiscImp(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'DiscImp');const cd=gc();mc('cDiscImp',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pts Perdidos',data:d.map(p=>p.pen),backgroundColor:d.map(p=>p.pen>8?'#e63c41cc':p.pen>3?'#f59e0bcc':'#5aa81acc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>'-'+v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
 function chartEvol(){
   const anos=[...new Set(rawData.map(r=>r.ano))].sort();
-  if(anos.length<2){mc('cEvol',{type:'bar',data:{labels:['Apenas 1 ano'],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'Precisamos de 2+ anos',color:'#7aab84'}}}});return;}
+  if(anos.length<2){mc('cEvol',{type:'bar',data:{labels:['Apenas 1 ano'],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'Precisamos de 2+ anos',color:'#8d9be0'}}}});return;}
   const allA=aggData(filteredData);const nomes=sl(allA,'Evol').map(p=>p.nome);
   const cd=gc();
   // Garantir que o container tem altura real antes de renderizar
@@ -1891,7 +2271,7 @@ function chartEvol(){
     const h=wrap.getBoundingClientRect().height;
     if(h<10) wrap.style.height='400px';
   }
-  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return (row&&_okPago(row))?_colPop(row):null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#7aab84':'#166534',font:{size:10}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
+  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return (row&&_okPago(row))?_colPop(row):null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
   // Forçar resize para garantir renderização correta em mobile
   if(ch) requestAnimationFrame(()=>{ try{ch.resize();}catch(e){} });
 }
@@ -1907,23 +2287,25 @@ function chartPtsYear(){
   if(ch) requestAnimationFrame(()=>{ try{ch.resize();}catch(e){} });
 }
 function renderRadar(){
+  try{ if(window.renderAnalise) renderAnalise(); }catch(e){ console.error('analise', e); }
   const p1n=document.getElementById('rp1')?.value,p2n=document.getElementById('rp2')?.value;
   const a=aggData(filteredData);if(!p1n||!a.length)return;
   const mx=f=>Math.max(...a.map(f))||1;
   const mxG=mx(p=>p.g),mxAs=mx(p=>p.as),mxZmv=mx(p=>p.zmv),mxPts=mx(p=>p.pts),mxGpp=mx(p=>p.gpp),mxH=mx(p=>p.h715),mxPen=mx(p=>p.pen)||1;
   const toR=p=>[Math.round(p.g/mxG*100),Math.round(p.as/mxAs*100),Math.round(p.aprov),Math.round(p.zmv/mxZmv*100),Math.round(p.pts/mxPts*100),Math.round(p.gpp/mxGpp*100),Math.round((1-p.pen/mxPen)*100),Math.round(p.h715/mxH*100)];
   const p1=a.find(p=>p.nome===p1n),p2=p2n?a.find(p=>p.nome===p2n):null;
-  const ds=[];if(p1)ds.push({label:p1.nome,data:toR(p1),borderColor:'#16a34a',backgroundColor:'#16a34a33',borderWidth:2,pointRadius:4});if(p2)ds.push({label:p2.nome,data:toR(p2),borderColor:'#60a5fa',backgroundColor:'#60a5fa33',borderWidth:2,pointRadius:4});
-  const cd=gc();mc('cRadar',{type:'radar',data:{labels:['Gols','Assistências','Aproveit.','ZMV','Pontuação','Gols/Jogo','Disciplina','Presença'],datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false}},scales:{r:{ticks:{color:isDark()?'#7aab84':'#166534',font:{size:9},backdropColor:'transparent',stepSize:25},grid:{color:isDark()?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)'},pointLabels:{color:isDark()?'#f0faf2':'#052e16',font:{size:10}},min:0,max:100}}},plugins:[ChartDataLabels]});
+  const ds=[];if(p1)ds.push({label:p1.nome,data:toR(p1),borderColor:'#5aa81a',backgroundColor:'#5aa81a33',borderWidth:2,pointRadius:4});if(p2)ds.push({label:p2.nome,data:toR(p2),borderColor:'#60a5fa',backgroundColor:'#60a5fa33',borderWidth:2,pointRadius:4});
+  const cd=gc();mc('cRadar',{type:'radar',data:{labels:['Gols','Assistências','Aproveit.','ZMV','Pontuação','Gols/Jogo','Disciplina','Presença'],datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false}},scales:{r:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:11},backdropColor:'transparent',stepSize:25},grid:{color:isDark()?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)'},pointLabels:{color:isDark()?'#eef1ff':'#0b1233',font:{size:12}},min:0,max:100}}},plugins:[ChartDataLabels]});
 }
 
 // ════════════════════════════════════════════
 // HEATMAP / LISTS
 // ════════════════════════════════════════════
 function renderHeatmap(a){
+  if(!document.getElementById('heatmap'))return;
   const d=sl(a,'Heat');const metrics=['g','as','gas','zmv','aprov','gpp'];const labels=['G','AS','G+AS','ZMV','Aprov%','G/Jogo'];
   const mx=metrics.map(m=>Math.max(...a.map(p=>+p[m]||0))||1);
-  const clr=(v,max)=>{const n=v/max;return n>=.75?{bg:'#166534',c:'#bbf7d0'}:n>=.5?{bg:'#16a34a',c:'#fff'}:n>=.25?{bg:'#4ade80',c:'#052e16'}:{bg:'#fde68a',c:'#78350f'};};
+  const clr=(v,max)=>{const n=v/max;return n>=.75?{bg:'#2b3a8c',c:'#c9d1f3'}:n>=.5?{bg:'#5aa81a',c:'#fff'}:n>=.25?{bg:'#9be34a',c:'#0b1233'}:{bg:'#fde68a',c:'#78350f'};};
   let h=`<table style="min-width:500px"><thead><tr><th style="position:sticky;top:0;background:var(--surf2);text-align:left;padding:7px 12px">Jogador</th>${labels.map(l=>`<th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">${l}</th>`).join('')}</tr></thead><tbody>`;
   d.forEach(p=>{h+=`<tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">${p.nome}</td>`;metrics.forEach((m,i)=>{const v=+(p[m]||0).toFixed(2);const{bg,c}=clr(v,mx[i]);h+=`<td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:${bg};color:${c};margin:auto">${v}</div></td>`;});h+=`</tr>`;});
   document.getElementById('heatmap').innerHTML=h+`</tbody></table>`;
@@ -1942,7 +2324,7 @@ function chartGC(a){
 }
 function renderFairPlay(a){
   const d=sl([...a].sort((x,y)=>x.pen-y.pen),'FP');const mx=Math.max(...a.map(p=>p.pen))||1;
-  document.getElementById('fpList').innerHTML=d.map((p,i)=>`<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.8rem;font-weight:700;flex:1">${p.nome}</span><span class="badge" style="background:${p.pen===0?'#16a34a22':p.pen<4?'#f59e0b22':'#ef444422'};color:${p.pen===0?'#16a34a':p.pen<4?'#f59e0b':'#ef4444'}">${p.pen===0?'✅ Sem punições':'-'+p.pen+' pts'}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${p.pen===0?'#16a34a':p.pen<4?'#f59e0b':'#ef4444'};width:${(p.pen/mx)*100}%"></div></div></div>`).join('');
+  document.getElementById('fpList').innerHTML=d.map((p,i)=>`<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.8rem;font-weight:700;flex:1">${p.nome}</span><span class="badge" style="background:${p.pen===0?'#5aa81a22':p.pen<4?'#f59e0b22':'#e63c4122'};color:${p.pen===0?'#5aa81a':p.pen<4?'#f59e0b':'#e63c41'}">${p.pen===0?'✅ Sem punições':'-'+p.pen+' pts'}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${p.pen===0?'#5aa81a':p.pen<4?'#f59e0b':'#e63c41'};width:${(p.pen/mx)*100}%"></div></div></div>`).join('');
 }
 function renderRegularity(){
   const nomes=[...new Set(filteredData.map(r=>r.nome))];
@@ -1952,8 +2334,8 @@ function renderRegularity(){
   const d=sl(reg,'Reg');const mx=Math.max(...reg.map(p=>p.std),1);
   // Renderizar: índice 0 = melhor (menor σ) = posição 1 = topo da lista
   document.getElementById('regList').innerHTML=d.map((p,i)=>{
-    const clr=p.std<20?'#16a34a':p.std<50?'#f59e0b':'#ef4444';
-    const bgClr=p.std<20?'#16a34a22':p.std<50?'#f59e0b22':'#ef444422';
+    const clr=p.std<20?'#5aa81a':p.std<50?'#f59e0b':'#e63c41';
+    const bgClr=p.std<20?'#5aa81a22':p.std<50?'#f59e0b22':'#e63c4122';
     // Barra invertida: menor σ = barra maior (quanto mais consistente, mais cheio)
     const barW=mx>0?Math.round((1-(p.std/mx))*100):100;
     return `<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.79rem;font-weight:700;flex:1">${p.n}</span><span style="font-size:.7rem;color:var(--muted)">Média ${p.avg}pts</span><span class="badge" style="background:${bgClr};color:${clr}">σ ${p.std}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${clr};width:${barW}%"></div></div></div>`;
@@ -1975,8 +2357,8 @@ function renderTable(pg){
   const cols=['col','nome','pos','pts','g','as','gas','zmv','v4','e2','d1','pj','pg','aprov','cam','caz','cav','h715','men','gpp','pen'];
   const hdrs=['Col.','Jogador','Pos.','Pts','G','AS','G+AS','ZMV','V×4','E×2','D×1','PJ','PG','Aprov%','CAM','CAZ','CAV','7h15','MEN','G/Jogo','Punições'];
 
-  const posBg ={ATA:'rgba(239,68,68,.15)',MEI:'rgba(245,158,11,.15)',ZAG:'rgba(14,165,233,.15)',ALA:'rgba(14,165,233,.15)',GOL:'rgba(124,58,237,.15)'};
-  const posClr={ATA:'#ef4444',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#a78bfa'};
+  const posBg ={ATA:'rgba(230,60,65,.15)',MEI:'rgba(245,158,11,.15)',ZAG:'rgba(14,165,233,.15)',ALA:'rgba(14,165,233,.15)',GOL:'rgba(124,58,237,.15)'};
+  const posClr={ATA:'#e63c41',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#a78bfa'};
 
   document.getElementById('tHead').innerHTML=
     '<tr>'+hdrs.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
@@ -1995,16 +2377,16 @@ function renderTable(pg){
       }
       if(col==='pos'){
         var p=String(v||'').trim();
-        return '<td style="text-align:center">'+(p?'<span class="badge" style="background:'+(posBg[p]||'rgba(22,163,74,.12)')+';color:'+(posClr[p]||'var(--grass)')+'">'+p+'</span>':'')+'</td>';
+        return '<td style="text-align:center">'+(p?'<span class="badge" style="background:'+(posBg[p]||'rgba(91,108,255,.12)')+';color:'+(posClr[p]||'var(--grass)')+'">'+p+'</span>':'')+'</td>';
       }
       if(col==='aprov'){
-        var bg=v>=65?'#16a34a22':v>=55?'#f59e0b22':'#ef444422';
-        var cl=v>=65?'#16a34a':v>=55?'#f59e0b':'#ef4444';
+        var bg=v>=65?'#5aa81a22':v>=55?'#f59e0b22':'#e63c4122';
+        var cl=v>=65?'#5aa81a':v>=55?'#f59e0b':'#e63c41';
         return '<td style="text-align:center"><span class="badge" style="background:'+bg+';color:'+cl+'">'+v+'%</span></td>';
       }
       if(col==='pen'){
-        var bg2=v===0?'#16a34a22':v<4?'#f59e0b22':'#ef444422';
-        var cl2=v===0?'#16a34a':v<4?'#f59e0b':'#ef4444';
+        var bg2=v===0?'#5aa81a22':v<4?'#f59e0b22':'#e63c4122';
+        var cl2=v===0?'#5aa81a':v<4?'#f59e0b':'#e63c41';
         return '<td style="text-align:center"><span class="badge" style="background:'+bg2+';color:'+cl2+'">'+(v>0?'-'+v:'✅')+'</span></td>';
       }
       if(col==='g'||col==='as'||col==='gas'){
@@ -2014,7 +2396,7 @@ function renderTable(pg){
         return '<td style="text-align:center;'+(v>0?'font-weight:700;color:#0ea5e9':'')+'">'+((v!=null)?v:'')+'</td>';
       }
       if(col==='cam'||col==='caz'||col==='cav'||col==='men'){
-        return '<td style="text-align:center;'+(v>0?'color:#ef4444;font-weight:700':'')+'">'+((v!=null)?v:'')+'</td>';
+        return '<td style="text-align:center;'+(v>0?'color:#e63c41;font-weight:700':'')+'">'+((v!=null)?v:'')+'</td>';
       }
       return '<td style="text-align:center">'+((v!=null)?v:'')+'</td>';
     }).join('')+'</tr>';
@@ -2599,7 +2981,7 @@ function confirmImport(){
   if(btn){ btn.classList.remove('saved'); btn.textContent = '💾 Salvar'; }
   // Toast de sucesso
   const anos = [...new Set(rawData.map(r=>r.ano))].sort().join(', ');
-  showToast('✅ Base importada! ' + rawData.length + ' registros — Anos: ' + anos, '#16a34a');
+  showToast('✅ Base importada! ' + rawData.length + ' registros — Anos: ' + anos, '#5aa81a');
 }
 
 // Fechar modal ao clicar fora
@@ -2732,7 +3114,7 @@ function setLinkTab(tab){
     const panel = document.getElementById('panel'+t.charAt(0).toUpperCase()+t.slice(1));
     if(!btn||!panel) return;
     const on = t===tab;
-    btn.style.background = on?'#16a34a':'var(--surf2)';
+    btn.style.background = on?'#5aa81a':'var(--surf2)';
     btn.style.color      = on?'#fff':'var(--muted)';
     btn.style.fontWeight = on?'700':'600';
     panel.style.display  = on?'flex':'none';
@@ -2892,7 +3274,7 @@ function closeLinkImport(){
 function setLinkStatus(msg,tipo){
   const el=document.getElementById('linkImportStatus');
   if(!el) return;
-  el.style.color={info:'#0ea5e9',ok:'#16a34a',err:'#ef4444',warn:'#f59e0b'}[tipo]||'#0ea5e9';
+  el.style.color={info:'#0ea5e9',ok:'#5aa81a',err:'#e63c41',warn:'#f59e0b'}[tipo]||'#0ea5e9';
   el.innerHTML=msg;
 }
 
@@ -2915,7 +3297,7 @@ async function confirmLinkImport(){
 
   if(!rawUrl){
     setLinkStatus('❌ Cole o link antes de vincular.','err');
-    if(inp) inp.style.borderColor='#ef4444';
+    if(inp) inp.style.borderColor='#e63c41';
     return;
   }
   if(inp) inp.style.borderColor='';
@@ -2923,12 +3305,12 @@ async function confirmLinkImport(){
   let urlObj;
   try{ urlObj=new URL(rawUrl); }catch(e){
     setLinkStatus('❌ URL inválida. Deve começar com <code>https://</code>.','err');
-    if(inp) inp.style.borderColor='#ef4444';
+    if(inp) inp.style.borderColor='#e63c41';
     return;
   }
   if(urlObj.protocol!=='https:'){
     setLinkStatus('❌ Use <code>https://</code>.','err');
-    if(inp) inp.style.borderColor='#ef4444';
+    if(inp) inp.style.borderColor='#e63c41';
     return;
   }
   if(tab==='direto'){
@@ -3144,7 +3526,7 @@ function checkPwd(){
     setTimeout(()=>{ document.getElementById('importFileInput').click(); }, 100);
   } else {
     err.textContent = '❌ Senha incorreta. Tente novamente.';
-    inp.style.borderColor = '#ef4444';
+    inp.style.borderColor = '#e63c41';
     inp.style.animation = 'none';
     requestAnimationFrame(()=>{ inp.style.animation = 'pwdShake .3s'; });
     inp.value = '';
@@ -3217,7 +3599,7 @@ async function saveToStorage(){
   const idxS = idxAnchor >= 0 ? htmlAtual.indexOf('const EMBEDDED=[', idxAnchor) : -1;
   const idxE = idxS >= 0 ? htmlAtual.indexOf(_ANCHOR_END, idxS) + _ANCHOR_END.length : -1;
   if(idxS === -1){
-    showToast('\u274c Erro ao gerar arquivo. Tente reimportar.','#ef4444');
+    showToast('\u274c Erro ao gerar arquivo. Tente reimportar.','#e63c41');
     return;
   }
   const htmlNovo = htmlAtual.substring(0,idxS) + novoEmbedded + htmlAtual.substring(idxE);
@@ -3232,7 +3614,7 @@ async function saveToStorage(){
   URL.revokeObjectURL(url);
 
   updateSaveUI(fmt, rawData.length);
-  showToast('\ud83d\udce5 Arquivo gerado! Publique este HTML — a base j\u00e1 est\u00e1 embutida. ('+rawData.length+' registros)','#16a34a');
+  showToast('\ud83d\udce5 Arquivo gerado! Publique este HTML — a base j\u00e1 est\u00e1 embutida. ('+rawData.length+' registros)','#5aa81a');
 }
 
 
@@ -3304,7 +3686,7 @@ function renderKPIs(a){
 
   const ks=[
     {i:'🏆',l:'Líder',          n:top?.nome,  v:top?.pts+' pts',                         c:'#f59e0b'},
-    {i:'⚽',l:'Artilheiro',     n:art?.nome,  v:art?.g+' gols',                           c:'#16a34a'},
+    {i:'⚽',l:'Artilheiro',     n:art?.nome,  v:art?.g+' gols',                           c:'#5aa81a'},
     {i:'🎯',l:'Assistências',   n:ast?.nome,  v:ast?.as+' assists',                       c:'#60a5fa'},
     {i:'🔥',l:'Melhor G+AS',    n:gasT?.nome, v:gasT?.gas+' partic.',                     c:'#f97316'},
     {i:'🛡️',l:'Melhor ZMV',    n:zmvT?.nome, v:zmvT?.zmv+' jogos',                       c:'#22d3ee'},
@@ -3325,7 +3707,7 @@ function chartRanking(a){
   // Queremos: maior pts no topo → array ordenado desc (maior primeiro = índice 0 = topo)
   const d=sl([...a].sort((x,y)=>y.pts-x.pts),'Ranking');
   const cd=gc();
-  mc('cRanking',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pontos',data:d.map(p=>p.pts),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9,weight:'bold'},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});
+  mc('cRanking',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pontos',data:d.map(p=>p.pts),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11,weight:'bold'},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});
 }
 
 function chartAprov(a){
@@ -3363,30 +3745,30 @@ function chartAprov(a){
   const dByNome={};
   d.forEach(p=>{dByNome[p.nome]=p;});
   const cd=gc();
-  mc('cAprov',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Aproveit. %',data:d.map(p=>p.aprov),backgroundColor:d.map(p=>p.aprov>=75?'#16a34acc':p.aprov>=55?'#f59e0bcc':'#ef4444cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:8},formatter:v=>v+'%'},tooltip:{callbacks:{title:ctx=>ctx[0].label,label:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return'';return`Aproveitamento: ${p.aprov}%`;},afterLabel:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return[];const nV=Math.round((p.v4||0)/4),nE=Math.round((p.e2||0)/2),nD=p.d1||0;const ptsRes=(p.v4||0)+(p.e2||0)+(p.d1||0);return[`────────────────────`,`V: ${nV} × 4 = ${p.v4||0} pts`,`E: ${nE} × 2 = ${p.e2||0} pts`,`D: ${nD} × 1 = ${nD} pts`,`Resultado: ${ptsRes} ÷ ${p.pj*4} × 100`,`PJ: ${p.pj} | Ref: ${anos.map(an=>an+':'+totalPartidasAno[an]).join(' | ')}`];}}}},scales:{x:{...cd.scales.x,beginAtZero:true,max:100},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});
+  mc('cAprov',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Aproveit. %',data:d.map(p=>p.aprov),backgroundColor:d.map(p=>p.aprov>=75?'#5aa81acc':p.aprov>=55?'#f59e0bcc':'#e63c41cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>v+'%'},tooltip:{callbacks:{title:ctx=>ctx[0].label,label:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return'';return`Aproveitamento: ${p.aprov}%`;},afterLabel:ctx=>{const nome=ctx[0]?.label||'';const p=dByNome[nome]||d[ctx.dataIndex];if(!p)return[];const nV=Math.round((p.v4||0)/4),nE=Math.round((p.e2||0)/2),nD=p.d1||0;const ptsRes=(p.v4||0)+(p.e2||0)+(p.d1||0);return[`────────────────────`,`V: ${nV} × 4 = ${p.v4||0} pts`,`E: ${nE} × 2 = ${p.e2||0} pts`,`D: ${nD} × 1 = ${nD} pts`,`Resultado: ${ptsRes} ÷ ${p.pj*4} × 100`,`PJ: ${p.pj} | Ref: ${anos.map(an=>an+':'+totalPartidasAno[an]).join(' | ')}`];}}}},scales:{x:{...cd.scales.x,beginAtZero:true,max:100},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});
 }
-function chartDist(a){const d=sl([...a].sort((x,y)=>y.pts-x.pts),'Dist');const cd=gc();mc('cDist',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Vitórias',data:d.map(p=>p.v4),backgroundColor:'#16a34acc'},{label:'Empates',data:d.map(p=>p.e2),backgroundColor:'#60a5facc'},{label:'Derrotas',data:d.map(p=>p.d1),backgroundColor:'#ef4444cc'},{label:'Presença',data:d.map(p=>p.h715),backgroundColor:'#f59e0bcc'},{label:'Gols Bônus',data:d.map(p=>p.g*2),backgroundColor:'#a855f7cc'},{label:'Punições',data:d.map(p=>-p.pen),backgroundColor:'#f9731699'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:8,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartScatter(a){const d=sl(a,'Scatter');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cScatter',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.pj,y:p.aprov,r:Math.max(4,p.pts/mxP*26),nome:p.nome,pts:p.pts})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: ${c.raw.pts} pts (${c.parsed.x} PJ, ${c.parsed.y}%)`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'Partidas Jogadas',color:isDark()?'#7aab84':'#166534',font:{size:10}}},y:{...cd.scales.y,title:{display:true,text:'Aproveitamento %',color:isDark()?'#7aab84':'#166534',font:{size:10}},min:0,max:100}}},plugins:[ChartDataLabels]});}
-function chartOff(a){const d=sl([...a].sort((x,y)=>y.gas-x.gas),'Off');const cd=gc();mc('cOff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Gols',data:d.map(p=>p.g),backgroundColor:'#16a34acc',borderRadius:4},{label:'Assistências',data:d.map(p=>p.as),backgroundColor:'#60a5facc',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:8,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartEff(a){const d=sl([...a].filter(p=>p.pj>=3).sort((x,y)=>y.gaspp-x.gaspp),'Eff');const cd=gc();mc('cEff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'(G+AS)/Jogo',data:d.map(p=>p.gaspp),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9},formatter:v=>v.toFixed(2)}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
+function chartDist(a){const d=sl([...a].sort((x,y)=>y.pts-x.pts),'Dist');const cd=gc();mc('cDist',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Vitórias',data:d.map(p=>p.v4),backgroundColor:'#5aa81acc'},{label:'Empates',data:d.map(p=>p.e2),backgroundColor:'#60a5facc'},{label:'Derrotas',data:d.map(p=>p.d1),backgroundColor:'#e63c41cc'},{label:'Presença',data:d.map(p=>p.h715),backgroundColor:'#f59e0bcc'},{label:'Gols Bônus',data:d.map(p=>p.g*2),backgroundColor:'#a855f7cc'},{label:'Punições',data:d.map(p=>-p.pen),backgroundColor:'#f9731699'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:11,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartScatter(a){const d=sl(a,'Scatter');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cScatter',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.pj,y:p.aprov,r:Math.max(4,p.pts/mxP*26),nome:p.nome,pts:p.pts})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: ${c.raw.pts} pts (${c.parsed.x} PJ, ${c.parsed.y}%)`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'Partidas Jogadas',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}},y:{...cd.scales.y,title:{display:true,text:'Aproveitamento %',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},min:0,max:100}}},plugins:[ChartDataLabels]});}
+function chartOff(a){const d=sl([...a].sort((x,y)=>y.gas-x.gas),'Off');const cd=gc();mc('cOff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Gols',data:d.map(p=>p.g),backgroundColor:'#5aa81acc',borderRadius:4},{label:'Assistências',data:d.map(p=>p.as),backgroundColor:'#60a5facc',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:11,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartEff(a){const d=sl([...a].filter(p=>p.pj>=3).sort((x,y)=>y.gaspp-x.gaspp),'Eff');const cd=gc();mc('cEff',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'(G+AS)/Jogo',data:d.map(p=>p.gaspp),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>v.toFixed(2)}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
 function chartGoalYear(){
   const anos=[...new Set(filteredData.map(r=>r.ano))].sort();
   const allA=aggData(filteredData);
   const top=sl([...allA].sort((a,b)=>b.g-a.g).filter(p=>p.g>0),'GoalYear').map(p=>p.nome);
-  const cd=gc();mc('cGoalYear',{type:'bar',data:{labels:top,datasets:anos.map((a,i)=>({label:String(a),data:top.map(n=>{const r=filteredData.find(x=>x.nome===n&&x.ano===a);return r?r.g:0;}),backgroundColor:P[i]+'cc',borderRadius:4}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'top',font:{size:8,weight:'bold'},formatter:v=>v>0?v:''}},scales:{x:{...cd.scales.x,ticks:{...cd.scales.x.ticks,maxRotation:35,font:{size:9}}},y:{...cd.scales.y,beginAtZero:true}}},plugins:[ChartDataLabels]});
+  const cd=gc();mc('cGoalYear',{type:'bar',data:{labels:top,datasets:anos.map((a,i)=>({label:String(a),data:top.map(n=>{const r=filteredData.find(x=>x.nome===n&&x.ano===a);return r?r.g:0;}),backgroundColor:P[i]+'cc',borderRadius:4}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'top',font:{size:11,weight:'bold'},formatter:v=>v>0?v:''}},scales:{x:{...cd.scales.x,ticks:{...cd.scales.x.ticks,maxRotation:35,font:{size:11}}},y:{...cd.scales.y,beginAtZero:true}}},plugins:[ChartDataLabels]});
 }
-function chartZMV(a){const d=sl([...a].filter(p=>p.zmv>0).sort((x,y)=>y.zmv-x.zmv),'ZMV');const cd=gc();mc('cZMV',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'ZMV',data:d.map(p=>p.zmv),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartMatrix(a){const d=sl(a,'Matrix');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cMatrix',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.gas,y:p.zmv,r:Math.max(5,p.pts/mxP*22),nome:p.nome})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: G+AS=${c.parsed.x}, ZMV=${c.parsed.y}`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'G+AS (Ataque)',color:isDark()?'#7aab84':'#166534',font:{size:10}}},y:{...cd.scales.y,title:{display:true,text:'ZMV (Defesa)',color:isDark()?'#7aab84':'#166534',font:{size:10}}}}},plugins:[ChartDataLabels]});}
-function chartDisc(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'Disc');const cd=gc();mc('cDisc',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Amarelo',data:d.map(p=>p.cam),backgroundColor:'#f59e0bcc',borderRadius:3},{label:'Azul',data:d.map(p=>p.caz),backgroundColor:'#60a5facc',borderRadius:3},{label:'Vermelho',data:d.map(p=>p.cav),backgroundColor:'#ef4444cc',borderRadius:3},{label:'MEN',data:d.map(p=>p.men),backgroundColor:'#a855f7cc',borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:8,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
-function chartDiscImp(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'DiscImp');const cd=gc();mc('cDiscImp',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pts Perdidos',data:d.map(p=>p.pen),backgroundColor:d.map(p=>p.pen>8?'#ef4444cc':p.pen>3?'#f59e0bcc':'#16a34acc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#f0faf2':'#052e16',anchor:'end',align:'right',font:{size:9},formatter:v=>'-'+v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:9}}}}},plugins:[ChartDataLabels]});}
+function chartZMV(a){const d=sl([...a].filter(p=>p.zmv>0).sort((x,y)=>y.zmv-x.zmv),'ZMV');const cd=gc();mc('cZMV',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'ZMV',data:d.map(p=>p.zmv),backgroundColor:d.map((_,i)=>P[i%P.length]+'cc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartMatrix(a){const d=sl(a,'Matrix');const mxP=Math.max(...a.map(p=>p.pts))||1;const cd=gc();mc('cMatrix',{type:'bubble',data:{datasets:[{label:'Jogadores',data:d.map((p,i)=>({x:p.gas,y:p.zmv,r:Math.max(5,p.pts/mxP*22),nome:p.nome})),backgroundColor:d.map((_,i)=>P[i%P.length]+'99'),borderColor:d.map((_,i)=>P[i%P.length]),borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.nome}: G+AS=${c.parsed.x}, ZMV=${c.parsed.y}`}}},scales:{x:{...cd.scales.x,title:{display:true,text:'G+AS (Ataque)',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}},y:{...cd.scales.y,title:{display:true,text:'ZMV (Defesa)',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}}}},plugins:[ChartDataLabels]});}
+function chartDisc(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'Disc');const cd=gc();mc('cDisc',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Amarelo',data:d.map(p=>p.cam),backgroundColor:'#f59e0bcc',borderRadius:3},{label:'Azul',data:d.map(p=>p.caz),backgroundColor:'#60a5facc',borderRadius:3},{label:'Vermelho',data:d.map(p=>p.cav),backgroundColor:'#e63c41cc',borderRadius:3},{label:'MEN',data:d.map(p=>p.men),backgroundColor:'#a855f7cc',borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!==0&&Math.abs(ctx.dataset.data[ctx.dataIndex])>=2,color:'#fff',anchor:'center',align:'center',font:{size:11,weight:'bold'},formatter:v=>v===0?'':v}},scales:{x:{...cd.scales.x,stacked:true},y:{...cd.scales.y,stacked:true,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
+function chartDiscImp(a){const d=sl([...a].sort((x,y)=>y.pen-x.pen),'DiscImp');const cd=gc();mc('cDiscImp',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Pts Perdidos',data:d.map(p=>p.pen),backgroundColor:d.map(p=>p.pen>8?'#e63c41cc':p.pen>3?'#f59e0bcc':'#5aa81acc'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:isDark()?'#eef1ff':'#0b1233',anchor:'end',align:'right',font:{size:11},formatter:v=>'-'+v}},scales:{x:{...cd.scales.x,beginAtZero:true},y:{...cd.scales.y,reverse:false,ticks:{...cd.scales.y.ticks,font:{size:11}}}}},plugins:[ChartDataLabels]});}
 function chartEvol(){
   const anos=[...new Set(rawData.map(r=>r.ano))].sort();
-  if(anos.length<2){mc('cEvol',{type:'bar',data:{labels:['Apenas 1 ano'],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'Precisamos de 2+ anos',color:'#7aab84'}}}});return;}
+  if(anos.length<2){mc('cEvol',{type:'bar',data:{labels:['Apenas 1 ano'],datasets:[]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'Precisamos de 2+ anos',color:'#8d9be0'}}}});return;}
   const allA=aggData(filteredData);const nomes=sl(allA,'Evol').map(p=>p.nome);
   const cd=gc();
   const wrap=document.getElementById('cEvolWrap');
   if(wrap){const h=wrap.getBoundingClientRect().height;if(h<10)wrap.style.height='400px';}
-  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return (row&&_okPago(row))?_colPop(row):null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#7aab84':'#166534',font:{size:10}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
+  const ch=mc('cEvol',{type:'line',data:{labels:anos.map(String),datasets:nomes.map((n,i)=>({label:n,data:anos.map(a=>{const row=rawData.find(r=>r.nome===n&&r.ano===a);return (row&&_okPago(row))?_colPop(row):null;}),borderColor:P[i%P.length],backgroundColor:P[i%P.length]+'33',tension:.4,fill:false,pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,spanGaps:true}))},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}º`}}},scales:{x:{...cd.scales.x},y:{...cd.scales.y,reverse:true,title:{display:true,text:'Colocação',color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},ticks:{...cd.scales.y.ticks,stepSize:1}}}},plugins:[ChartDataLabels]});
   if(ch) requestAnimationFrame(()=>{ try{ch.resize();}catch(e){} });
 }
 function chartPtsYear(){
@@ -3401,23 +3783,25 @@ function chartPtsYear(){
   if(ch) requestAnimationFrame(()=>{ try{ch.resize();}catch(e){} });
 }
 function renderRadar(){
+  try{ if(window.renderAnalise) renderAnalise(); }catch(e){ console.error('analise', e); }
   const p1n=document.getElementById('rp1')?.value,p2n=document.getElementById('rp2')?.value;
   const a=aggData(filteredData);if(!p1n||!a.length)return;
   const mx=f=>Math.max(...a.map(f))||1;
   const mxG=mx(p=>p.g),mxAs=mx(p=>p.as),mxZmv=mx(p=>p.zmv),mxPts=mx(p=>p.pts),mxGpp=mx(p=>p.gpp),mxH=mx(p=>p.h715),mxPen=mx(p=>p.pen)||1;
   const toR=p=>[Math.round(p.g/mxG*100),Math.round(p.as/mxAs*100),Math.round(p.aprov),Math.round(p.zmv/mxZmv*100),Math.round(p.pts/mxPts*100),Math.round(p.gpp/mxGpp*100),Math.round((1-p.pen/mxPen)*100),Math.round(p.h715/mxH*100)];
   const p1=a.find(p=>p.nome===p1n),p2=p2n?a.find(p=>p.nome===p2n):null;
-  const ds=[];if(p1)ds.push({label:p1.nome,data:toR(p1),borderColor:'#16a34a',backgroundColor:'#16a34a33',borderWidth:2,pointRadius:4});if(p2)ds.push({label:p2.nome,data:toR(p2),borderColor:'#60a5fa',backgroundColor:'#60a5fa33',borderWidth:2,pointRadius:4});
-  const cd=gc();mc('cRadar',{type:'radar',data:{labels:['Gols','Assistências','Aproveit.','ZMV','Pontuação','Gols/Jogo','Disciplina','Presença'],datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false}},scales:{r:{ticks:{color:isDark()?'#7aab84':'#166534',font:{size:9},backdropColor:'transparent',stepSize:25},grid:{color:isDark()?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)'},pointLabels:{color:isDark()?'#f0faf2':'#052e16',font:{size:10}},min:0,max:100}}},plugins:[ChartDataLabels]});
+  const ds=[];if(p1)ds.push({label:p1.nome,data:toR(p1),borderColor:'#5aa81a',backgroundColor:'#5aa81a33',borderWidth:2,pointRadius:4});if(p2)ds.push({label:p2.nome,data:toR(p2),borderColor:'#60a5fa',backgroundColor:'#60a5fa33',borderWidth:2,pointRadius:4});
+  const cd=gc();mc('cRadar',{type:'radar',data:{labels:['Gols','Assistências','Aproveit.','ZMV','Pontuação','Gols/Jogo','Disciplina','Presença'],datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,datalabels:{display:false}},scales:{r:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:11},backdropColor:'transparent',stepSize:25},grid:{color:isDark()?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)'},pointLabels:{color:isDark()?'#eef1ff':'#0b1233',font:{size:12}},min:0,max:100}}},plugins:[ChartDataLabels]});
 }
 
 // ════════════════════════════════════════════
 // HEATMAP / LISTS
 // ════════════════════════════════════════════
 function renderHeatmap(a){
+  if(!document.getElementById('heatmap'))return;
   const d=sl(a,'Heat');const metrics=['g','as','gas','zmv','aprov','gpp'];const labels=['G','AS','G+AS','ZMV','Aprov%','G/Jogo'];
   const mx=metrics.map(m=>Math.max(...a.map(p=>+p[m]||0))||1);
-  const clr=(v,max)=>{const n=v/max;return n>=.75?{bg:'#166534',c:'#bbf7d0'}:n>=.5?{bg:'#16a34a',c:'#fff'}:n>=.25?{bg:'#4ade80',c:'#052e16'}:{bg:'#fde68a',c:'#78350f'};};
+  const clr=(v,max)=>{const n=v/max;return n>=.75?{bg:'#2b3a8c',c:'#c9d1f3'}:n>=.5?{bg:'#5aa81a',c:'#fff'}:n>=.25?{bg:'#9be34a',c:'#0b1233'}:{bg:'#fde68a',c:'#78350f'};};
   let h=`<table style="min-width:500px"><thead><tr><th style="position:sticky;top:0;background:var(--surf2);text-align:left;padding:7px 12px">Jogador</th>${labels.map(l=>`<th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">${l}</th>`).join('')}</tr></thead><tbody>`;
   d.forEach(p=>{h+=`<tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">${p.nome}</td>`;metrics.forEach((m,i)=>{const v=+(p[m]||0).toFixed(2);const{bg,c}=clr(v,mx[i]);h+=`<td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:${bg};color:${c};margin:auto">${v}</div></td>`;});h+=`</tr>`;});
   document.getElementById('heatmap').innerHTML=h+`</tbody></table>`;
@@ -3428,7 +3812,7 @@ function renderIEG(a){
 }
 function renderFairPlay(a){
   const d=sl([...a].sort((x,y)=>x.pen-y.pen),'FP');const mx=Math.max(...a.map(p=>p.pen))||1;
-  document.getElementById('fpList').innerHTML=d.map((p,i)=>`<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.8rem;font-weight:700;flex:1">${p.nome}</span><span class="badge" style="background:${p.pen===0?'#16a34a22':p.pen<4?'#f59e0b22':'#ef444422'};color:${p.pen===0?'#16a34a':p.pen<4?'#f59e0b':'#ef4444'}">${p.pen===0?'✅ Sem punições':'-'+p.pen+' pts'}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${p.pen===0?'#16a34a':p.pen<4?'#f59e0b':'#ef4444'};width:${(p.pen/mx)*100}%"></div></div></div>`).join('');
+  document.getElementById('fpList').innerHTML=d.map((p,i)=>`<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.8rem;font-weight:700;flex:1">${p.nome}</span><span class="badge" style="background:${p.pen===0?'#5aa81a22':p.pen<4?'#f59e0b22':'#e63c4122'};color:${p.pen===0?'#5aa81a':p.pen<4?'#f59e0b':'#e63c41'}">${p.pen===0?'✅ Sem punições':'-'+p.pen+' pts'}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${p.pen===0?'#5aa81a':p.pen<4?'#f59e0b':'#e63c41'};width:${(p.pen/mx)*100}%"></div></div></div>`).join('');
 }
 function renderRegularity(){
   const nomes=[...new Set(filteredData.map(r=>r.nome))];
@@ -3438,8 +3822,8 @@ function renderRegularity(){
   const d=sl(reg,'Reg');const mx=Math.max(...reg.map(p=>p.std),1);
   // Renderizar: índice 0 = melhor (menor σ) = posição 1 = topo da lista
   document.getElementById('regList').innerHTML=d.map((p,i)=>{
-    const clr=p.std<20?'#16a34a':p.std<50?'#f59e0b':'#ef4444';
-    const bgClr=p.std<20?'#16a34a22':p.std<50?'#f59e0b22':'#ef444422';
+    const clr=p.std<20?'#5aa81a':p.std<50?'#f59e0b':'#e63c41';
+    const bgClr=p.std<20?'#5aa81a22':p.std<50?'#f59e0b22':'#e63c4122';
     // Barra invertida: menor σ = barra maior (quanto mais consistente, mais cheio)
     const barW=mx>0?Math.round((1-(p.std/mx))*100):100;
     return `<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.79rem;font-weight:700;flex:1">${p.n}</span><span style="font-size:.7rem;color:var(--muted)">Média ${p.avg}pts</span><span class="badge" style="background:${bgClr};color:${clr}">σ ${p.std}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${clr};width:${barW}%"></div></div></div>`;
@@ -3607,13 +3991,13 @@ function renderSelecao(){
 
   const clr=i=>i===0?'#f59e0b':i===1?'#94a3b8':i===2?'#cd7f32':'var(--grass)';
   const cls=i=>i===0?'r1':i===1?'r2':i===2?'r3':'rn';
-  const posBg={ATA:'rgba(239,68,68,.15)',MEI:'rgba(245,158,11,.15)',ZAG:'rgba(14,165,233,.15)',ALA:'rgba(14,165,233,.15)',GOL:'rgba(124,58,237,.15)'};
-  const posClr={ATA:'#ef4444',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#a78bfa'};
+  const posBg={ATA:'rgba(230,60,65,.15)',MEI:'rgba(245,158,11,.15)',ZAG:'rgba(14,165,233,.15)',ALA:'rgba(14,165,233,.15)',GOL:'rgba(124,58,237,.15)'};
+  const posClr={ATA:'#e63c41',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#a78bfa'};
 
   if(selRank)selRank.innerHTML=comIEG.map((p,i)=>{
     const naSel=selecionados.has(p.nome);
-    const posTag=p.pos?`<span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:${posBg[p.pos]||'rgba(22,163,74,.15)'};color:${posClr[p.pos]||'var(--grass)'};">${p.pos}</span>`:'';
-    return `<div class="sel-rank-item" style="${naSel?'border-color:var(--grass);background:rgba(22,163,74,.08)':''}">
+    const posTag=p.pos?`<span style="padding:1px 5px;border-radius:6px;font-size:.56rem;font-weight:700;background:${posBg[p.pos]||'rgba(91,108,255,.15)'};color:${posClr[p.pos]||'var(--grass)'};">${p.pos}</span>`:'';
+    return `<div class="sel-rank-item" style="${naSel?'border-color:var(--grass);background:rgba(91,108,255,.08)':''}">
       <div class="sel-rank-pos ${cls(i)}" style="background:${clr(i)};color:${i<3?'#000':'#fff'}">${i+1}</div>
       <span class="sel-rank-nome">${p.nome}</span>${posTag}
       ${naSel?`<span class="sel-rank-badge">${posNome[p.nome]}</span>`:''}
@@ -3780,7 +4164,7 @@ function gerarAnalise(a, secao){
 
   if(linhas.length===0) return '';
   return '<ul style="margin:.4rem 0 0 .2rem;padding:0;list-style:none;display:flex;flex-direction:column;gap:.2rem">'
-    + linhas.map(l=>`<li style="font-size:7.5pt;color:#1a2e1a;line-height:1.5;padding:.15rem 0;border-bottom:1px solid #e8f5e9">${l}</li>`).join('')
+    + linhas.map(l=>`<li style="font-size:7.5pt;color:#0f1740;line-height:1.5;padding:.15rem 0;border-bottom:1px solid #e6eaff">${l}</li>`).join('')
     + '</ul>';
 }
 
@@ -3831,7 +4215,7 @@ function buildReportHTML(modo){
 
   const KPS = [
     {i:'🏆',l:'Líder de Pontos',   n:kTop?.nome,  v:kTop?.pts+' pts',                       c:'#f59e0b'},
-    {i:'⚽',l:'Artilheiro',        n:kArt?.nome,  v:kArt?.g+' gols',                        c:'#16a34a'},
+    {i:'⚽',l:'Artilheiro',        n:kArt?.nome,  v:kArt?.g+' gols',                        c:'#5aa81a'},
     {i:'🎯',l:'Assistências',      n:kAst?.nome,  v:kAst?.as+' assists',                    c:'#60a5fa'},
     {i:'🔥',l:'Melhor G+AS',       n:kGas?.nome,  v:kGas?.gas+' partic.',                   c:'#f97316'},
     {i:'🛡️',l:'Melhor ZMV',       n:kZmv?.nome,  v:kZmv?.zmv+' jogos',                    c:'#22d3ee'},
@@ -3846,12 +4230,12 @@ function buildReportHTML(modo){
   <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
     <tr>
       ${KPS.slice(0,5).map(k=>`
-      <td style="width:20%;background:#1e3025;border:1.5px solid #2d4a35;border-radius:7px;
+      <td style="width:20%;background:#121b4a;border:1.5px solid #26337a;border-radius:7px;
                  padding:5px 3px;text-align:center;vertical-align:top">
         <div style="font-size:13pt;line-height:1">${k.i}</div>
-        <div style="font-size:5.8pt;color:#7aab84;font-weight:700;margin:2px 0;
+        <div style="font-size:5.8pt;color:#8d9be0;font-weight:700;margin:2px 0;
                     text-transform:uppercase;letter-spacing:.02em">${k.l}</div>
-        <div style="font-size:6.8pt;font-weight:800;color:#f0faf2;
+        <div style="font-size:6.8pt;font-weight:800;color:#eef1ff;
                     white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${k.n||'—'}</div>
         <div style="font-size:6.5pt;font-weight:700;color:${k.c}">${k.v||''}</div>
       </td>`).join('<td style="width:2px"></td>')}
@@ -3859,12 +4243,12 @@ function buildReportHTML(modo){
     <tr><td colspan="9" style="height:5px"></td></tr>
     <tr>
       ${KPS.slice(5).map(k=>`
-      <td style="width:20%;background:#1e3025;border:1.5px solid #2d4a35;border-radius:7px;
+      <td style="width:20%;background:#121b4a;border:1.5px solid #26337a;border-radius:7px;
                  padding:5px 3px;text-align:center;vertical-align:top">
         <div style="font-size:13pt;line-height:1">${k.i}</div>
-        <div style="font-size:5.8pt;color:#7aab84;font-weight:700;margin:2px 0;
+        <div style="font-size:5.8pt;color:#8d9be0;font-weight:700;margin:2px 0;
                     text-transform:uppercase;letter-spacing:.02em">${k.l}</div>
-        <div style="font-size:6.8pt;font-weight:800;color:#f0faf2;
+        <div style="font-size:6.8pt;font-weight:800;color:#eef1ff;
                     white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${k.n||'—'}</div>
         <div style="font-size:6.5pt;font-weight:700;color:${k.c}">${k.v||''}</div>
       </td>`).join('<td style="width:2px"></td>')}
@@ -3873,7 +4257,7 @@ function buildReportHTML(modo){
 
   // ── Separador de seção ──
   function sep(t){
-    return `<div style="background:#14532d;color:#fff;font-size:8pt;font-weight:800;
+    return `<div style="background:#0b1233;color:#fff;font-size:8pt;font-weight:800;
       padding:4px 10px;border-radius:4px;margin:10px 0 6px;letter-spacing:.04em">${t}</div>`;
   }
 
@@ -3882,13 +4266,13 @@ function buildReportHTML(modo){
     const img=cImg(id,h); if(!img) return '';
     const analise=comentado?gerarAnalise(a,secao):'';
     return `<div style="margin-bottom:8px;page-break-inside:avoid">
-      <div style="background:#16a34a;color:#fff;font-size:7pt;font-weight:700;
+      <div style="background:#5aa81a;color:#fff;font-size:7pt;font-weight:700;
                   padding:3px 8px;border-radius:4px 4px 0 0">${titulo}</div>
-      <div style="background:#162318;border:1.5px solid #2d4a35;border-top:none;
+      <div style="background:#0b1233;border:1.5px solid #26337a;border-top:none;
                   border-radius:0 0 4px 4px;padding:4px">${img}</div>
-      ${analise?`<div style="margin-top:3px;padding:4px 7px;background:#f0fdf4;
-        border-radius:4px;border-left:3px solid #16a34a">
-        <div style="font-size:6.5pt;font-weight:800;color:#14532d;margin-bottom:2px">📊 Top 5 — ${titulo}</div>
+      ${analise?`<div style="margin-top:3px;padding:4px 7px;background:#eef1fb;
+        border-radius:4px;border-left:3px solid #5aa81a">
+        <div style="font-size:6.5pt;font-weight:800;color:#0b1233;margin-bottom:2px">📊 Top 5 — ${titulo}</div>
         ${analise}</div>`:''}
     </div>`;
   }
@@ -3897,13 +4281,13 @@ function buildReportHTML(modo){
   function bTab(titulo,html,secao){
     const analise=comentado?gerarAnalise(a,secao):'';
     return `<div style="margin-bottom:8px;page-break-inside:avoid">
-      <div style="background:#16a34a;color:#fff;font-size:7pt;font-weight:700;
+      <div style="background:#5aa81a;color:#fff;font-size:7pt;font-weight:700;
                   padding:3px 8px;border-radius:4px 4px 0 0">${titulo}</div>
-      <div style="border:1.5px solid #bbf7d0;border-top:none;border-radius:0 0 4px 4px;
-                  padding:5px;background:#fafff8">${html}</div>
-      ${analise?`<div style="margin-top:3px;padding:4px 7px;background:#f0fdf4;
-        border-radius:4px;border-left:3px solid #16a34a">
-        <div style="font-size:6.5pt;font-weight:800;color:#14532d;margin-bottom:2px">📊 Top 5 — ${titulo}</div>
+      <div style="border:1.5px solid #c9d1f3;border-top:none;border-radius:0 0 4px 4px;
+                  padding:5px;background:#f7f8ff">${html}</div>
+      ${analise?`<div style="margin-top:3px;padding:4px 7px;background:#eef1fb;
+        border-radius:4px;border-left:3px solid #5aa81a">
+        <div style="font-size:6.5pt;font-weight:800;color:#0b1233;margin-bottom:2px">📊 Top 5 — ${titulo}</div>
         ${analise}</div>`:''}
     </div>`;
   }
@@ -3919,12 +4303,12 @@ function buildReportHTML(modo){
   // ── Helper tabela ──
   function mkTab(ths,rows){
     return `<table style="width:100%;border-collapse:collapse;font-size:7pt">
-      <thead><tr style="background:#14532d;color:#fff">
+      <thead><tr style="background:#0b1233;color:#fff">
         ${ths.map(h=>`<th style="padding:2px 5px;text-align:${h.c?'center':'left'};
           font-weight:700;white-space:nowrap">${h.l}</th>`).join('')}
       </tr></thead>
       <tbody>${rows.map((r,i)=>`
-        <tr style="background:${i%2===0?'#f0fdf4':'#fff'}">
+        <tr style="background:${i%2===0?'#eef1fb':'#fff'}">
           ${r.map((v,j)=>`<td style="padding:2px 5px;text-align:${ths[j]?.c?'center':'left'};
             ${v.b?'font-weight:700;':''}${v.cl?'color:'+v.cl+';':''}">${v.t??v}</td>`).join('')}
         </tr>`).join('')}
@@ -3943,14 +4327,14 @@ function buildReportHTML(modo){
      {l:'Pts',c:1},{l:'G+AS',c:1},{l:'G',c:1},{l:'AS',c:1},
      {l:'ZMV',c:1},{l:'PJ',c:1},{l:'Aprov%',c:1},{l:'Pun.',c:1}],
     iegList.map((p,i)=>[
-      {t:i+1,b:1,cl:i===0?'#f59e0b':i<3?'#16a34a':''},
+      {t:i+1,b:1,cl:i===0?'#f59e0b':i<3?'#5aa81a':''},
       {t:p.nome,b:1},
-      {t:p.pos||'—',cl:'#7aab84'},
-      {t:p.ieg,b:1,cl:'#16a34a'},
+      {t:p.pos||'—',cl:'#8d9be0'},
+      {t:p.ieg,b:1,cl:'#5aa81a'},
       {t:p.pts,b:1},{t:p.gas},{t:p.g},{t:p.as},
       {t:p.zmv},{t:p.pj},
-      {t:p.aprov+'%',cl:p.aprov>=65?'#16a34a':p.aprov>=45?'#92400e':'#991b1b'},
-      {t:p.pen===0?'✅':'-'+p.pen,cl:p.pen===0?'#16a34a':'#991b1b'}
+      {t:p.aprov+'%',cl:p.aprov>=65?'#5aa81a':p.aprov>=45?'#92400e':'#991b1b'},
+      {t:p.pen===0?'✅':'-'+p.pen,cl:p.pen===0?'#5aa81a':'#991b1b'}
     ])
   );
 
@@ -3966,10 +4350,10 @@ function buildReportHTML(modo){
     [{l:'Jogador'},{l:'σ Desvio',c:1},{l:'Média pts',c:1},{l:'Nível',c:1}],
     regD.map(p=>[
       {t:p.nome,b:1},
-      {t:p.std,b:1,cl:p.std<20?'#16a34a':p.std<50?'#f59e0b':'#ef4444'},
+      {t:p.std,b:1,cl:p.std<20?'#5aa81a':p.std<50?'#f59e0b':'#e63c41'},
       {t:p.avg},
       {t:p.std<20?'Consistente':p.std<50?'Regular':'Oscilante',
-       cl:p.std<20?'#16a34a':p.std<50?'#92400e':'#991b1b'}
+       cl:p.std<20?'#5aa81a':p.std<50?'#92400e':'#991b1b'}
     ])
   );
 
@@ -3981,7 +4365,7 @@ function buildReportHTML(modo){
     fpD.map((p,i)=>[
       {t:i+1},{t:p.nome,b:1},
       {t:p.pen===0?'✅ Zero':'-'+p.pen,b:1,
-       cl:p.pen===0?'#16a34a':p.pen<4?'#92400e':'#991b1b'},
+       cl:p.pen===0?'#5aa81a':p.pen<4?'#92400e':'#991b1b'},
       {t:p.cam},{t:p.caz},{t:p.cav},{t:p.men}
     ])
   );
@@ -3995,33 +4379,30 @@ function buildReportHTML(modo){
     a.map((p,i)=>[
       {t:i+1,b:i<3,cl:i===0?'#f59e0b':i===1?'#9ca3af':i===2?'#cd7f32':''},
       {t:p.nome,b:1},
-      {t:p.pos||'—',cl:'#7aab84'},
-      {t:p.pts,b:1,cl:i<3?'#16a34a':''},
+      {t:p.pos||'—',cl:'#8d9be0'},
+      {t:p.pts,b:1,cl:i<3?'#5aa81a':''},
       {t:p.g},{t:p.as},{t:p.gas,b:1},
       {t:p.zmv},{t:p.pj},
-      {t:p.aprov+'%',cl:p.aprov>=65?'#16a34a':p.aprov>=45?'#92400e':'#ef4444'},
+      {t:p.aprov+'%',cl:p.aprov>=65?'#5aa81a':p.aprov>=45?'#92400e':'#e63c41'},
       {t:p.gpp},{t:p.v4},{t:p.e2},{t:p.d1},
-      {t:p.pen===0?'✅':'-'+p.pen,cl:p.pen===0?'#16a34a':'#991b1b'}
+      {t:p.pen===0?'✅':'-'+p.pen,cl:p.pen===0?'#5aa81a':'#991b1b'}
     ])
   );
 
   // Heatmap
-  const hEl    = document.getElementById('heatmap');
-  const hHtml  = hEl ? hEl.innerHTML : '';
-  const analHM = comentado ? gerarAnalise(a,'heatmap') : '';
 
   // ══════════════════════════════════════════════════
   // CAPA (background escuro)
   // ══════════════════════════════════════════════════
   const capa = `
-  <div style="background:#0c1a0f;border-radius:8px;padding:14px;
+  <div style="background:#050816;border-radius:8px;padding:14px;
               text-align:center;margin-bottom:12px">
     ${LOGO?`<img src="${LOGO}" style="height:50px;display:block;margin:0 auto 8px">`:''}
-    <div style="font-size:14pt;font-weight:900;color:#f0faf2;letter-spacing:.04em">
+    <div style="font-size:14pt;font-weight:900;color:#eef1ff;letter-spacing:.04em">
       PEREBAS SOCIETY LAGUNA</div>
-    <div style="font-size:9pt;color:#7aab84;font-weight:600;margin-top:3px">
+    <div style="font-size:9pt;color:#8d9be0;font-weight:600;margin-top:3px">
       Dashboard de Scouts — ${anoLabel}</div>
-    <div style="font-size:7.5pt;color:#7aab84;margin-top:4px">
+    <div style="font-size:7.5pt;color:#8d9be0;margin-top:4px">
       ${comentado?'📝 Relatório Comentado':'📊 Somente Gráficos'} &nbsp;·&nbsp; Gerado em ${geradoEm}
     </div>
   </div>`;
@@ -4042,21 +4423,8 @@ function buildReportHTML(modo){
   ${bCanvas('📊 Origem dos Pontos','cDist',190,'pontuacao')}
   <div style="page-break-after:always"></div>`;
 
-  // PÁG 2 — Heatmap + IEG
+  // PÁG 2 — IEG
   const pag2 = `
-  ${sep('🗺️ HEATMAP DE DESEMPENHO')}
-  <div style="margin-bottom:8px">
-    <div style="background:#16a34a;color:#fff;font-size:7pt;font-weight:700;
-                padding:3px 8px;border-radius:4px 4px 0 0">🗺️ Heatmap de Desempenho</div>
-    <div style="background:#162318;border:1.5px solid #2d4a35;border-top:none;
-                border-radius:0 0 4px 4px;padding:5px;overflow:auto">
-      <div style="font-size:6.5pt;color:#f0faf2;min-width:400px">${hHtml}</div>
-    </div>
-    ${analHM?`<div style="margin-top:3px;padding:4px 7px;background:#f0fdf4;
-      border-radius:4px;border-left:3px solid #16a34a">
-      <div style="font-size:6.5pt;font-weight:800;color:#14532d;margin-bottom:2px">📊 Top 5 — Heatmap</div>
-      ${analHM}</div>`:''}
-  </div>
   ${sep('⭐ ÍNDICE DE EFICIÊNCIA GERAL (IEG)')}
   ${bTab('⭐ IEG — Ranking Completo',tabIEG,'ieg')}
   <div style="page-break-after:always"></div>`;
@@ -4116,11 +4484,11 @@ function buildReportHTML(modo){
           <div style="width:34px;height:34px;border-radius:50%;background:#334155;
                       margin:0 auto;display:flex;align-items:center;justify-content:center;
                       font-size:7pt;color:#fff">?</div>
-          <div style="font-size:5pt;color:#7aab84;margin-top:2px">${pos}</div>
+          <div style="font-size:5pt;color:#8d9be0;margin-top:2px">${pos}</div>
         </div>`;
       }
-      const cores = {ATA:'#ef4444',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#7c3aed'};
-      const bg = cores[p.pos]||'#16a34a';
+      const cores = {ATA:'#e63c41',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#7c3aed'};
+      const bg = cores[p.pos]||'#5aa81a';
       const av = p.nome.split(' ')[0].substring(0,8);
       const stat = p.pos==='ATA'||p.pos==='MEI'
         ? `${p.g}G·${p.as}AS`
@@ -4141,10 +4509,10 @@ function buildReportHTML(modo){
                       display:flex;align-items:center;justify-content:center;
                       border:1px solid #fff">${num}</div>
         </div>
-        <div style="font-size:5.5pt;color:#f0faf2;font-weight:700;
+        <div style="font-size:5.5pt;color:#eef1ff;font-weight:700;
                     margin-top:2px;white-space:nowrap;
                     overflow:hidden;text-overflow:ellipsis;max-width:52px">${p.nome.split(' ')[0]}</div>
-        <div style="font-size:5pt;color:#7aab84">${stat}</div>
+        <div style="font-size:5pt;color:#8d9be0">${stat}</div>
       </div>`;
     }
 
@@ -4175,8 +4543,8 @@ function buildReportHTML(modo){
     // Construir os cards como elementos SVG foreignObject
     const foreignObjects = slots.map(s=>{
       if(!s.p) return '';
-      const cores = {ATA:'#ef4444',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#7c3aed'};
-      const bg = cores[s.p.pos]||'#16a34a';
+      const cores = {ATA:'#e63c41',MEI:'#f59e0b',ZAG:'#0ea5e9',ALA:'#0ea5e9',GOL:'#7c3aed'};
+      const bg = cores[s.p.pos]||'#5aa81a';
       const av = s.p.nome.split(' ')[0].substring(0,6);
       const stat = s.p.pos==='ATA'||s.p.pos==='MEI'
         ? `${s.p.g}G·${s.p.as}AS`
@@ -4212,8 +4580,8 @@ function buildReportHTML(modo){
                border-radius:8px;box-shadow:0 4px 20px #0008">
       <defs>
         <pattern id="gr2" x="0" y="0" width="38" height="520" patternUnits="userSpaceOnUse">
-          <rect width="19" height="520" fill="#16a34a"/>
-          <rect x="19" width="19" height="520" fill="#15803d"/>
+          <rect width="19" height="520" fill="#5aa81a"/>
+          <rect x="19" width="19" height="520" fill="#3f7d10"/>
         </pattern>
         <radialGradient id="shimmer" cx="50%" cy="30%">
           <stop offset="0%" stop-color="white" stop-opacity=".3"/>
@@ -4260,12 +4628,12 @@ function buildReportHTML(modo){
       [{l:'#',c:1},{l:'Jogador'},{l:'Posição',c:1},{l:'IEG',c:1},
        {l:'Pts',c:1},{l:'G',c:1},{l:'AS',c:1},{l:'ZMV',c:1},{l:'Aprov%',c:1}],
       todosSelec.map((p,i)=>[
-        {t:i+1,b:1,cl:'#16a34a'},
+        {t:i+1,b:1,cl:'#5aa81a'},
         {t:p.nome,b:1},
-        {t:p.posLabel||p.pos,b:1,cl:'#16a34a'},
+        {t:p.posLabel||p.pos,b:1,cl:'#5aa81a'},
         {t:p.ieg,b:1,cl:'#f59e0b'},
         {t:p.pts},{t:p.g},{t:p.as},{t:p.zmv},
-        {t:p.aprov+'%',cl:p.aprov>=65?'#16a34a':p.aprov>=45?'#92400e':'#ef4444'}
+        {t:p.aprov+'%',cl:p.aprov>=65?'#5aa81a':p.aprov>=45?'#92400e':'#e63c41'}
       ])
     );
 
@@ -4280,7 +4648,7 @@ function buildReportHTML(modo){
         return `${i+1}. <strong>${p.nome}</strong> (${papel}) — IEG ${p.ieg}, ${p.pts}pts, ${p.aprov}% de aproveitamento. ${destaques.length?'Destaques: '+destaques.join(', ')+'.':''}`;
       });
       return '<ul style="margin:.3rem 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.2rem">'
-        + itens.map(l=>`<li style="font-size:7pt;color:#1a2e1a;line-height:1.5;padding:.1rem 0;border-bottom:1px solid #e8f5e9">${l}</li>`).join('')
+        + itens.map(l=>`<li style="font-size:7pt;color:#0f1740;line-height:1.5;padding:.1rem 0;border-bottom:1px solid #e6eaff">${l}</li>`).join('')
         + '</ul>';
     })() : '';
 
@@ -4292,15 +4660,15 @@ function buildReportHTML(modo){
           ${campoSVG}
         </td>
         <td style="width:48%;vertical-align:top;padding-left:4px">
-          <div style="background:#16a34a;color:#fff;font-size:7pt;font-weight:700;
+          <div style="background:#5aa81a;color:#fff;font-size:7pt;font-weight:700;
                       padding:3px 8px;border-radius:4px 4px 0 0">⭐ Selecionados por IEG</div>
-          <div style="border:1.5px solid #bbf7d0;border-top:none;border-radius:0 0 4px 4px;
-                      padding:4px;background:#fafff8">
+          <div style="border:1.5px solid #c9d1f3;border-top:none;border-radius:0 0 4px 4px;
+                      padding:4px;background:#f7f8ff">
             ${tabSelec}
           </div>
-          ${analSelec?`<div style="margin-top:5px;padding:5px 7px;background:#f0fdf4;
-            border-radius:4px;border-left:3px solid #16a34a">
-            <div style="font-size:6.5pt;font-weight:800;color:#14532d;margin-bottom:3px">
+          ${analSelec?`<div style="margin-top:5px;padding:5px 7px;background:#eef1fb;
+            border-radius:4px;border-left:3px solid #5aa81a">
+            <div style="font-size:6.5pt;font-weight:800;color:#0b1233;margin-bottom:3px">
               📊 Análise da Seleção</div>
             ${analSelec}
           </div>`:''}
@@ -4326,18 +4694,18 @@ function buildReportHTML(modo){
 <title>Relatório Perebas Society Laguna — ${anoLabel}</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#1a2e1a;
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#0f1740;
        font-size:9pt;line-height:1.45}
   @page{size:A4 portrait;margin:10mm 10mm 10mm 10mm}
   table{border-collapse:collapse;width:100%}
   img{max-width:100%;display:block}
   #printBar{
-    position:sticky;top:0;z-index:999;background:#14532d;color:#fff;
+    position:sticky;top:0;z-index:999;background:#0b1233;color:#fff;
     padding:8px 16px;display:flex;align-items:center;justify-content:space-between;
     font-family:Arial,sans-serif;font-size:10pt;box-shadow:0 2px 8px #0004
   }
   #printBar button{
-    background:#16a34a;color:#fff;border:none;padding:6px 16px;
+    background:#5aa81a;color:#fff;border:none;padding:6px 16px;
     border-radius:6px;font-size:10pt;font-weight:700;cursor:pointer
   }
   #printBar .hint{font-size:8pt;opacity:.85;margin-left:10px}
@@ -4415,7 +4783,7 @@ function gerarPDF(modo){
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast('📥 Relatório baixado! Abra o arquivo e use Ctrl+P para imprimir em PDF.', '#16a34a');
+          showToast('📥 Relatório baixado! Abra o arquivo e use Ctrl+P para imprimir em PDF.', '#5aa81a');
         } else {
           // Nova aba aberta com sucesso — disparar print automaticamente
           win.onload = function(){
@@ -4425,7 +4793,7 @@ function gerarPDF(modo){
               setTimeout(()=>{ URL.revokeObjectURL(url); }, 60000);
             }, 500);
           };
-          showToast('✅ Relatório aberto! Use Ctrl+P ou o menu do browser para salvar em PDF.', '#16a34a');
+          showToast('✅ Relatório aberto! Use Ctrl+P ou o menu do browser para salvar em PDF.', '#5aa81a');
         }
 
       }catch(err){
@@ -4436,7 +4804,7 @@ function gerarPDF(modo){
           if(tb) tb.textContent = '☀️';
           dc(); renderAll();
         }
-        showToast('❌ Erro ao gerar relatório: '+err.message, '#ef4444');
+        showToast('❌ Erro ao gerar relatório: '+err.message, '#e63c41');
         console.error('gerarPDF erro:', err);
       }
     }, 900);
@@ -4445,7 +4813,8 @@ function gerarPDF(modo){
 
 
 window.addEventListener('load',()=>{
-  try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth<=768){Chart.defaults.font.size=10;} }catch(e){}
+  try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth>768){Chart.defaults.font.size=13;} }catch(e){}
+  try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth<=768){Chart.defaults.font.size=12;} }catch(e){}
   try{ const found=loadFromStorage(); if(!found) loadEmbedded(); }catch(e){ loadEmbedded(); }
   // Pré-preencher link do Apps Script se não houver vínculo salvo
   (function(){
@@ -4544,6 +4913,9 @@ JG.baseRows = () => {
 };
 JG.baseParaSalvar = () => JG.baseRows();
 
+/* Convidado: vaga avulsa de quem jogou só naquele dia ("Convidado 1", "Convidado 2"...). Entra na partida e no placar, mas não tem ranking. */
+JG.ehConvidado = n => /^convidado(\s+\d+)?$/i.test(String(n == null ? '' : n).trim());
+JG.proxConvidado = usados => { const u = new Set((usados || []).map(x => String(x).trim().toLowerCase())); let i = 1; while (u.has('convidado ' + i)) i++; return 'Convidado ' + i; };
 JG.roster = () => {
   const s = new Set(Object.keys(JG.dados.jogadores));
   JG.baseRows().forEach(r => r.nome && s.add(r.nome));
@@ -4552,7 +4924,7 @@ JG.roster = () => {
     Object.keys(d.times||{}).forEach(l => (d.times[l]||[]).forEach(n => s.add(n)));
     (d.partidas||[]).forEach(p => (p.A||[]).concat(p.B||[]).forEach(n => s.add(n)));
   });
-  return [...s].sort((a,b) => a.localeCompare(b, 'pt-BR'));
+  return [...s].filter(n => !JG.ehConvidado(n)).sort((a,b) => a.localeCompare(b, 'pt-BR'));
 };
 JG.canon = nome => {
   const n = norm(nome); if (!n) return '';
@@ -4560,6 +4932,7 @@ JG.canon = nome => {
   return hit || String(nome).replace(/\s+/g, ' ').trim();
 };
 JG.posDe = nome => {
+  if (JG.ehConvidado(nome)) return '—';
   const j = JG.dados.jogadores[nome]; if (j && j.pos) return j.pos;
   const rs = JG.baseRows().filter(r => r.nome === nome && r.pos).sort((a,b) => b.ano - a.ano);
   return rs.length ? String(rs[0].pos).toUpperCase() : 'MEI';
@@ -4574,7 +4947,7 @@ JG.pagoDe = (nome, ano) => {
 /* ── Agregação: partidas → totais por jogador ── */
 JG.agregar = function(dias){
   const P = {};
-  const get = n => P[n] || (P[n] = {nome: n, pj: 0, v: 0, e: 0, d: 0, g: 0, as: 0, cam: 0, caz: 0, cav: 0, h715: 0, zmv: 0, men: 0, menp: 0, gc: 0, dias: 0});
+  const get = n => JG.ehConvidado(n) ? {} : P[n] || (P[n] = {nome: n, pj: 0, v: 0, e: 0, d: 0, g: 0, as: 0, cam: 0, caz: 0, cav: 0, h715: 0, zmv: 0, men: 0, menp: 0, gc: 0, dias: 0});
   dias.forEach(dia => {
     const pres = new Set();
     (dia.partidas || []).forEach(p => {
@@ -4671,10 +5044,14 @@ JG.conferir = function(ano){
 
 /* ── Prêmios: Maestro do ano e melhor da posição ──
    Índice = média de 3 notas (0 a 100, posto percentil entre os elegíveis):
+   Só concorre quem disputou ao menos JG.ASSID (50%) das partidas do jogador que mais jogou no ano.
    1) pontos por jogo, comparado na mesma posição; 2) saldo de gols em campo por jogo; 3) % de jogos vencidos com gol ou assistência. */
-JG.premios = function(ano, min){
+JG.ASSID = 0.5; // assiduidade mínima: fração das partidas do jogador que mais jogou no ano
+JG.premios = function(ano, pct){
+  if (pct == null) pct = JG.ASSID;
   const dias = JG.diasDoAno(ano), S = {};
-  const get = n => S[n] || (S[n] = {nome: n, pj: 0, sal: 0, dec: 0});
+  const total = dias.reduce((a, d) => a + (d.partidas || []).length, 0);
+  const get = n => JG.ehConvidado(n) ? {} : S[n] || (S[n] = {nome: n, pj: 0, sal: 0, dec: 0});
   dias.forEach(d => (d.partidas || []).forEach(p => {
     const [sa, sb] = JG.placar(p);
     ['A', 'B'].forEach(t => (p[t] || []).forEach(n => {
@@ -4683,7 +5060,10 @@ JG.premios = function(ano, min){
     }));
   }));
   const ag = JG.agregar(dias);
-  const all = Object.values(S).filter(x => x.pj >= min).map(x => ({
+  const ref = Object.values(S).reduce((m, x) => Math.max(m, x.pj), 0); // jogador que mais disputou partidas
+  const min = ref ? Math.max(1, Math.ceil(pct * ref - 1e-9)) : 0;
+  const fora = Object.values(S).filter(x => x.pj < min).length;
+  const all = Object.values(S).filter(x => min > 0 && x.pj >= min).map(x => ({
     nome: x.nome, pos: JG.posDe(x.nome), pj: x.pj,
     ptj: JG.pontos(ag[x.nome]) / x.pj, salj: x.sal / x.pj, dec: x.dec / x.pj * 100
   }));
@@ -4700,7 +5080,7 @@ JG.premios = function(ano, min){
   const melhores = {};
   Object.keys(porPos).forEach(p => { if (porPos[p].length >= 5) melhores[p] = porPos[p].slice().sort(ord)[0]; });
   const qtd = {}; Object.keys(porPos).forEach(p => qtd[p] = porPos[p].length);
-  return {min, lista: all, maestro: all[0] || null, melhores, qtd};
+  return {pct, total, ref, min, fora, lista: all, maestro: all[0] || null, melhores, qtd};
 };
 })();
 
@@ -4949,7 +5329,7 @@ JG.render = function(){
     root.innerHTML = '<div class="jg-vazio">Nenhuma partida registrada ainda.<span class="jg-adm"> Use <b>Lançar partidas do dia</b> ou <b>Importar Excel</b> para começar.</span></div>';
     return;
   }
-  root.innerHTML = resumoAno(JG.ano) + blocoAplicacao(JG.ano) + blocoPeriodos(JG.ano) + blocoPremios(JG.ano) + listaPartidas(JG.ano);
+  root.innerHTML = resumoAno(JG.ano) + blocoAplicacao(JG.ano) + blocoPeriodos(JG.ano) + listaPartidas(JG.ano);
   desenharGrafico();
 };
 
@@ -4999,7 +5379,7 @@ function blocoPeriodos(ano){
 function celula(v, pj, M, best, t){
   if (v == null) return '<td class="jg-c jg-nd">—</td>';
   const a = (0.10 + 0.45 * t).toFixed(2);
-  return '<td class="jg-c' + (pj < JG.MIN_JOGOS ? ' jg-dim' : '') + (best ? ' jg-best' : '') + '" style="background:rgba(22,163,74,' + a + ')" title="' + pj + ' jogo(s)">' + M.fmt(v) + (best ? ' ★' : '') + '</td>';
+  return '<td class="jg-c' + (pj < JG.MIN_JOGOS ? ' jg-dim' : '') + (best ? ' jg-best' : '') + '" style="background:rgba(91,108,255,' + a + ')" title="' + pj + ' jogo(s)">' + M.fmt(v) + (best ? ' ★' : '') + '</td>';
 }
 function linhaSerie(rotulo, serie, met, cls){
   const M = MET[met], vals = serie.filter(s => s.v != null).map(s => s.v);
@@ -5040,12 +5420,12 @@ function desenharGrafico(){
   const cv = $('jgChartPer'); if (!cv || typeof Chart === 'undefined' || !JG.ano) return;
   if (JG.chart) { try { JG.chart.destroy(); } catch (e) {} JG.chart = null; }
   const dados = JG.porPeriodo(JG.ano, JG.per), M = MET[JG.met];
-  const ds = [{label: 'Grupo', data: dados.ids.map(i => { const v = M.fn(dados.grupo[i]); return v == null ? null : +v.toFixed(2); }), borderColor: '#16a34a', backgroundColor: '#16a34a33', tension: .25, spanGaps: true, pointRadius: 4}];
+  const ds = [{label: 'Grupo', data: dados.ids.map(i => { const v = M.fn(dados.grupo[i]); return v == null ? null : +v.toFixed(2); }), borderColor: '#5aa81a', backgroundColor: '#5aa81a33', tension: .25, spanGaps: true, pointRadius: 4}];
   if (JG.jog && dados.jog[JG.jog]) ds.push({label: JG.jog, data: dados.ids.map(i => { const x = dados.jog[JG.jog][i]; const v = x ? M.fn(x) : null; return v == null ? null : +v.toFixed(2); }), borderColor: '#f59e0b', backgroundColor: '#f59e0b33', tension: .25, spanGaps: true, pointRadius: 4});
-  const cor = (getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#7aab84').trim();
+  const cor = (getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#8d9be0').trim();
   JG.chart = new Chart(cv, {type: 'line', data: {labels: dados.labels, datasets: ds}, options: {responsive: true, maintainAspectRatio: false,
     plugins: {legend: {display: ds.length > 1, labels: {color: cor}}, datalabels: {display: false}, title: {display: true, text: M.nome, color: cor}},
-    scales: {x: {ticks: {color: cor}, grid: {color: '#7aab8422'}}, y: {ticks: {color: cor}, grid: {color: '#7aab8422'}}}}});
+    scales: {x: {ticks: {color: cor}, grid: {color: '#8d9be022'}}, y: {ticks: {color: cor}, grid: {color: '#8d9be022'}}}}});
 }
 
 /* ── Lista de partidas ── */
@@ -5090,23 +5470,6 @@ JG.ACTS.ano = d => { JG.ano = +d.a; JG.render(); };
 JG.CHG.per = v => { JG.per = v; JG.render(); };
 JG.CHG.met = v => { JG.met = v; JG.render(); };
 JG.CHG.jog = v => { JG.jog = v; JG.render(); };
-JG.CHG.minPrem = v => { JG.minPrem = +v || 10; JG.render(); };
-
-/* ── Prêmios ── */
-function blocoPremios(ano){
-  const min = JG.minPrem || 10, R = JG.premios(ano, min), sg = v => (v > 0 ? '+' : '') + nf(v, 2);
-  let h = '<div class="jg-sec"><div class="jg-sec-h"><b>🏅 Prêmios de ' + ano + '</b><span class="jg-dica">Maestro do ano e melhor da posição</span></div>';
-  h += '<div class="jg-ctrl" style="grid-template-columns:1fr"><select data-jgch="minPrem">' + [3, 5, 8, 10, 15].map(n => '<option value="' + n + '"' + (n === min ? ' selected' : '') + '>Mínimo de ' + n + ' jogos' + (n === 10 ? ' (padrão)' : '') + '</option>').join('') + '</select></div>';
-  if (!R.lista.length) return h + '<div class="jg-vazio">Nenhum jogador chegou a ' + min + ' jogos com partida lançada em ' + ano + '. Reduza o mínimo para ver uma prévia.</div></div>';
-  h += '<div class="jg-cards"><div class="jg-card"><div class="jg-card-v">🏆 ' + esc(R.maestro.nome) + '</div><div class="jg-card-l">Maestro do ano · índice ' + nf(R.maestro.indice, 1) + '</div></div>' +
-    Object.keys(R.melhores).sort().map(p => '<div class="jg-card"><div class="jg-card-v">' + esc(R.melhores[p].nome) + '</div><div class="jg-card-l">Melhor ' + esc(p) + ' · índice ' + nf(R.melhores[p].indice, 1) + '</div></div>').join('') + '</div>';
-  const sem = Object.keys(R.qtd).filter(p => !R.melhores[p]);
-  if (sem.length) h += '<div class="jg-nota">Sem prêmio de posição (menos de 5 elegíveis): ' + sem.map(p => esc(p) + ' (' + R.qtd[p] + ')').join(', ') + '.</div>';
-  h += '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Jogador</th><th>Pos.</th><th>Jogos</th><th>Pts/jogo</th><th>Saldo/jogo</th><th>Decisivo</th><th>Nota 1</th><th>Nota 2</th><th>Nota 3</th><th>Índice</th></tr></thead><tbody>';
-  h += R.lista.slice(0, 20).map((x, i) => '<tr><th class="jg-sticky">' + (i + 1) + '. ' + esc(x.nome) + '</th><td>' + esc(x.pos) + '</td><td>' + x.pj + '</td><td>' + nf(x.ptj, 2) + '</td><td>' + sg(x.salj) + '</td><td>' + nf(x.dec, 0) + '%</td><td>' + nf(x.n1, 0) + (x.fallback ? '*' : '') + '</td><td>' + nf(x.n2, 0) + '</td><td>' + nf(x.n3, 0) + '</td><td><b>' + nf(x.indice, 1) + '</b></td></tr>').join('');
-  h += '</tbody></table></div><div class="jg-nota"><b>Como é calculado.</b> Cada nota vai de 0 a 100 e mostra a posição do jogador entre os elegíveis (mínimo de ' + min + ' jogos). Nota 1: pontos por jogo, comparado só com a mesma posição (* = posição com menos de 3 elegíveis, comparado com todos). Nota 2: saldo de gols do time nas partidas em que ele jogou, por jogo. Nota 3: percentual de jogos vencidos em que ele fez ou assistiu um gol. Índice: média simples das três notas. Gol contra entra no saldo pela regra do racha e não desconta pontos do jogador.</div></div>';
-  return h;
-}
 
 // chamado pelo switchTab('jogos')
 JG.abrirAba = function(){ JG.render(); };
@@ -5122,7 +5485,7 @@ JG.abrirAba = function(){ JG.render(); };
 const JG = window.JOGOS, {$, esc, norm, fmtData, diaSemana, nf, hoje, dataValida} = JG;
 const clone = o => JSON.parse(JSON.stringify(o));
 const uniq = a => [...new Set(a)];
-const toast = (m, c) => { try { showToast(m, c || '#16a34a'); } catch (e) { console.log(m); } };
+const toast = (m, c) => { try { showToast(m, c || '#5aa81a'); } catch (e) { console.log(m); } };
 
 /* ── pilha de telas ── */
 JG.ui = {pilha: [], tela: null, params: {}};
@@ -5181,7 +5544,7 @@ JG.ACTS.editarDia = exigeAdmin(d => {
 JG.ACTS.excluirDia = exigeAdmin(d => {
   if (!confirm('Excluir todas as partidas de ' + fmtData(d.d) + '? Isso não pode ser desfeito pelo dashboard.')) return;
   JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.d); JG.marcarDel(d.d);
-  JG.persistir('Jogos: exclusão do dia ' + fmtData(d.d)).then(r => toast(r.ok ? '🗑️ Dia excluído e publicado' : '🗑️ Dia excluído neste aparelho', r.ok ? '#16a34a' : '#f59e0b'));
+  JG.persistir('Jogos: exclusão do dia ' + fmtData(d.d)).then(r => toast(r.ok ? '🗑️ Dia excluído e publicado' : '🗑️ Dia excluído neste aparelho', r.ok ? '#5aa81a' : '#f59e0b'));
 });
 
 function blocoSel(rot, alvo, lista){
@@ -5232,7 +5595,7 @@ JG.ACTS.salvarDia = async () => {
   registrarNomes(dia); JG.marcarDia(dia.data); JG.marcarMeta();
   JG.ano = +dia.data.slice(0, 4); fechar();
   const r = await JG.persistir('Jogos: ' + fmtData(dia.data) + ' (' + dia.partidas.length + ' partida(s))');
-  toast(r.ok ? '✅ Dia salvo e publicado no GitHub' : (r.motivo === 'sem-token' ? '💾 Dia salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ Salvo neste aparelho, mas não publicou: ' + (r.msg || '')), r.ok ? '#16a34a' : '#f59e0b');
+  toast(r.ok ? '✅ Dia salvo e publicado no GitHub' : (r.motivo === 'sem-token' ? '💾 Dia salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ Salvo neste aparelho, mas não publicou: ' + (r.msg || '')), r.ok ? '#5aa81a' : '#f59e0b');
 };
 function limpaEv(p){
   const ok = new Set((p.A || []).concat(p.B || [])), out = {};
@@ -5247,7 +5610,7 @@ function registrarNomes(dia){
   const todos = new Set(dia.chegaram.concat(dia.men));
   Object.keys(dia.times || {}).forEach(l => dia.times[l].forEach(n => todos.add(n)));
   dia.partidas.forEach(p => p.A.concat(p.B).forEach(n => todos.add(n)));
-  todos.forEach(n => { if (!JG.dados.jogadores[n]) JG.dados.jogadores[n] = {pos: JG.posDe(n)}; });
+  todos.forEach(n => { if (!JG.ehConvidado(n) && !JG.dados.jogadores[n]) JG.dados.jogadores[n] = {pos: JG.posDe(n)}; });
 }
 
 /* ══ Seletor de jogadores ══ */
@@ -5269,6 +5632,9 @@ SC.pick = p => {
   const lin = n => '<label class="jg-li' + (bloq.has(n) ? ' dis' : '') + '" data-nome="' + esc(norm(n)) + '"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '"' + (arr.includes(n) ? ' checked' : '') + (bloq.has(n) ? ' disabled' : '') + '><span>' + esc(n) + '</span><em>' + esc(JG.posDe(n)) + '</em>' + (bloq.has(n) ? '<small>' + (eTime ? 'no time ' + donoRoster(n) : 'no outro time') + '</small>' : (letraLado && donoRoster(n) && donoRoster(n) !== letraLado ? '<small>do time ' + donoRoster(n) + '</small>' : '')) + '</label>';
   let h = cab(p.tit, '<span class="jg-dica" id="jgCont">' + arr.length + ' selecionado(s)</span>') + '<div class="jg-sh-b">';
   h += '<input type="search" class="jg-in" placeholder="Buscar jogador…" data-jgin="busca" autocomplete="off">';
+  if (p.alvo === 'A' || p.alvo === 'B' || eTime) {
+    h += '<div class="jg-gr">Convidados (jogaram só neste dia)</div>' + arr.filter(JG.ehConvidado).map(n => '<label class="jg-li" data-nome="convidado"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '" checked><span>' + esc(n) + '</span><em>—</em></label>').join('') + '<button class="jg-btn" data-jg="addConv">＋ Convidado</button>';
+  }
   if (rec.length) h += '<div class="jg-gr">Jogaram nos últimos dias</div>' + rec.map(lin).join('');
   h += '<div class="jg-gr">Todos os jogadores</div>' + outros.map(lin).join('');
   h += '<details class="jg-novo"><summary>＋ Novo jogador</summary><input class="jg-in" id="jgNovoNome" placeholder="Nome (como no dashboard)"><select class="jg-in" id="jgNovoPos"><option>ATA</option><option selected>MEI</option><option>ALA</option><option>ZAG</option><option>GOL</option></select><button class="jg-btn jg-pri" data-jg="addJog">Adicionar e selecionar</button><div class="jg-erro" id="jgErro"></div></details></div>';
@@ -5281,6 +5647,12 @@ JG.ACTS.tg = (d, b) => {
   const arr = alvoArr(JG.ui.params.alvo), i = arr.indexOf(d.n);
   if (b.checked && i < 0) arr.push(d.n); else if (!b.checked && i >= 0) arr.splice(i, 1);
   const c = $('jgCont'); if (c) c.textContent = arr.length + ' selecionado(s)';
+};
+JG.ACTS.addConv = () => {
+  const usados = [];
+  if (JG.form) { Object.keys(JG.form.times || {}).forEach(l => usados.push(...JG.form.times[l])); }
+  if (JG.mf) usados.push(...JG.mf.A, ...JG.mf.B);
+  const arr = alvoArr(JG.ui.params.alvo); arr.push(JG.proxConvidado(usados)); desenhar();
 };
 // checkbox: o clique já alterna; o delegado dispara no click do input
 JG.ACTS.addJog = () => {
@@ -5415,7 +5787,7 @@ JG.ACTS.addJogCad = () => {
   const c = JG.canon(nome); (JG.dados.jogadores[c] = JG.dados.jogadores[c] || {}).pos = pos; JG.marcarMeta(); desenhar();
 };
 JG.ACTS.salvarJog = async () => {
-  fechar(); const r = await JG.persistir('Jogos: cadastro de jogadores'); toast(r.ok ? '✅ Cadastro publicado' : '💾 Cadastro salvo neste aparelho', r.ok ? '#16a34a' : '#f59e0b');
+  fechar(); const r = await JG.persistir('Jogos: cadastro de jogadores'); toast(r.ok ? '✅ Cadastro publicado' : '💾 Cadastro salvo neste aparelho', r.ok ? '#5aa81a' : '#f59e0b');
 };
 
 /* ══ Conexão GitHub / senha ══ */
@@ -5447,7 +5819,7 @@ JG.ACTS.salvarGh = async () => {
   } catch (e) { ok.textContent = ''; er.textContent = e.message || String(e); }
 };
 JG.ACTS.desconectar = () => { if (!confirm('Remover o token deste aparelho? Os jogos novos passam a ficar só aqui.')) return; try { localStorage.removeItem(JG.KEYS.tok); } catch (e) {} desenhar(); JG.atualizarStatus(); };
-JG.ACTS.sync = async () => { const r = await JG.sincronizar('Jogos: envio manual'); JG.render(); toast(r.ok ? '✅ Enviado ao GitHub' : '⚠️ ' + (r.msg || 'Não foi possível enviar'), r.ok ? '#16a34a' : '#f59e0b'); };
+JG.ACTS.sync = async () => { const r = await JG.sincronizar('Jogos: envio manual'); JG.render(); toast(r.ok ? '✅ Enviado ao GitHub' : '⚠️ ' + (r.msg || 'Não foi possível enviar'), r.ok ? '#5aa81a' : '#f59e0b'); };
 JG.ACTS.trocarSenha = () => ir('senha');
 SC.senha = () => cab('Alterar senha de lançamento') + '<div class="jg-sh-b"><p class="jg-dica">A nova senha vale para todos os aparelhos depois que for publicada no GitHub. Só quem tem o token consegue publicar a troca.</p><input type="password" class="jg-in" id="sn1" placeholder="Nova senha (mín. 6 caracteres)" autocomplete="new-password" data-jgfoco><input type="password" class="jg-in" id="sn2" placeholder="Repita a nova senha" autocomplete="new-password"><div class="jg-erro" id="jgErro"></div></div>' + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="salvarSenha">Salvar senha</button>');
 JG.ACTS.salvarSenha = async () => {
@@ -5456,7 +5828,7 @@ JG.ACTS.salvarSenha = async () => {
   if (a !== b) { $('jgErro').textContent = 'As senhas não conferem.'; return; }
   if (!JG.token()) { $('jgErro').textContent = 'Conecte o GitHub antes: sem token a troca ficaria só neste aparelho.'; return; }
   JG.dados.senhaHash = JG.sha256(a); JG.marcarMeta(); fechar();
-  const r = await JG.persistir('Jogos: troca da senha de lançamento'); toast(r.ok ? '🔑 Senha alterada e publicada' : '⚠️ ' + (r.msg || 'Não publicou'), r.ok ? '#16a34a' : '#f59e0b');
+  const r = await JG.persistir('Jogos: troca da senha de lançamento'); toast(r.ok ? '🔑 Senha alterada e publicada' : '⚠️ ' + (r.msg || 'Não publicou'), r.ok ? '#5aa81a' : '#f59e0b');
 };
 
 /* ══ Conferência e aplicação do ano ao dashboard ══ */
@@ -5477,7 +5849,7 @@ JG.ACTS.aplicar = async d => {
   const a = +d.a, on = d.v === '1';
   JG.dados.aplicados = JG.dados.aplicados.filter(x => x !== a); if (on) JG.dados.aplicados.push(a); JG.marcarMeta(); fechar();
   const r = await JG.persistir('Jogos: ' + (on ? 'aplicação' : 'reversão') + ' do ano ' + a + ' no dashboard');
-  toast(on ? '✅ ' + a + ' agora usa os números das partidas' : '↩️ ' + a + ' voltou ao resumo anterior', r.ok ? '#16a34a' : '#f59e0b');
+  toast(on ? '✅ ' + a + ' agora usa os números das partidas' : '↩️ ' + a + ' voltou ao resumo anterior', r.ok ? '#5aa81a' : '#f59e0b');
 };
 
 /* ══ Importação de Excel ══ */
@@ -5509,13 +5881,15 @@ JG.importarLinhas = function(rows){
     if (!dt) { out.erros.push('Linha ' + (li + 2) + ': data inválida ou ausente (' + esc(String(r.data == null ? '' : r.data)) + ').'); return; }
     if (!nome) { out.ignoradas++; return; }
     out.nLinhas++;
-    const jog = JG.canon(nome);
-    if (!JG.roster().some(x => norm(x) === norm(jog)) && !out.novos[jog]) { const p = String(r.pos || '').toUpperCase().trim(); out.novos[jog] = ['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].includes(p) ? p : 'MEI'; if (!['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].includes(p)) aviso('Jogador novo sem posição válida (assumi MEI): ' + jog); }
+    let jog = JG.canon(nome);
+    if (JG.ehConvidado(nome)) jog = nome;
+    if (!JG.ehConvidado(jog) && !JG.roster().some(x => norm(x) === norm(jog)) && !out.novos[jog]) { const p = String(r.pos || '').toUpperCase().trim(); out.novos[jog] = ['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].includes(p) ? p : 'MEI'; if (!['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].includes(p)) aviso('Jogador novo sem posição válida (assumi MEI): ' + jog); }
     const D = dias[dt] = dias[dt] || {data: dt, chegaram: new Set(), men: new Set(), jogos: {}};
-    if (flag(r.h715)) D.chegaram.add(jog); if (flag(r.men)) D.men.add(jog);
+    if (!JG.ehConvidado(jog)) { if (flag(r.h715)) D.chegaram.add(jog); if (flag(r.men)) D.men.add(jog); }
     let jk = r.jogo === undefined || String(r.jogo).trim() === '' ? '' : String(r.jogo).trim();
     if (!jk) { jk = '1'; if (!semJogoAviso) { semJogoAviso = true; aviso('Linhas sem número de jogo foram agrupadas como Jogo 1 do dia.'); } }
     const J = D.jogos[jk] = D.jogos[jk] || {k: jk, linhas: [], zmv: new Set(), pen: new Set()};
+    if (JG.ehConvidado(jog) && !/\d/.test(jog)) jog = JG.proxConvidado(J.linhas.map(l => l.jog)); // convidados do mesmo jogo ganham número
     if (flag(r.zmv)) J.zmv.add(jog); if (flag(r.pen)) J.pen.add(jog);
     J.linhas.push({jog, time: String(r.time == null ? '' : r.time).trim(), res: codRes(r.res), g: cont(r.g), as: cont(r.as), cam: cont(r.cam), caz: cont(r.caz), cav: cont(r.cav), gc: cont(r.gc)});
     if (temPagoCol && r.pago !== undefined && String(r.pago).trim() !== '') { const a = +dt.slice(0, 4); (out.pagos[a] = out.pagos[a] || {})[jog] = flag(r.pago) ? 1 : 0; }
@@ -5597,7 +5971,7 @@ JG.ACTS.confImp = async () => {
   Object.keys(r.pagos).forEach(a => { JG.dados.pagos[a] = Object.assign(JG.dados.pagos[a] || {}, r.pagos[a]); });
   JG.marcarMeta(); JG.ano = +r.dias[r.dias.length - 1].data.slice(0, 4); JG.imp = null; fechar();
   const res = await JG.persistir('Jogos: importação de ' + r.dias.length + ' dia(s) do Excel');
-  toast(res.ok ? '✅ ' + r.dias.length + ' dia(s) importados e publicados' : '💾 ' + r.dias.length + ' dia(s) importados neste aparelho', res.ok ? '#16a34a' : '#f59e0b');
+  toast(res.ok ? '✅ ' + r.dias.length + ' dia(s) importados e publicados' : '💾 ' + r.dias.length + ' dia(s) importados neste aparelho', res.ok ? '#5aa81a' : '#f59e0b');
 };
 JG.ACTS.modelo = () => {
   const cab = ['Data', 'Jogo', 'Time', 'Jogador', 'Posição', 'Resultado', 'G', 'AS', 'CAM', 'CAZ', 'CAV', 'ZMV', '7h15', 'MEN', '$', 'Pênaltis', 'GC'];
@@ -5634,6 +6008,346 @@ JG.limparHTML = function(html){
   } catch (e) { return html; }
 };
 
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   ANÁLISE INDIVIDUAL DE DESEMPENHO (aba "Análise de Desempenho")
+   Por ano (base do dashboard) ou por mês de um ano (aba Jogos do ano).
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const A = window.ANALISE = {};
+const nf = (v, d) => Number(v).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const ord = n => n + 'º';
+const sgn = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
+const MIN = () => (window.JOGOS && JOGOS.MIN_JOGOS) || 5;
+
+const MET = {
+  aprov: {nome: 'Aproveitamento (%)', get: p => p.pj ? p.aprov : null, fmt: v => nf(v, 1) + '%', dif: v => sgn(v, 1) + ' p.p.', dir: 1},
+  pts:   {nome: 'Pontos', get: p => p.pj ? p.pts : null, fmt: v => nf(v, 0), dif: v => sgn(v, 0) + ' pts', dir: 1},
+  ptj:   {nome: 'Pontos por jogo', get: p => p.pj ? p.pts / p.pj : null, fmt: v => nf(v, 2), dif: v => sgn(v, 2), dir: 1},
+  gaspj: {nome: 'Gols + assistências por jogo', get: p => p.pj ? (p.g + p.as) / p.pj : null, fmt: v => nf(v, 2), dif: v => sgn(v, 2), dir: 1},
+  cart:  {nome: 'Cartões por jogo (menor é melhor)', get: p => p.pj ? (p.cam + p.caz + p.cav) / p.pj : null, fmt: v => nf(v, 2), dif: v => sgn(v, 2), dir: -1}
+};
+A.MET = MET;
+
+const okPago = (nome, ano) => {
+  const sp = (typeof _filtroPago === 'function') ? _filtroPago() : '';
+  if (!sp) return true;
+  const p = JOGOS.pagoDe(nome, ano);
+  return sp === 'ad' ? p === 1 : p === 0;
+};
+const okRow = r => (typeof _okPago === 'function') ? _okPago(r) : true;
+const rankPts = (lista, me) => 1 + lista.filter(x => x.pts > me.pts).length;
+const media = (lista, get) => { const v = lista.map(get).filter(x => x != null && isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const dp = v => { if (v.length < 2) return 0; const m = v.reduce((a, b) => a + b, 0) / v.length; return Math.sqrt(v.reduce((s, x) => s + (x - m) * (x - m), 0) / v.length); };
+
+/* nomes disponíveis no seletor */
+/* linhas de todos os anos: base do dashboard + anos que só existem em Jogos do ano (ainda não aplicados) */
+A.linhas = () => {
+  const anos = new Set(rawData.map(r => +r.ano)); let L = rawData.slice();
+  if (window.JOGOS) JOGOS.anos().forEach(a => { if (!anos.has(a)) L = L.concat(JOGOS.linhasDash(a)); });
+  return L;
+};
+A.jogadores = () => [...new Set(A.linhas().filter(r => +r.pj > 0).map(r => r.nome).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+A.anosMes = () => (window.JOGOS ? JOGOS.anos() : []);
+
+/* ── cálculo dos períodos ── */
+function periodosAno(nome){
+  const L = A.linhas(), anos = [...new Set(L.map(r => +r.ano))].sort();
+  const out = [];
+  anos.forEach(ano => {
+    const pool = aggData(L.filter(r => +r.ano === ano && okRow(r))).filter(p => p.pj > 0);
+    const me = pool.find(p => p.nome === nome);
+    if (!me) return;
+    out.push({id: ano, label: String(ano), me, pool});
+  });
+  return out;
+}
+function periodosMes(nome, ano){
+  const R = JOGOS.porPeriodo(ano, 'mes'), out = [];
+  R.ids.forEach((i, k) => {
+    const mk = n => { const x = (R.jog[n] || {})[i]; if (!x || !x.pj) return null;
+      return {nome: n, pos: JOGOS.posDe(n), pj: x.pj, pts: JOGOS.pontos(x), aprov: JOGOS.aprov(x), g: x.g, as: x.as, zmv: x.zmv, cam: x.cam, caz: x.caz, cav: x.cav, men: x.men, h715: x.h715}; };
+    const pool = Object.keys(R.jog).filter(n => okPago(n, ano)).map(mk).filter(Boolean);
+    const me = mk(nome);
+    out.push({id: i, label: R.labels[k], me, pool});
+  });
+  return out;
+}
+
+function resumoMes(nome, ano){
+  const todos = JOGOS.agregar(JOGOS.diasDoAno(ano));
+  const poolA = Object.values(todos).filter(x => x.pj > 0 && okPago(x.nome, ano)).map(x => ({nome: x.nome, pos: JOGOS.posDe(x.nome), pts: JOGOS.pontos(x), pj: x.pj, aprov: JOGOS.aprov(x), g: x.g, as: x.as, zmv: x.zmv, cam: x.cam, caz: x.caz, cav: x.cav, men: x.men, h715: x.h715}));
+  const me = poolA.find(x => x.nome === nome);
+  return me ? {label: String(ano), me, pool: poolA, rank: rankPts(poolA, me), total: poolA.length} : null;
+}
+
+A.calc = function(nome, modo, ano, met){
+  const M = MET[met] || MET.aprov;
+  const per = modo === 'mes' ? periodosMes(nome, ano) : periodosAno(nome);
+  per.forEach(p => {
+    p.v = p.me ? M.get(p.me) : null;
+    p.grupo = media(p.pool, M.get);
+    p.dif = (p.v != null && p.grupo != null) ? p.v - p.grupo : null;
+    p.rank = p.me ? rankPts(p.pool, p.me) : null; p.total = p.pool.length;
+  });
+  const com = per.filter(p => p.v != null);
+  const ok = com.filter(p => p.me.pj >= MIN()), base = ok.length >= 2 ? ok : com;
+  let best = null, worst = null;
+  if (base.length >= 2) {
+    const mel = (a, b) => M.dir > 0 ? a.v > b.v : a.v < b.v;
+    best = base[0]; worst = base[0];
+    base.forEach(p => { if (mel(p, best)) best = p; if (mel(worst, p)) worst = p; });
+    if (best === worst) { best = null; worst = null; }
+  }
+  const res = {modo, ano, met, M, per, com, best, worst, usouAmostraMinima: ok.length >= 2, nome};
+  if (com.length) {
+    if (modo === 'mes') {
+      const rm = resumoMes(nome, ano); if (rm) res.resumo = rm;
+    } else {
+      const u = com[com.length - 1];
+      res.resumo = {label: u.label, me: u.me, pool: u.pool, rank: u.rank, total: u.total};
+    }
+  }
+  res.comentarios = comentarios(res);
+  return res;
+};
+
+function comentarios(R){
+  const {per, com, best, worst, M, nome, modo, ano} = R, c = [];
+  if (!com.length) return c;
+  const ult = com[com.length - 1], pos = (R.resumo && R.resumo.me.pos) || ult.me.pos || '';
+  const unid = modo === 'mes' ? 'mês' : 'ano';
+  // 1) ranking
+  const rs = R.resumo;
+  if (rs) {
+    c.push((modo === 'mes' ? 'Em ' + ano : 'Em ' + rs.label) + ', ' + nome + ' ' + (modo === 'mes' ? 'ocupa o ' : 'ficou em ') + ord(rs.rank) + ' lugar entre ' + rs.total + ' jogadores no ranking de pontos, com ' + nf(rs.me.pts, 0) + ' pontos em ' + rs.me.pj + ' jogos' + (modo === 'mes' ? ' e aproveitamento de ' + nf(rs.me.aprov, 1) + '%.' : '.'));
+    const ps = rs.me.pos || '', pares = rs.pool.filter(x => x.pos === ps);
+    if (ps && pares.length >= 3) c.push('Entre os ' + pares.length + ' jogadores da posição ' + ps + (modo === 'mes' ? ' em ' + ano : ' em ' + rs.label) + ', ocupa o ' + ord(rankPts(pares, rs.me)) + ' lugar em pontos.');
+  }
+  if (modo !== 'mes' && com.length > 1) {
+    const tot = aggData(A.linhas().filter(okRow)).filter(p => p.pj > 0), me = tot.find(p => p.nome === nome);
+    if (me) c.push('No acumulado de ' + com[0].label + ' a ' + ult.label + ', soma ' + nf(me.pts, 0) + ' pontos em ' + me.pj + ' jogos, com aproveitamento de ' + nf(me.aprov, 1) + '%, e ocupa o ' + ord(rankPts(tot, me)) + ' lugar entre ' + tot.length + ' jogadores.');
+  }
+  // 2) melhor e pior
+  if (best && worst) {
+    const det = p => p.label + ' (' + M.fmt(p.v) + ' em ' + p.me.pj + ' jogo' + (p.me.pj === 1 ? '' : 's') + ', ' + ord(p.rank) + ' lugar de ' + p.total + ' no ranking de pontos do ' + unid + ')';
+    c.push('Melhor ' + unid + ': ' + det(best) + '. Pior ' + unid + ': ' + det(worst) + '. A distância entre os dois é de ' + M.dif(Math.abs(best.v - worst.v)).replace(/^\+/, '') + '.');
+    if (!R.usouAmostraMinima) c.push('Há poucos períodos com ' + MIN() + ' jogos ou mais, então a escolha do melhor e do pior considera todos os períodos em que ele jogou.');
+    else if (com.length > R.com.filter(p => p.me.pj >= MIN()).length) c.push('Períodos com menos de ' + MIN() + ' jogos ficaram fora da escolha do melhor e do pior.');
+  } else if (com.length === 1) c.push('Só há um ' + unid + ' com jogos registrados, então ainda não dá para apontar melhor e pior.');
+  // 3) comparação com o grupo
+  const cg = com.filter(p => p.dif != null);
+  if (cg.length) {
+    const acima = cg.filter(p => M.dir > 0 ? p.dif > 0 : p.dif < 0).length, mdif = media(cg, p => p.dif);
+    const melhor = M.dir > 0 ? mdif > 0 : mdif < 0;
+    c.push('Em ' + M.nome.replace(/ \((menor é melhor|%)\)/, '').toLowerCase() + ', ficou melhor que a média do grupo em ' + acima + ' de ' + cg.length + (modo === 'mes' ? ' meses' : ' anos') + ', com diferença média de ' + M.dif(mdif) + ' (' + (melhor ? 'acima' : 'abaixo') + ' da média).');
+  }
+  // 4) tendência
+  if (com.length >= 2) {
+    const a = com[0], b = com[com.length - 1], d = b.v - a.v, bom = M.dir > 0 ? d > 0 : d < 0;
+    const eps = M.dir > 0 && M.nome.startsWith('Aprov') ? 1 : 0.005;
+    c.push('Entre ' + a.label + ' e ' + b.label + ', o indicador foi de ' + M.fmt(a.v) + ' para ' + M.fmt(b.v) + ': ' + (Math.abs(d) < eps ? 'desempenho estável.' : bom ? 'evolução de ' + M.dif(Math.abs(d)).replace(/^\+/, '') + '.' : 'queda de ' + M.dif(Math.abs(d)).replace(/^\+/, '') + '.'));
+  }
+  // 5) regularidade
+  if (com.length >= 3) {
+    const v = com.map(p => p.v), m = v.reduce((x, y) => x + y, 0) / v.length, cv = m ? dp(v) / Math.abs(m) : 0;
+    c.push('Regularidade: ' + (cv < 0.15 ? 'alta, com pouca oscilação' : cv < 0.3 ? 'moderada' : 'baixa, com oscilação forte') + ' entre os períodos (variação de ' + nf(cv * 100, 0) + '% em relação à média).');
+  }
+  // 6) ataque, defesa e disciplina no conjunto
+  const S = com.reduce((s, p) => { ['pj', 'g', 'as', 'zmv', 'cam', 'caz', 'cav', 'men'].forEach(k => s[k] += (+p.me[k] || 0)); return s; }, {pj: 0, g: 0, as: 0, zmv: 0, cam: 0, caz: 0, cav: 0, men: 0});
+  const poolAll = com.reduce((l, p) => l.concat(p.pool), []);
+  const gMed = media(poolAll, x => (x.g + x.as) / x.pj), cMed = media(poolAll, x => (x.cam + x.caz + x.cav) / x.pj);
+  const gas = (S.g + S.as) / S.pj;
+  if (pos === 'GOL' || S.zmv > 0) c.push('Defesa: acumulou ' + S.zmv + ' ZMV (zaga menos vazada) no período analisado.');
+  if (S.g + S.as > 0 || pos !== 'GOL') c.push('Ataque: ' + S.g + ' gol' + (S.g === 1 ? '' : 's') + ' e ' + S.as + ' assistência' + (S.as === 1 ? '' : 's') + ' (' + nf(gas, 2) + ' G+AS por jogo' + (gMed != null ? ', contra ' + nf(gMed, 2) + ' da média do grupo' : '') + ').');
+  const cart = S.cam + S.caz + S.cav;
+  c.push('Disciplina: ' + cart + (cart === 1 ? ' cartão' : ' cartões') + ' (' + S.cam + (S.cam === 1 ? ' amarelo' : ' amarelos') + ', ' + S.caz + (S.caz === 1 ? ' azul' : ' azuis') + ', ' + S.cav + (S.cav === 1 ? ' vermelho' : ' vermelhos') + ') e ' + S.men + ' MEN, ou ' + nf(cart / S.pj, 2) + ' cartões por jogo' + (cMed != null ? ', ' + (cart / S.pj <= cMed ? 'abaixo ou igual à' : 'acima da') + ' média do grupo de ' + nf(cMed, 2) : '') + '.');
+  // 7) presença
+  const part = com.map(p => p.me.pj / Math.max(...p.pool.map(x => x.pj)) * 100), pm = part.reduce((a, b) => a + b, 0) / part.length;
+  c.push('Assiduidade: disputou em média ' + nf(pm, 0) + '% dos jogos de quem mais jogou em cada ' + unid + '.');
+  return c.map(t => t.replace(/\.\.+/g, '.'));
+}
+
+
+/* ── Meses lado a lado entre anos ── */
+const PAL = ['#60a5fa', '#f59e0b', '#a78bfa', '#f472b6', '#22d3ee', '#5aa81a'];
+A.calcComp = function(nome, met){
+  const M = MET[met] || MET.aprov, anos = A.anosMes(), cel = {}, yr = {};
+  anos.forEach(ano => {
+    cel[ano] = {};
+    periodosMes(nome, ano).forEach(p => {
+      p.ano = ano; p.v = p.me ? M.get(p.me) : null; p.grupo = media(p.pool, M.get);
+      p.dif = (p.v != null && p.grupo != null) ? p.v - p.grupo : null;
+      p.rank = p.me ? rankPts(p.pool, p.me) : null; p.total = p.pool.length; cel[ano][p.id] = p;
+    });
+    const rs = resumoMes(nome, ano); if (rs) yr[ano] = {...rs, v: M.get(rs.me)};
+  });
+  const com = anos.filter(a => Object.values(cel[a]).some(p => p.v != null));
+  const todas = []; com.forEach(a => Object.values(cel[a]).forEach(p => { if (p.v != null) todas.push(p); }));
+  const usable = lista => { const ok = lista.filter(p => p.me.pj >= MIN()); return ok.length >= 2 ? ok : lista; };
+  const mel = (a, b) => M.dir > 0 ? a.v > b.v : a.v < b.v;
+  const extremos = lista => { const u = usable(lista); if (u.length < 2) return {}; let b = u[0], w = u[0]; u.forEach(p => { if (mel(p, b)) b = p; if (mel(w, p)) w = p; }); return b === w ? {} : {best: b, worst: w}; };
+  const porAno = {}; com.forEach(a => { const l = Object.values(cel[a]).filter(p => p.v != null); porAno[a] = {...extremos(l), n: l.length, media: media(usable(l), p => p.v)}; });
+  const geral = extremos(todas);
+  const R = {M, nome, met, anos, com, cel, yr, porAno, best: geral.best || null, worst: geral.worst || null, todas};
+  R.comentarios = comentariosComp(R);
+  return R;
+};
+
+function comentariosComp(R){
+  const {M, nome, com, cel, yr, porAno} = R, c = [], mes = i => JOGOS.MES3[i], nomeM = M.nome.replace(/ \((menor é melhor|%)\)/, '').toLowerCase();
+  if (!com.length) return c;
+  // 1) ano a ano
+  com.forEach(a => {
+    const x = porAno[a], y = yr[a];
+    let t = 'Em ' + a + ', ' + nome + (y ? ' terminou em ' + ord(y.rank) + ' lugar entre ' + y.total + ' jogadores no ranking de pontos (' + nf(y.me.pts, 0) + ' pontos em ' + y.me.pj + ' jogos)' : ' jogou');
+    if (x.best) t += '; melhor mês: ' + mes(x.best.id) + ' (' + M.fmt(x.best.v) + '), pior mês: ' + mes(x.worst.id) + ' (' + M.fmt(x.worst.v) + ')';
+    else t += '; só há um mês com jogos, então não há melhor e pior mês';
+    c.push(t + '.');
+  });
+  // 2) último ano contra o anterior
+  if (com.length >= 2) {
+    const a1 = com[com.length - 2], a2 = com[com.length - 1], par = [];
+    for (let m = 0; m < 12; m++) { const p = cel[a1][m], q = cel[a2][m]; if (p && q && p.v != null && q.v != null) par.push({m, d: q.v - p.v}); }
+    if (par.length) {
+      const bom = d => M.dir > 0 ? d > 0 : d < 0, sobe = par.filter(x => bom(x.d)).length, md = media(par, x => x.d);
+      const mx = par.reduce((b, x) => (M.dir > 0 ? x.d > b.d : x.d < b.d) ? x : b, par[0]), mn = par.reduce((b, x) => (M.dir > 0 ? x.d < b.d : x.d > b.d) ? x : b, par[0]);
+      c.push('Comparando ' + a2 + ' com ' + a1 + ', ' + nomeM + ' melhorou em ' + sobe + ' de ' + par.length + ' meses comparáveis, com variação média de ' + M.dif(md) + '. A maior melhora foi em ' + mes(mx.m) + ' (' + M.dif(mx.d) + ') e a maior piora em ' + mes(mn.m) + ' (' + M.dif(mn.d) + ').');
+    } else c.push('Não há meses com jogos nos dois últimos anos para comparar mês a mês.');
+  }
+  // 3) sazonalidade
+  const sz = []; for (let m = 0; m < 12; m++) { const v = com.map(a => cel[a][m]).filter(p => p && p.v != null && p.me.pj >= MIN()).map(p => p.v); if (v.length >= 2) sz.push({m, v: v.reduce((x, y) => x + y, 0) / v.length, n: v.length}); }
+  if (sz.length >= 4) {
+    const ord2 = sz.slice().sort((a, b) => M.dir > 0 ? b.v - a.v : a.v - b.v);
+    c.push('Considerando só os meses que aparecem em mais de um ano, a média mais forte está em ' + mes(ord2[0].m) + ' (' + M.fmt(ord2[0].v) + ') e em ' + mes(ord2[1].m) + ' (' + M.fmt(ord2[1].v) + '), e a mais fraca em ' + mes(ord2[ord2.length - 1].m) + ' (' + M.fmt(ord2[ord2.length - 1].v) + ').');
+  }
+  // 4) evolução anual
+  const ya = com.filter(a => yr[a]);
+  if (ya.length >= 2) {
+    const f = yr[ya[0]], l = yr[ya[ya.length - 1]], d = l.v - f.v, bom = M.dir > 0 ? d > 0 : d < 0;
+    c.push('No ano inteiro, o indicador foi de ' + M.fmt(f.v) + ' em ' + ya[0] + ' para ' + M.fmt(l.v) + ' em ' + ya[ya.length - 1] + ': ' + (Math.abs(d) < 0.005 ? 'desempenho estável.' : (bom ? 'evolução de ' : 'queda de ') + M.dif(Math.abs(d)).replace(/^\+/, '') + '.'));
+    const pos = ya.map(a => a + ': ' + ord(yr[a].rank) + ' de ' + yr[a].total).join('; ');
+    c.push('Posição no ranking de pontos por ano: ' + pos + '.');
+  }
+  // 5) melhor e pior da história
+  if (R.best && R.worst) c.push('Entre todos os meses de todos os anos, o melhor foi ' + mes(R.best.id) + '/' + R.best.ano + ' (' + M.fmt(R.best.v) + ', ' + ord(R.best.rank) + ' de ' + R.best.total + ' no mês) e o pior foi ' + mes(R.worst.id) + '/' + R.worst.ano + ' (' + M.fmt(R.worst.v) + ', ' + ord(R.worst.rank) + ' de ' + R.worst.total + ' no mês).');
+  if (com.length === 1) c.push('Só há um ano com partidas na aba Jogos do ano. Importe os outros anos para acompanhar a evolução entre eles.');
+  return c.map(t => t.replace(/\.\.+/g, '.'));
+}
+
+function renderComp(jog, met, root){
+  const R = A.calcComp(jog, met); A.ultimoComp = R; const M = R.M, MS = JOGOS.MES3;
+  if (!R.com.length) { root.innerHTML = '<div class="ana-vazio">' + esc(jog) + ' não tem jogos registrados na aba Jogos do ano com o filtro $ atual.</div>'; if (charts.cAna) { charts.cAna.destroy(); delete charts.cAna; } return; }
+  const card = (l, v, cor, sub) => '<div class="kpi"><p class="kpi-lbl" style="margin-top:0">' + l + '</p><p class="kpi-name" style="color:' + cor + ';white-space:normal">' + v + '</p>' + (sub ? '<p class="ana-sub">' + sub + '</p>' : '') + '</div>';
+  const ya = R.com.filter(a => R.yr[a]), vals = ya.map(a => R.yr[a].v);
+  const melhorAno = ya.length ? ya.reduce((b, a) => (M.dir > 0 ? R.yr[a].v > R.yr[b].v : R.yr[a].v < R.yr[b].v) ? a : b, ya[0]) : null;
+  let evo = '—', evoSub = 'precisa de 2 anos';
+  if (ya.length >= 2) { const d = R.yr[ya[ya.length - 1]].v - R.yr[ya[0]].v; evo = M.dif(d); evoSub = ya[0] + ' → ' + ya[ya.length - 1] + ' (' + M.fmt(R.yr[ya[0]].v) + ' → ' + M.fmt(R.yr[ya[ya.length - 1]].v) + ')'; }
+  let h = '<div class="ana-kpis">' +
+    card('Melhor mês de todos os anos', R.best ? MS[R.best.id] + '/' + R.best.ano : '—', '#5aa81a', R.best ? M.fmt(R.best.v) + ' · ' + ord(R.best.rank) + ' de ' + R.best.total : 'sem comparação') +
+    card('Pior mês de todos os anos', R.worst ? MS[R.worst.id] + '/' + R.worst.ano : '—', '#e63c41', R.worst ? M.fmt(R.worst.v) + ' · ' + ord(R.worst.rank) + ' de ' + R.worst.total : 'sem comparação') +
+    card('Melhor ano', melhorAno ? melhorAno : '—', '#f59e0b', melhorAno ? M.fmt(R.yr[melhorAno].v) + ' · ' + ord(R.yr[melhorAno].rank) + ' de ' + R.yr[melhorAno].total : 'sem dados') +
+    card('Evolução entre anos', evo, '#60a5fa', evoSub) + '</div>';
+  h += '<div class="ana-chart" style="position:relative;height:360px"><canvas id="cAna"></canvas></div>';
+  const ult = R.com[R.com.length - 1], pen = R.com.length >= 2 ? R.com[R.com.length - 2] : null;
+  h += '<div class="ana-scroll"><table class="ana-tab" style="min-width:' + (300 + R.com.length * 120) + 'px"><thead><tr><th>Mês</th>' + R.com.map(a => '<th>' + a + '</th>').join('') + (pen ? '<th>' + ult + ' vs ' + pen + '</th>' : '') + '</tr></thead><tbody>';
+  for (let m = 0; m < 12; m++) {
+    const cs = R.com.map(a => R.cel[a][m]);
+    if (cs.every(p => !p || p.v == null)) continue;
+    h += '<tr><td><b>' + MS[m] + '</b></td>' + cs.map(p => {
+      if (!p || p.v == null) return '<td class="ana-off">—</td>';
+      const cls = p === R.best ? 'ana-best' : p === R.worst ? 'ana-worst' : '';
+      return '<td class="' + cls + '"><b>' + M.fmt(p.v) + '</b> <span class="ana-dim2">' + p.me.pj + ' j' + (p.me.pj < MIN() ? ' *' : '') + '</span></td>';
+    }).join('');
+    if (pen) { const p = R.cel[pen][m], q = R.cel[ult][m]; if (p && q && p.v != null && q.v != null) { const d = q.v - p.v, bom = M.dir > 0 ? d >= 0 : d <= 0; h += '<td style="color:' + (bom ? '#5aa81a' : '#e63c41') + ';font-weight:700">' + M.dif(d) + '</td>'; } else h += '<td class="ana-off">—</td>'; }
+    h += '</tr>';
+  }
+  h += '<tr class="ana-tot"><td><b>Ano inteiro</b></td>' + R.com.map(a => R.yr[a] ? '<td><b>' + M.fmt(R.yr[a].v) + '</b> <span class="ana-dim2">' + ord(R.yr[a].rank) + ' de ' + R.yr[a].total + '</span></td>' : '<td class="ana-off">—</td>').join('') + (pen && R.yr[ult] && R.yr[pen] ? '<td style="font-weight:700">' + M.dif(R.yr[ult].v - R.yr[pen].v) + '</td>' : (pen ? '<td class="ana-off">—</td>' : '')) + '</tr>';
+  h += '</tbody></table></div><p class="ana-nota">Cada célula mostra o indicador escolhido no mês e o número de jogos (j). * Menos de ' + MIN() + ' jogos: fica fora da escolha do melhor e do pior mês quando há outros meses para comparar. Verde e vermelho nas células marcam o melhor e o pior mês de todos os anos. Posição = ranking de pontos entre os jogadores com jogos no período, respeitando o filtro $ do topo.</p>';
+  h += '<div class="ana-com"><p class="sec">Leitura da evolução de ' + esc(jog) + ' entre os anos</p><ul>' + R.comentarios.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+  root.innerHTML = h; desenharComp(R);
+}
+
+function desenharComp(R){
+  try {
+    const M = R.M, cd = gc(), dark = isDark(), ult = R.com[R.com.length - 1];
+    const ds = R.com.map((a, i) => { const last = a === ult, cor = PAL[(R.com.length - 1 - i) % PAL.length];
+      return {label: String(a), data: Array.from({length: 12}, (_, m) => { const p = R.cel[a][m]; return p && p.v != null ? p.v : null; }), borderColor: cor, backgroundColor: cor + '33', borderWidth: last ? 4 : 2, tension: .25, spanGaps: false, pointRadius: last ? 5 : 3, pointBackgroundColor: cor}; });
+    mc('cAna', {type: 'line', data: {labels: JOGOS.MES3.slice(), datasets: ds}, options: {
+      responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
+      plugins: {...cd.plugins, legend: {labels: {color: dark ? '#eef1ff' : '#0b1233', font: {size: 13}}},
+        title: {display: true, text: R.nome + ' · ' + M.nome + ' · meses lado a lado entre os anos', color: dark ? '#eef1ff' : '#0b1233', font: {size: 14, weight: 'bold'}},
+        tooltip: {callbacks: {label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '—' : M.fmt(c.parsed.y))}},
+        datalabels: {display: c => c.datasetIndex === ds.length - 1 && c.dataset.data[c.dataIndex] != null, align: 'top', anchor: 'end', offset: 4, color: dark ? '#eef1ff' : '#0b1233', font: {size: 12, weight: 'bold'}, formatter: v => M.fmt(v)}},
+      scales: {x: {...cd.scales.x, ticks: {...cd.scales.x.ticks, font: {size: 12}}}, y: {...cd.scales.y, beginAtZero: true, grace: '12%', ticks: {...cd.scales.y.ticks, font: {size: 12}}}}}, plugins: [ChartDataLabels]});
+  } catch (e) { console.error('analise: gráfico comparativo', e); }
+}
+
+/* ── tela ── */
+const $ = id => document.getElementById(id);
+function opt(list, sel, fmt){ return list.map(v => '<option value="' + esc(v) + '"' + (String(v) === String(sel) ? ' selected' : '') + '>' + esc(fmt ? fmt(v) : v) + '</option>').join(''); }
+
+A.render = function(){
+  const root = $('anaCorpo'); if (!root || typeof rawData === 'undefined' || !rawData.length) return;
+  const nomes = A.jogadores();
+  let jog = $('anaJog').value; if (!nomes.includes(jog)) { const a = aggData(filteredData); jog = a.length ? a[0].nome : nomes[0]; }
+  $('anaJog').innerHTML = opt(nomes, jog);
+  const modo = $('anaModo').value || 'ano';
+  const anos = A.anosMes(); let ano = +$('anaAno').value; if (!anos.includes(ano)) ano = anos.length ? anos[anos.length - 1] : 0;
+  $('anaAno').innerHTML = opt(anos, ano); $('anaAno').style.display = modo === 'mes' ? '' : 'none';
+  if (!$('anaMet').options.length) $('anaMet').innerHTML = Object.keys(MET).map(k => '<option value="' + k + '">' + MET[k].nome + '</option>').join('');
+  const met = $('anaMet').value || 'aprov';
+  if (modo === 'comp' && !anos.length) { root.innerHTML = '<div class="ana-vazio">Ainda não há partidas na aba <b>Jogos do ano</b>. A comparação mensal entre anos usa essas partidas: lance os jogos ou importe o histórico das planilhas de cada ano.</div>'; if (charts.cAna) { charts.cAna.destroy(); delete charts.cAna; } return; }
+  if (modo === 'comp') { renderComp(jog, met, root); return; }
+  if (modo === 'mes' && !anos.length) { root.innerHTML = '<div class="ana-vazio">Ainda não há partidas na aba <b>Jogos do ano</b>. A análise por mês usa essas partidas: lance os jogos ou importe o histórico das planilhas e escolha o ano aqui.</div>'; if (charts.cAna) { charts.cAna.destroy(); delete charts.cAna; } return; }
+  const R = A.calc(jog, modo, ano, met); A.ultimo = R;
+  if (!R.com.length) { root.innerHTML = '<div class="ana-vazio">' + esc(jog) + ' não tem jogos registrados ' + (modo === 'mes' ? 'em ' + ano : 'na base') + ' com o filtro $ atual.</div>'; if (charts.cAna) { charts.cAna.destroy(); delete charts.cAna; } return; }
+  const M = R.M, ult = R.com[R.com.length - 1], rs = R.resumo || {label: ult.label, rank: ult.rank, total: ult.total, me: ult.me};
+  const card = (l, v, cor, sub) => '<div class="kpi"><p class="kpi-lbl" style="margin-top:0">' + l + '</p><p class="kpi-name" style="color:' + cor + ';white-space:normal">' + v + '</p>' + (sub ? '<p class="ana-sub">' + sub + '</p>' : '') + '</div>';
+  const un = modo === 'mes' ? 'Mês' : 'Ano';
+  let h = '<div class="ana-kpis">' +
+    card('Posição no ranking (' + rs.label + ')', ord(rs.rank) + ' de ' + rs.total, '#f59e0b', nf(rs.me.pts, 0) + ' pts em ' + rs.me.pj + ' jogos') +
+    card('Posição em campo', esc(rs.me.pos || ult.me.pos || '—'), '#60a5fa', 'Aprov. ' + nf(rs.me.aprov, 1) + '% em ' + rs.label) +
+    card('Melhor ' + un.toLowerCase(), R.best ? esc(R.best.label) : '—', '#5aa81a', R.best ? M.fmt(R.best.v) + ' · ' + ord(R.best.rank) + ' de ' + R.best.total : 'sem comparação') +
+    card('Pior ' + un.toLowerCase(), R.worst ? esc(R.worst.label) : '—', '#e63c41', R.worst ? M.fmt(R.worst.v) + ' · ' + ord(R.worst.rank) + ' de ' + R.worst.total : 'sem comparação') +
+    '</div>';
+  h += '<div class="ana-chart" style="position:relative;height:340px"><canvas id="cAna"></canvas></div>';
+  h += '<div class="ana-scroll"><table class="ana-tab"><thead><tr><th>' + un + '</th><th>Jogos</th><th>Pts</th><th>Aprov.</th><th>G</th><th>AS</th><th>ZMV</th><th>Cartões</th><th>Posição</th><th>' + esc(M.nome.replace(/ \(menor é melhor\)/, '')) + '</th><th>Grupo</th><th>Destaque</th></tr></thead><tbody>';
+  R.per.forEach(p => {
+    if (!p.me) { h += '<tr class="ana-off"><td>' + esc(p.label) + '</td><td colspan="11">Não jogou</td></tr>'; return; }
+    const tag = p === R.best ? '<span class="badge" style="background:#5aa81a22;color:#5aa81a">Melhor</span>' : p === R.worst ? '<span class="badge" style="background:#e63c4122;color:#e63c41">Pior</span>' : '';
+    const cor = p.dif == null ? '' : ((M.dir > 0 ? p.dif >= 0 : p.dif <= 0) ? '#5aa81a' : '#e63c41');
+    h += '<tr' + (p === R.best ? ' class="ana-best"' : p === R.worst ? ' class="ana-worst"' : '') + '><td><b>' + esc(p.label) + '</b></td><td>' + p.me.pj + (p.me.pj < MIN() ? ' <span class="ana-dim" title="Menos de ' + MIN() + ' jogos">*</span>' : '') + '</td><td>' + nf(p.me.pts, 0) + '</td><td>' + nf(p.me.aprov, 1) + '%</td><td>' + p.me.g + '</td><td>' + p.me.as + '</td><td>' + p.me.zmv + '</td><td>' + (p.me.cam + p.me.caz + p.me.cav) + '</td><td>' + ord(p.rank) + ' de ' + p.total + '</td><td><b>' + M.fmt(p.v) + '</b></td><td style="color:' + cor + '">' + (p.grupo != null ? M.fmt(p.grupo) + ' (' + M.dif(p.dif) + ')' : '—') + '</td><td>' + tag + '</td></tr>';
+  });
+  h += '</tbody></table></div><p class="ana-nota">* Menos de ' + MIN() + ' jogos no período: fica fora da escolha do melhor e do pior quando há outros períodos. Posição = ranking de pontos entre os jogadores com jogos no período, respeitando o filtro $ do topo. Grupo = média simples dos jogadores que jogaram no período.</p>';
+  h += '<div class="ana-com"><p class="sec">Leitura do desempenho de ' + esc(jog) + '</p><ul>' + R.comentarios.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+  root.innerHTML = h;
+  desenhar(R);
+};
+
+function desenhar(R){
+  try {
+    const M = R.M, cd = gc(), dark = isDark();
+    const idxB = R.per.indexOf(R.best), idxW = R.per.indexOf(R.worst);
+    const cor = (i, p) => i === idxB ? '#f59e0b' : i === idxW ? '#e63c41' : '#5aa81a';
+    const ds = [
+      {label: R.nome, data: R.per.map(p => p.v), borderColor: '#5aa81a', backgroundColor: '#5aa81a33', borderWidth: 3, tension: .25, spanGaps: false,
+       pointRadius: R.per.map((p, i) => i === idxB || i === idxW ? 8 : 5), pointBackgroundColor: R.per.map(cor), pointBorderColor: R.per.map(cor)},
+      {label: 'Média do grupo', data: R.per.map(p => p.grupo), borderColor: '#60a5fa', backgroundColor: 'transparent', borderWidth: 2, borderDash: [6, 5], tension: .25, pointRadius: 3, pointBackgroundColor: '#60a5fa'}
+    ];
+    mc('cAna', {type: 'line', data: {labels: R.per.map(p => p.label), datasets: ds}, options: {
+      responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
+      plugins: {...cd.plugins, legend: {labels: {color: dark ? '#eef1ff' : '#0b1233', font: {size: 13}}},
+        title: {display: true, text: R.nome + ' · ' + M.nome + (R.modo === 'mes' ? ' · ' + R.ano : ' · por ano'), color: dark ? '#eef1ff' : '#0b1233', font: {size: 14, weight: 'bold'}},
+        tooltip: {callbacks: {label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '—' : M.fmt(c.parsed.y))}},
+        datalabels: {display: c => c.datasetIndex === 0 && c.dataset.data[c.dataIndex] != null, align: 'top', anchor: 'end', offset: 4, color: dark ? '#eef1ff' : '#0b1233', font: {size: 12, weight: 'bold'}, formatter: v => M.fmt(v)}},
+      scales: {x: {...cd.scales.x, ticks: {...cd.scales.x.ticks, font: {size: 12}}}, y: {...cd.scales.y, beginAtZero: true, grace: '12%', ticks: {...cd.scales.y.ticks, font: {size: 12}}}}}, plugins: [ChartDataLabels]});
+  } catch (e) { console.error('analise: gráfico', e); }
+}
+window.renderAnalise = A.render;
 })();
 
 </script>
