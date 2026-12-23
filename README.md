@@ -648,6 +648,17 @@ textarea.jg-in{background:var(--surf2);color:var(--text);border:1px solid var(--
 .jg-cad.sel{border-color:#7385ff;background:#4f63e822}.jg-cad.sel .jg-ck{background:#4f63e8;border-color:#7385ff}.jg-cad.sel .jg-ck::after{content:'✓';color:#fff;font-size:.8rem;font-weight:800;line-height:1}
 .jg-bar2{display:flex;gap:.4rem}.jg-bar2 .jg-btn{flex:1}
 
+/* linha do cadastro: ficha + bandeiras de situação */
+.jg-lj.jg-cad{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:.3rem 0}
+.jg-cad-main{display:flex;align-items:center;gap:.5rem;flex:1 1 200px;min-width:0;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;padding:2px 0}
+.jg-cad-main .jg-cad-n{flex:1;min-width:0}
+.jg-flags{display:inline-flex;gap:3px;flex:0 0 auto;max-width:100%}
+.jg-flag{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:8px;padding:6px 8px;font-size:.7rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.jg-flag.on.ad{background:#5aa81a33;border-color:#5aa81a;color:#9be34a}
+.jg-flag.on.in{background:#e63c4133;border-color:#e63c41;color:#ff7b7f}
+.jg-flag.on.cv{background:#f59e0b33;border-color:#f59e0b;color:#fbbf24}
+@media(max-width:480px){.jg-flags{width:100%}.jg-flag{flex:1;padding:7px 4px}}
+
 /* ══════════════════════════════════════════
    TIPOGRAFIA E LAYOUT v2 — leitura confortável em todas as abas
    Escala: base 18px no desktop, 16px no celular; nada abaixo de 12px
@@ -6212,10 +6223,12 @@ SC.jog = () => {
     '<button class="jg-btn jg-pri jg-grande" data-jg="cadMAplicar" style="margin-top:.6rem">Aplicar aos selecionados</button><div class="jg-erro" id="jgErro"></div></div>';
   h += '<input type="search" class="jg-in" placeholder="Buscar por nome ou apelido…" data-jgin="buscaJ" autocomplete="off" style="margin-top:.5rem">';
   h += '<div class="jg-fls">' + chip('todos', 'Todos') + chip('inad', 'Inadimplentes', L.filter(x => x.st === 0).length) + chip('conv', 'Convidados', L.filter(x => x.st === 2).length) + chip('semtel', 'Sem telefone', L.filter(x => !x.tel).length) + (novos.length ? chip('novos', 'Novos da IA', novos.length) : '') + '</div>';
-  h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. ' + (mu ? 'Toque nos jogadores para marcar.' : 'Toque no jogador para editar.') + '</div>';
-  h += L.filter(pass).map(x => '<button class="jg-lj jg-cad' + (mu && JG.cadSel.has(x.n) ? ' sel' : '') + '" data-jg="' + (mu ? 'cadSel' : 'jogEdit') + '" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' + (mu ? '<span class="jg-ck"></span>' : '') +
-    JG.avatar(x.n) + '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + '</span>' +
-    '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span><span class="jg-st ' + ST[x.st].c + '">' + ST[x.st].t + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
+  h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. ' + (mu ? 'Toque nos jogadores para marcar.' : 'Toque no nome para editar a ficha ou na bandeira para mudar a situação.') + '</div>';
+  const flags = x => '<span class="jg-flags" role="group" aria-label="Situação">' + [[1, 'Adimplente', 'ad'], [0, 'Inadimplente', 'in'], [2, 'Convidado', 'cv']].map(o => '<button type="button" class="jg-flag ' + o[2] + (x.st === o[0] ? ' on' : '') + '" data-jg="cadFlag" data-n="' + esc(x.n) + '" data-v="' + o[0] + '" aria-pressed="' + (x.st === o[0]) + '">' + o[1] + '</button>').join('') + '</span>';
+  h += L.filter(pass).map(x => '<div class="jg-lj jg-cad' + (mu && JG.cadSel.has(x.n) ? ' sel' : '') + '" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' +
+    '<button type="button" class="jg-cad-main" data-jg="' + (mu ? 'cadSel' : 'jogEdit') + '" data-n="' + esc(x.n) + '">' + (mu ? '<span class="jg-ck"></span>' : '') + JG.avatar(x.n) +
+    '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + '</span>' +
+    '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>' + (mu ? '' : flags(x)) + '</div>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
   return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
 };
 JG.cadSel = new Set(); JG.cadMulti = false;
@@ -6236,6 +6249,19 @@ JG.ACTS.cadMAplicar = async () => {
   JG.cadMulti = false; JG.cadSel = new Set(); desenhar(); toast('💾 ' + nomes.length + ' cadastro(s) atualizado(s)', '#1B4E8C');
   const r = await JG.persistir('Cadastro: alteração em lote (' + nomes.length + ' jogadores)');
   toast(r.ok ? '✅ Alteração publicada no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
+};
+let _tFlag = null, _nFlag = 0;
+JG.ACTS.cadFlag = d => {
+  const n = d.n, v = +d.v, a = ano(); if (JG.pagoDe(n, a) === v) return;
+  (JG.dados.pagos[a] = JG.dados.pagos[a] || {})[n] = v; JG.marcarMeta();
+  const row = document.querySelector('#jgSheet .jg-cad[data-n="' + CSS.escape(n) + '"]');
+  if (row) row.querySelectorAll('.jg-flag').forEach(b => { const on = +b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const L = linhas(), cont = {inad: L.filter(x => x.st === 0).length, conv: L.filter(x => x.st === 2).length};
+  Object.keys(cont).forEach(k => { const e = document.querySelector('#jgSheet .jg-fl[data-f="' + k + '"] b'); if (e) e.textContent = cont[k]; });
+  if (JG.atualizarFotos) JG.atualizarFotos();
+  _nFlag++; clearTimeout(_tFlag);
+  _tFlag = setTimeout(async () => { const q = _nFlag; _nFlag = 0; const r = await JG.persistir('Cadastro: situação (' + q + ' alteração(ões))');
+    toast(r.ok ? '✅ Situação publicada no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b'); }, 1500);
 };
 JG.ACTS.cadFiltro = (d) => { JG.cadFiltro = d.f; desenhar(); };
 JG.CHG.buscaJ = v => { const q = norm(v); document.querySelectorAll('#jgSheet .jg-lj').forEach(l => { l.style.display = (!q || l.dataset.nome.includes(q)) ? '' : 'none'; }); };
