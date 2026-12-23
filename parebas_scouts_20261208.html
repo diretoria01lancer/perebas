@@ -901,7 +901,7 @@ html:not(.dark) select option{background:#fff;color:#0b1233}
 .bp:hover{background:linear-gradient(135deg,#7385ff,#4f63e8);box-shadow:0 6px 24px rgba(79,99,232,.65)}
 .bg2{background:rgba(79,99,232,.12);border:1px solid var(--edge);color:var(--text)}
 .bg2:hover{border-color:var(--b-blue-l);color:#fff;background:rgba(79,99,232,.28)}
-#printBtn{background:linear-gradient(135deg,#ff5a5f,#c42a30) !important;box-shadow:0 4px 18px rgba(230,60,65,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+#printBtn,.ana-print{background:linear-gradient(135deg,#ff5a5f,#c42a30) !important;color:#fff !important;font-weight:700 !important;border:none !important;box-shadow:0 4px 18px rgba(230,60,65,.5),inset 0 1px 0 rgba(255,255,255,.25)}
 #hdr-actions .btn[onclick*="importar"],#hdr-actions .btn[style*="#5aa81a"],#hdr-actions label.btn{box-shadow:0 4px 16px rgba(79,157,22,.4)}
 .tn{font-family:var(--fonte-tech);font-weight:700;letter-spacing:.04em;background:rgba(79,99,232,.12);border-color:var(--edge)}
 .tn.on{background:linear-gradient(135deg,#5b6cff,#3f4aa8);border-color:transparent;box-shadow:0 0 14px rgba(79,99,232,.6);color:#fff}
@@ -1279,7 +1279,7 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
   </div>
   <div id="pprofile" class="panel">
     <div class="card ana-card" style="padding:1.1rem;margin-bottom:1.1rem">
-      <div class="cf"><p class="sec">🔎 Análise individual de desempenho</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Análise individual</strong><p>Escolha um jogador para ver a evolução dele por ano (base do dashboard), por mês de um ano ou com os meses de todos os anos lado a lado (partidas da aba Jogos do ano), com o melhor e o pior período, a posição no ranking e comentários.</p><p>A visão por mês só aparece para anos que têm partidas lançadas ou importadas na aba Jogos do ano. O filtro $ do topo vale para os rankings.</p></div></div></div></div>
+      <div class="cf"><p class="sec">🔎 Análise individual de desempenho</p><div class="cf-right"><button class="btn ana-print" id="anaPrint" onclick="ANALISE.imprimir()" title="Imprimir ou salvar em PDF a análise do jogador selecionado">🖨️ Imprimir análise</button><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Análise individual</strong><p>Escolha um jogador para ver a evolução dele por ano (base do dashboard), por mês de um ano ou com os meses de todos os anos lado a lado (partidas da aba Jogos do ano), com o melhor e o pior período, a posição no ranking e comentários.</p><p>A visão por mês só aparece para anos que têm partidas lançadas ou importadas na aba Jogos do ano. O filtro $ do topo vale para os rankings.</p></div></div></div></div>
       <div class="ana-ctrl">
         <select id="anaJog" aria-label="Jogador" onchange="renderAnalise()"><option></option></select>
         <select id="anaModo" aria-label="Visão" onchange="renderAnalise()"><option value="ano">Evolução por ano</option><option value="mes">Evolução por mês (um ano)</option><option value="comp">Meses lado a lado entre anos</option></select>
@@ -6347,6 +6347,79 @@ function desenhar(R){
       scales: {x: {...cd.scales.x, ticks: {...cd.scales.x.ticks, font: {size: 12}}}, y: {...cd.scales.y, beginAtZero: true, grace: '12%', ticks: {...cd.scales.y.ticks, font: {size: 12}}}}}, plugins: [ChartDataLabels]});
   } catch (e) { console.error('analise: gráfico', e); }
 }
+
+/* ── impressão da análise individual (folha A4 em tema claro, aberta em nova aba) ── */
+const AZ = '#1B4E8C', CZ = '#A3A3A3', TX = '#2D3748';
+function imgGrafico(tipo, R){
+  const M = R.M, cv = document.createElement('canvas'); cv.width = 1000; cv.height = 400;
+  let labels, ds, titulo;
+  if (tipo === 'comp') {
+    const ult = R.com[R.com.length - 1], tons = ['#7C9CC7', CZ, TX, '#C9D6EA'];
+    labels = JOGOS.MES3.slice(); titulo = R.nome + ' · ' + M.nome + ' · meses lado a lado entre os anos';
+    let k = 0;
+    ds = R.com.map(a => { const last = a === ult, cor = last ? AZ : tons[k++ % tons.length];
+      return {label: String(a), data: Array.from({length: 12}, (_, m) => { const p = R.cel[a][m]; return p && p.v != null ? p.v : null; }), borderColor: cor, backgroundColor: cor, borderWidth: last ? 4 : 2, tension: .25, spanGaps: false, pointRadius: last ? 5 : 3, pointBackgroundColor: cor}; });
+  } else {
+    const iB = R.per.indexOf(R.best), iW = R.per.indexOf(R.worst);
+    labels = R.per.map(p => p.label); titulo = R.nome + ' · ' + M.nome + (R.modo === 'mes' ? ' · ' + R.ano : ' · por ano');
+    const cor = i => i === iW ? TX : AZ;
+    ds = [{label: R.nome, data: R.per.map(p => p.v), borderColor: AZ, backgroundColor: AZ, borderWidth: 3, tension: .25, spanGaps: false,
+           pointRadius: R.per.map((p, i) => i === iB || i === iW ? 8 : 5), pointBackgroundColor: R.per.map((p, i) => cor(i)), pointBorderColor: R.per.map((p, i) => cor(i))},
+          {label: 'Média do grupo', data: R.per.map(p => p.grupo), borderColor: CZ, backgroundColor: CZ, borderWidth: 2, borderDash: [6, 5], tension: .25, pointRadius: 3, pointBackgroundColor: CZ}];
+  }
+  const ch = new Chart(cv, {type: 'line', data: {labels, datasets: ds}, options: {
+    responsive: false, animation: false, devicePixelRatio: 2,
+    plugins: {legend: {labels: {color: TX, font: {size: 13}}}, title: {display: true, text: titulo, color: AZ, font: {size: 15, weight: 'bold'}}, tooltip: {enabled: false},
+      datalabels: {display: c => c.datasetIndex === (tipo === 'comp' ? ds.length - 1 : 0) && c.dataset.data[c.dataIndex] != null, align: 'top', anchor: 'end', offset: 4, color: TX, font: {size: 12, weight: 'bold'}, formatter: v => M.fmt(v)}},
+    scales: {x: {grid: {color: '#E5E7EB'}, ticks: {color: TX, font: {size: 12}}}, y: {grid: {color: '#E5E7EB'}, beginAtZero: true, grace: '12%', ticks: {color: TX, font: {size: 12}}}}},
+    plugins: [ChartDataLabels, {id: 'fundo', beforeDraw: c => { c.ctx.save(); c.ctx.fillStyle = '#fff'; c.ctx.fillRect(0, 0, c.width, c.height); c.ctx.restore(); }}]});
+  const url = cv.toDataURL('image/png'); ch.destroy(); return url;
+}
+
+A.imprimir = function(){
+  const root = $('anaCorpo'), kp = root && root.querySelector('.ana-kpis');
+  if (!kp) { if (typeof showToast === 'function') showToast('Escolha um jogador com jogos no período para imprimir a análise.', '#c42a30'); return; }
+  const modo = $('anaModo').value || 'ano', R = modo === 'comp' ? A.ultimoComp : A.ultimo;
+  if (!R) return;
+  const limpa = el => { const c = el.cloneNode(true); [c, ...c.querySelectorAll('[style]')].forEach(e => { if (e.style) { e.style.color = ''; e.style.background = ''; e.style.minWidth = ''; e.style.whiteSpace = ''; } });
+    c.querySelectorAll('.badge').forEach(b => { b.className = /melhor/i.test(b.textContent) ? 'bd bd-m' : 'bd bd-p'; b.removeAttribute('style'); b.removeAttribute('title'); });
+    c.querySelectorAll('[title]').forEach(e => e.removeAttribute('title')); return c.outerHTML; };
+  const q = s => root.querySelector(s);
+  const jog = R.nome, now = new Date(), p2 = n => ('0' + n).slice(-2);
+  const dataBr = p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+  const dataIso = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
+  const slug = jog.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '');
+  const fp = document.getElementById('fPago'), fpTxt = fp && !fp.disabled && fp.value ? fp.options[fp.selectedIndex].text : 'Todos os jogadores';
+  const base = (document.getElementById('updDate') || {}).textContent || '—';
+  const lg = document.getElementById('hdr-logo'), img = lg ? (lg.tagName === 'IMG' ? lg : lg.querySelector('img')) : null, logo = img ? img.src : '';
+  const modoTxt = modo === 'mes' ? 'Evolução por mês de ' + R.ano : modo === 'comp' ? 'Meses lado a lado entre os anos' : 'Evolução por ano';
+  const grafico = imgGrafico(modo === 'comp' ? 'comp' : 'ano', R);
+  const css = '@page{size:A4 portrait;margin:14mm 12mm 18mm 12mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Inter,Arial,sans-serif;color:' + TX + '}@bottom-left{content:"Perebas Society Laguna · Análise individual · ' + jog.replace(/["\\]/g, '') + '";font:8pt Inter,Arial,sans-serif;color:' + TX + '}}' +
+    '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Inter,Arial,sans-serif;color:' + TX + ';font-size:9.5pt;line-height:1.4}' +
+    '#bar{position:sticky;top:0;background:' + AZ + ';color:#fff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-size:10pt}#bar button{background:#fff;color:' + AZ + ';border:0;border-radius:6px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:10pt}#bar .h{font-size:8pt;opacity:.9;margin-right:10px}' +
+    '.pg{max-width:186mm;margin:0 auto;padding:10px 0 20mm}.cab{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid ' + CZ + ';padding-bottom:8px;margin-bottom:10px}.cab img{width:17mm;height:17mm;object-fit:contain}' +
+    'h1{margin:0;font-size:17pt;color:' + AZ + ';font-weight:800}.jg{font-size:13pt;font-weight:700;margin-top:1px}.meta{font-size:8pt;margin-top:2px}' +
+    '.ana-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.kpi{border:1px solid ' + CZ + ';border-radius:4px;padding:6px 8px;break-inside:avoid}.kpi-lbl{margin:0;font-size:7pt;text-transform:uppercase;letter-spacing:.03em}.kpi-name{margin:2px 0 0;font-size:13pt;font-weight:800;color:' + AZ + '}.ana-sub{margin:1px 0 0;font-size:7.5pt}' +
+    '.gr{break-inside:avoid;margin:6px 0}.gr img{width:100%;display:block}.fonte{font-size:7pt;margin:2px 0 8px}' +
+    '.ana-tab{width:100%;border-collapse:collapse;font-size:8pt;table-layout:auto}.ana-tab th{background:' + AZ + ';color:#fff;text-align:left;padding:4px 5px;font-weight:700}.ana-tab td{padding:3px 5px;border-bottom:1px solid ' + CZ + '}.ana-tab tr{break-inside:avoid}' +
+    '.ana-best td,td.ana-best{background:#E3EBF6}.ana-worst td,td.ana-worst{background:#EDEDED}.ana-off{color:#6b6b6b}.ana-tot td{font-weight:700;border-top:1.5px solid ' + AZ + '}.ana-dim,.ana-dim2{font-size:7pt;font-weight:400}' +
+    '.bd{display:inline-block;padding:0 5px;border-radius:3px;font-size:7pt;font-weight:700;border:1px solid}.bd-m{color:' + AZ + ';border-color:' + AZ + '}.bd-p{color:' + TX + ';border-color:' + TX + '}' +
+    '.ana-nota{font-size:7.5pt;margin:5px 0 10px}.ana-com li{break-inside:avoid}.ana-com{border-top:1.5px solid ' + CZ + ';padding-top:6px}.ana-com .sec{margin:0 0 4px;font-size:11pt;font-weight:800;color:' + AZ + '}.ana-com ul{margin:0;padding-left:16px}.ana-com li{margin:2px 0}' +
+    '@media print{#bar{display:none}.pg{padding:0}}';
+  const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + dataIso + '_Analise_Desempenho_' + slug + '_v1</title>' +
+    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css"><style>' + css + '</style></head><body>' +
+    '<div id="bar"><span>Análise individual de ' + esc(jog) + '</span><div><span class="h">Escolha "Salvar como PDF" no destino</span><button onclick="window.print()">Imprimir / Salvar PDF</button></div></div>' +
+    '<div class="pg"><div class="cab">' + (logo ? '<img src="' + logo + '" alt="Perebas Society Laguna">' : '') + '<div><h1>Análise individual de desempenho</h1><div class="jg">' + esc(jog) + '</div>' +
+    '<div class="meta">' + esc(modoTxt) + ' · Indicador: ' + esc(R.M.nome) + ' · Filtro $: ' + esc(fpTxt) + ' · Gerado em ' + dataBr + '</div></div></div>' +
+    limpa(kp) + '<div class="gr"><img src="' + grafico + '" alt="Gráfico de desempenho"><div class="fonte">Fonte: Perebas Society Laguna, dashboard de scouts (base 2024 a 2026 e aba Jogos do ano). Data-base: ' + esc(base) + '.</div></div>' +
+    (q('.ana-scroll') ? limpa(q('.ana-scroll')) : '') + (q('.ana-nota') ? limpa(q('.ana-nota')) : '') + (q('.ana-com') ? limpa(q('.ana-com')) : '') +
+    '</div></body></html>';
+  const url = URL.createObjectURL(new Blob([html], {type: 'text/html;charset=utf-8'}));
+  const win = window.open(url, '_blank');
+  if (!win) { const a = document.createElement('a'); a.href = url; a.download = dataIso + '_Analise_Desempenho_' + slug + '_v1.html'; document.body.appendChild(a); a.click(); a.remove();
+    if (typeof showToast === 'function') showToast('O navegador bloqueou a nova aba: baixei o arquivo da análise para você abrir e imprimir.', '#1B4E8C'); }
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+};
 window.renderAnalise = A.render;
 })();
 
