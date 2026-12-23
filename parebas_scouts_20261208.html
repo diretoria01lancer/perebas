@@ -640,6 +640,14 @@ textarea.jg-in{background:var(--surf2);color:var(--text);border:1px solid var(--
 .jg-st.cv{background:#f59e0b33;color:#fbbf24}
 .jg-seg.tres{grid-template-columns:repeat(3,1fr)}.jg-seg.tres span{padding:10px 4px;font-size:.82rem}
 
+/* seleção em lote no cadastro */
+.jg-btn.jg-on{background:#4f63e8;border-color:#7385ff;color:#fff}
+.jg-multi{border:1px solid #7385ff;border-radius:12px;padding:.6rem .7rem;margin:.5rem 0}
+.jg-multi .jg-bl-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.jg-ck{width:20px;height:20px;border:2px solid var(--border);border-radius:6px;flex-shrink:0;margin-right:.55rem;display:inline-flex;align-items:center;justify-content:center;background:var(--surf)}
+.jg-cad.sel{border-color:#7385ff;background:#4f63e822}.jg-cad.sel .jg-ck{background:#4f63e8;border-color:#7385ff}.jg-cad.sel .jg-ck::after{content:'✓';color:#fff;font-size:.8rem;font-weight:800;line-height:1}
+.jg-bar2{display:flex;gap:.4rem}.jg-bar2 .jg-btn{flex:1}
+
 /* ══════════════════════════════════════════
    TIPOGRAFIA E LAYOUT v2 — leitura confortável em todas as abas
    Escala: base 18px no desktop, 16px no celular; nada abaixo de 12px
@@ -6188,7 +6196,7 @@ function fmtTel(v){
 const ano = () => JG.ano || new Date().getFullYear();
 const apelidosDe = n => ((JG.dados.jogadores[n] || {}).apelidos || []);
 JG.cadFiltro = JG.cadFiltro || 'todos';
-JG.ACTS.jogadores = (...a) => { if (!JG.admin) { ir('login'); return; } JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; ir('jog'); };
+JG.ACTS.jogadores = (...a) => { if (!JG.admin) { ir('login'); return; } JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; ir('jog'); };
 const ST = {1: {c: 'ad', t: 'Adimplente'}, 0: {c: 'in', t: 'Inadimplente'}, 2: {c: 'cv', t: 'Convidado'}};
 const linhas = () => JG.roster().map(n => ({n, ap: apelidosDe(n), pos: JG.posDe(n), st: JG.pagoDe(n, ano()), tel: !!(JG.dados.jogadores[n] || {}).tel}));
 SC.jog = () => {
@@ -6196,14 +6204,38 @@ SC.jog = () => {
   const pass = x => f === 'inad' ? x.st === 0 : f === 'conv' ? x.st === 2 : f === 'semtel' ? !x.tel : f === 'novos' ? novos.includes(x.n) : true;
   const chip = (k, t, n) => '<button class="jg-fl' + (f === k ? ' on' : '') + '" data-jg="cadFiltro" data-f="' + k + '">' + t + (n != null ? ' <b>' + n + '</b>' : '') + '</button>';
   let h = cab('Cadastro de jogadores', '<span class="jg-dica">' + L.length + ' jogadores</span>') + '<div class="jg-sh-b">';
-  h += '<button class="jg-btn jg-pri jg-grande" data-jg="jogNovo">＋ Novo jogador</button>';
+  const mu = !!JG.cadMulti;
+  h += '<div class="jg-bar2"><button class="jg-btn jg-pri" data-jg="jogNovo">＋ Novo jogador</button><button class="jg-btn' + (mu ? ' jg-on' : '') + '" data-jg="cadMulti">' + (mu ? '✕ Sair da seleção' : '☑ Selecionar vários') + '</button></div>';
+  if (mu) h += '<div class="jg-bl jg-multi"><div class="jg-bl-h"><b id="cadNSel">0 selecionados</b><span><button class="jg-mini" data-jg="cadSelTodos">Todos da lista</button> <button class="jg-mini" data-jg="cadSelLimpar">Limpar</button></span></div>' +
+    '<label class="jg-lb">Situação em ' + ano() + '</label><select class="jg-in" id="cadMSit"><option value="">Manter como está</option><option value="1">Adimplente</option><option value="0">Inadimplente</option><option value="2">Convidado</option></select>' +
+    '<label class="jg-lb">Posição</label><select class="jg-in" id="cadMPos"><option value="">Manter como está</option>' + POS.map(p => '<option>' + p + '</option>').join('') + '</select>' +
+    '<button class="jg-btn jg-pri jg-grande" data-jg="cadMAplicar" style="margin-top:.6rem">Aplicar aos selecionados</button><div class="jg-erro" id="jgErro"></div></div>';
   h += '<input type="search" class="jg-in" placeholder="Buscar por nome ou apelido…" data-jgin="buscaJ" autocomplete="off" style="margin-top:.5rem">';
   h += '<div class="jg-fls">' + chip('todos', 'Todos') + chip('inad', 'Inadimplentes', L.filter(x => x.st === 0).length) + chip('conv', 'Convidados', L.filter(x => x.st === 2).length) + chip('semtel', 'Sem telefone', L.filter(x => !x.tel).length) + (novos.length ? chip('novos', 'Novos da IA', novos.length) : '') + '</div>';
-  h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. Toque no jogador para editar.</div>';
-  h += L.filter(pass).map(x => '<button class="jg-lj jg-cad" data-jg="jogEdit" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' +
+  h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. ' + (mu ? 'Toque nos jogadores para marcar.' : 'Toque no jogador para editar.') + '</div>';
+  h += L.filter(pass).map(x => '<button class="jg-lj jg-cad' + (mu && JG.cadSel.has(x.n) ? ' sel' : '') + '" data-jg="' + (mu ? 'cadSel' : 'jogEdit') + '" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' + (mu ? '<span class="jg-ck"></span>' : '') +
     JG.avatar(x.n) + '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + '</span>' +
     '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span><span class="jg-st ' + ST[x.st].c + '">' + ST[x.st].t + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
   return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
+};
+JG.cadSel = new Set(); JG.cadMulti = false;
+const nSel = () => { const e = $('cadNSel'); if (e) e.textContent = JG.cadSel.size + (JG.cadSel.size === 1 ? ' selecionado' : ' selecionados'); };
+JG.ACTS.cadMulti = () => { JG.cadMulti = !JG.cadMulti; JG.cadSel = new Set(); desenhar(); };
+JG.ACTS.cadSel = d => { const n = d.n, el = document.querySelector('#jgSheet .jg-cad[data-n="' + CSS.escape(n) + '"]'); if (JG.cadSel.has(n)) JG.cadSel.delete(n); else JG.cadSel.add(n); if (el) el.classList.toggle('sel', JG.cadSel.has(n)); nSel(); };
+JG.ACTS.cadSelTodos = () => { document.querySelectorAll('#jgSheet .jg-cad').forEach(l => { if (l.style.display !== 'none') { JG.cadSel.add(l.dataset.n); l.classList.add('sel'); } }); nSel(); };
+JG.ACTS.cadSelLimpar = () => { JG.cadSel = new Set(); document.querySelectorAll('#jgSheet .jg-cad.sel').forEach(l => l.classList.remove('sel')); nSel(); };
+JG.ACTS.cadMAplicar = async () => {
+  const er = $('jgErro'); er.textContent = ''; const nomes = [...JG.cadSel], sit = $('cadMSit').value, pos = $('cadMPos').value;
+  if (!nomes.length) { er.textContent = 'Marque pelo menos um jogador.'; return; }
+  if (sit === '' && pos === '') { er.textContent = 'Escolha a situação e/ou a posição a aplicar.'; return; }
+  const rot = [sit !== '' ? 'situação ' + ST[+sit].t : '', pos ? 'posição ' + pos : ''].filter(Boolean).join(' e ');
+  if (!confirm('Aplicar ' + rot + ' a ' + nomes.length + ' jogador(es)?')) return;
+  const a = ano(); JG.dados.pagos[a] = JG.dados.pagos[a] || {};
+  nomes.forEach(n => { if (sit !== '') JG.dados.pagos[a][n] = +sit; if (pos) JG.dados.jogadores[n] = Object.assign({}, JG.dados.jogadores[n] || {}, {pos}); });
+  JG.marcarMeta(); if (JG.atualizarFotos) JG.atualizarFotos();
+  JG.cadMulti = false; JG.cadSel = new Set(); desenhar(); toast('💾 ' + nomes.length + ' cadastro(s) atualizado(s)', '#1B4E8C');
+  const r = await JG.persistir('Cadastro: alteração em lote (' + nomes.length + ' jogadores)');
+  toast(r.ok ? '✅ Alteração publicada no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
 };
 JG.ACTS.cadFiltro = (d) => { JG.cadFiltro = d.f; desenhar(); };
 JG.CHG.buscaJ = v => { const q = norm(v); document.querySelectorAll('#jgSheet .jg-lj').forEach(l => { l.style.display = (!q || l.dataset.nome.includes(q)) ? '' : 'none'; }); };
