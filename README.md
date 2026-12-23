@@ -517,7 +517,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 .jg-p{border:1px solid var(--border);border-radius:10px;padding:.5rem .65rem;margin:.45rem 0;background:var(--surf2)}
 .jg-p-h{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.25rem}
 .jg-res{white-space:nowrap;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid var(--border)}
-.jg-res.rA{color:#0ea5e9;border-color:#0ea5e988}.jg-res.rB{color:#f97316;border-color:#f9731688}.jg-res.rE{color:#a3a3a3}.jg-res.rN{color:#e63c41}
+.jg-res.jr-A{color:#0ea5e9;border-color:#0ea5e988}.jg-res.jr-B{color:#f97316;border-color:#f9731688}.jg-res.jr-E{color:#a3a3a3}.jg-res.jr-N{color:#e63c41}
 .jg-pl{font-weight:900;font-size:.8rem}
 .jg-times{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
 .jg-t{font-size:.72rem;line-height:1.45;padding:.35rem .5rem;border-radius:8px;overflow-wrap:anywhere}
@@ -587,6 +587,24 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 .jg-lt:disabled{opacity:.35;cursor:not-allowed}
 .jg-emp{border-color:#d9770699;background:#d9770614}
 .jg-emp small{color:#d97706;font-weight:800}
+
+/* graficos nunca passam da largura da tela */
+.jg-sec,.jg-chart,.ana-chart{min-width:0;max-width:100%}
+.jg-chart,.ana-chart{overflow:hidden}
+.jg-chart canvas,.ana-chart canvas{display:block;max-width:100% !important}
+@media(max-width:768px){.jg-chart canvas,.ana-chart canvas{width:100% !important}canvas{max-width:100% !important}}
+
+/* tabela de periodos no celular: rotulo curto, celulas compactas e dica de rolagem */
+.jg-sm,.jg-hint{display:none}
+@media(max-width:768px){
+  .jg-lg{display:none}.jg-sm{display:inline}.jg-hint{display:inline;font-weight:700}
+  .jg-tab th,.jg-tab td{padding:6px 4px !important}
+  .jg-tab td.jg-c{font-size:.78rem !important;min-width:46px;text-align:center}
+  .jg-tab thead th{font-size:.7rem !important;letter-spacing:0 !important;white-space:nowrap}
+  .jg-tab .jg-sticky{max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html,body{max-width:100vw;overflow-x:hidden}
+  .panel{overflow-x:clip}
+}
 
 /* ══════════════════════════════════════════
    TIPOGRAFIA E LAYOUT v2 — leitura confortável em todas as abas
@@ -5372,7 +5390,7 @@ function blocoPeriodos(ano){
   h += '<div class="jg-chart"><canvas id="jgChartPer"></canvas></div>';
   if (JG.jog && dados.jog[JG.jog]) h += tabelaJogador(dados, JG.jog);
   else h += tabelaGeral(dados, nomes, M);
-  h += '<div class="jg-nota">Células claras têm menos de ' + JG.MIN_JOGOS + ' jogos no período e não entram na escolha do melhor. ★ marca o melhor período de cada linha.</div></div>';
+  h += '<div class="jg-nota">Células claras têm menos de ' + JG.MIN_JOGOS + ' jogos no período e não entram na escolha do melhor. ★ marca o melhor período de cada linha.<span class="jg-hint"> Deslize a tabela para o lado para ver todos os períodos.</span></div></div>';
   return h;
 }
 
@@ -5391,7 +5409,7 @@ function linhaSerie(rotulo, serie, met, cls){
   return '<tr class="' + (cls || '') + '"><th class="jg-sticky">' + rotulo + '</th>' + tds + '<td class="jg-c jg-mel">' + (ex.best ? esc(PERS[JG.per].lab(ex.best.i)) : '—') + '</td></tr>';
 }
 function tabelaGeral(dados, nomes, M){
-  const lab = dados.labels.map(l => '<th>' + esc(l) + '</th>').join('');
+  const lab = dados.labels.map(l => '<th><span class="jg-lg">' + esc(l) + '</span><span class="jg-sm">' + esc(l.replace(/\/20(\d\d)\b/, '/$1')) + '</span></th>').join('');
   let h = '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Jogador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
   h += linhaSerie('Grupo', dados.ids.map(i => ({v: M.fn(dados.grupo[i]), pj: dados.grupo[i].pj, i})), JG.met, 'jg-grupo');
   const tot = n => Object.values(dados.jog[n]).reduce((s, x) => s + x.pj, 0);
@@ -5403,7 +5421,7 @@ function tabelaGeral(dados, nomes, M){
   return h + '</tbody></table></div>';
 }
 function tabelaJogador(dados, nome){
-  const lab = dados.labels.map(l => '<th>' + esc(l) + '</th>').join('');
+  const lab = dados.labels.map(l => '<th><span class="jg-lg">' + esc(l) + '</span><span class="jg-sm">' + esc(l.replace(/\/20(\d\d)\b/, '/$1')) + '</span></th>').join('');
   let h = '<div class="jg-insight"><b>' + esc(nome) + '</b>: ' + Object.keys(MET).map(k => {
     const s = dados.ids.map(i => {const x = dados.jog[nome][i]; return {v: x ? MET[k].fn(x) : null, pj: x ? x.pj : 0, i};});
     const ex = extremos(s, k); return ex.best ? esc(MET[k].nome) + ': ' + esc(PERS[JG.per].lab(ex.best.i)) : null;
@@ -5425,7 +5443,7 @@ function desenharGrafico(){
   const cor = (getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#8d9be0').trim();
   JG.chart = new Chart(cv, {type: 'line', data: {labels: dados.labels, datasets: ds}, options: {responsive: true, maintainAspectRatio: false,
     plugins: {legend: {display: ds.length > 1, labels: {color: cor}}, datalabels: {display: false}, title: {display: true, text: M.nome, color: cor}},
-    scales: {x: {ticks: {color: cor}, grid: {color: '#8d9be022'}}, y: {ticks: {color: cor}, grid: {color: '#8d9be022'}}}}});
+    layout: {padding: {right: 10}}, scales: {x: {ticks: {color: cor, autoSkip: true, maxRotation: 50, minRotation: 0, maxTicksLimit: window.innerWidth < 600 ? 6 : 14}, grid: {color: '#8d9be022'}}, y: {ticks: {color: cor, maxTicksLimit: 6}, grid: {color: '#8d9be022'}}}}});
 }
 
 /* ── Lista de partidas ── */
@@ -5454,7 +5472,7 @@ function listaPartidas(ano){
       h += lst('⏰ Antes das 7h15', d.chegaram) + lst('🚫 Marcou e não foi', d.men) + Object.keys(d.times || {}).sort().map(l => lst('👥 Time ' + l, d.times[l])).join('');
       d.partidas.forEach((p, i) => {
         const [ga, gb] = placar(p), pl = (ga + gb) ? ga + ' × ' + gb : '';
-        h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (p.n || i + 1) + '</b><span class="jg-res r' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span>' + (pl ? '<span class="jg-pl">' + pl + '</span>' : '') + (p.pen ? '<span class="jg-dica">🥅 Pênaltis: Time ' + (p.pen === 'A' ? (p.tA || 'A') : (p.tB || 'B')) + '</span>' : '') + '</div>' +
+        h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (p.n || i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span>' + (pl ? '<span class="jg-pl">' + pl + '</span>' : '') + (p.pen ? '<span class="jg-dica">🥅 Pênaltis: Time ' + (p.pen === 'A' ? (p.tA || 'A') : (p.tB || 'B')) + '</span>' : '') + '</div>' +
           '<div class="jg-times"><div class="jg-t jg-tA"><b>' + (p.tA || 'A') + '</b> ' + (p.A || []).map(esc).join(', ') + '</div><div class="jg-t jg-tB"><b>' + (p.tB || 'B') + '</b> ' + (p.B || []).map(esc).join(', ') + '</div></div>' +
           '<div class="jg-evs">' + chipsEv(p) + '</div>' + ((p.zmv || []).length ? '<div class="jg-lin">🛡️ <b>Zaga menos vazada:</b> ' + p.zmv.map(esc).join(', ') + '</div>' : '') + '</div>';
       });
@@ -5562,7 +5580,7 @@ SC.dia = () => {
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Partidas do dia</b><span class="jg-dica">' + f.partidas.length + '</span></div>';
   if (!f.partidas.length) h += '<div class="jg-dica">Nenhuma partida ainda.</div>';
   f.partidas.forEach((p, i) => {
-    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res r' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' +
+    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' +
       '<div class="jg-acoes"><button class="jg-mini" data-jg="editarPartida" data-i="' + i + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirPartida" data-i="' + i + '">Excluir</button></div></div>';
   });
   h += '<button class="jg-btn jg-grande" data-jg="novaPartida">＋ Nova partida</button></div>';
