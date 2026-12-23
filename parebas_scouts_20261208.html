@@ -606,6 +606,40 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
   .panel{overflow-x:clip}
 }
 
+/* IA: preencher o dia pela foto */
+.jg-ia{margin:.5rem 0;border-color:#5b6cff !important;background:linear-gradient(135deg,#4f63e822,#e63c4122) !important}
+.jg-ia-bt{display:grid;gap:.5rem;margin:.6rem 0}
+.jg-ia-bt .jg-btn{text-align:center;justify-content:center;cursor:pointer}
+.jg-thumbs{display:flex;gap:.4rem;overflow-x:auto;margin-bottom:.4rem}.jg-thumbs img{height:84px;border-radius:8px;border:1px solid var(--border)}
+.jg-ianm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:.5rem;align-items:center;margin:.3rem 0}
+.jg-ianm .jg-in{margin:0}.jg-ianm-r{font-weight:700;font-size:.85rem;word-break:break-word}.jg-ianm.pend .jg-in{border-color:#e63c41}
+@media(max-width:480px){.jg-ianm{grid-template-columns:1fr}}
+textarea.jg-in{background:var(--surf2);color:var(--text);border:1px solid var(--border);font-family:inherit}
+
+/* cadastro de jogadores */
+.jg-fls{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.jg-fl{border:1px solid var(--border);background:var(--surf2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:.8rem;cursor:pointer}.jg-fl.on{background:#4f63e8;border-color:#7385ff;color:#fff}
+.jg-lj.jg-cad{display:flex;width:100%;justify-content:space-between;align-items:center;gap:.5rem;text-align:left;background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:.3rem 0;color:var(--text);cursor:pointer;font:inherit}
+.jg-cad-n{min-width:0;flex:1;word-break:break-word}.jg-cad-c{display:flex;align-items:center;gap:.35rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.jg-pos{font-size:.7rem;font-weight:800;border:1px solid var(--border);border-radius:6px;padding:2px 6px;color:var(--muted)}
+.jg-st{font-size:.7rem;font-weight:800;border-radius:6px;padding:2px 7px}.jg-st.ad{background:#5aa81a33;color:#9be34a}.jg-st.in{background:#e63c4133;color:#ff7b7f}
+.jg-seg{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.jg-seg label{display:block}.jg-seg input{position:absolute;opacity:0;pointer-events:none}
+.jg-seg span{display:block;text-align:center;border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--surf2);font-weight:700;cursor:pointer}
+.jg-seg input:checked+span{background:#4f63e8;border-color:#7385ff;color:#fff}
+
+/* fotos dos jogadores */
+.jg-av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);background:var(--surf2);display:inline-block}
+.jg-av.g{width:84px;height:84px;border-width:2px}
+.jg-av-i{display:inline-flex !important;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.02em;line-height:1;text-transform:none}
+.jg-av.g.jg-av-i{font-size:1.5rem}
+.kpi-name{display:flex !important;align-items:center;gap:.4rem}
+.kpi-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jg-foto{display:flex;align-items:center;gap:.8rem;margin:.2rem 0 .3rem}.jg-foto-bt{display:flex;flex-wrap:wrap;gap:.4rem}
+.jg-lj.jg-cad .jg-av{margin-right:.55rem}
+@media(max-width:480px){.jg-av{width:24px;height:24px}.jg-av.g{width:72px;height:72px}.kpi-name{gap:.3rem}}
+.jg-st.cv{background:#f59e0b33;color:#fbbf24}
+.jg-seg.tres{grid-template-columns:repeat(3,1fr)}.jg-seg.tres span{padding:10px 4px;font-size:.82rem}
+
 /* ══════════════════════════════════════════
    TIPOGRAFIA E LAYOUT v2 — leitura confortável em todas as abas
    Escala: base 18px no desktop, 16px no celular; nada abaixo de 12px
@@ -1335,7 +1369,7 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
         <button class="jg-btn jg-pub" data-jg="login">🔒 Entrar para lançar</button>
         <button class="jg-btn jg-pri jg-adm" data-jg="novoDia">＋ Lançar partidas do dia</button>
         <button class="jg-btn jg-adm" data-jg="importar">📥 Importar Excel</button>
-        <button class="jg-btn jg-adm" data-jg="jogadores">👥 Jogadores</button>
+        <button class="jg-btn jg-adm" data-jg="jogadores">👥 Cadastro de jogadores</button>
         <button class="jg-btn jg-adm" data-jg="gh">🔗 GitHub</button>
         <button class="jg-btn jg-adm" id="jgBtnSync" data-jg="sync" style="display:none">🔄 Enviar agora</button>
         <button class="jg-btn jg-adm" data-jg="sair">Sair</button>
@@ -2064,7 +2098,8 @@ function init(){
 }
 // ── Filtro $ (coluna $ da planilha): ad = adimplentes (pago=1) · in = inadimplentes (pago=0) ──
 function _filtroPago(){const el=document.getElementById('fPago');return (el&&!el.disabled)?el.value:'';}
-function _okPago(r){const sp=_filtroPago();return !sp||(sp==='ad'?r.pago===1:r.pago===0);}
+function _pagoR(r){var o=(window.JOGOS&&JOGOS.pagoMarcado)?JOGOS.pagoMarcado(r.nome,r.ano):null;return (o===null||o===undefined)?r.pago:o;}
+function _okPago(r){const sp=_filtroPago();if(!sp)return true;const p=_pagoR(r);return sp==='ad'?p===1:(sp==='in'?p===0:p===2);}
 // Colocação dentro do filtro $: a coluna Colocação da planilha é o ranking global do ano (todos os jogadores).
 // Com o filtro ativo, recontamos só entre os jogadores do filtro, preservando a ordem da planilha.
 function _colPop(row){
@@ -2075,17 +2110,19 @@ function _colPop(row){
 const PAGO_PADRAO='ad'; // filtro $ ao abrir: 'ad' = Adimplentes · '' = Todos · 'in' = Inadimplentes
 function buildPagoFilter(){
   const el=document.getElementById('fPago');if(!el)return;
-  const tem=rawData.some(r=>r.pago===0||r.pago===1);
+  const tem=rawData.some(r=>{const p=_pagoR(r);return p===0||p===1||p===2;});
+  const _atual=el.dataset.built?el.value:PAGO_PADRAO;
   if(!tem){
     el.innerHTML='<option value="">$ Situação: sem dados</option>';
     el.disabled=true;el.title='Importe a planilha com a coluna $ para habilitar este filtro';return;
   }
-  const ad=rawData.filter(r=>r.pago===1).length,inn=rawData.filter(r=>r.pago===0).length;
+  const ad=rawData.filter(r=>_pagoR(r)===1).length,inn=rawData.filter(r=>_pagoR(r)===0).length,cv=rawData.filter(r=>_pagoR(r)===2).length;
   el.innerHTML='<option value="">$ Todos</option>'
     +'<option value="ad">$ Adimplentes ('+ad+')</option>'
-    +'<option value="in">Inadimplentes ('+inn+')</option>';
-  el.disabled=false;el.value=PAGO_PADRAO;
-  if(PAGO_PADRAO) filteredData=rawData.filter(r=>_okPago(r));
+    +'<option value="in">Inadimplentes ('+inn+')</option>'
+    +'<option value="cv">Convidados ('+cv+')</option>';
+  el.disabled=false;el.value=_atual;el.dataset.built='1';
+  if(_atual) filteredData=rawData.filter(r=>_okPago(r));
   el.title='Coluna $ da planilha: com $ = adimplente · vazia = inadimplente (contagem em registros jogador/ano)';
 }
 function applyFilters(){
@@ -2214,7 +2251,7 @@ function renderKPIs(a){
     {i:'🤝',l:'Fair Play',      n:fpT?.nome,  v:fpT?.pen===0?'Zero':'-'+fpT?.pen+' pts',  c:'#84cc16'},
     {i:'🎖️',l:'MVP / IEG',     n:mvp?.nome,  v:'IEG '+mvp?.ieg,                          c:'#f59e0b'},
   ];
-  document.getElementById('kpiGrid').innerHTML=ks.map(k=>`<div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">${k.i}</span><span class="badge" style="background:${k.c}22;color:${k.c}">${k.v}</span></div><p class="kpi-lbl" style="margin-top:5px">${k.l}</p><p class="kpi-name" style="color:${k.c}">${k.n||'—'}</p></div>`).join('');
+  document.getElementById('kpiGrid').innerHTML=ks.map(k=>`<div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">${k.i}</span><span class="badge" style="background:${k.c}22;color:${k.c}">${k.v}</span></div><p class="kpi-lbl" style="margin-top:5px">${k.l}</p><p class="kpi-name" style="color:${k.c}">${(window.JOGOS&&JOGOS.fotoHtml)?JOGOS.fotoHtml(k.n):''}<span class="kpi-nm">${k.n||'—'}</span></p></div>`).join('');
 }
 
 // ════════════════════════════════════════════
@@ -3714,7 +3751,7 @@ function renderKPIs(a){
     {i:'🤝',l:'Fair Play',      n:fpT?.nome,  v:fpT?.pen===0?'Zero':'-'+fpT?.pen+' pts',  c:'#84cc16'},
     {i:'🎖️',l:'MVP / IEG',     n:mvp?.nome,  v:'IEG '+mvp?.ieg,                          c:'#f59e0b'},
   ];
-  document.getElementById('kpiGrid').innerHTML=ks.map(k=>`<div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">${k.i}</span><span class="badge" style="background:${k.c}22;color:${k.c}">${k.v}</span></div><p class="kpi-lbl" style="margin-top:5px">${k.l}</p><p class="kpi-name" style="color:${k.c}">${k.n||'—'}</p></div>`).join('');
+  document.getElementById('kpiGrid').innerHTML=ks.map(k=>`<div class="kpi"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:3px"><span style="font-size:1.3rem">${k.i}</span><span class="badge" style="background:${k.c}22;color:${k.c}">${k.v}</span></div><p class="kpi-lbl" style="margin-top:5px">${k.l}</p><p class="kpi-name" style="color:${k.c}">${(window.JOGOS&&JOGOS.fotoHtml)?JOGOS.fotoHtml(k.n):''}<span class="kpi-nm">${k.n||'—'}</span></p></div>`).join('');
 }
 
 // ════════════════════════════════════════════
@@ -4882,7 +4919,7 @@ const hoje = () => { const d = new Date(); return d.getFullYear() + '-' + String
 const dataValida = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T12:00:00')) && new Date(s + 'T12:00:00').toISOString().slice(0,10) === s;
 Object.assign(JG, {$, esc, norm, MESES, MES3, fmtData, diaSemana, nf, hoje, dataValida});
 
-JG.vazio = () => ({versao: 1, atualizadoEm: null, senhaHash: '', jogadores: {}, pagos: {}, aplicados: [], dias: []});
+JG.vazio = () => ({versao: 1, atualizadoEm: null, senhaHash: '', jogadores: {}, pagos: {}, aplicados: [], telSalt: '', dias: []});
 JG.dados = JG.vazio();
 
 /* ── SHA-256 (independente de crypto.subtle: funciona em file:// e http) ── */
@@ -4955,9 +4992,11 @@ JG.posDe = nome => {
   const rs = JG.baseRows().filter(r => r.nome === nome && r.pos).sort((a,b) => b.ano - a.ano);
   return rs.length ? String(rs[0].pos).toUpperCase() : 'MEI';
 };
+/* situação do ano: 1 = adimplente, 0 = inadimplente, 2 = convidado (não mensalista) */
+JG.pagoMarcado = (nome, ano) => { const p = JG.dados.pagos[ano] && JG.dados.pagos[ano][nome]; return (p === 0 || p === 1 || p === 2) ? p : null; };
 JG.pagoDe = (nome, ano) => {
-  const p = JG.dados.pagos[ano] && JG.dados.pagos[ano][nome];
-  if (p === 0 || p === 1) return p;
+  const p = JG.pagoMarcado(nome, ano);
+  if (p !== null) return p;
   const r = JG.baseRows().find(r => r.nome === nome && +r.ano === +ano && (r.pago === 0 || r.pago === 1));
   return r ? r.pago : 1; // regra atual: todos adimplentes, salvo marcação contrária
 };
@@ -5123,7 +5162,7 @@ JG.temPend = () => JG.pend.dias.length > 0 || JG.pend.del.length > 0 || JG.pend.
 
 JG.normalizar = function(j){
   const d = JG.vazio(); if (!j || typeof j !== 'object') return d;
-  d.versao = 1; d.atualizadoEm = j.atualizadoEm || null; d.senhaHash = j.senhaHash || '';
+  d.versao = 1; d.atualizadoEm = j.atualizadoEm || null; d.senhaHash = j.senhaHash || ''; d.telSalt = typeof j.telSalt === 'string' ? j.telSalt : '';
   d.jogadores = j.jogadores && typeof j.jogadores === 'object' ? j.jogadores : {};
   d.pagos = j.pagos && typeof j.pagos === 'object' ? j.pagos : {};
   d.aplicados = Array.isArray(j.aplicados) ? j.aplicados.map(Number) : [];
@@ -5143,7 +5182,7 @@ JG.normalizar = function(j){
 };
 
 JG.serializar = d => {
-  const topo = {versao: 1, atualizadoEm: d.atualizadoEm, senhaHash: d.senhaHash || '', jogadores: d.jogadores, pagos: d.pagos, aplicados: d.aplicados};
+  const topo = {versao: 1, atualizadoEm: d.atualizadoEm, senhaHash: d.senhaHash || '', telSalt: d.telSalt || '', jogadores: d.jogadores, pagos: d.pagos, aplicados: d.aplicados};
   const t = JSON.stringify(topo); // remove a chave final e acrescenta uma linha por dia
   return t.slice(0, -1) + ',"dias":[\n' + d.dias.map(x => JSON.stringify(x)).join(',\n') + '\n]}\n';
 };
@@ -5175,6 +5214,7 @@ JG.aplicarPend = function(remoto){
     Object.keys(loc.pagos).forEach(a => { m.pagos[a] = Object.assign({}, m.pagos[a] || {}, loc.pagos[a]); });
     m.aplicados = loc.aplicados.slice();
     if (loc.senhaHash) m.senhaHash = loc.senhaHash;
+    if (loc.telSalt) m.telSalt = loc.telSalt;
   }
   m.dias.sort((a, b) => a.data < b.data ? -1 : 1);
   return m;
@@ -5337,6 +5377,7 @@ JG.atualizarStatus = function(){
 };
 
 JG.render = function(){
+  if (JG.atualizarFotos) JG.atualizarFotos();
   const root = $('jgConteudo'); if (!root) return;
   const anos = JG.anos();
   if (!anos.includes(JG.ano)) JG.ano = anos.length ? anos[anos.length - 1] : null;
@@ -5534,10 +5575,10 @@ JG.ACTS.login = () => ir('login');
 JG.ACTS.entrar = () => {
   const v = ($('jgSenha') || {}).value || '';
   if (JG.sha256(v) !== JG.hashAtual()) { $('jgErro').textContent = 'Senha incorreta.'; return; }
-  JG.admin = true; try { localStorage.setItem(JG.KEYS.auth, String(Date.now() + 8 * 3600 * 1000)); } catch (e) {}
+  JG.admin = true; JG._senhaSessao = v; try { localStorage.setItem(JG.KEYS.auth, String(Date.now() + 8 * 3600 * 1000)); } catch (e) {}
   fechar(); JG.render(); toast('🔓 Lançamento liberado neste aparelho');
 };
-JG.ACTS.sair = () => { JG.admin = false; try { localStorage.removeItem(JG.KEYS.auth); } catch (e) {} JG.render(); };
+JG.ACTS.sair = () => { JG.admin = false; JG._senhaSessao = ''; if (JG.telTrancar) JG.telTrancar(); try { localStorage.removeItem(JG.KEYS.auth); } catch (e) {} JG.render(); };
 JG.ACTS.voltar = () => voltar();
 JG.ACTS.fechar = () => fechar();
 document.addEventListener('keydown', e => { const a = e.target && e.target.dataset && e.target.dataset.jgenter; if (a && e.key === 'Enter' && JG.ACTS[a]) { e.preventDefault(); JG.ACTS[a]({}, e.target, e); } });
@@ -5573,6 +5614,8 @@ SC.dia = () => {
   let h = cab(f.original ? 'Editar dia' : 'Lançar dia') + '<div class="jg-sh-b">';
   h += '<label class="jg-lb">Data do dia</label><input type="date" id="jgData" class="jg-in" value="' + esc(f.data) + '" data-jgch="fdata">';
   if (existe) h += '<div class="jg-aviso warn"><span>Já existe um dia em ' + fmtData(f.data) + '. Ao salvar, ele será substituído.</span><button class="jg-mini" data-jg="carregarExistente">Carregar o existente</button></div>';
+  h += (JG.iaBanner ? JG.iaBanner() : '');
+  h += '<button class="jg-btn jg-grande jg-ia" data-jg="iaAbrir">✨ Preencher com IA (foto das anotações)</button>';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times do dia</b><span class="jg-dica">opcional: já preenche as partidas</span></div>';
   LET.slice(0, f.nt).forEach(l => { h += '<div class="jg-trow"><b>Time ' + l + '</b><span class="jg-dica">' + f.times[l].length + '</span><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Selecionar</button></div><div class="jg-chs">' + chips(f.times[l], 'sem jogadores') + '</div>'; });
   h += '<div class="jg-acoes" style="margin:.5rem 0 0">' + (f.nt < 4 ? '<button class="jg-mini" data-jg="maisTime">＋ Time ' + LET[f.nt] + '</button>' : '') + (f.nt > 2 && !f.times[LET[f.nt - 1]].length && !f.partidas.some(p => p.tA === LET[f.nt - 1] || p.tB === LET[f.nt - 1]) ? '<button class="jg-mini" data-jg="menosTime">Remover time ' + LET[f.nt - 1] + '</button>' : '') + '</div></div>';
@@ -5845,7 +5888,8 @@ JG.ACTS.salvarSenha = async () => {
   if (a.length < 6) { $('jgErro').textContent = 'Use ao menos 6 caracteres.'; return; }
   if (a !== b) { $('jgErro').textContent = 'As senhas não conferem.'; return; }
   if (!JG.token()) { $('jgErro').textContent = 'Conecte o GitHub antes: sem token a troca ficaria só neste aparelho.'; return; }
-  JG.dados.senhaHash = JG.sha256(a); JG.marcarMeta(); fechar();
+  if (JG.telTrocarSenha) { const t = await JG.telTrocarSenha(a); if (!t.ok) { $('jgErro').textContent = t.msg; return; } }
+  JG.dados.senhaHash = JG.sha256(a); JG._senhaSessao = a; JG.marcarMeta(); fechar();
   const r = await JG.persistir('Jogos: troca da senha de lançamento'); toast(r.ok ? '🔑 Senha alterada e publicada' : '⚠️ ' + (r.msg || 'Não publicou'), r.ok ? '#5aa81a' : '#f59e0b');
 };
 
@@ -6026,6 +6070,601 @@ JG.limparHTML = function(html){
   } catch (e) { return html; }
 };
 
+JG._int = {SC, ir, trocar, desenhar, voltar, cab, rod, clone, uniq, toast, LET, prepForm, proxPar, exigeAdmin};
+
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   CADASTRO DE JOGADORES (área de lançamento, protegida por senha)
+   Campos: nome, apelido(s), posição, telefone e situação (adimplente/inadimplente do ano).
+   O arquivo de dados é público (GitHub Pages): o telefone é CRIPTOGRAFADO (AES-GCM, chave derivada
+   da senha de lançamento por PBKDF2) antes de ser gravado. Sem a senha, o telefone não é legível.
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, I = JG._int;
+if (!I) return;
+const {SC, ir, voltar, desenhar, cab, rod, toast} = I;
+const {$, esc, norm} = JG;
+const POS = ['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'];
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = u => { let s = ''; new Uint8Array(u).forEach(x => { s += String.fromCharCode(x); }); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+/* ── criptografia do telefone ── */
+let KEY = null;
+JG.telDisponivel = () => !!(window.crypto && window.crypto.subtle && window.TextEncoder);
+JG.telSenhaPropria = () => !!JG.dados.senhaHash;
+JG.telDesbloqueado = () => !!KEY;
+JG.telTrancar = () => { KEY = null; };
+async function derivar(senha, salt){
+  const base = await crypto.subtle.importKey('raw', te.encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: unb64(salt), iterations: 200000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+const novoSalt = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+async function cifrar(txt, key){
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, te.encode(txt));
+  return 'v1.' + b64(iv) + '.' + b64(ct);
+}
+async function decifrar(s, key){
+  const p = String(s).split('.'); if (p[0] !== 'v1' || p.length !== 3) throw new Error('formato');
+  return td.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(p[1])}, key, unb64(p[2])));
+}
+const comTel = () => Object.keys(JG.dados.jogadores).filter(n => (JG.dados.jogadores[n] || {}).tel);
+JG.telDesbloquear = async senha => {
+  if (!JG.telDisponivel()) throw new Error('Este navegador não oferece criptografia. Use um navegador atualizado.');
+  if (!JG.telSenhaPropria()) throw new Error('Defina primeiro uma senha própria de lançamento.');
+  if (JG.sha256(senha) !== JG.hashAtual()) throw new Error('Senha incorreta.');
+  if (!JG.dados.telSalt) { JG.dados.telSalt = novoSalt(); JG.marcarMeta(); }
+  const k = await derivar(senha, JG.dados.telSalt), t = comTel();
+  if (t.length) { try { await decifrar(JG.dados.jogadores[t[0]].tel, k); } catch (e) { throw new Error('Esta senha não abre os telefones guardados (foram criados com outra senha).'); } }
+  KEY = k; JG._senhaSessao = senha; return true;
+};
+async function garantirChave(){
+  if (KEY) return true;
+  if (JG._senhaSessao && JG.telSenhaPropria()) { try { await JG.telDesbloquear(JG._senhaSessao); return true; } catch (e) { return false; } }
+  return false;
+}
+/* troca de senha: recifra todos os telefones com a nova senha */
+JG.telTrocarSenha = async nova => {
+  const nomes = comTel(); if (!nomes.length) { KEY = null; return {ok: true}; }
+  if (!(await garantirChave())) return {ok: false, msg: 'Há telefones guardados. Antes de trocar a senha, abra um cadastro e digite a senha atual para desbloqueá-los.'};
+  try {
+    const claro = {}; for (const n of nomes) claro[n] = await decifrar(JG.dados.jogadores[n].tel, KEY);
+    const salt = novoSalt(), k = await derivar(nova, salt);
+    for (const n of nomes) JG.dados.jogadores[n].tel = await cifrar(claro[n], k);
+    JG.dados.telSalt = salt; KEY = k; return {ok: true};
+  } catch (e) { return {ok: false, msg: 'Não consegui recifrar os telefones: ' + (e.message || e)}; }
+};
+JG.telDe = async nome => { const j = JG.dados.jogadores[nome]; if (!j || !j.tel || !KEY) return ''; try { return await decifrar(j.tel, KEY); } catch (e) { return ''; } };
+
+/* ── nome próprio: capitaliza e mantém preposições em minúscula ── */
+JG.nomeProprio = s => String(s).replace(/\s+/g, ' ').trim().split(' ').map((w, i) => {
+  const l = w.toLowerCase(); if (i > 0 && /^(da|de|do|das|dos|e)$/.test(l)) return l; if (/^s[rp]$/.test(l)) return l.toUpperCase();
+  return l.charAt(0).toUpperCase() + l.slice(1); }).join(' ');
+
+/* ── foto do jogador (guardada reduzida, 128 px, dentro do cadastro; aparece publicamente no site) ── */
+const FOTO_OK = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+JG.fotoDe = n => { const f = ((JG.dados.jogadores || {})[n] || {}).foto; return typeof f === 'string' && FOTO_OK.test(f) && f.length < 60000 ? f : ''; };
+const iniciais = n => String(n || '?').trim().split(/\s+/).filter(w => !/^(da|de|do|das|dos|e)$/i.test(w)).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
+JG.avatar = (n, extra) => { const f = JG.fotoDe(n); return f ? '<img class="jg-av' + (extra ? ' ' + extra : '') + '" src="' + f + '" alt="" loading="lazy">' : '<span class="jg-av jg-av-i' + (extra ? ' ' + extra : '') + '" aria-hidden="true">' + esc(iniciais(n)) + '</span>'; };
+JG.fotoHtml = n => (n && n !== '—' && !/^convidado/i.test(n)) ? JG.avatar(n) : '';
+function fotoQuadrada(file, lado){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { try {
+      const w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h), c = document.createElement('canvas'); c.width = c.height = lado;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, lado, lado); x.imageSmoothingQuality = 'high';
+      x.drawImage(img, (w - m) / 2, Math.max(0, (h - m) * 0.3), m, m, 0, 0, lado, lado);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.8));
+    } catch (e) { URL.revokeObjectURL(url); no(e); } };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('Não consegui abrir a imagem.')); };
+    img.src = url;
+  });
+}
+/* atualiza o dashboard quando fotos ou situações (adimplente/inadimplente/convidado) mudam */
+let _sigFoto = null;
+JG.atualizarFotos = () => {
+  const pg = JSON.stringify(JG.dados.pagos || {});
+  const sig = Object.keys(JG.dados.jogadores || {}).map(n => n + (JG.fotoDe(n) ? JG.fotoDe(n).length : 0)).join('|') + '#' + pg;
+  if (sig === _sigFoto) return; const primeira = _sigFoto === null; _sigFoto = sig;
+  try {
+    if (typeof rawData === 'undefined' || !rawData.length) { _sigFoto = null; return; }
+    if (typeof buildPagoFilter === 'function') buildPagoFilter();
+    if (typeof applyFilters === 'function') applyFilters(); else if (typeof renderKPIs === 'function') renderKPIs([]);
+  } catch (e) { console.error('atualizarFotos', e); }
+};
+
+/* ── telefone: validar e formatar ── */
+function fmtTel(v){
+  let d = String(v || '').replace(/\D/g, ''); if (!d) return '';
+  let cc = ''; if (d.length >= 12 && d.startsWith('55')) { cc = '+55 '; d = d.slice(2); }
+  if (d.length === 11) return cc + '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  if (d.length === 10) return cc + '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+  return null;
+}
+
+/* ── lista ── */
+const ano = () => JG.ano || new Date().getFullYear();
+const apelidosDe = n => ((JG.dados.jogadores[n] || {}).apelidos || []);
+JG.cadFiltro = JG.cadFiltro || 'todos';
+JG.ACTS.jogadores = (...a) => { if (!JG.admin) { ir('login'); return; } JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; ir('jog'); };
+const ST = {1: {c: 'ad', t: 'Adimplente'}, 0: {c: 'in', t: 'Inadimplente'}, 2: {c: 'cv', t: 'Convidado'}};
+const linhas = () => JG.roster().map(n => ({n, ap: apelidosDe(n), pos: JG.posDe(n), st: JG.pagoDe(n, ano()), tel: !!(JG.dados.jogadores[n] || {}).tel}));
+SC.jog = () => {
+  const L = linhas(), f = JG.cadFiltro, novos = JG.iaNovos || [];
+  const pass = x => f === 'inad' ? x.st === 0 : f === 'conv' ? x.st === 2 : f === 'semtel' ? !x.tel : f === 'novos' ? novos.includes(x.n) : true;
+  const chip = (k, t, n) => '<button class="jg-fl' + (f === k ? ' on' : '') + '" data-jg="cadFiltro" data-f="' + k + '">' + t + (n != null ? ' <b>' + n + '</b>' : '') + '</button>';
+  let h = cab('Cadastro de jogadores', '<span class="jg-dica">' + L.length + ' jogadores</span>') + '<div class="jg-sh-b">';
+  h += '<button class="jg-btn jg-pri jg-grande" data-jg="jogNovo">＋ Novo jogador</button>';
+  h += '<input type="search" class="jg-in" placeholder="Buscar por nome ou apelido…" data-jgin="buscaJ" autocomplete="off" style="margin-top:.5rem">';
+  h += '<div class="jg-fls">' + chip('todos', 'Todos') + chip('inad', 'Inadimplentes', L.filter(x => x.st === 0).length) + chip('conv', 'Convidados', L.filter(x => x.st === 2).length) + chip('semtel', 'Sem telefone', L.filter(x => !x.tel).length) + (novos.length ? chip('novos', 'Novos da IA', novos.length) : '') + '</div>';
+  h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. Toque no jogador para editar.</div>';
+  h += L.filter(pass).map(x => '<button class="jg-lj jg-cad" data-jg="jogEdit" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' +
+    JG.avatar(x.n) + '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + '</span>' +
+    '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span><span class="jg-st ' + ST[x.st].c + '">' + ST[x.st].t + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
+};
+JG.ACTS.cadFiltro = (d) => { JG.cadFiltro = d.f; desenhar(); };
+JG.CHG.buscaJ = v => { const q = norm(v); document.querySelectorAll('#jgSheet .jg-lj').forEach(l => { l.style.display = (!q || l.dataset.nome.includes(q)) ? '' : 'none'; }); };
+
+/* ── ficha ── */
+JG.cad = null;
+JG.ACTS.jogNovo = async () => { await garantirChave(); JG.cad = {novo: true, nome: '', tel: '', travado: false}; ir('jogEd'); };
+JG.ACTS.jogEdit = async d => {
+  const n = d.n, j = JG.dados.jogadores[n] || {}; let tel = '', travado = false;
+  if (await garantirChave()) tel = await JG.telDe(n); else if (j.tel) travado = true;
+  JG.cad = {novo: false, nome: n, tel, travado}; ir('jogEd');
+};
+JG.ACTS.jogNovosIA = () => { JG.cadFiltro = 'novos'; ir('jog'); };
+SC.jogEd = () => {
+  const c = JG.cad, n = c.nome, j = JG.dados.jogadores[n] || {}, pos = c.novo ? 'MEI' : JG.posDe(n), st = c.novo ? 1 : JG.pagoDe(n, ano()), ap = (j.apelidos || []).join(', ');
+  let h = cab(c.novo ? 'Novo jogador' : n) + '<div class="jg-sh-b">';
+  const fotoAtual = c.foto !== undefined ? c.foto : (c.novo ? '' : JG.fotoDe(n));
+  h += '<label class="jg-lb">Foto do jogador</label><div class="jg-foto"><div id="cadFotoPrev">' + (fotoAtual ? '<img class="jg-av g" src="' + fotoAtual + '" alt="">' : '<span class="jg-av jg-av-i g">' + esc(iniciais(n) || '?') + '</span>') + '</div>' +
+    '<div class="jg-foto-bt"><label class="jg-btn">📷 Tirar foto<input type="file" accept="image/*" capture="user" hidden data-jgch="cadFoto"></label><label class="jg-btn">🖼️ Galeria<input type="file" accept="image/*" hidden data-jgch="cadFoto"></label><button type="button" class="jg-btn jg-perigo" data-jg="cadFotoDel"' + (fotoAtual ? '' : ' style="display:none"') + ' id="cadFotoDel">Remover</button></div></div>' +
+    '<div class="jg-dica">A foto é reduzida automaticamente e aparece <b>publicamente</b> no site, ao lado do nome nos destaques da Visão Geral. Use somente com a autorização do jogador.</div>';
+  h += '<label class="jg-lb">Nome completo</label><input class="jg-in" id="cadNome" value="' + esc(n) + '"' + (c.novo ? ' placeholder="Como aparece nas estatísticas"' : ' readonly') + ' autocomplete="off">';
+  if (!c.novo) h += '<div class="jg-dica">O nome não pode ser alterado aqui porque está ligado a todas as partidas e estatísticas.</div>';
+  h += '<label class="jg-lb">Apelido (separe vários por vírgula)</label><input class="jg-in" id="cadAp" value="' + esc(ap) + '" placeholder="Como aparece na súmula, ex.: Dudu" autocomplete="off">';
+  h += '<label class="jg-lb">Posição</label><select class="jg-in" id="cadPos">' + POS.map(p => '<option' + (p === pos ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
+  h += '<label class="jg-lb">Situação em ' + ano() + '</label><div class="jg-seg tres">' + [[1, 'Adimplente'], [0, 'Inadimplente'], [2, 'Convidado']].map(o => '<label><input type="radio" name="cadAd" value="' + o[0] + '"' + (st === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>' +
+    '<div class="jg-dica">Convidado joga eventualmente e não é mensalista: fica fora do ranking padrão (que mostra só adimplentes) e aparece nos filtros Todos e Convidados.</div>';
+  h += '<label class="jg-lb">Telefone de contato</label>';
+  if (!JG.telDisponivel()) h += '<div class="jg-aviso warn"><span>Este navegador não oferece criptografia, então o telefone não pode ser guardado aqui.</span></div>';
+  else if (!JG.telSenhaPropria()) h += '<div class="jg-aviso warn"><span>O arquivo de dados é público. Para guardar telefones com segurança (criptografados), defina antes uma <b>senha própria</b> de lançamento: a senha padrão está no código do site.</span><button class="jg-mini" data-jg="trocarSenha">🔑 Definir senha</button></div>';
+  else if (c.travado || (!JG.telDesbloqueado() && !c.novo && j.tel)) h += '<div class="jg-aviso warn"><span>🔒 Telefones protegidos. Digite a senha de lançamento para ver ou alterar.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
+  else if (!JG.telDesbloqueado()) h += '<div class="jg-aviso warn"><span>🔒 Digite a senha de lançamento para guardar telefones neste aparelho.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
+  else h += '<input class="jg-in" id="cadTel" type="tel" inputmode="tel" value="' + esc(c.tel) + '" placeholder="(82) 99999-9999" autocomplete="off"><div class="jg-dica">🔒 Guardado criptografado: só quem tem a senha de lançamento consegue ler.</div>';
+  h += '<div class="jg-erro" id="jgErro"></div></div>';
+  return h + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="jogSalvar">Salvar cadastro</button>');
+};
+function mostraFoto(f){ const pv = $('cadFotoPrev'); if (pv) pv.innerHTML = f ? '<img class="jg-av g" src="' + f + '" alt="">' : '<span class="jg-av jg-av-i g">' + esc(iniciais(($('cadNome') || {}).value || JG.cad.nome) || '?') + '</span>'; const b = $('cadFotoDel'); if (b) b.style.display = f ? '' : 'none'; }
+JG.CHG.cadFoto = async (v, el) => {
+  const f = el.files && el.files[0]; if (!f) return; const er = $('jgErro'); if (er) er.textContent = '';
+  try { const d = await fotoQuadrada(f, 128); if (!FOTO_OK.test(d)) throw new Error('Formato de imagem não suportado.'); JG.cad.foto = d; mostraFoto(d); }
+  catch (e) { if (er) er.textContent = e.message || 'Não consegui ler a foto.'; }
+  el.value = '';
+};
+JG.ACTS.cadFotoDel = () => { JG.cad.foto = ''; mostraFoto(''); };
+JG.ACTS.cadDesbloq = async () => {
+  const er = $('jgErro'); er.textContent = '';
+  try { await JG.telDesbloquear(($('cadSenha') || {}).value || ''); const c = JG.cad, nome = ($('cadNome') || {}).value || c.nome; if (!c.novo) c.tel = await JG.telDe(c.nome); c.travado = false; c._rascunho = lerForm(); desenhar(); restaurar(c._rascunho); }
+  catch (e) { er.textContent = e.message || String(e); }
+};
+function lerForm(){ const g = id => ($(id) || {}).value, ad = document.querySelector('input[name="cadAd"]:checked'); return {nome: g('cadNome'), ap: g('cadAp'), pos: g('cadPos'), ad: ad ? ad.value : null}; }
+function restaurar(r){ if (!r) return; const s = (id, v) => { if ($(id) && v != null) $(id).value = v; }; s('cadNome', r.nome); s('cadAp', r.ap); s('cadPos', r.pos); if (r.ad != null) { const x = document.querySelector('input[name="cadAd"][value="' + r.ad + '"]'); if (x) x.checked = true; } }
+JG.ACTS.jogSalvar = async () => {
+  const c = JG.cad, er = $('jgErro'); er.textContent = '';
+  const nome = c.novo ? JG.canon(JG.nomeProprio($('cadNome').value || '')) : c.nome;
+  if (nome.length < 2) { er.textContent = 'Informe o nome do jogador.'; return; }
+  if (c.novo && JG.roster().some(x => norm(x) === norm(nome))) { er.textContent = 'Já existe um jogador com esse nome. Abra o cadastro dele na lista.'; return; }
+  const aps = [...new Set($('cadAp').value.split(/[,;]/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean))];
+  for (const a of aps) { const d = JG.roster().find(x => x !== nome && (norm(x) === norm(a) || apelidosDe(x).some(y => norm(y) === norm(a)))); if (d) { er.textContent = 'O apelido “' + a + '” já pertence a ' + d + '.'; return; } }
+  const pos = $('cadPos').value, adEl = document.querySelector('input[name="cadAd"]:checked'), sit = adEl ? +adEl.value : 1;
+  const j = Object.assign({}, JG.dados.jogadores[nome] || {}); j.pos = pos;
+  if (c.foto !== undefined) { if (c.foto) j.foto = c.foto; else delete j.foto; }
+  if (aps.length) j.apelidos = aps; else delete j.apelidos;
+  const campo = $('cadTel');
+  if (campo) {
+    const f = fmtTel(campo.value);
+    if (f === null) { er.textContent = 'Telefone inválido. Use DDD + número, ex.: (82) 99999-9999.'; return; }
+    if (f) { if (!(await garantirChave())) { er.textContent = 'Desbloqueie os telefones com a senha de lançamento.'; return; } j.tel = await cifrar(f, KEY); } else delete j.tel;
+  }
+  JG.dados.jogadores[nome] = j;
+  (JG.dados.pagos[ano()] = JG.dados.pagos[ano()] || {})[nome] = sit;
+  JG.marcarMeta();
+  if (JG.iaNovos) JG.iaNovos = JG.iaNovos.filter(x => x !== nome);
+  if (JG.atualizarFotos) JG.atualizarFotos();
+  voltar(); toast('💾 Cadastro de ' + nome + ' salvo', '#1B4E8C');
+  const r = await JG.persistir('Cadastro de jogador: ' + nome);
+  toast(r.ok ? '✅ Cadastro publicado no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
+  if (JG.ui.tela === 'jog') desenhar();
+};
+JG.cadTestes = {fmtTel};
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   JOGOS DO ANO — preencher o lançamento do dia com IA a partir da foto das anotações.
+   Fluxo: foto → leitura pela IA (JSON) → conferência dos nomes e do resumo → aplicar no formulário do dia.
+   A chave da API (opcional) fica só neste aparelho. Sem chave, há o modo manual: copiar as instruções,
+   conversar com o Claude e colar a resposta aqui.
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, I = JG._int;
+if (!I) return;
+const {SC, ir, trocar, desenhar, voltar, cab, rod, clone, uniq, toast, LET, proxPar} = I;
+const {$, esc, norm} = JG;
+const K = {key: 'parebas_ai_key', model: 'parebas_ai_model'};
+const MODELO_PADRAO = 'claude-sonnet-5-5';
+const API = 'https://api.anthropic.com/v1/messages';
+const ls = {
+  get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+};
+JG.iaChave = () => ls.get(K.key);
+JG.iaModelo = () => ls.get(K.model) || MODELO_PADRAO;
+
+/* ── instruções para a IA (também usadas no modo manual) ── */
+JG.iaPrompt = function(){
+  const nomes = JG.roster();
+  return [
+    'Você lê a foto da súmula manuscrita de um racha de Fut7 (Perebas Society Laguna) e devolve os dados do dia em JSON, sem nenhum texto fora do JSON.',
+    '',
+    'Como é a súmula (folha impressa com campos preenchidos a caneta):',
+    '- No alto há a "ordem de chegada" (1º, 2º, 3º... até 28º), uma lista de nomes. Devolva em "ordem_chegada", na ordem escrita. Ela NÃO define os times do jogo.',
+    '- Abaixo há uma tabela por partida ("1ª partida", "2ª partida"...), com o time AZUL à esquerda e o time VERMELHO à direita e o "placar final" no centro (azul à esquerda, vermelho à direita).',
+    '- Cada linha da tabela é um jogador. No lado AZUL as colunas são, da esquerda para a direita: A, G e o nome. No lado VERMELHO: o nome, G e A. G = gols do jogador naquele jogo; A = assistências. Os valores são risquinhos ou números (|| ou 2 = dois). Cuidado: a ordem das colunas é invertida entre os lados.',
+    '- Nome RISCADO (cortado) significa que a pessoa não jogou aquela partida: ignore. Se o nome foi reescrito ao lado, vale o novo.',
+    '- Tabelas em branco (partidas que não aconteceram) devem ser ignoradas.',
+    '- Às vezes há um nome escrito junto ao placar. Se estiver em um dos times da partida e a folha indicar "zaga menos vazada", coloque em "zmv". Se o significado não estiver claro, NÃO assuma: registre em "duvidas".',
+    '',
+    'Siglas do racha: G = gol; AS ou A = assistência; GC = gol contra; CAM = cartão amarelo; CAZ = cartão azul; CAV = cartão vermelho; ZMV = zaga menos vazada; MEN = marcou e não foi; "7h15" = chegou antes das 7h15. Se a folha não tiver campo para cartões, MEN ou 7h15, deixe vazio e não invente.',
+    '',
+    'Jogadores cadastrados (use exatamente esta grafia quando reconhecer a pessoa; a súmula costuma trazer apelidos e primeiros nomes): ' + nomes.join(', ') + '.',
+    'Quem não está na lista e é avulso do dia aparece como Convidado 1, Convidado 2 etc. Se houver um nome que não está na lista e não é convidado, escreva-o exatamente como lido. Não force um nome parecido: se há dois cadastrados possíveis, escreva o nome como lido.',
+    '',
+    'Formato da resposta (JSON puro):',
+    '{',
+    '  "data": "AAAA-MM-DD" ou null (só se a data estiver escrita na folha),',
+    '  "ordem_chegada": ["Nome", ...],',
+    '  "times": {"A": [], "B": [], "C": [], "D": []},   // preencha só se a folha trouxer os times do dia por letra; senão deixe tudo vazio',
+    '  "chegaram": [], "men": [],                          // só se a folha marcar; senão vazio',
+    '  "partidas": [',
+    '    {"n": 1, "A": ["jogadores do time AZUL"], "B": ["jogadores do time VERMELHO"], "placarA": 2, "placarB": 3, "res": "A" | "B" | "E" | null, "pen": null, "zmv": [],',
+    '     "eventos": [',
+    '       {"tipo": "gol", "jogador": "Nome", "assistencia": "Nome" ou null},',
+    '       {"tipo": "assistencia", "jogador": "Nome"},   // assistência marcada na coluna A sem ligação com um gol específico',
+    '       {"tipo": "gol_contra", "jogador": "Nome de quem fez o gol contra"},',
+    '       {"tipo": "cartao_amarelo" | "cartao_azul" | "cartao_vermelho", "jogador": "Nome"}',
+    '     ]}',
+    '  ],',
+    '  "duvidas": ["frases curtas sobre tudo o que estava ilegível, ambíguo ou que você preferiu não assumir"]',
+    '}',
+    '',
+    'Regras:',
+    '1. "A" é sempre o time AZUL e "B" é sempre o VERMELHO. "placarA" é o placar do azul e "placarB" o do vermelho.',
+    '2. "res" é "A" se o azul venceu, "B" se o vermelho venceu e "E" se empatou; deduza pelo placar final.',
+    '3. Cada gol vira um evento "gol" com o autor (dois gols do mesmo jogador são dois eventos). Cada assistência da coluna A vira um evento "assistencia". Se o autor do gol não for legível, não crie o evento e explique em "duvidas".',
+    '4. Confira cada partida: a soma dos gols marcados na tabela de um time deve bater com o placar final. Se não bater, mantenha só o que está legível e registre a diferença em "duvidas".',
+    '5. Não invente. O que não aparece na foto fica null, [] ou ausente. Nome ou número ilegível vai em "duvidas", nunca como palpite.',
+    '6. Se houver mais de uma foto, elas são partes da mesma súmula do mesmo dia (as partidas seguintes continuam a numeração).',
+    '7. Responda só com o JSON.'
+  ].join('\n');
+};
+
+/* ── foto: reduzir para caber na API e no celular ── */
+function reduzir(file, max){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      try {
+        const k = Math.min(1, (max || 1800) / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+        const d = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url);
+        ok({dataUrl: d, b64: d.split(',')[1], mt: 'image/jpeg'});
+      } catch (e) { URL.revokeObjectURL(url); no(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('Não consegui abrir a imagem.')); };
+    img.src = url;
+  });
+}
+
+/* ── chamada à API ── */
+async function chamarIA(imgs){
+  const key = JG.iaChave(); if (!key) throw new Error('Configure a chave da IA primeiro.');
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 120000);
+  const conteudo = imgs.map(m => ({type: 'image', source: {type: 'base64', media_type: m.mt, data: m.b64}}));
+  conteudo.push({type: 'text', text: 'Leia ' + (imgs.length > 1 ? 'estas fotos da súmula' : 'esta foto da súmula') + ' e responda só com o JSON.'});
+  let r;
+  try {
+    r = await fetch(API, {method: 'POST', signal: ctl.signal, headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'},
+      body: JSON.stringify({model: JG.iaModelo(), max_tokens: 8000, system: JG.iaPrompt(), messages: [{role: 'user', content: conteudo}]})});
+  } catch (e) { clearTimeout(to); throw new Error(e.name === 'AbortError' ? 'A IA demorou demais para responder. Tente de novo.' : 'Não consegui falar com a API da Anthropic (sem internet ou bloqueio do navegador).'); }
+  clearTimeout(to);
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const m = j && j.error && j.error.message ? j.error.message : ('erro ' + r.status);
+    if (r.status === 401) throw new Error('Chave da IA inválida ou revogada. Confira em ⚙️ Chave da IA.');
+    if (r.status === 429) throw new Error('Limite de uso da API atingido. Aguarde um pouco e tente de novo.');
+    throw new Error('A API recusou o pedido: ' + m);
+  }
+  const txt = ((j && j.content) || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+  if (!txt.trim()) throw new Error('A IA não devolveu texto.');
+  return txt;
+}
+
+function extrairJson(txt){
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('A resposta não trouxe um JSON.');
+  try { return JSON.parse(txt.slice(a, b + 1)); } catch (e) { throw new Error('Não consegui interpretar a resposta da IA (JSON inválido).'); }
+}
+
+/* ── normalização do que a IA devolveu ── */
+const arrNomes = a => (Array.isArray(a) ? a : []).map(x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim()).filter(Boolean);
+const TIPO = {assistencia: 'as', as: 'as', gol: 'g', g: 'g', gol_contra: 'gc', gc: 'gc', cartao_amarelo: 'cam', cam: 'cam', amarelo: 'cam', cartao_azul: 'caz', caz: 'caz', azul: 'caz', cartao_vermelho: 'cav', cav: 'cav', vermelho: 'cav'};
+function normalizar(o){
+  const out = {data: /^\d{4}-\d{2}-\d{2}$/.test(o && o.data) ? o.data : '', times: {A: [], B: [], C: [], D: []}, chegaram: arrNomes(o && o.chegaram), men: arrNomes(o && o.men), partidas: [], duvidas: arrNomes(o && o.duvidas), ordem: arrNomes(o && o.ordem_chegada)};
+  LET.forEach(l => { out.times[l] = arrNomes(o && o.times && o.times[l]); });
+  (Array.isArray(o && o.partidas) ? o.partidas : []).forEach((p, i) => {
+    const ev = [];
+    (Array.isArray(p.eventos) ? p.eventos : []).forEach(e => {
+      const k = TIPO[norm(e && e.tipo).replace(/\s+/g, '_')]; const j = String((e && e.jogador) || '').replace(/\s+/g, ' ').trim();
+      if (!k || !j) return;
+      const as = k === 'g' && e.assistencia ? String(e.assistencia).replace(/\s+/g, ' ').trim() : '';
+      ev.push({k, j, as});
+    });
+    const L = v => LET.includes(String(v || '').toUpperCase()) ? String(v).toUpperCase() : '';
+    const num = v => (v === null || v === undefined || v === '' || isNaN(+v)) ? null : +v;
+    out.partidas.push({n: +p.n || i + 1, tA: L(p.tA), tB: L(p.tB), A: arrNomes(p.A), B: arrNomes(p.B), placarA: num(p.placarA), placarB: num(p.placarB),
+      res: ['A', 'B', 'E'].includes(p.res) ? p.res : '', pen: ['A', 'B'].includes(p.pen) ? p.pen : '', zmv: arrNomes(p.zmv), ev});
+  });
+  out.partidas = out.partidas.filter(p => p.A.length || p.B.length || p.ev.length);
+  return out;
+}
+
+/* ── reconhecimento de nomes ── */
+function lev(a, b){
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({length: n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+const RE_CONV = /^(convidad[oa]s?|conv\.?|convid\.?)\s*(\d+)?$/;
+const aliasMapa = () => { const m = {}; Object.keys(JG.dados.jogadores).forEach(n => ((JG.dados.jogadores[n] || {}).apelidos || []).forEach(a => { m[norm(a)] = n; })); return m; };
+function reconhecer(raw, roster){
+  const t = norm(raw); if (!t) return null;
+  const mc = t.match(RE_CONV); if (mc) return {nivel: 'conv', sel: '__conv', num: mc[2] ? +mc[2] : 0, sug: []};
+  const ex = roster.find(x => norm(x) === t); if (ex) return {nivel: 'ok', sel: ex, sug: []};
+  const al = aliasMapa()[t]; if (al && roster.includes(al)) return {nivel: 'ok', sel: al, sug: []};
+  const tk = t.split(' '), cand = [];
+  roster.forEach(x => {
+    const nx = norm(x), tx = nx.split(' ');
+    if (nx.startsWith(t + ' ') || t.startsWith(nx + ' ') || tk.every(w => tx.includes(w)) || tx.every(w => tk.includes(w))) cand.push({x, d: 0});
+    else if (t.length >= 4 && nx.includes(t)) cand.push({x, d: 0.7});
+    else if (tk.length === 2 && tk[1].length === 1 && tx.length > 1 && lev(tx[0], tk[0]) <= 1 && tx.slice(1).some(w => w[0] === tk[1])) cand.push({x, d: 0.3});
+    else { const d = lev(t, nx), lim = Math.max(1, Math.floor(Math.max(t.length, nx.length) * 0.25)); if (d <= lim) cand.push({x, d}); else { const d1 = lev(tk[0], tx[0]); if (tk.length === 1 && tk[0].length >= 4 && d1 <= 1) cand.push({x, d: d1 + 0.5}); } }
+  });
+  cand.sort((a, b) => a.d - b.d);
+  const sug = cand.slice(0, 4).map(c => c.x);
+  if (cand.length === 1 || (cand.length > 1 && cand[0].d < cand[1].d)) return {nivel: 'prov', sel: cand[0].x, sug};
+  return {nivel: 'nao', sel: '', sug};
+}
+function todosBrutos(o){
+  const s = new Set(); const add = n => { if (n) s.add(n); };
+  o.ordem.forEach(add); LET.forEach(l => o.times[l].forEach(add)); o.chegaram.forEach(add); o.men.forEach(add);
+  o.partidas.forEach(p => { p.A.forEach(add); p.B.forEach(add); p.zmv.forEach(add); p.ev.forEach(e => { add(e.j); add(e.as); }); });
+  return [...s];
+}
+const capitaliza0 = s => String(s).replace(/\s+/g, ' ').trim().split(' ').map(w => /^s[rp]$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+const capitaliza = s => JG.nomeProprio ? JG.nomeProprio(s) : capitaliza0(s);
+
+/* ── da leitura para o formulário do dia ── */
+function construir(){
+  const st = JG.ia, o = st.out, avisos = [], conv = {};
+  const usadosConv = new Set(Object.values(st.nomes).filter(x => x.nivel === 'conv' && x.num).map(x => 'Convidado ' + x.num));
+  const fin = raw => {
+    const n = st.nomes[raw]; if (!n || !n.sel || n.sel === '__ign') return null;
+    if (n.sel === '__novo') return JG.canon((st.novos && st.novos[raw] && st.novos[raw].nome) || capitaliza(raw));
+    if (n.sel === '__conv') {
+      if (n.num) return 'Convidado ' + n.num;
+      if (!conv[raw]) { let i = 1; while (usadosConv.has('Convidado ' + i)) i++; usadosConv.add('Convidado ' + i); conv[raw] = 'Convidado ' + i; }
+      return conv[raw];
+    }
+    return n.sel;
+  };
+  const lista = a => uniq(a.map(fin).filter(Boolean));
+  const times = {}; LET.forEach(l => { times[l] = lista(o.times[l]); });
+  let nt = 2; LET.forEach((l, i) => { if (times[l].length) nt = Math.max(nt, i + 1); });
+  const dupT = uniq(LET.reduce((s, l) => s.concat(times[l]), []).filter((n, i, a) => a.indexOf(n) !== i));
+  if (dupT.length) avisos.push('Jogador em dois times do dia: ' + dupT.join(', ') + '.');
+  const f = {data: st.data, times, chegaram: lista(o.chegaram), men: lista(o.men), partidas: []};
+  o.partidas.forEach((p, i) => {
+    LET.forEach((l, k) => { if (p.tA === l || p.tB === l) nt = Math.max(nt, k + 1); });
+    const prov = {partidas: f.partidas, nt};
+    let [tA, tB] = p.tA && p.tB ? [p.tA, p.tB] : proxPar(prov);
+    if (p.tA && !p.tB) tB = LET.slice(0, nt).find(l => l !== p.tA) || 'B';
+    if (!p.tA && p.tB) tA = LET.slice(0, nt).find(l => l !== p.tB) || 'A';
+    let A = lista(p.A), B = lista(p.B);
+    if (!A.length) A = (times[tA] || []).slice();
+    if (!B.length) B = (times[tB] || []).filter(n => !A.includes(n));
+    const ev = {}; const soma = (n, k) => { if (!n) return; (ev[n] = ev[n] || {})[k] = ((ev[n] || {})[k] || 0) + 1; };
+    p.ev.forEach(e => {
+      const j = fin(e.j); if (!j) return;
+      if (!A.includes(j) && !B.includes(j)) { avisos.push('Jogo ' + (i + 1) + ': ' + j + ' tem evento, mas não está em nenhum time desta partida (o evento será ignorado).'); return; }
+      soma(j, e.k); if (e.k === 'g' && e.as) { const a = fin(e.as); if (a) { if (!A.includes(a) && !B.includes(a)) avisos.push('Jogo ' + (i + 1) + ': assistência de ' + a + ' ignorada (fora dos times da partida).'); else soma(a, 'as'); } }
+    });
+    const [ga, gb] = JG.placar({A, B, ev});
+    let res = p.res;
+    if (!res && p.placarA != null && p.placarB != null) res = p.placarA > p.placarB ? 'A' : p.placarA < p.placarB ? 'B' : 'E';
+    if (!res && (ga + gb) > 0) res = ga > gb ? 'A' : ga < gb ? 'B' : 'E';
+    if (!res) avisos.push('Jogo ' + (i + 1) + ': resultado não identificado (escolha na tela da partida).');
+    if (p.placarA != null && p.placarB != null && (ga !== p.placarA || gb !== p.placarB)) avisos.push('Jogo ' + (i + 1) + ': placar lido ' + p.placarA + ' × ' + p.placarB + ', mas os gols lançados dão ' + ga + ' × ' + gb + '. Confira os gols.');
+    const dup = A.filter(n => B.includes(n)); if (dup.length) avisos.push('Jogo ' + (i + 1) + ': ' + dup.join(', ') + ' aparece nos dois times.');
+    if (!A.length || !B.length) avisos.push('Jogo ' + (i + 1) + ': time sem jogadores.');
+    const zmv = lista(p.zmv).filter(n => A.includes(n) || B.includes(n));
+    f.partidas.push(Object.assign({tA, tB, A, B, res: res || '', zmv, ev}, i === 0 && res === 'E' && p.pen && nt > 2 ? {pen: p.pen} : {}));
+  });
+  f.nt = nt;
+  const dentro = new Set(f.partidas.length ? f.partidas[0].A.concat(f.partidas[0].B) : []);
+  const fora = f.chegaram.filter(n => f.partidas.length && !dentro.has(n)); if (fora.length) avisos.push('Chegaram antes das 7h15, mas não estão no 1º jogo: ' + fora.join(', ') + '.');
+  return {f, avisos};
+}
+const pendentes = () => Object.values(JG.ia.nomes).filter(n => !n.sel).length;
+
+/* ── telas ── */
+JG.ACTS.iaAbrir = () => { JG.ia = JG.ia || {}; ir('ia'); };
+SC.ia = () => {
+  const tem = !!JG.iaChave();
+  let h = cab('Preencher com IA') + '<div class="jg-sh-b">';
+  h += '<p class="jg-dica">Tire uma foto da súmula (times, gols, assistências e cartões). A IA lê, reconhece os jogadores cadastrados e monta o dia. Você confere tudo antes de aplicar e ainda revisa no lançamento antes de salvar.</p>';
+  if (tem) {
+    h += '<div class="jg-ia-bt"><label class="jg-btn jg-pri jg-grande">📷 Tirar foto<input type="file" accept="image/*" capture="environment" hidden data-jgch="iaFoto"></label>' +
+      '<label class="jg-btn jg-grande">🖼️ Escolher da galeria (uma ou mais)<input type="file" accept="image/*" multiple hidden data-jgch="iaFoto"></label></div>';
+  } else {
+    h += '<div class="jg-aviso warn"><span>Para ler a foto direto no app, configure a chave da IA (uma vez). Sem chave, use o modo manual abaixo.</span><button class="jg-mini" data-jg="iaCfg">⚙️ Configurar</button></div>';
+  }
+  h += '<div id="iaSt" class="jg-ok"></div><div class="jg-erro" id="jgErro"></div>';
+  h += '<details class="jg-novo"' + (tem ? '' : ' open') + '><summary>Modo manual, sem chave (usa o seu Claude)</summary>' +
+    '<ol class="jg-ol"><li>Toque em <b>Copiar instruções</b>.</li><li>No app do Claude, cole as instruções e anexe a foto da súmula.</li><li>Copie a resposta (o JSON) e cole abaixo.</li></ol>' +
+    '<button class="jg-btn" data-jg="iaCopiar">📋 Copiar instruções</button>' +
+    '<textarea id="iaTxt" class="jg-in" rows="5" style="min-height:110px;padding:10px" placeholder="Cole aqui a resposta do Claude"></textarea>' +
+    '<button class="jg-btn jg-pri" data-jg="iaLerTxt">Ler resposta</button></details>';
+  if (tem) h += '<div class="jg-acoes" style="margin-top:.6rem"><button class="jg-mini" data-jg="iaCfg">⚙️ Chave da IA</button></div>';
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Voltar</button>');
+};
+JG.ACTS.iaCopiar = async () => {
+  const t = JG.iaPrompt(), er = $('jgErro');
+  try { await navigator.clipboard.writeText(t); toast('Instruções copiadas. Cole no Claude e anexe a foto.', '#1B4E8C'); }
+  catch (e) { const ta = $('iaTxt'); if (ta) { ta.value = t; ta.select(); } if (er) er.textContent = 'Não consegui copiar sozinho: o texto foi colocado na caixa abaixo, copie de lá.'; }
+};
+JG.ACTS.iaLerTxt = () => {
+  const v = (($('iaTxt') || {}).value || '').trim(), er = $('jgErro'); er.textContent = '';
+  if (!v) { er.textContent = 'Cole a resposta do Claude na caixa.'; return; }
+  try { abrirRevisao(extrairJson(v), []); } catch (e) { er.textContent = e.message; }
+};
+let ocupado = false;
+JG.CHG.iaFoto = async (v, el) => {
+  const arq = [...(el.files || [])]; el.value = ''; if (!arq.length || ocupado) return;
+  const st = $('iaSt'), er = $('jgErro'); er.textContent = ''; ocupado = true;
+  try {
+    st.textContent = 'Preparando a foto…'; const imgs = []; for (const a of arq.slice(0, 4)) imgs.push(await reduzir(a));
+    st.textContent = '🤖 Lendo a súmula… pode levar até um minuto.';
+    const txt = await chamarIA(imgs); const out = extrairJson(txt);
+    st.textContent = ''; abrirRevisao(out, imgs.map(i => i.dataUrl));
+  } catch (e) { if ($('iaSt')) { $('iaSt').textContent = ''; $('jgErro').textContent = e.message || String(e); } }
+  finally { ocupado = false; }
+};
+function abrirRevisao(bruto, fotos){
+  const out = normalizar(bruto), roster = JG.roster(), nomes = {};
+  if (!out.partidas.length && !LET.some(l => out.times[l].length)) throw new Error('A IA não encontrou times nem partidas na foto. Tente uma foto mais nítida e inteira.');
+  todosBrutos(out).forEach(r => { const x = reconhecer(r, roster); if (x) nomes[r] = x; });
+  JG.ia = {out, nomes, novos: {}, fotos: fotos || [], data: out.data || (JG.form && JG.form.data) || ''};
+  ir('iaRev');
+}
+const OPC_ESP = [['__conv', 'Convidado (avulso do dia)'], ['__novo', 'Cadastrar como novo jogador'], ['__ign', 'Ignorar este nome']];
+SC.iaRev = () => {
+  const st = JG.ia, {f, avisos} = construir(), conf = Object.keys(st.nomes).filter(r => st.nomes[r].nivel === 'prov' || st.nomes[r].nivel === 'nao');
+  const roster = JG.roster(), pend = pendentes();
+  let h = cab('Conferir leitura') + '<div class="jg-sh-b">';
+  if (st.fotos.length) h += '<div class="jg-thumbs">' + st.fotos.map(d => '<img src="' + d + '" alt="foto da súmula">').join('') + '</div>';
+  h += '<label class="jg-lb">Data do dia</label><input type="date" class="jg-in" value="' + esc(st.data) + '" data-jgch="iaData">';
+  if (!st.out.data) h += '<div class="jg-dica">A data não apareceu na foto: confira acima.</div>';
+  if (st.out.duvidas.length) h += '<div class="jg-aviso warn"><span><b>A IA ficou em dúvida:</b><br>' + st.out.duvidas.map(esc).join('<br>') + '</span></div>';
+  if (conf.length) {
+    h += '<div class="jg-bl"><div class="jg-bl-h"><b>Confirme os nomes (' + conf.length + ')</b><span class="jg-dica">lido na foto → jogador</span></div>';
+    conf.forEach(r => {
+      const n = st.nomes[r], sug = n.sug.filter(x => roster.includes(x));
+      const op = (n.sel ? '' : '<option value="">— escolher —</option>') + (sug.length ? '<optgroup label="Sugestões">' + sug.map(x => '<option value="' + esc(x) + '"' + (n.sel === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</optgroup>' : '') +
+        '<optgroup label="Outras opções">' + OPC_ESP.map(o => '<option value="' + o[0] + '"' + (n.sel === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</optgroup>' +
+        '<optgroup label="Todos os jogadores">' + roster.filter(x => !sug.includes(x)).map(x => '<option value="' + esc(x) + '"' + (n.sel === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</optgroup>';
+      h += '<div class="jg-ianm' + (n.sel ? '' : ' pend') + '"><span class="jg-ianm-r">“' + esc(r) + '”</span><select class="jg-in" data-jgch="iaNome" data-raw="' + esc(r) + '">' + op + '</select></div>';
+    });
+    h += '</div>';
+  }
+  const nv = Object.keys(st.nomes).filter(r => st.nomes[r].sel === '__novo');
+  if (nv.length) {
+    h += '<div class="jg-bl"><div class="jg-bl-h"><b>🆕 Novos jogadores a cadastrar (' + nv.length + ')</b></div><div class="jg-dica">Serão criados no cadastro ao aplicar. Confira o nome completo e a posição; telefone e apelido você completa depois.</div>';
+    nv.forEach(r => { const x = st.novos[r] = st.novos[r] || {nome: capitaliza(r), pos: 'MEI'};
+      h += '<div class="jg-ianm"><span class="jg-ianm-r">“' + esc(r) + '”</span><input class="jg-in" data-jgch="iaNovoNome" data-raw="' + esc(r) + '" value="' + esc(x.nome) + '" autocomplete="off"><select class="jg-in" data-jgch="iaNovoPos" data-raw="' + esc(r) + '">' + ['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].map(p => '<option' + (x.pos === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select></div>'; });
+    h += '</div>';
+  }
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Resumo do que será preenchido</b></div>';
+  LET.slice(0, f.nt).forEach(l => { h += '<div class="jg-trow"><b>Time ' + l + '</b><span class="jg-dica">' + f.times[l].length + '</span></div><div class="jg-chs">' + (f.times[l].length ? f.times[l].map(n => '<span class="jg-ch">' + esc(n) + '</span>').join('') : '<span class="jg-dica">sem jogadores</span>') + '</div>'; });
+  if (f.chegaram.length) h += '<div class="jg-lin"><b>⏰ Antes das 7h15:</b> ' + f.chegaram.map(esc).join(', ') + '</div>';
+  if (f.men.length) h += '<div class="jg-lin"><b>🚫 MEN:</b> ' + f.men.map(esc).join(', ') + '</div>';
+  const EV = [['g', '⚽'], ['as', '🅰'], ['gc', '🙃'], ['cam', '🟨'], ['caz', '🟦'], ['cav', '🟥']];
+  f.partidas.forEach((p, i) => {
+    const [ga, gb] = JG.placar(p), evs = Object.keys(p.ev).map(n => '<span class="jg-ch jg-chev"><b>' + esc(n) + '</b> ' + EV.filter(([k]) => p.ev[n][k]).map(([k, ic]) => ic + p.ev[n][k]).join(' ') + '</span>').join('');
+    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span><span class="jg-dica">' + p.tA + ' × ' + p.tB + ' · gols ' + ga + ' × ' + gb + '</span></div>' +
+      '<div class="jg-dica">' + p.A.length + ' × ' + p.B.length + ' jogadores' + (p.zmv.length ? ' · 🛡️ ' + p.zmv.map(esc).join(', ') : '') + '</div><div class="jg-chs">' + (evs || '<span class="jg-dica">sem eventos</span>') + '</div></div>';
+  });
+  if (!f.partidas.length) h += '<div class="jg-dica">Nenhuma partida lida: só os times serão preenchidos.</div>';
+  h += '</div>';
+  if (avisos.length) h += '<div class="jg-aviso warn"><span><b>Atenção:</b><br>' + uniq(avisos).map(esc).join('<br>') + '</span></div>';
+  h += '<div class="jg-dica" id="iaPend">' + (pend ? '⚠️ Resolva ' + pend + ' nome(s) para continuar.' : '') + '</div><div class="jg-erro" id="jgErro"></div></div>';
+  return h + rod('<button class="jg-btn" data-jg="voltar">Descartar</button><button class="jg-btn jg-pri" id="iaAplicar" data-jg="iaAplicar"' + (pend ? ' disabled' : '') + '>Aplicar no lançamento</button>');
+};
+JG.CHG.iaData = v => { JG.ia.data = v; };
+function redesenha(){ const sc = document.querySelector('#jgSheet .jg-sh-b'), y = sc ? sc.scrollTop : 0; desenhar(); const sc2 = document.querySelector('#jgSheet .jg-sh-b'); if (sc2) sc2.scrollTop = y; }
+JG.CHG.iaNovoNome = (v, el) => { const x = JG.ia.novos[el.dataset.raw]; if (x) { x.nome = (v.replace(/\s+/g, ' ').trim() && JG.nomeProprio(v)) || x.nome; redesenha(); } };
+JG.CHG.iaNovoPos = (v, el) => { const x = JG.ia.novos[el.dataset.raw]; if (x) x.pos = v; };
+JG.CHG.iaNome = (v, el) => {
+  const n = JG.ia.nomes[el.dataset.raw]; if (!n) return; const antes = n.sel; n.sel = v; if (v === '__novo' || antes === '__novo') { redesenha(); return; }
+  const row = el.closest('.jg-ianm'); if (row) row.classList.toggle('pend', !v);
+  const p = pendentes(), b = $('iaAplicar'), t = $('iaPend'); if (b) b.disabled = p > 0; if (t) t.textContent = p ? '⚠️ Resolva ' + p + ' nome(s) para continuar.' : '';
+};
+JG.ACTS.iaAplicar = () => {
+  const st = JG.ia, er = $('jgErro'); if (pendentes()) { er.textContent = 'Resolva os nomes marcados.'; return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(st.data)) { er.textContent = 'Informe a data do dia.'; return; }
+  const {f} = construir(), atual = JG.form, tem = atual.partidas.length || LET.some(l => (atual.times[l] || []).length) || atual.chegaram.length || atual.men.length;
+  if (tem && !confirm('Já há dados neste lançamento. Substituir times, 7h15, MEN e partidas pelo que a IA leu?')) return;
+  const criados = [];
+  Object.keys(st.nomes).forEach(raw => { if (st.nomes[raw].sel !== '__novo') return; const x = st.novos[raw] || {nome: capitaliza(raw), pos: 'MEI'}, nome = JG.canon(x.nome);
+    if (!nome || JG.dados.jogadores[nome]) return; const j = {pos: x.pos || 'MEI'}; if (norm(raw) !== norm(nome)) j.apelidos = [raw]; JG.dados.jogadores[nome] = j; criados.push(nome); });
+  if (criados.length) { JG.iaNovos = uniq((JG.iaNovos || []).concat(criados)); JG.marcarMeta(); }
+  let novosAp = 0;
+  Object.keys(st.nomes).forEach(raw => { const n = st.nomes[raw]; if ((n.nivel === 'prov' || n.nivel === 'nao') && n.sel && !String(n.sel).startsWith('__') && norm(raw) !== norm(n.sel)) {
+    const j = JG.dados.jogadores[n.sel] = JG.dados.jogadores[n.sel] || {pos: JG.posDe(n.sel)}; j.apelidos = j.apelidos || [];
+    if (!j.apelidos.some(a => norm(a) === norm(raw))) { j.apelidos.push(raw); novosAp++; } } });
+  if (novosAp) JG.marcarMeta();
+  atual.data = st.data; atual.times = Object.assign({A: [], B: [], C: [], D: []}, f.times); atual.chegaram = f.chegaram; atual.men = f.men; atual.nt = f.nt;
+  atual.partidas = f.partidas.map(p => clone(p));
+  const i = JG.ui.pilha.map(x => x.tela).lastIndexOf('dia'); if (i >= 0) JG.ui.pilha.length = i;
+  trocar('dia'); toast('✨ Dia preenchido pela IA. ' + (criados.length ? criados.length + ' jogador(es) novo(s) cadastrado(s): complete o cadastro. ' : '') + 'Revise e toque em Salvar dia.', '#1B4E8C');
+};
+
+JG.iaBanner = () => { const l = (JG.iaNovos || []).filter(n => JG.dados.jogadores[n]); if (!l.length) return ''; return '<div class="jg-aviso warn"><span>🆕 Jogadores novos criados pela IA: <b>' + l.map(esc).join(', ') + '</b>. Complete telefone, apelido e situação no cadastro.</span><button class="jg-mini" data-jg="jogNovosIA">Completar</button></div>'; };
+
+/* ── chave da IA ── */
+JG.ACTS.iaCfg = () => ir('iaCfg');
+SC.iaCfg = () => {
+  const tem = !!JG.iaChave();
+  return cab('Chave da IA') + '<div class="jg-sh-b">' +
+    '<div class="jg-aviso ' + (tem ? 'ok' : 'warn') + '"><span>' + (tem ? '✅ Chave guardada neste aparelho.' : 'Sem chave: a leitura direta da foto fica desligada.') + '</span></div>' +
+    '<label class="jg-lb">Chave da API da Anthropic</label><input type="password" class="jg-in" id="iaKey" autocomplete="off" placeholder="' + (tem ? 'já salva (digite para trocar)' : 'sk-ant-…') + '">' +
+    '<label class="jg-lb">Modelo (opcional)</label><input class="jg-in" id="iaMod" value="' + esc(ls.get(K.model)) + '" placeholder="' + MODELO_PADRAO + '">' +
+    '<details class="jg-novo"><summary>Como obter a chave</summary><ol class="jg-ol"><li>Entre em console.anthropic.com com a conta da Lancer.</li><li>Em Billing, adicione crédito e defina um limite mensal baixo.</li><li>Em API keys, crie uma chave e copie o texto que começa com sk-ant.</li><li>Cole acima. A chave fica só neste aparelho, nunca vai para o código do site nem para o GitHub.</li></ol>' +
+    '<p class="jg-dica">A chave é diferente da assinatura do Claude e a cobrança é por uso: cada foto lida custa uma pequena fração do crédito. A foto é enviada à Anthropic para ser lida.</p></details>' +
+    '<div class="jg-erro" id="jgErro"></div></div>' +
+    rod((tem ? '<button class="jg-btn jg-perigo" data-jg="iaDelKey">Remover chave</button>' : '<button class="jg-btn" data-jg="voltar">Voltar</button>') + '<button class="jg-btn jg-pri" data-jg="iaSalvarKey">Salvar</button>');
+};
+JG.ACTS.iaSalvarKey = () => {
+  const k = ($('iaKey').value || '').trim(), m = ($('iaMod').value || '').trim(), er = $('jgErro');
+  if (!k && !JG.iaChave()) { er.textContent = 'Cole a chave.'; return; }
+  if (k && !/^sk-ant-/.test(k)) { er.textContent = 'A chave deve começar com sk-ant-. Confira se copiou inteira.'; return; }
+  if (k) ls.set(K.key, k); if (m) ls.set(K.model, m); else ls.del(K.model);
+  toast('✅ Chave da IA salva neste aparelho', '#1B4E8C'); voltar();
+  if (JG.ui.tela === 'ia') desenhar();
+};
+JG.ACTS.iaDelKey = () => { if (!confirm('Remover a chave da IA deste aparelho?')) return; ls.del(K.key); toast('Chave removida', '#1B4E8C'); voltar(); if (JG.ui.tela === 'ia') desenhar(); };
+
+/* teste/uso interno */
+JG._ia = {normalizar, reconhecer, construir, extrairJson, reduzir};
 })();
 
 /* ══════════════════════════════════════════════════════════════
@@ -6054,7 +6693,7 @@ const okPago = (nome, ano) => {
   const sp = (typeof _filtroPago === 'function') ? _filtroPago() : '';
   if (!sp) return true;
   const p = JOGOS.pagoDe(nome, ano);
-  return sp === 'ad' ? p === 1 : p === 0;
+  return sp === 'ad' ? p === 1 : sp === 'in' ? p === 0 : p === 2;
 };
 const okRow = r => (typeof _okPago === 'function') ? _okPago(r) : true;
 const rankPts = (lista, me) => 1 + lista.filter(x => x.pts > me.pts).length;
