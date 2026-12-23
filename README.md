@@ -395,6 +395,193 @@ tr:hover td{background:rgba(22,163,74,.05)}
 /* Folha A4 retrato para impressão */
 
 
+
+/* AJUSTE MOBILE v4 — enquadra filtros, KPIs, gráficos, tabelas e Seleção em telas de celular */
+@media (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden}
+  #dash{padding:.5rem .45rem 2rem !important}
+  /* colunas de grid nunca crescem além da tela (min-content) */
+  #poverview{grid-template-columns:minmax(0,1fr) !important}
+  #ov-row1,#ov-row2,#ov-row3,#at-row1,#df-row1,#di-row1,#pselecao > div{grid-template-columns:minmax(0,1fr) !important}
+  .panel > *,.card{min-width:0;max-width:100%}
+  .card[style*="padding:1.1rem"]{padding:.7rem !important}
+  /* cabeçalho: não gruda na tela (libera altura para os gráficos); data e legenda visíveis */
+  #dashHeader{position:static !important}
+  #hdr-top{flex-wrap:wrap !important}
+  #hdr-meta{order:5;flex:1 0 100%;margin:0 !important;flex-direction:row !important;align-items:center;gap:.4rem;flex-wrap:wrap}
+  .upd-badge{display:inline-flex !important;font-size:.6rem;padding:2px 7px}
+  .leg-wrap{display:inline-flex !important}
+  .leg-btn{padding:3px 8px;font-size:.62rem}
+  .leg-wrap:hover .leg-panel,.leg-wrap:focus-within .leg-panel{display:block}
+  .leg-panel{position:fixed !important;left:.5rem !important;right:.5rem !important;top:auto !important;bottom:.5rem;min-width:0 !important;max-height:70vh;overflow:auto;z-index:600}
+  .leg-table{font-size:.66rem}
+  /* abas: todas visíveis, 4 por linha, sem rolagem lateral */
+  #dash > div[style*="overflow-x"]{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem !important;overflow:visible !important;padding:.35rem !important}
+  .tab-btn{padding:6px 2px !important;font-size:.63rem !important;line-height:1.2;white-space:normal !important;text-align:center}
+  /* controles Top-N e títulos */
+  .cf{flex-wrap:wrap}
+  .cf .sec{flex:1 1 100%}
+  .cf-right{flex:1 1 100%;justify-content:space-between}
+  .info-tip{max-width:calc(100vw - 2.4rem) !important}
+  /* heatmap e tabelas de apoio: cabem na largura da tela */
+  #heatmap{overflow-x:visible !important}
+  #heatmap table{min-width:0 !important;width:100%}
+  #heatmap th,#heatmap td{padding:4px 2px !important;font-size:.6rem !important}
+  .hcell{width:100% !important;min-width:28px;max-width:46px;height:20px;margin:0 auto;font-size:.58rem !important}
+  /* tabela completa: rolagem lateral só dentro do cartão, com Col. e Jogador fixos */
+  #ptable .card > div:first-child{padding:.5rem .6rem !important;gap:.4rem !important}
+  #ptable #search{width:100% !important;flex:1 1 100%}
+  #ptable table{font-size:.64rem;width:max-content;min-width:100%}
+  #ptable th,#ptable td{padding:5px 5px;white-space:nowrap}
+  #ptable th:nth-child(1),#ptable td:nth-child(1){position:sticky;left:0;z-index:3;min-width:38px;max-width:38px;width:38px;background:var(--surf);padding-left:3px;padding-right:3px}
+  #ptable th:nth-child(2),#ptable td:nth-child(2){position:sticky;left:38px;z-index:3;min-width:92px;max-width:104px;overflow:hidden;text-overflow:ellipsis;background:var(--surf);box-shadow:2px 0 0 var(--border)}
+  #ptable th:nth-child(1),#ptable th:nth-child(2){background:var(--surf2);z-index:4}
+  /* Seleção: campo em cima, ranking embaixo, em largura total */
+  .campo-wrapper{max-width:360px}
+  .sel-ranking{max-height:none}
+  .sel-rank-item{flex-wrap:wrap;row-gap:2px}
+  /* gráficos */
+  .panel canvas{max-width:100% !important}
+  #pprofile .cf-right{gap:.35rem}
+  #rp1,#rp2{max-width:none;flex:1 1 0;min-width:0}
+  /* campos de texto: 16px evita o zoom automático do iOS ao focar */
+  input,select{font-size:16px}
+  #hdr-filters > *{font-size:.8rem}
+}
+@media (max-width:420px){
+  .tab-btn{font-size:.58rem !important}
+  .kpi{padding:.4rem .45rem}
+  .kpi-name{font-size:.62rem}
+  .campo-wrapper{max-width:100%}
+}
+
+/* ═══ JOGOS DO ANO ═══ */
+body:not(.jg-admin-on) .jg-adm{display:none !important}
+body.jg-admin-on .jg-pub{display:none !important}
+body.jg-no-scroll{overflow:hidden}
+.jg-status{font-size:.7rem;padding:3px 10px;border-radius:20px;background:var(--surf2);border:1px solid var(--border);color:var(--muted);max-width:100%}
+.jg-status.ok{color:#16a34a;border-color:#16a34a55;background:#16a34a14}
+.jg-status.warn{color:#d97706;border-color:#d9770655;background:#d9770614}
+.jg-status.err{color:#ef4444;border-color:#ef444455;background:#ef444414}
+.jg-bar{display:flex;gap:.45rem;flex-wrap:wrap;margin:.1rem 0 .8rem}
+.jg-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border .15s,background .15s}
+.jg-btn:hover{border-color:var(--grass)}
+.jg-pri{background:var(--grass) !important;border-color:var(--grass) !important;color:#fff !important}
+.jg-perigo{color:#ef4444 !important;border-color:#ef444466 !important}
+.jg-grande{width:100%;min-height:52px;font-size:.95rem}
+.jg-mini{min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:700;font-size:.74rem;cursor:pointer}
+.jg-mini:hover{border-color:var(--grass)}
+.jg-anos{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.9rem}
+.jg-ano{min-width:76px;min-height:46px;padding:0 14px;font-size:1.05rem;font-weight:900;border-radius:10px;border:1px solid var(--border);background:var(--surf2);color:var(--muted);cursor:pointer}
+.jg-ano.on{background:var(--grass);border-color:var(--grass);color:#fff}
+.jg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:.5rem;margin-bottom:.8rem}
+.jg-card{background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:.55rem .6rem;text-align:center;min-width:0}
+.jg-card-v{font-size:1.05rem;font-weight:900;overflow-wrap:anywhere}
+.jg-card-l{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+.jg-aviso{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.6rem .8rem;border-radius:10px;font-size:.78rem;margin:.5rem 0;border:1px solid var(--border);background:var(--surf2);line-height:1.45}
+.jg-aviso.ok{border-color:#16a34a55;background:#16a34a12}
+.jg-aviso.warn{border-color:#d9770666;background:#d9770612}
+.jg-aviso.err{border-color:#ef444466;background:#ef444412}
+.jg-vazio{padding:1.4rem .8rem;text-align:center;color:var(--muted);font-size:.85rem;border:1px dashed var(--border);border-radius:10px}
+.jg-sec{margin-top:1.1rem}
+.jg-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.55rem}
+.jg-dica{font-size:.7rem;color:var(--muted)}
+.jg-ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:.6rem}
+.jg-ctrl select{width:100%;min-height:42px}
+.jg-insight{font-size:.78rem;line-height:1.5;padding:.55rem .75rem;border-radius:10px;background:#16a34a12;border:1px solid #16a34a40;margin:.4rem 0}
+.jg-chart{position:relative;height:220px;margin:.5rem 0}
+.jg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px}
+.jg-tab{width:max-content;min-width:100%;border-collapse:collapse;font-size:.74rem}
+.jg-tab th,.jg-tab td{padding:7px 9px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;position:static}
+.jg-tab thead th{background:var(--surf2);color:var(--muted);font-size:.64rem;text-transform:uppercase;letter-spacing:.04em}
+.jg-tab .jg-sticky{position:sticky;left:0;background:var(--surf);text-align:left;z-index:2;min-width:104px;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 0 var(--border)}
+.jg-tab thead .jg-sticky{background:var(--surf2)}
+.jg-dim{opacity:.55}
+.jg-best{font-weight:900;box-shadow:inset 0 0 0 1px #16a34a}
+.jg-nd{color:var(--muted)}
+.jg-mel{color:var(--muted);font-weight:700}
+.jg-grupo th,.jg-grupo td{font-weight:800}
+.jg-dif{white-space:normal !important;text-align:left !important;min-width:220px;font-size:.7rem;line-height:1.5}
+.jg-nota{font-size:.66rem;color:var(--muted);margin-top:.45rem}
+details.jg-mes{border:1px solid var(--border);border-radius:10px;margin:.5rem 0;background:var(--surf)}
+details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:.6rem}
+.jg-dia{padding:.65rem .85rem;border-top:1px solid var(--border)}
+.jg-dia-h{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.3rem}
+.jg-acoes{display:flex;gap:.4rem;margin-left:auto}
+.jg-lin{font-size:.74rem;line-height:1.5;margin:.15rem 0}
+.jg-p{border:1px solid var(--border);border-radius:10px;padding:.5rem .65rem;margin:.45rem 0;background:var(--surf2)}
+.jg-p-h{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.25rem}
+.jg-res{white-space:nowrap;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid var(--border)}
+.jg-res.rA{color:#0ea5e9;border-color:#0ea5e988}.jg-res.rB{color:#f97316;border-color:#f9731688}.jg-res.rE{color:#a3a3a3}.jg-res.rN{color:#ef4444}
+.jg-pl{font-weight:900;font-size:.8rem}
+.jg-times{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.jg-t{font-size:.72rem;line-height:1.45;padding:.35rem .5rem;border-radius:8px;overflow-wrap:anywhere}
+.jg-tA{background:#0ea5e914;border:1px solid #0ea5e944}.jg-tB{background:#f9731614;border:1px solid #f9731644}
+.jg-evs,.jg-chs{display:flex;flex-wrap:wrap;gap:2px;margin-top:.3rem}
+.jg-ch{display:inline-block;padding:3px 9px;border-radius:20px;background:var(--surf2);border:1px solid var(--border);font-size:.72rem}
+.jg-chev{padding:2px 4px 2px 9px}
+.jg-tk{border:0;background:transparent;color:var(--text);font-size:.8rem;padding:6px 7px;min-height:36px;min-width:36px;cursor:pointer}
+/* tela de lançamento (folha) */
+.jg-modal{display:none;position:fixed;inset:0;z-index:10050;background:#000b;align-items:flex-end;justify-content:center}
+.jg-modal.open{display:flex}
+.jg-sheet{background:var(--pitch);color:var(--text);width:100%;max-width:720px;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:769px){.jg-modal{align-items:center}.jg-sheet{height:min(92vh,880px);border-radius:16px;border:1px solid var(--border)}}
+.jg-sh-h{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;border-bottom:1px solid var(--border);background:var(--surf);flex-shrink:0}
+.jg-sh-h b{flex:1;font-size:.95rem}
+.jg-x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:1.1rem;cursor:pointer}
+.jg-sh-b{flex:1;overflow-y:auto;padding:.9rem;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.jg-sh-f{display:flex;gap:.5rem;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surf);flex-shrink:0}
+.jg-sh-f .jg-btn{flex:1}
+.jg-lb{display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin:.7rem 0 .25rem;text-transform:uppercase;letter-spacing:.05em}
+.jg-in{width:100%;min-height:46px;font-size:16px !important;padding:0 12px;border-radius:10px;margin:.2rem 0}
+.jg-2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.jg-erro{color:#ef4444;font-size:.78rem;min-height:1.1em;margin-top:.4rem;line-height:1.4}
+.jg-ok{color:#16a34a;font-size:.78rem;margin:.4rem 0;line-height:1.4}
+.jg-alerta{color:#d97706;font-weight:700}
+.jg-bl{border:1px solid var(--border);border-radius:12px;padding:.65rem .75rem;margin:.65rem 0;background:var(--surf)}
+.jg-blA{border-left:4px solid #0ea5e9}.jg-blB{border-left:4px solid #f97316}
+.jg-bl-h{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.jg-bl-h b{flex:1;font-size:.82rem}
+.jg-gr{font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:.9rem 0 .2rem;font-weight:800}
+.jg-li{display:flex;align-items:center;gap:.7rem;min-height:50px;padding:0 .3rem;border-bottom:1px solid var(--border);cursor:pointer}
+.jg-li input{width:22px;height:22px;accent-color:var(--grass);flex-shrink:0}
+.jg-li span{flex:1;font-weight:600;font-size:.92rem}
+.jg-li em{font-style:normal;font-size:.66rem;color:var(--muted);font-weight:800}
+.jg-li small{font-size:.62rem;color:#d97706}
+.jg-li.dis{opacity:.45;cursor:not-allowed}
+.jg-novo{margin:1rem 0;border:1px dashed var(--border);border-radius:10px;padding:.5rem .7rem}
+.jg-novo summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.jg-lj{display:flex;align-items:center;gap:.5rem;min-height:52px;border-bottom:1px solid var(--border)}
+.jg-nm{flex:1;font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
+.jg-sp{width:84px !important;min-height:40px !important;padding:0 6px !important}
+.jg-pg{display:flex;align-items:center;gap:.3rem;font-weight:900;color:var(--grass);min-width:50px}
+.jg-pg input{width:22px;height:22px;accent-color:var(--grass)}
+.jg-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.jg-sg{min-height:50px;border-radius:10px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:800;font-size:.78rem;cursor:pointer;padding:0 4px}
+.jg-sg.on{background:var(--grass);border-color:var(--grass);color:#fff}
+.jg-evbtn{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.jg-eb{min-height:58px;border-radius:12px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.jg-eb span{font-size:1.3rem}
+.jg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;margin:.5rem 0}
+.jg-pl-b{min-height:50px;border-radius:10px;border:2px solid var(--border);background:var(--surf2);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;padding:0 6px;overflow-wrap:anywhere}
+.jg-pl-b.tA{border-color:#0ea5e9}.jg-pl-b.tB{border-color:#f97316}.jg-pl-b.semast{grid-column:1 / -1;border-style:dashed}
+.jg-ol{margin:.5rem 0 .3rem 1.1rem;font-size:.78rem;line-height:1.6}
+@media(max-width:600px){.jg-ctrl{grid-template-columns:1fr}}
+@media(max-width:768px){
+  #dash > div[style*="overflow-x"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .jg-chart{height:200px}
+  .jg-bar .jg-btn{flex:1 1 calc(50% - .45rem)}
+  .jg-bar .jg-pri,.jg-bar .jg-pub{flex-basis:100%}
+  .jg-tab .jg-sticky{min-width:92px;max-width:110px}
+}
+.jg-trow{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.jg-trow b{flex:1;font-size:.82rem}
+.jg-letras{display:flex;gap:.4rem;margin:.2rem 0 .4rem}
+.jg-lt{min-width:46px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-weight:900;font-size:.95rem;cursor:pointer}
+.jg-lt.on{background:var(--grass);border-color:var(--grass);color:#fff}
+.jg-lt:disabled{opacity:.35;cursor:not-allowed}
+.jg-emp{border-color:#d9770699;background:#d9770614}
+.jg-emp small{color:#d97706;font-weight:800}
 </style>
 </head>
 <body>
@@ -680,6 +867,7 @@ tr:hover td{background:rgba(22,163,74,.05)}
     <button class="tab-btn" onclick="switchTab('profile',this)">👤 Radar</button>
     <button class="tab-btn" onclick="switchTab('table',this)">📋 Tabela</button>
     <button class="tab-btn" onclick="switchTab('selecao',this)">🏆 Seleção</button>
+    <button class="tab-btn" onclick="switchTab('jogos',this)">🗓️ Jogos do ano</button>
   </div>
   <div id="poverview" class="panel active" style="display:grid;gap:1.1rem">
     <div id="ov-row1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
@@ -687,7 +875,7 @@ tr:hover td{background:rgba(22,163,74,.05)}
       <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📉 Aproveitamento (%)</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Aproveitamento (%)</strong><p>Mede o rendimento com base nos pontos de resultado obtidos.</p><p><b>Fórmula:</b> (V×4 + E×2 + D×1) ÷ (PJ×4) × 100.</p><p>O divisor PJ×4 representa o máximo possível (ganhar todas). Cor: 🟢 ≥ 75% · 🟡 ≥ 55% · 🔴 &lt;55%. Filtro: ≥ 50% de presença no ano.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnAprov"><button class="tn" data-key="Aprov" data-n="5" onclick="setTop('Aprov',5,this)">5</button><button class="tn" data-key="Aprov" data-n="8" onclick="setTop('Aprov',8,this)">8</button><button class="tn on" data-key="Aprov" data-n="10" onclick="setTop('Aprov',10,this)">10</button><button class="tn" data-key="Aprov" data-n="15" onclick="setTop('Aprov',15,this)">15</button><button class="tn" data-key="Aprov" data-n="20" onclick="setTop('Aprov',20,this)">20</button><button class="tn" data-key="Aprov" data-n="0" onclick="setTop('Aprov',0,this)">Todos</button></div></div></div><div style="position:relative;height:400px"><canvas id="cAprov" style="box-sizing: border-box; display: block; height: 400px; width: 738px;" width="738" height="400"></canvas></div></div>
     </div>
     <div id="ov-row2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
-      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📊 Origem dos Pontos</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Origem dos Pontos</strong><p>Decomposição da pontuação de cada jogador em suas origens positivas e negativas.</p><p><b>Positivo:</b> Vitórias (V×4), Empates (E×2), Derrotas (D×1), Presença 7h15, Gols (valor bruto ×2).</p><p><b>Negativo (barra à esquerda):</b> Punições = CAM×1 + CAZ×2 + CAV×2 + MEN×1.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDist"><button class="tn" data-key="Dist" data-n="5" onclick="setTop('Dist',5,this)">5</button><button class="tn" data-key="Dist" data-n="8" onclick="setTop('Dist',8,this)">8</button><button class="tn on" data-key="Dist" data-n="10" onclick="setTop('Dist',10,this)">10</button><button class="tn" data-key="Dist" data-n="15" onclick="setTop('Dist',15,this)">15</button><button class="tn" data-key="Dist" data-n="20" onclick="setTop('Dist',20,this)">20</button><button class="tn" data-key="Dist" data-n="0" onclick="setTop('Dist',0,this)">Todos</button></div></div></div><div style="position:relative;height:500px"><canvas id="cDist" style="box-sizing: border-box; display: block; height: 500px; width: 1530px;" width="1530" height="500"></canvas></div></div>
+      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📊 Origem dos Pontos</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Origem dos Pontos</strong><p>Decomposição da pontuação de cada jogador em suas origens positivas e negativas.</p><p><b>Positivo:</b> Vitórias (V×4), Empates (E×2), Derrotas (D×1), Presença 7h15, Gols (valor bruto ×2).</p><p><b>Negativo (barra à esquerda):</b> Punições = CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDist"><button class="tn" data-key="Dist" data-n="5" onclick="setTop('Dist',5,this)">5</button><button class="tn" data-key="Dist" data-n="8" onclick="setTop('Dist',8,this)">8</button><button class="tn on" data-key="Dist" data-n="10" onclick="setTop('Dist',10,this)">10</button><button class="tn" data-key="Dist" data-n="15" onclick="setTop('Dist',15,this)">15</button><button class="tn" data-key="Dist" data-n="20" onclick="setTop('Dist',20,this)">20</button><button class="tn" data-key="Dist" data-n="0" onclick="setTop('Dist',0,this)">Todos</button></div></div></div><div style="position:relative;height:500px"><canvas id="cDist" style="box-sizing: border-box; display: block; height: 500px; width: 1530px;" width="1530" height="500"></canvas></div></div>
     </div>
     <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🗺️ Heatmap de Desempenho</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Heatmap de Desempenho</strong><p>Mapa de calor com 6 métricas por jogador. Cores relativas ao melhor valor da base filtrada.</p><p>🟢 Escuro ≥ 75% do máximo · 🟢 Médio ≥ 50% · 🟡 ≥ 25% · 🟨 &lt; 25%.</p><p><b>Métricas:</b> G (gols), AS (assistências), G+AS (participações), ZMV (jogos sem sofrer gol), Aprov% e Gols/Jogo.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnHeat"><button class="tn" data-key="Heat" data-n="5" onclick="setTop('Heat',5,this)">5</button><button class="tn" data-key="Heat" data-n="8" onclick="setTop('Heat',8,this)">8</button><button class="tn on" data-key="Heat" data-n="10" onclick="setTop('Heat',10,this)">10</button><button class="tn" data-key="Heat" data-n="15" onclick="setTop('Heat',15,this)">15</button><button class="tn" data-key="Heat" data-n="20" onclick="setTop('Heat',20,this)">20</button><button class="tn" data-key="Heat" data-n="0" onclick="setTop('Heat',0,this)">Todos</button></div></div></div><div style="overflow-x:auto" id="heatmap"><table style="min-width:500px"><thead><tr><th style="position:sticky;top:0;background:var(--surf2);text-align:left;padding:7px 12px">Jogador</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">G</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">AS</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">G+AS</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">ZMV</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">Aprov%</th><th style="position:sticky;top:0;background:var(--surf2);text-align:center;padding:7px 6px">G/Jogo</th></tr></thead><tbody><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Elvis</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">240</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">168</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">408</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">63.6</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">0.62</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Jubrant</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">59</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">103</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">162</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">51</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">60.8</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.16</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Theo</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">98</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">89</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">187</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">31</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">61.1</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">0.27</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Bruno Marcel</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">217</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">138</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">355</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">60.3</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">0.59</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Geromel</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">32</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">28</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">60</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">76</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">64</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.1</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Chico Gol</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">199</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">67</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">266</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">57.8</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#166534;color:#bbf7d0;margin:auto">0.71</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Nestor</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">9</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">11</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">20</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">27</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">59.4</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.03</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">MM</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">89</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">57</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">146</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">58.6</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">0.37</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Álvaro</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">8</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">5</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">13</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">18</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">55.2</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.03</div></td></tr><tr><td style="padding:5px 12px;font-weight:700;font-size:.78rem;white-space:nowrap">Eduardo</td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">19</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">47</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">66</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#4ade80;color:#052e16;margin:auto">30</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#16a34a;color:#fff;margin:auto">58.3</div></td><td style="text-align:center;padding:2px 4px"><div class="hcell" style="background:#fde68a;color:#78350f;margin:auto">0.09</div></td></tr></tbody></table></div></div>
     <div id="ov-row3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
@@ -709,10 +897,11 @@ tr:hover td{background:rgba(22,163,74,.05)}
   </div>
   <div id="pdiscipline" class="panel" style="display:flex;flex-direction:column;gap:1.1rem">
     <div id="di-row1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
-      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🟨 Cartões por Jogador</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Cartões por Jogador</strong><p>Volume de infrações disciplinares acumuladas, separadas por tipo.</p><p>🟨 Amarelo (−1 pt) · 🔵 Azul (−2 pts) · 🔴 Vermelho (−2 pts) · 🟣 MEN/Menção (−1 pt).</p><p>A barra mostra o total de ocorrências; o impacto em pontos está no gráfico "Impacto das Punições".</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDisc"><button class="tn" data-key="Disc" data-n="5" onclick="setTop('Disc',5,this)">5</button><button class="tn" data-key="Disc" data-n="8" onclick="setTop('Disc',8,this)">8</button><button class="tn on" data-key="Disc" data-n="10" onclick="setTop('Disc',10,this)">10</button><button class="tn" data-key="Disc" data-n="15" onclick="setTop('Disc',15,this)">15</button><button class="tn" data-key="Disc" data-n="20" onclick="setTop('Disc',20,this)">20</button><button class="tn" data-key="Disc" data-n="0" onclick="setTop('Disc',0,this)">Todos</button></div></div></div><div style="position:relative;height:460px"><canvas id="cDisc" style="box-sizing: border-box; display: block; height: 460px; width: 738px;" width="738" height="460"></canvas></div></div>
-      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🚨 Impacto das Punições</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Impacto das Punições — Pontos Perdidos</strong><p>Total de pontos descontados por infrações disciplinares.</p><p><b>Fórmula:</b> CAM×1 + CAZ×2 + CAV×2 + MEN×1.</p><p>Cor: 🟢 0–3 pts (leve) · 🟡 4–8 pts (moderado) · 🔴 &gt;8 pts (alto impacto).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDiscImp"><button class="tn" data-key="DiscImp" data-n="5" onclick="setTop('DiscImp',5,this)">5</button><button class="tn" data-key="DiscImp" data-n="8" onclick="setTop('DiscImp',8,this)">8</button><button class="tn on" data-key="DiscImp" data-n="10" onclick="setTop('DiscImp',10,this)">10</button><button class="tn" data-key="DiscImp" data-n="15" onclick="setTop('DiscImp',15,this)">15</button><button class="tn" data-key="DiscImp" data-n="20" onclick="setTop('DiscImp',20,this)">20</button><button class="tn" data-key="DiscImp" data-n="0" onclick="setTop('DiscImp',0,this)">Todos</button></div></div></div><div style="position:relative;height:460px"><canvas id="cDiscImp" style="box-sizing: border-box; display: block; height: 460px; width: 738px;" width="738" height="460"></canvas></div></div>
+      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🟨 Cartões por Jogador</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Cartões por Jogador</strong><p>Volume de infrações disciplinares acumuladas, separadas por tipo.</p><p>🟨 Amarelo (−1 pt) · 🔵 Azul (−2 pts) · 🔴 Vermelho (−3 pts) · 🟣 MEN (−2 pts em 2024 e 2025; −3 pts a partir de 2026).</p><p>A barra mostra o total de ocorrências; o impacto em pontos está no gráfico "Impacto das Punições".</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDisc"><button class="tn" data-key="Disc" data-n="5" onclick="setTop('Disc',5,this)">5</button><button class="tn" data-key="Disc" data-n="8" onclick="setTop('Disc',8,this)">8</button><button class="tn on" data-key="Disc" data-n="10" onclick="setTop('Disc',10,this)">10</button><button class="tn" data-key="Disc" data-n="15" onclick="setTop('Disc',15,this)">15</button><button class="tn" data-key="Disc" data-n="20" onclick="setTop('Disc',20,this)">20</button><button class="tn" data-key="Disc" data-n="0" onclick="setTop('Disc',0,this)">Todos</button></div></div></div><div style="position:relative;height:460px"><canvas id="cDisc" style="box-sizing: border-box; display: block; height: 460px; width: 738px;" width="738" height="460"></canvas></div></div>
+      <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🚨 Impacto das Punições</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Impacto das Punições — Pontos Perdidos</strong><p>Total de pontos descontados por infrações disciplinares.</p><p><b>Fórmula:</b> CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p>Cor: 🟢 0–3 pts (leve) · 🟡 4–8 pts (moderado) · 🔴 &gt;8 pts (alto impacto).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnDiscImp"><button class="tn" data-key="DiscImp" data-n="5" onclick="setTop('DiscImp',5,this)">5</button><button class="tn" data-key="DiscImp" data-n="8" onclick="setTop('DiscImp',8,this)">8</button><button class="tn on" data-key="DiscImp" data-n="10" onclick="setTop('DiscImp',10,this)">10</button><button class="tn" data-key="DiscImp" data-n="15" onclick="setTop('DiscImp',15,this)">15</button><button class="tn" data-key="DiscImp" data-n="20" onclick="setTop('DiscImp',20,this)">20</button><button class="tn" data-key="DiscImp" data-n="0" onclick="setTop('DiscImp',0,this)">Todos</button></div></div></div><div style="position:relative;height:460px"><canvas id="cDiscImp" style="box-sizing: border-box; display: block; height: 460px; width: 738px;" width="738" height="460"></canvas></div></div>
     </div>
-    <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🤝 Fair Play</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Fair Play — Ranking de Disciplina</strong><p>Classifica os jogadores do menos punido ao mais punido (melhor no topo).</p><p>Usa a mesma fórmula de punições: CAM×1 + CAZ×2 + CAV×2 + MEN×1.</p><p>✅ = zero punições na(s) temporada(s) selecionada(s).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnFP"><button class="tn" data-key="FP" data-n="5" onclick="setTop('FP',5,this)">5</button><button class="tn" data-key="FP" data-n="8" onclick="setTop('FP',8,this)">8</button><button class="tn on" data-key="FP" data-n="10" onclick="setTop('FP',10,this)">10</button><button class="tn" data-key="FP" data-n="15" onclick="setTop('FP',15,this)">15</button><button class="tn" data-key="FP" data-n="20" onclick="setTop('FP',20,this)">20</button><button class="tn" data-key="FP" data-n="0" onclick="setTop('FP',0,this)">Todos</button></div></div></div><div id="fpList" style="display:flex;flex-direction:column;gap:.55rem"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.8rem;font-weight:700;flex:1">Neto</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Muralha</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.8rem;font-weight:700;flex:1">Ronaldo</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Alan</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcos Correia</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.8rem;font-weight:700;flex:1">Denilson</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcelo</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Zé Cabeleira</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.8rem;font-weight:700;flex:1">David Pereira</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.8rem;font-weight:700;flex:1">Leilton</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div></div></div>
+    <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🙃 Gols contra</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Gols contra</strong><p>Quantidade de gols contra por jogador, a partir das partidas lançadas na aba Jogos do ano (2027 em diante).</p><p>Regra do racha: o gol contra não desconta pontos do jogador; tira 1 gol do time dele na partida e soma 1 ao adversário.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnGC"></div></div></div><div id="gcWrap" style="position:relative;height:220px"><canvas id="cGC"></canvas></div><div id="gcNota" class="jg-nota" style="display:none">Nenhum gol contra registrado no período filtrado. O registro de gol contra começa nas partidas lançadas em 2027.</div></div>
+    <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">🤝 Fair Play</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Fair Play — Ranking de Disciplina</strong><p>Classifica os jogadores do menos punido ao mais punido (melhor no topo).</p><p>Usa a mesma fórmula de punições: CAM×1 + CAZ×2 + CAV×3 + MEN×2 (2024 e 2025) ou MEN×3 (2026 em diante).</p><p>✅ = zero punições na(s) temporada(s) selecionada(s).</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnFP"><button class="tn" data-key="FP" data-n="5" onclick="setTop('FP',5,this)">5</button><button class="tn" data-key="FP" data-n="8" onclick="setTop('FP',8,this)">8</button><button class="tn on" data-key="FP" data-n="10" onclick="setTop('FP',10,this)">10</button><button class="tn" data-key="FP" data-n="15" onclick="setTop('FP',15,this)">15</button><button class="tn" data-key="FP" data-n="20" onclick="setTop('FP',20,this)">20</button><button class="tn" data-key="FP" data-n="0" onclick="setTop('FP',0,this)">Todos</button></div></div></div><div id="fpList" style="display:flex;flex-direction:column;gap:.55rem"><div class="row-item"><div class="rb r1">1</div><span style="font-size:.8rem;font-weight:700;flex:1">Neto</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb r2">2</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Muralha</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb r3">3</div><span style="font-size:.8rem;font-weight:700;flex:1">Ronaldo</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">4</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Alan</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">5</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcos Correia</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">6</div><span style="font-size:.8rem;font-weight:700;flex:1">Denilson</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">7</div><span style="font-size:.8rem;font-weight:700;flex:1">Marcelo</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">8</div><span style="font-size:.8rem;font-weight:700;flex:1">Goleiro - Zé Cabeleira</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">9</div><span style="font-size:.8rem;font-weight:700;flex:1">David Pereira</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div><div class="row-item"><div class="rb rn">10</div><span style="font-size:.8rem;font-weight:700;flex:1">Leilton</span><span class="badge" style="background:#16a34a22;color:#16a34a">✅ Sem punições</span><div class="pbar"><div style="height:100%;border-radius:3px;background:#16a34a;width:0%"></div></div></div></div></div>
   </div>
   <div id="pevolution" class="panel" style="display:flex;flex-direction:column;gap:1.1rem">
     <div class="card" style="padding:1.1rem"><div class="cf"><p class="sec">📈 Evolução de Colocação por Ano</p><div class="cf-right"><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Evolução de Colocação por Ano</strong><p>Linha do tempo da posição final de cada jogador no ranking de cada temporada.</p><p>O eixo Y está invertido: posição 1 fica no topo. Linhas que sobem indicam piora de colocação; linhas que descem mostram melhora.</p><p>Requer dados de pelo menos 2 temporadas.</p><p></p></div></div><span class="cf-label">Top</span><div class="tn-group" id="tnEvol"><button class="tn" data-key="Evol" data-n="5" onclick="setTop('Evol',5,this)">5</button><button class="tn on" data-key="Evol" data-n="8" onclick="setTop('Evol',8,this)">8</button><button class="tn" data-key="Evol" data-n="10" onclick="setTop('Evol',10,this)">10</button><button class="tn" data-key="Evol" data-n="15" onclick="setTop('Evol',15,this)">15</button><button class="tn" data-key="Evol" data-n="20" onclick="setTop('Evol',20,this)">20</button><button class="tn" data-key="Evol" data-n="0" onclick="setTop('Evol',0,this)">Todos</button></div></div></div><div style="position:relative;height:400px;min-height:300px" id="cEvolWrap"><canvas id="cEvol" style="box-sizing: border-box; display: block; height: 400px; width: 1530px;" width="1530" height="400"></canvas></div></div>
@@ -741,6 +930,22 @@ tr:hover td{background:rgba(22,163,74,.05)}
   </div>
 
   <!-- ══ SELEÇÃO PEREBAS DO ANO ══ -->
+  <div id="pjogos" class="panel">
+    <div class="card" style="padding:1.1rem">
+      <div class="cf"><p class="sec">🗓️ Jogos do ano</p><div class="cf-right"><span id="jgStatus" class="jg-status">Carregando…</span></div></div>
+      <div class="jg-bar">
+        <button class="jg-btn jg-pub" data-jg="login">🔒 Entrar para lançar</button>
+        <button class="jg-btn jg-pri jg-adm" data-jg="novoDia">＋ Lançar partidas do dia</button>
+        <button class="jg-btn jg-adm" data-jg="importar">📥 Importar Excel</button>
+        <button class="jg-btn jg-adm" data-jg="jogadores">👥 Jogadores</button>
+        <button class="jg-btn jg-adm" data-jg="gh">🔗 GitHub</button>
+        <button class="jg-btn jg-adm" id="jgBtnSync" data-jg="sync" style="display:none">🔄 Enviar agora</button>
+        <button class="jg-btn jg-adm" data-jg="sair">Sair</button>
+      </div>
+      <div id="jgAnos" class="jg-anos"></div>
+      <div id="jgConteudo"></div>
+    </div>
+  </div>
   <div id="pselecao" class="panel">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem">
 
@@ -1128,51 +1333,51 @@ tr:hover td{background:rgba(22,163,74,.05)}
 // ════════════════════════════════════════════
 const EMBEDDED=[
 {ano:2024,col:1,nome:"Jubrant",pos:"ALA",pts:374,g:30,as:58,gas:88,zmv:20,v4:232,e2:60,d1:54,pj:142,pg:60,aprov:60.9,cam:4,caz:0,cav:0,h715:32,men:0,gpp:0.21,pago:1},
-{ano:2024,col:2,nome:"Geromel",pos:"ZAG",pts:359,g:17,as:10,gas:27,zmv:22,v4:224,e2:56,d1:53,pj:135,pg:56,aprov:61.7,cam:4,caz:0,cav:0,h715:31,men:1,gpp:0.13,pago:1},
-{ano:2024,col:3,nome:"Elvis",pos:"ATA",pts:359,g:68,as:54,gas:122,zmv:0,v4:232,e2:52,d1:47,pj:130,pg:59,aprov:63.7,cam:0,caz:0,cav:0,h715:29,men:1,gpp:0.52,pago:1},
+{ano:2024,col:2,nome:"Geromel",pos:"ZAG",pts:358,g:17,as:10,gas:27,zmv:22,v4:224,e2:56,d1:53,pj:135,pg:56,aprov:61.7,cam:4,caz:0,cav:0,h715:31,men:1,gpp:0.13,pago:1},
+{ano:2024,col:3,nome:"Elvis",pos:"ATA",pts:358,g:68,as:54,gas:122,zmv:0,v4:232,e2:52,d1:47,pj:130,pg:59,aprov:63.7,cam:0,caz:0,cav:0,h715:29,men:1,gpp:0.52,pago:1},
 {ano:2024,col:4,nome:"Chico Gol",pos:"ATA",pts:344,g:104,as:28,gas:132,zmv:0,v4:212,e2:52,d1:54,pj:132,pg:54,aprov:60.2,cam:0,caz:0,cav:0,h715:26,men:0,gpp:0.79,pago:1},
 {ano:2024,col:5,nome:"Theo",pos:"MEI",pts:324,g:36,as:40,gas:76,zmv:5,v4:204,e2:46,d1:47,pj:121,pg:51,aprov:61.4,cam:1,caz:0,cav:0,h715:28,men:0,gpp:0.3,pago:1},
-{ano:2024,col:6,nome:"Bruno Marcel",pos:"ATA",pts:318,g:67,as:40,gas:107,zmv:0,v4:208,e2:48,d1:52,pj:127,pg:52,aprov:60.6,cam:2,caz:0,cav:0,h715:13,men:1,gpp:0.53,pago:1},
+{ano:2024,col:6,nome:"Bruno Marcel",pos:"ATA",pts:317,g:67,as:40,gas:107,zmv:0,v4:208,e2:48,d1:52,pj:127,pg:52,aprov:60.6,cam:2,caz:0,cav:0,h715:13,men:1,gpp:0.53,pago:1},
 {ano:2024,col:7,nome:"Goleiro - Wesley",pos:"GOL",pts:305,g:0,as:2,gas:2,zmv:0,v4:192,e2:46,d1:48,pj:118,pg:49,aprov:60.6,cam:1,caz:0,cav:0,h715:20,men:0,gpp:0,pago:1},
-{ano:2024,col:8,nome:"Moisés Friass",pos:"MEI",pts:266,g:45,as:30,gas:75,zmv:1,v4:184,e2:54,d1:23,pj:95,pg:45,aprov:68.7,cam:1,caz:0,cav:0,h715:16,men:10,gpp:0.47,pago:0},
-{ano:2024,col:9,nome:"Marcondes",pos:"MEI",pts:264,g:35,as:20,gas:55,zmv:0,v4:168,e2:56,d1:34,pj:104,pg:43,aprov:62,cam:0,caz:0,cav:0,h715:16,men:10,gpp:0.34,pago:0},
+{ano:2024,col:8,nome:"Moisés Friass",pos:"MEI",pts:256,g:45,as:30,gas:75,zmv:1,v4:184,e2:54,d1:23,pj:95,pg:45,aprov:68.7,cam:1,caz:0,cav:0,h715:16,men:10,gpp:0.47,pago:0},
+{ano:2024,col:9,nome:"Marcondes",pos:"MEI",pts:254,g:35,as:20,gas:55,zmv:0,v4:168,e2:56,d1:34,pj:104,pg:43,aprov:62,cam:0,caz:0,cav:0,h715:16,men:10,gpp:0.34,pago:0},
 {ano:2024,col:10,nome:"Nestor",pos:"ZAG",pts:259,g:7,as:9,gas:16,zmv:1,v4:144,e2:56,d1:35,pj:99,pg:37,aprov:59.3,cam:0,caz:0,cav:0,h715:24,men:0,gpp:0.07,pago:1},
 {ano:2024,col:11,nome:"Roberto",pos:"ATA",pts:248,g:50,as:25,gas:75,zmv:0,v4:164,e2:28,d1:38,pj:92,pg:41,aprov:62.5,cam:0,caz:0,cav:0,h715:18,men:0,gpp:0.54,pago:0},
 {ano:2024,col:12,nome:"Goleiro - Muralha",pos:"GOL",pts:247,g:0,as:3,gas:3,zmv:0,v4:140,e2:50,d1:40,pj:99,pg:35,aprov:58.1,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0,pago:1},
-{ano:2024,col:13,nome:"Álvaro",pos:"ZAG",pts:240,g:7,as:3,gas:10,zmv:2,v4:160,e2:36,d1:41,pj:99,pg:40,aprov:59.8,cam:2,caz:1,cav:0,h715:9,men:2,gpp:0.07,pago:1},
+{ano:2024,col:13,nome:"Álvaro",pos:"ZAG",pts:238,g:7,as:3,gas:10,zmv:2,v4:160,e2:36,d1:41,pj:99,pg:40,aprov:59.8,cam:2,caz:1,cav:0,h715:9,men:2,gpp:0.07,pago:1},
 {ano:2024,col:14,nome:"Eduardo",pos:"ZAG",pts:239,g:10,as:21,gas:31,zmv:10,v4:140,e2:38,d1:42,pj:95,pg:36,aprov:57.9,cam:2,caz:0,cav:0,h715:21,men:0,gpp:0.11,pago:1},
-{ano:2024,col:15,nome:"Jorge",pos:"ZAG",pts:213,g:6,as:6,gas:12,zmv:21,v4:120,e2:46,d1:33,pj:86,pg:30,aprov:57.8,cam:1,caz:0,cav:0,h715:16,men:1,gpp:0.07,pago:0},
-{ano:2024,col:16,nome:"Guedes",pos:"ZAG",pts:198,g:1,as:4,gas:5,zmv:12,v4:104,e2:30,d1:32,pj:73,pg:27,aprov:56.8,cam:1,caz:0,cav:0,h715:34,men:1,gpp:0.01,pago:1},
+{ano:2024,col:15,nome:"Jorge",pos:"ZAG",pts:212,g:6,as:6,gas:12,zmv:21,v4:120,e2:46,d1:33,pj:86,pg:30,aprov:57.8,cam:1,caz:0,cav:0,h715:16,men:1,gpp:0.07,pago:0},
+{ano:2024,col:16,nome:"Guedes",pos:"ZAG",pts:197,g:1,as:4,gas:5,zmv:12,v4:104,e2:30,d1:32,pj:73,pg:27,aprov:56.8,cam:1,caz:0,cav:0,h715:34,men:1,gpp:0.01,pago:1},
 {ano:2024,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:195,g:3,as:7,gas:10,zmv:12,v4:108,e2:32,d1:38,pj:81,pg:28,aprov:54.9,cam:2,caz:0,cav:0,h715:19,men:0,gpp:0.04,pago:1},
 {ano:2024,col:18,nome:"Ronaldo",pos:"ATA",pts:190,g:28,as:20,gas:48,zmv:0,v4:112,e2:30,d1:31,pj:74,pg:31,aprov:58.4,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0.38,pago:1},
-{ano:2024,col:19,nome:"Emanuel",pos:"MEI",pts:181,g:4,as:13,gas:17,zmv:11,v4:128,e2:30,d1:20,pj:67,pg:31,aprov:66.4,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.06,pago:1},
+{ano:2024,col:19,nome:"Emanuel",pos:"MEI",pts:180,g:4,as:13,gas:17,zmv:11,v4:128,e2:30,d1:20,pj:67,pg:31,aprov:66.4,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.06,pago:1},
 {ano:2024,col:20,nome:"Rodrigo - Ranufo",pos:"ATA",pts:167,g:19,as:20,gas:39,zmv:0,v4:112,e2:18,d1:24,pj:61,pg:27,aprov:63.1,cam:0,caz:0,cav:0,h715:13,men:0,gpp:0.31,pago:0},
 {ano:2024,col:21,nome:"Goleiro - Alan",pos:"GOL",pts:158,g:0,as:4,gas:4,zmv:0,v4:96,e2:34,d1:19,pj:60,pg:24,aprov:62.1,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0,pago:1},
 {ano:2024,col:22,nome:"Diogo",pos:"ATA",pts:154,g:23,as:12,gas:35,zmv:0,v4:108,e2:22,d1:20,pj:58,pg:26,aprov:64.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.4,pago:0},
-{ano:2024,col:23,nome:"Cláudio",pos:"ATA",pts:151,g:15,as:6,gas:21,zmv:0,v4:96,e2:24,d1:22,pj:58,pg:25,aprov:61.2,cam:4,caz:0,cav:0,h715:14,men:1,gpp:0.26,pago:0},
-{ano:2024,col:24,nome:"Sodré",pos:"ATA",pts:151,g:22,as:29,gas:51,zmv:3,v4:92,e2:26,d1:28,pj:64,pg:23,aprov:57,cam:0,caz:0,cav:0,h715:10,men:5,gpp:0.34,pago:1},
-{ano:2024,col:25,nome:"Marcos SR",pos:"ALA",pts:150,g:1,as:12,gas:13,zmv:7,v4:68,e2:30,d1:31,pj:63,pg:19,aprov:51.2,cam:1,caz:0,cav:0,h715:23,men:1,gpp:0.02,pago:1},
-{ano:2024,col:26,nome:"Mateus Friass",pos:"ALA",pts:149,g:21,as:8,gas:29,zmv:0,v4:108,e2:26,d1:13,pj:53,pg:27,aprov:69.3,cam:1,caz:0,cav:0,h715:7,men:4,gpp:0.4,pago:0},
+{ano:2024,col:23,nome:"Cláudio",pos:"ATA",pts:150,g:15,as:6,gas:21,zmv:0,v4:96,e2:24,d1:22,pj:58,pg:25,aprov:61.2,cam:4,caz:0,cav:0,h715:14,men:1,gpp:0.26,pago:0},
+{ano:2024,col:24,nome:"Sodré",pos:"ATA",pts:146,g:22,as:29,gas:51,zmv:3,v4:92,e2:26,d1:28,pj:64,pg:23,aprov:57,cam:0,caz:0,cav:0,h715:10,men:5,gpp:0.34,pago:1},
+{ano:2024,col:25,nome:"Marcos SR",pos:"ALA",pts:149,g:1,as:12,gas:13,zmv:7,v4:68,e2:30,d1:31,pj:63,pg:19,aprov:51.2,cam:1,caz:0,cav:0,h715:23,men:1,gpp:0.02,pago:1},
+{ano:2024,col:26,nome:"Mateus Friass",pos:"ALA",pts:145,g:21,as:8,gas:29,zmv:0,v4:108,e2:26,d1:13,pj:53,pg:27,aprov:69.3,cam:1,caz:0,cav:0,h715:7,men:4,gpp:0.4,pago:0},
 {ano:2024,col:27,nome:"Marcos Correia",pos:"MEI",pts:143,g:13,as:7,gas:20,zmv:0,v4:88,e2:34,d1:18,pj:57,pg:22,aprov:61.4,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.23,pago:1},
-{ano:2024,col:28,nome:"Aldo",pos:"ATA",pts:143,g:39,as:7,gas:46,zmv:0,v4:92,e2:16,d1:27,pj:58,pg:23,aprov:58.2,cam:1,caz:0,cav:0,h715:12,men:3,gpp:0.67,pago:0},
-{ano:2024,col:29,nome:"Mauricinho",pos:"MEI",pts:139,g:21,as:17,gas:38,zmv:0,v4:64,e2:38,d1:24,pj:59,pg:17,aprov:53.4,cam:0,caz:0,cav:0,h715:17,men:4,gpp:0.36,pago:1},
-{ano:2024,col:30,nome:"Juju",pos:"ALA",pts:136,g:3,as:6,gas:9,zmv:9,v4:80,e2:24,d1:23,pj:55,pg:20,aprov:57.7,cam:3,caz:0,cav:0,h715:15,men:3,gpp:0.05,pago:1},
+{ano:2024,col:28,nome:"Aldo",pos:"ATA",pts:140,g:39,as:7,gas:46,zmv:0,v4:92,e2:16,d1:27,pj:58,pg:23,aprov:58.2,cam:1,caz:0,cav:0,h715:12,men:3,gpp:0.67,pago:0},
+{ano:2024,col:29,nome:"Mauricinho",pos:"MEI",pts:135,g:21,as:17,gas:38,zmv:0,v4:64,e2:38,d1:24,pj:59,pg:17,aprov:53.4,cam:0,caz:0,cav:0,h715:17,men:4,gpp:0.36,pago:1},
+{ano:2024,col:30,nome:"Juju",pos:"ALA",pts:133,g:3,as:6,gas:9,zmv:9,v4:80,e2:24,d1:23,pj:55,pg:20,aprov:57.7,cam:3,caz:0,cav:0,h715:15,men:3,gpp:0.05,pago:1},
 {ano:2024,col:31,nome:"MM",pos:"ATA",pts:114,g:18,as:14,gas:32,zmv:0,v4:64,e2:22,d1:26,pj:53,pg:16,aprov:52.8,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0.34,pago:1},
 {ano:2024,col:32,nome:"Moacyr",pos:"ZAG",pts:106,g:2,as:8,gas:10,zmv:6,v4:64,e2:22,d1:14,pj:41,pg:15,aprov:61,cam:2,caz:0,cav:0,h715:8,men:0,gpp:0.05,pago:0},
 {ano:2024,col:33,nome:"Goleiro - Zé Cabeleira",pos:"GOL",pts:98,g:0,as:1,gas:1,zmv:0,v4:60,e2:14,d1:18,pj:40,pg:16,aprov:57.5,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0,pago:1},
-{ano:2024,col:34,nome:"Floriano",pos:"MEI",pts:85,g:9,as:6,gas:15,zmv:0,v4:60,e2:12,d1:12,pj:32,pg:14,aprov:65.6,cam:0,caz:0,cav:0,h715:5,men:4,gpp:0.28,pago:1},
-{ano:2024,col:35,nome:"Flávio Augusto",pos:"ATA",pts:83,g:3,as:1,gas:4,zmv:2,v4:52,e2:16,d1:17,pj:38,pg:14,aprov:55.9,cam:2,caz:0,cav:0,h715:4,men:4,gpp:0.08,pago:1},
+{ano:2024,col:34,nome:"Floriano",pos:"MEI",pts:81,g:9,as:6,gas:15,zmv:0,v4:60,e2:12,d1:12,pj:32,pg:14,aprov:65.6,cam:0,caz:0,cav:0,h715:5,men:4,gpp:0.28,pago:1},
+{ano:2024,col:35,nome:"Flávio Augusto",pos:"ATA",pts:79,g:3,as:1,gas:4,zmv:2,v4:52,e2:16,d1:17,pj:38,pg:14,aprov:55.9,cam:2,caz:0,cav:0,h715:4,men:4,gpp:0.08,pago:1},
 {ano:2024,col:36,nome:"Ugo",pos:"ZAG",pts:80,g:2,as:4,gas:6,zmv:10,v4:52,e2:18,d1:10,pj:32,pg:13,aprov:62.5,cam:3,caz:1,cav:0,h715:5,men:0,gpp:0.06,pago:1},
-{ano:2024,col:37,nome:"Carluxo",pos:"ZAG",pts:70,g:1,as:1,gas:2,zmv:8,v4:32,e2:18,d1:17,pj:33,pg:8,aprov:50.8,cam:0,caz:0,cav:0,h715:6,men:3,gpp:0.03,pago:1},
-{ano:2024,col:38,nome:"Régis",pos:"ZAG",pts:68,g:0,as:4,gas:4,zmv:3,v4:48,e2:6,d1:12,pj:27,pg:13,aprov:61.1,cam:1,caz:0,cav:0,h715:4,men:1,gpp:0,pago:1},
+{ano:2024,col:37,nome:"Carluxo",pos:"ZAG",pts:67,g:1,as:1,gas:2,zmv:8,v4:32,e2:18,d1:17,pj:33,pg:8,aprov:50.8,cam:0,caz:0,cav:0,h715:6,men:3,gpp:0.03,pago:1},
+{ano:2024,col:38,nome:"Régis",pos:"ZAG",pts:67,g:0,as:4,gas:4,zmv:3,v4:48,e2:6,d1:12,pj:27,pg:13,aprov:61.1,cam:1,caz:0,cav:0,h715:4,men:1,gpp:0,pago:1},
 {ano:2024,col:39,nome:"Leandro Bittencourt",pos:"MEI",pts:68,g:8,as:7,gas:15,zmv:0,v4:44,e2:8,d1:11,pj:26,pg:11,aprov:60.6,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.31,pago:1},
 {ano:2024,col:40,nome:"Vinicius",pos:"ZAG",pts:64,g:5,as:1,gas:6,zmv:1,v4:28,e2:14,d1:16,pj:30,pg:8,aprov:48.3,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.17,pago:1},
-{ano:2024,col:41,nome:"Diogo Leão",pos:"MEI",pts:63,g:3,as:7,gas:10,zmv:0,v4:44,e2:6,d1:9,pj:23,pg:11,aprov:64.1,cam:1,caz:0,cav:0,h715:6,men:1,gpp:0.13,pago:1},
-{ano:2024,col:42,nome:"Denio",pos:"ATA",pts:62,g:4,as:3,gas:7,zmv:0,v4:36,e2:10,d1:13,pj:26,pg:9,aprov:56.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.15,pago:1},
+{ano:2024,col:41,nome:"Diogo Leão",pos:"MEI",pts:62,g:3,as:7,gas:10,zmv:0,v4:44,e2:6,d1:9,pj:23,pg:11,aprov:64.1,cam:1,caz:0,cav:0,h715:6,men:1,gpp:0.13,pago:1},
+{ano:2024,col:42,nome:"Dênio",pos:"ATA",pts:60,g:4,as:3,gas:7,zmv:0,v4:36,e2:10,d1:13,pj:26,pg:9,aprov:56.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.15,pago:1},
 {ano:2024,col:43,nome:"Sérgio",pos:"ATA",pts:59,g:7,as:1,gas:8,zmv:0,v4:32,e2:16,d1:10,pj:26,pg:7,aprov:55.8,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0.27,pago:1},
 {ano:2024,col:44,nome:"Goleiro - Nubank",pos:"GOL",pts:56,g:0,as:0,gas:0,zmv:0,v4:32,e2:14,d1:8,pj:23,pg:8,aprov:58.7,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0,pago:1},
-{ano:2024,col:45,nome:"Ricardo",pos:"ZAG",pts:56,g:0,as:2,gas:2,zmv:6,v4:36,e2:8,d1:8,pj:21,pg:9,aprov:61.9,cam:0,caz:0,cav:0,h715:8,men:4,gpp:0,pago:0},
-{ano:2024,col:46,nome:"Davi Friass",pos:"MEI",pts:45,g:5,as:5,gas:10,zmv:0,v4:32,e2:4,d1:9,pj:19,pg:8,aprov:59.2,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.26,pago:0},
+{ano:2024,col:45,nome:"Ricardo",pos:"ZAG",pts:52,g:0,as:2,gas:2,zmv:6,v4:36,e2:8,d1:8,pj:21,pg:9,aprov:61.9,cam:0,caz:0,cav:0,h715:8,men:4,gpp:0,pago:0},
+{ano:2024,col:46,nome:"Davi Friass",pos:"MEI",pts:44,g:5,as:5,gas:10,zmv:0,v4:32,e2:4,d1:9,pj:19,pg:8,aprov:59.2,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.26,pago:0},
 {ano:2024,col:47,nome:"Leilton",pos:"ZAG",pts:45,g:2,as:2,gas:4,zmv:4,v4:28,e2:8,d1:7,pj:18,pg:8,aprov:59.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.11,pago:1},
 {ano:2024,col:48,nome:"Lucas Gameleira",pos:"ATA",pts:44,g:3,as:1,gas:4,zmv:3,v4:32,e2:4,d1:4,pj:14,pg:8,aprov:71.4,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.21,pago:0},
 {ano:2024,col:49,nome:"James",pos:"ZAG",pts:42,g:2,as:7,gas:9,zmv:1,v4:28,e2:2,d1:9,pj:17,pg:8,aprov:57.4,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0.12,pago:0},
@@ -1184,8 +1389,8 @@ const EMBEDDED=[
 {ano:2024,col:55,nome:"Talvanes - Convidado",pos:"ATA",pts:24,g:1,as:5,gas:6,zmv:0,v4:20,e2:2,d1:1,pj:7,pg:5,aprov:82.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.14,pago:0},
 {ano:2024,col:56,nome:"Gabriel Canuto",pos:"MEI",pts:23,g:4,as:3,gas:7,zmv:0,v4:16,e2:2,d1:4,pj:9,pg:4,aprov:61.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.44,pago:1},
 {ano:2024,col:57,nome:"Matheus Cláudio",pos:"ALA",pts:23,g:2,as:3,gas:5,zmv:1,v4:16,e2:4,d1:2,pj:8,pg:4,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:58,nome:"Wagner",pos:"ATA",pts:22,g:3,as:6,gas:9,zmv:0,v4:12,e2:6,d1:3,pj:9,pg:4,aprov:58.3,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:0},
-{ano:2024,col:59,nome:"Rodrigo - Denio",pos:"ATA",pts:21,g:2,as:3,gas:5,zmv:0,v4:16,e2:4,d1:4,pj:9,pg:4,aprov:66.7,cam:1,caz:0,cav:0,h715:0,men:2,gpp:0.22,pago:0},
+{ano:2024,col:58,nome:"Wagner Melo",pos:"ATA",pts:21,g:3,as:6,gas:9,zmv:0,v4:12,e2:6,d1:3,pj:9,pg:4,aprov:58.3,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:0},
+{ano:2024,col:59,nome:"Rodrigo - Denio",pos:"ATA",pts:19,g:2,as:3,gas:5,zmv:0,v4:16,e2:4,d1:4,pj:9,pg:4,aprov:66.7,cam:1,caz:0,cav:0,h715:0,men:2,gpp:0.22,pago:0},
 {ano:2024,col:60,nome:"Lucas Falcão",pos:"ATA",pts:21,g:1,as:0,gas:1,zmv:1,v4:16,e2:2,d1:3,pj:8,pg:3,aprov:65.6,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.13,pago:0},
 {ano:2024,col:61,nome:"Tomás",pos:"MEI",pts:20,g:3,as:2,gas:5,zmv:0,v4:8,e2:4,d1:7,pj:11,pg:2,aprov:43.2,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.27,pago:0},
 {ano:2024,col:62,nome:"Zé Luis",pos:"ATA",pts:20,g:0,as:0,gas:0,zmv:0,v4:12,e2:4,d1:3,pj:8,pg:3,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
@@ -1195,12 +1400,12 @@ const EMBEDDED=[
 {ano:2024,col:66,nome:"Goleiro - Berg",pos:"GOL",pts:17,g:0,as:0,gas:0,zmv:0,v4:16,e2:0,d1:1,pj:4,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
 {ano:2024,col:67,nome:"Hugo - Theo",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:68,nome:"Pedro",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:2,v4:8,e2:4,d1:3,pj:7,pg:2,aprov:53.6,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0,pago:0},
-{ano:2024,col:69,nome:"Arthur",pos:"ZAG",pts:15,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:3,pj:6,pg:3,aprov:62.5,cam:0,caz:0,cav:0,h715:2,men:2,gpp:0.5,pago:0},
+{ano:2024,col:69,nome:"Arthur",pos:"ZAG",pts:13,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:3,pj:6,pg:3,aprov:62.5,cam:0,caz:0,cav:0,h715:2,men:2,gpp:0.5,pago:0},
 {ano:2024,col:70,nome:"Edson - Convidado",pos:"ALA",pts:14,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:1,pj:4,pg:3,aprov:81.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.75,pago:0},
 {ano:2024,col:71,nome:"Lucas Mirindiba",pos:"MEI",pts:13,g:3,as:2,gas:5,zmv:0,v4:8,e2:0,d1:7,pj:9,pg:2,aprov:41.7,cam:0,caz:0,cav:1,h715:1,men:0,gpp:0.33,pago:0},
 {ano:2024,col:72,nome:"Valdir - Elvis",pos:"ATA",pts:13,g:0,as:0,gas:0,zmv:0,v4:12,e2:0,d1:0,pj:3,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:73,nome:"Day - Eduardo",pos:"ATA",pts:11,g:2,as:2,gas:4,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:0},
-{ano:2024,col:74,nome:"Isael - Convidado",pos:"ATA",pts:11,g:1,as:0,gas:1,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.25,pago:0},
+{ano:2024,col:74,nome:"Isael - Convidado",pos:"ATA",pts:10,g:1,as:0,gas:1,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.25,pago:0},
 {ano:2024,col:75,nome:"Domni - Dudu",pos:"ALA",pts:11,g:0,as:1,gas:1,zmv:0,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:76,nome:"Elisson - Régis",pos:"ZAG",pts:11,g:0,as:0,gas:0,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:77,nome:"Luiz irmão Sérgio",pos:"MEI",pts:11,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:4,pj:4,pg:0,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
@@ -1210,9 +1415,9 @@ const EMBEDDED=[
 {ano:2024,col:81,nome:"Lhuan - Convidado",pos:"MEI",pts:9,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:4,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:82,nome:"Mateus Pirulito",pos:"ALA",pts:9,g:0,as:2,gas:2,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:83,nome:"Fábio",pos:"MEI",pts:8,g:2,as:0,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
-{ano:2024,col:84,nome:"Paulinho",pos:"MEI",pts:8,g:2,as:4,gas:6,zmv:0,v4:4,e2:4,d1:2,pj:5,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.4,pago:0},
+{ano:2024,col:84,nome:"Paulinho",pos:"MEI",pts:6,g:2,as:4,gas:6,zmv:0,v4:4,e2:4,d1:2,pj:5,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.4,pago:0},
 {ano:2024,col:85,nome:"Gabriel - Convidado",pos:"MEI",pts:8,g:1,as:2,gas:3,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:86,nome:"Raphael Kapazi",pos:"ZAG",pts:8,g:1,as:0,gas:1,zmv:1,v4:0,e2:4,d1:3,pj:5,pg:0,aprov:35,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.2,pago:0},
+{ano:2024,col:86,nome:"Raphael Kapazi",pos:"ZAG",pts:7,g:1,as:0,gas:1,zmv:1,v4:0,e2:4,d1:3,pj:5,pg:0,aprov:35,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.2,pago:0},
 {ano:2024,col:87,nome:"Daniel Filho Nestor",pos:"ZAG",pts:8,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:88,nome:"Lucas Maranhão",pos:"ATA",pts:8,g:0,as:1,gas:1,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:89,nome:"Douglas - Eduardo",pos:"ALA",pts:7,g:2,as:1,gas:3,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:0},
@@ -1222,7 +1427,7 @@ const EMBEDDED=[
 {ano:2024,col:93,nome:"Macinho",pos:"MEI",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:94,nome:"Falcão",pos:"ATA",pts:6,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:75,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
 {ano:2024,col:95,nome:"Luan - Mauricinho",pos:"MEI",pts:6,g:1,as:1,gas:2,zmv:0,v4:0,e2:2,d1:3,pj:4,pg:0,aprov:31.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:96,nome:"Deninho",pos:"ATA",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:2,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:3,gpp:0,pago:0},
+{ano:2024,col:96,nome:"Deninho",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:2,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:3,gpp:0,pago:0},
 {ano:2024,col:97,nome:"Franklin - Convidado",pos:"MEI",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:98,nome:"Silvio",pos:"ATA",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:99,nome:"Gilson - Geromel",pos:"ZAG",pts:5,g:4,as:0,gas:4,zmv:0,v4:0,e2:4,d1:1,pj:3,pg:0,aprov:41.7,cam:0,caz:0,cav:0,h715:0,men:0,gpp:1.33,pago:0},
@@ -1232,77 +1437,77 @@ const EMBEDDED=[
 {ano:2024,col:103,nome:"Lucas - Bruno",pos:"MEI",pts:4,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:104,nome:"Mascarenhas",pos:"ALA",pts:4,g:0,as:0,gas:0,zmv:1,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2024,col:105,nome:"Rafael - Roberto",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:106,nome:"Soteldo",pos:"ATA",pts:1,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:2,pj:2,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2024,col:106,nome:"Soteldo",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:2,pj:2,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
 {ano:2024,col:107,nome:"Marcão Irmão Moisés",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:108,nome:"Leandro Sampaio",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
 {ano:2024,col:109,nome:"Gilson",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:110,nome:"Heloísio",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:111,nome:"Mateus Maranhão",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2024,col:112,nome:"Zé Vaqueiro",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:1,nome:"Elvis",pos:"ATA",pts:354,g:84,as:48,gas:132,zmv:0,v4:236,e2:56,d1:36,pj:123,pg:58,aprov:66.7,cam:1,caz:0,cav:0,h715:28,men:1,gpp:0.68,pago:1},
-{ano:2025,col:2,nome:"Jubrant",pos:"ZAG",pts:345,g:17,as:33,gas:50,zmv:23,v4:220,e2:54,d1:45,pj:127,pg:55,aprov:62.8,cam:3,caz:0,cav:0,h715:30,men:1,gpp:0.13,pago:1},
+{ano:2025,col:1,nome:"Elvis",pos:"ATA",pts:353,g:84,as:48,gas:132,zmv:0,v4:236,e2:56,d1:36,pj:123,pg:58,aprov:66.7,cam:1,caz:0,cav:0,h715:28,men:1,gpp:0.68,pago:1},
+{ano:2025,col:2,nome:"Jubrant",pos:"ZAG",pts:344,g:17,as:33,gas:50,zmv:23,v4:220,e2:54,d1:45,pj:127,pg:55,aprov:62.8,cam:3,caz:0,cav:0,h715:30,men:1,gpp:0.13,pago:1},
 {ano:2025,col:3,nome:"Theo",pos:"MEI",pts:343,g:41,as:29,gas:70,zmv:14,v4:200,e2:62,d1:52,pj:134,pg:50,aprov:58.6,cam:2,caz:0,cav:0,h715:31,men:0,gpp:0.31,pago:1},
 {ano:2025,col:4,nome:"Neto",pos:"ATA",pts:309,g:32,as:31,gas:63,zmv:6,v4:180,e2:58,d1:40,pj:114,pg:45,aprov:61,cam:0,caz:0,cav:0,h715:31,men:0,gpp:0.28,pago:1},
 {ano:2025,col:5,nome:"Eduardo",pos:"ZAG",pts:283,g:9,as:26,gas:35,zmv:20,v4:164,e2:48,d1:48,pj:111,pg:40,aprov:58.6,cam:2,caz:0,cav:0,h715:25,men:0,gpp:0.08,pago:1},
 {ano:2025,col:6,nome:"Geromel",pos:"ZAG",pts:283,g:9,as:10,gas:19,zmv:25,v4:172,e2:58,d1:30,pj:101,pg:42,aprov:64.4,cam:1,caz:0,cav:0,h715:24,men:0,gpp:0.09,pago:1},
 {ano:2025,col:7,nome:"Bruno Marcel",pos:"ATA",pts:259,g:54,as:43,gas:97,zmv:0,v4:140,e2:48,d1:48,pj:106,pg:34,aprov:55.7,cam:0,caz:0,cav:0,h715:23,men:0,gpp:0.51,pago:1},
 {ano:2025,col:8,nome:"MM",pos:"ATA",pts:240,g:30,as:24,gas:54,zmv:0,v4:152,e2:52,d1:27,pj:90,pg:37,aprov:64.2,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0.33,pago:1},
-{ano:2025,col:9,nome:"Leandro Sampaio",pos:"ZAG",pts:234,g:6,as:14,gas:20,zmv:11,v4:136,e2:38,d1:38,pj:90,pg:34,aprov:58.9,cam:1,caz:0,cav:0,h715:25,men:2,gpp:0.07,pago:1},
+{ano:2025,col:9,nome:"Leandro Sampaio",pos:"ZAG",pts:232,g:6,as:14,gas:20,zmv:11,v4:136,e2:38,d1:38,pj:90,pg:34,aprov:58.9,cam:1,caz:0,cav:0,h715:25,men:2,gpp:0.07,pago:1},
 {ano:2025,col:10,nome:"Chico Gol",pos:"ATA",pts:223,g:59,as:22,gas:81,zmv:0,v4:116,e2:36,d1:48,pj:95,pg:28,aprov:52.6,cam:1,caz:0,cav:0,h715:24,men:0,gpp:0.62,pago:1},
 {ano:2025,col:11,nome:"Guedes",pos:"ZAG",pts:209,g:1,as:1,gas:2,zmv:19,v4:104,e2:44,d1:35,pj:83,pg:26,aprov:55.1,cam:0,caz:0,cav:0,h715:26,men:0,gpp:0.01,pago:1},
 {ano:2025,col:12,nome:"Alberlan",pos:"ALA",pts:195,g:19,as:5,gas:24,zmv:6,v4:108,e2:36,d1:33,pj:77,pg:26,aprov:57.5,cam:2,caz:0,cav:0,h715:20,men:0,gpp:0.25,pago:1},
 {ano:2025,col:13,nome:"Nestor",pos:"ZAG",pts:194,g:2,as:2,gas:4,zmv:13,v4:116,e2:32,d1:31,pj:75,pg:28,aprov:59.7,cam:0,caz:0,cav:0,h715:15,men:0,gpp:0.03,pago:1},
-{ano:2025,col:14,nome:"Sodré",pos:"ATA",pts:188,g:35,as:32,gas:67,zmv:0,v4:124,e2:36,d1:22,pj:70,pg:31,aprov:65,cam:0,caz:0,cav:0,h715:10,men:4,gpp:0.5,pago:1},
-{ano:2025,col:15,nome:"Vagner Paes",pos:"ATA",pts:188,g:20,as:21,gas:41,zmv:0,v4:112,e2:42,d1:26,pj:74,pg:27,aprov:60.8,cam:4,caz:0,cav:0,h715:13,men:1,gpp:0.27,pago:1},
-{ano:2025,col:16,nome:"Leudes",pos:"MEI",pts:178,g:38,as:11,gas:49,zmv:0,v4:128,e2:26,d1:16,pj:60,pg:32,aprov:70.8,cam:1,caz:0,cav:0,h715:10,men:1,gpp:0.63,pago:1},
+{ano:2025,col:14,nome:"Sodré",pos:"ATA",pts:184,g:35,as:32,gas:67,zmv:0,v4:124,e2:36,d1:22,pj:70,pg:31,aprov:65,cam:0,caz:0,cav:0,h715:10,men:4,gpp:0.5,pago:1},
+{ano:2025,col:15,nome:"Vagner Paes",pos:"ATA",pts:187,g:20,as:21,gas:41,zmv:0,v4:112,e2:42,d1:26,pj:74,pg:27,aprov:60.8,cam:4,caz:0,cav:0,h715:13,men:1,gpp:0.27,pago:1},
+{ano:2025,col:16,nome:"Leudes",pos:"MEI",pts:177,g:38,as:11,gas:49,zmv:0,v4:128,e2:26,d1:16,pj:60,pg:32,aprov:70.8,cam:1,caz:0,cav:0,h715:10,men:1,gpp:0.63,pago:1},
 {ano:2025,col:17,nome:"Álvaro",pos:"ZAG",pts:169,g:1,as:1,gas:2,zmv:11,v4:88,e2:32,d1:39,pj:77,pg:21,aprov:51.6,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0.01,pago:1},
-{ano:2025,col:18,nome:"Marcos SR",pos:"ZAG",pts:162,g:4,as:11,gas:15,zmv:13,v4:80,e2:34,d1:29,pj:65,pg:19,aprov:55,cam:0,caz:0,cav:0,h715:20,men:1,gpp:0.06,pago:1},
+{ano:2025,col:18,nome:"Marcos SR",pos:"ZAG",pts:161,g:4,as:11,gas:15,zmv:13,v4:80,e2:34,d1:29,pj:65,pg:19,aprov:55,cam:0,caz:0,cav:0,h715:20,men:1,gpp:0.06,pago:1},
 {ano:2025,col:19,nome:"Júnior",pos:"MEI",pts:159,g:4,as:7,gas:11,zmv:10,v4:68,e2:52,d1:24,pj:66,pg:16,aprov:54.5,cam:0,caz:0,cav:0,h715:15,men:0,gpp:0.06,pago:1},
-{ano:2025,col:20,nome:"Mauricinho",pos:"MEI",pts:157,g:24,as:23,gas:47,zmv:0,v4:88,e2:36,d1:20,pj:59,pg:21,aprov:61,cam:1,caz:0,cav:0,h715:15,men:1,gpp:0.41,pago:1},
+{ano:2025,col:20,nome:"Mauricinho",pos:"MEI",pts:156,g:24,as:23,gas:47,zmv:0,v4:88,e2:36,d1:20,pj:59,pg:21,aprov:61,cam:1,caz:0,cav:0,h715:15,men:1,gpp:0.41,pago:1},
 {ano:2025,col:21,nome:"Juliano",pos:"ALA",pts:155,g:0,as:2,gas:2,zmv:14,v4:88,e2:28,d1:25,pj:61,pg:22,aprov:57.8,cam:2,caz:0,cav:0,h715:16,men:0,gpp:0,pago:1},
-{ano:2025,col:22,nome:"Aldo",pos:"ATA",pts:142,g:34,as:10,gas:44,zmv:0,v4:92,e2:20,d1:26,pj:59,pg:23,aprov:58.5,cam:2,caz:0,cav:0,h715:7,men:1,gpp:0.58,pago:1},
-{ano:2025,col:23,nome:"Reims",pos:"MEI",pts:136,g:30,as:13,gas:43,zmv:0,v4:80,e2:22,d1:27,pj:58,pg:20,aprov:55.6,cam:0,caz:0,cav:0,h715:12,men:5,gpp:0.52,pago:1},
+{ano:2025,col:22,nome:"Aldo",pos:"ATA",pts:141,g:34,as:10,gas:44,zmv:0,v4:92,e2:20,d1:26,pj:59,pg:23,aprov:58.5,cam:2,caz:0,cav:0,h715:7,men:1,gpp:0.58,pago:1},
+{ano:2025,col:23,nome:"Reims",pos:"MEI",pts:131,g:30,as:13,gas:43,zmv:0,v4:80,e2:22,d1:27,pj:58,pg:20,aprov:55.6,cam:0,caz:0,cav:0,h715:12,men:5,gpp:0.52,pago:1},
 {ano:2025,col:24,nome:"Régis",pos:"ZAG",pts:125,g:3,as:12,gas:15,zmv:11,v4:72,e2:30,d1:15,pj:48,pg:17,aprov:60.9,cam:1,caz:0,cav:0,h715:9,men:0,gpp:0.06,pago:1},
-{ano:2025,col:25,nome:"Wagner Melo",pos:"ATA",pts:122,g:25,as:13,gas:38,zmv:0,v4:88,e2:20,d1:8,pj:39,pg:21,aprov:74.4,cam:1,caz:0,cav:0,h715:10,men:3,gpp:0.64,pago:1},
-{ano:2025,col:26,nome:"Diogo Leão",pos:"MEI",pts:111,g:9,as:8,gas:17,zmv:0,v4:64,e2:24,d1:21,pj:49,pg:15,aprov:55.6,cam:0,caz:0,cav:0,h715:5,men:3,gpp:0.18,pago:1},
-{ano:2025,col:27,nome:"Netinho",pos:"MEI",pts:110,g:11,as:20,gas:31,zmv:0,v4:72,e2:20,d1:15,pj:43,pg:18,aprov:62.2,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.26,pago:1},
+{ano:2025,col:25,nome:"Wagner Melo",pos:"ATA",pts:119,g:25,as:13,gas:38,zmv:0,v4:88,e2:20,d1:8,pj:39,pg:21,aprov:74.4,cam:1,caz:0,cav:0,h715:10,men:3,gpp:0.64,pago:1},
+{ano:2025,col:26,nome:"Diogo Leão",pos:"MEI",pts:108,g:9,as:8,gas:17,zmv:0,v4:64,e2:24,d1:21,pj:49,pg:15,aprov:55.6,cam:0,caz:0,cav:0,h715:5,men:3,gpp:0.18,pago:1},
+{ano:2025,col:27,nome:"Netinho",pos:"MEI",pts:108,g:11,as:20,gas:31,zmv:0,v4:72,e2:20,d1:15,pj:43,pg:18,aprov:62.2,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.26,pago:1},
 {ano:2025,col:28,nome:"Vinicius",pos:"ZAG",pts:108,g:1,as:0,gas:1,zmv:8,v4:60,e2:24,d1:15,pj:42,pg:15,aprov:58.9,cam:1,caz:0,cav:0,h715:10,men:0,gpp:0.02,pago:1},
-{ano:2025,col:29,nome:"Emanuel",pos:"MEI",pts:92,g:4,as:6,gas:10,zmv:2,v4:64,e2:16,d1:14,pj:38,pg:15,aprov:61.8,cam:1,caz:0,cav:0,h715:1,men:2,gpp:0.11,pago:1},
+{ano:2025,col:29,nome:"Emanuel",pos:"MEI",pts:90,g:4,as:6,gas:10,zmv:2,v4:64,e2:16,d1:14,pj:38,pg:15,aprov:61.8,cam:1,caz:0,cav:0,h715:1,men:2,gpp:0.11,pago:1},
 {ano:2025,col:30,nome:"Pedro",pos:"ATA",pts:82,g:4,as:12,gas:16,zmv:0,v4:44,e2:18,d1:16,pj:35,pg:10,aprov:55.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.11,pago:1},
-{ano:2025,col:31,nome:"Ugo",pos:"ZAG",pts:73,g:2,as:6,gas:8,zmv:13,v4:48,e2:22,d1:5,pj:28,pg:12,aprov:67,cam:3,caz:0,cav:0,h715:2,men:1,gpp:0.07,pago:1},
-{ano:2025,col:32,nome:"Victor Uchôa",pos:"ZAG",pts:71,g:3,as:3,gas:6,zmv:8,v4:40,e2:14,d1:14,pj:31,pg:10,aprov:54.8,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.1,pago:1},
+{ano:2025,col:31,nome:"Ugo",pos:"ZAG",pts:72,g:2,as:6,gas:8,zmv:13,v4:48,e2:22,d1:5,pj:28,pg:12,aprov:67,cam:3,caz:0,cav:0,h715:2,men:1,gpp:0.07,pago:1},
+{ano:2025,col:32,nome:"Victor Uchôa",pos:"ZAG",pts:70,g:3,as:3,gas:6,zmv:8,v4:40,e2:14,d1:14,pj:31,pg:10,aprov:54.8,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.1,pago:1},
 {ano:2025,col:33,nome:"David Pereira",pos:"ATA",pts:70,g:5,as:2,gas:7,zmv:6,v4:48,e2:10,d1:7,pj:25,pg:12,aprov:65,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.2,pago:1},
-{ano:2025,col:34,nome:"Gutemberg",pos:"ATA",pts:53,g:2,as:2,gas:4,zmv:7,v4:36,e2:8,d1:6,pj:19,pg:9,aprov:65.8,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.11,pago:1},
-{ano:2025,col:35,nome:"Jorge",pos:"ZAG",pts:52,g:0,as:1,gas:1,zmv:6,v4:28,e2:12,d1:9,pj:22,pg:7,aprov:55.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0,pago:1},
-{ano:2025,col:36,nome:"Leandro Bittencourt",pos:"MEI",pts:50,g:5,as:8,gas:13,zmv:0,v4:20,e2:24,d1:8,pj:24,pg:5,aprov:54.2,cam:0,caz:0,cav:0,h715:5,men:7,gpp:0.21,pago:1},
+{ano:2025,col:34,nome:"Gutemberg",pos:"ATA",pts:52,g:2,as:2,gas:4,zmv:7,v4:36,e2:8,d1:6,pj:19,pg:9,aprov:65.8,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.11,pago:1},
+{ano:2025,col:35,nome:"Jorge",pos:"ZAG",pts:50,g:0,as:1,gas:1,zmv:6,v4:28,e2:12,d1:9,pj:22,pg:7,aprov:55.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0,pago:1},
+{ano:2025,col:36,nome:"Leandro Bittencourt",pos:"MEI",pts:43,g:5,as:8,gas:13,zmv:0,v4:20,e2:24,d1:8,pj:24,pg:5,aprov:54.2,cam:0,caz:0,cav:0,h715:5,men:7,gpp:0.21,pago:1},
 {ano:2025,col:37,nome:"Dênio",pos:"ATA",pts:33,g:3,as:1,gas:4,zmv:0,v4:16,e2:12,d1:3,pj:13,pg:3,aprov:59.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.23,pago:1},
 {ano:2025,col:38,nome:"Carluxo",pos:"ZAG",pts:29,g:0,as:3,gas:3,zmv:5,v4:16,e2:6,d1:4,pj:11,pg:4,aprov:59.1,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0,pago:1},
-{ano:2025,col:39,nome:"Flávio Augusto",pos:"ATA",pts:26,g:2,as:0,gas:2,zmv:2,v4:12,e2:8,d1:3,pj:10,pg:3,aprov:57.5,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.2,pago:1},
+{ano:2025,col:39,nome:"Flávio Augusto",pos:"ATA",pts:25,g:2,as:0,gas:2,zmv:2,v4:12,e2:8,d1:3,pj:10,pg:3,aprov:57.5,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.2,pago:1},
 {ano:2025,col:40,nome:"José Augusto - Guto",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
 {ano:2025,col:41,nome:"James",pos:"ZAG",pts:100,g:1,as:6,gas:7,zmv:8,v4:68,e2:14,d1:14,pj:38,pg:17,aprov:63.2,cam:1,caz:0,cav:0,h715:5,men:0,gpp:0.03,pago:0},
 {ano:2025,col:42,nome:"Bebeto",pos:"ATA",pts:87,g:12,as:3,gas:15,zmv:0,v4:68,e2:10,d1:8,pj:30,pg:15,aprov:71.7,cam:0,caz:0,cav:1,h715:4,men:0,gpp:0.4,pago:0},
-{ano:2025,col:43,nome:"Marcondes",pos:"MEI",pts:66,g:5,as:3,gas:8,zmv:0,v4:44,e2:16,d1:8,pj:27,pg:11,aprov:63,cam:0,caz:0,cav:0,h715:2,men:4,gpp:0.19,pago:0},
+{ano:2025,col:43,nome:"Marcondes",pos:"MEI",pts:62,g:5,as:3,gas:8,zmv:0,v4:44,e2:16,d1:8,pj:27,pg:11,aprov:63,cam:0,caz:0,cav:0,h715:2,men:4,gpp:0.19,pago:0},
 {ano:2025,col:44,nome:"Bruninho",pos:"ATA",pts:49,g:12,as:4,gas:16,zmv:1,v4:36,e2:4,d1:6,pj:17,pg:9,aprov:67.6,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.71,pago:0},
-{ano:2025,col:45,nome:"Marcão",pos:"ZAG",pts:47,g:0,as:1,gas:1,zmv:3,v4:20,e2:16,d1:13,pj:26,pg:5,aprov:47.1,cam:1,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2025,col:46,nome:"Moisés",pos:"MEI",pts:46,g:7,as:5,gas:12,zmv:0,v4:36,e2:6,d1:4,pj:16,pg:9,aprov:71.9,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.44,pago:0},
+{ano:2025,col:45,nome:"Marcão",pos:"ZAG",pts:46,g:0,as:1,gas:1,zmv:3,v4:20,e2:16,d1:13,pj:26,pg:5,aprov:47.1,cam:1,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2025,col:46,nome:"Moisés",pos:"MEI",pts:45,g:7,as:5,gas:12,zmv:0,v4:36,e2:6,d1:4,pj:16,pg:9,aprov:71.9,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.44,pago:0},
 {ano:2025,col:47,nome:"Tamerson",pos:"ZAG",pts:37,g:1,as:0,gas:1,zmv:4,v4:24,e2:8,d1:3,pj:13,pg:6,aprov:67.3,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.08,pago:0},
 {ano:2025,col:48,nome:"Lucas Falcão",pos:"ATA",pts:40,g:6,as:5,gas:11,zmv:0,v4:20,e2:6,d1:8,pj:16,pg:5,aprov:53.1,cam:1,caz:0,cav:0,h715:7,men:0,gpp:0.38,pago:0},
 {ano:2025,col:49,nome:"Diogo Prata",pos:"ALA",pts:21,g:2,as:2,gas:4,zmv:0,v4:12,e2:8,d1:2,pj:9,pg:3,aprov:61.1,cam:2,caz:0,cav:0,h715:1,men:0,gpp:0.22,pago:0},
-{ano:2025,col:50,nome:"Cláudio Pirulito",pos:"ATA",pts:19,g:0,as:0,gas:0,zmv:0,v4:8,e2:8,d1:3,pj:9,pg:2,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0,pago:0},
-{ano:2025,col:51,nome:"Rodrigo Bonfim",pos:"ALA",pts:19,g:1,as:0,gas:1,zmv:0,v4:8,e2:10,d1:1,pj:8,pg:2,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.13,pago:0},
+{ano:2025,col:50,nome:"Cláudio Pirulito",pos:"ATA",pts:18,g:0,as:0,gas:0,zmv:0,v4:8,e2:8,d1:3,pj:9,pg:2,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0,pago:0},
+{ano:2025,col:51,nome:"Rodrigo Bonfim",pos:"ALA",pts:18,g:1,as:0,gas:1,zmv:0,v4:8,e2:10,d1:1,pj:8,pg:2,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.13,pago:0},
 {ano:2025,col:52,nome:"Ramon",pos:"ZAG",pts:17,g:0,as:1,gas:1,zmv:0,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:53,nome:"Ronaldo",pos:"ATA",pts:14,g:0,as:1,gas:1,zmv:0,v4:8,e2:4,d1:2,pj:6,pg:2,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:54,nome:"Falcão",pos:"ATA",pts:20,g:6,as:0,gas:6,zmv:0,v4:12,e2:2,d1:5,pj:9,pg:3,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:0},
 {ano:2025,col:55,nome:"Sérgio Ludmer",pos:"ATA",pts:13,g:1,as:2,gas:3,zmv:0,v4:8,e2:2,d1:3,pj:7,pg:2,aprov:46.4,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.14,pago:0},
 {ano:2025,col:56,nome:"Moacyr",pos:"ZAG",pts:10,g:0,as:1,gas:1,zmv:1,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:57,nome:"Pedrinho",pos:"ATA",pts:18,g:4,as:0,gas:4,zmv:0,v4:16,e2:2,d1:2,pj:7,pg:4,aprov:71.4,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.57,pago:0},
+{ano:2025,col:57,nome:"Pedrinho",pos:"ATA",pts:16,g:4,as:0,gas:4,zmv:0,v4:16,e2:2,d1:2,pj:7,pg:4,aprov:71.4,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.57,pago:0},
 {ano:2025,col:58,nome:"Bruno Sardinha",pos:"MEI",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:59,nome:"Zé Pressão",pos:"ATA",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:60,nome:"Floriano",pos:"MEI",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:61,nome:"Matheus irmão Marcão",pos:"MEI",pts:3,g:1,as:0,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
 {ano:2025,col:62,nome:"Tuk",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2025,col:63,nome:"Davi irmão Marcão",pos:"MEI",pts:2,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2025,col:64,nome:"Marcos Correia",pos:"MEI",pts:2,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2025,col:63,nome:"Davi irmão Marcão",pos:"MEI",pts:1,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2025,col:64,nome:"Marcos Correia",pos:"MEI",pts:1,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
 {ano:2025,col:65,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:66,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:67,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
@@ -1311,56 +1516,56 @@ const EMBEDDED=[
 {ano:2025,col:70,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2025,col:71,nome:"Rodrigo Uchôa",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2026,col:1,nome:"Bruno Marcel",pos:"ATA",pts:357,g:96,as:55,gas:151,zmv:0,v4:248,e2:40,d1:55,pj:135,pg:62,aprov:63.5,cam:0,caz:0,cav:0,h715:14,men:0,gpp:0.71,pago:1},
-{ano:2026,col:2,nome:"Elvis",pos:"ATA",pts:336,g:88,as:66,gas:154,zmv:0,v4:224,e2:38,d1:59,pj:132,pg:57,aprov:60.8,cam:0,caz:0,cav:0,h715:16,men:1,gpp:0.67,pago:1},
-{ano:2026,col:3,nome:"Theo",pos:"MEI",pts:284,g:21,as:20,gas:41,zmv:12,v4:192,e2:40,d1:40,pj:106,pg:48,aprov:64.2,cam:0,caz:0,cav:0,h715:14,men:2,gpp:0.2,pago:1},
-{ano:2026,col:4,nome:"Leudes",pos:"MEI",pts:282,g:55,as:26,gas:81,zmv:5,v4:204,e2:34,d1:34,pj:101,pg:51,aprov:67.3,cam:0,caz:0,cav:0,h715:11,men:1,gpp:0.54,pago:0},
-{ano:2026,col:5,nome:"Geromel",pos:"ZAG",pts:255,g:6,as:8,gas:14,zmv:29,v4:176,e2:36,d1:29,pj:90,pg:43,aprov:66.9,cam:3,caz:1,cav:0,h715:20,men:1,gpp:0.07,pago:1},
+{ano:2026,col:2,nome:"Elvis",pos:"ATA",pts:334,g:88,as:66,gas:154,zmv:0,v4:224,e2:38,d1:59,pj:132,pg:57,aprov:60.8,cam:0,caz:0,cav:0,h715:16,men:1,gpp:0.67,pago:1},
+{ano:2026,col:3,nome:"Theo",pos:"MEI",pts:280,g:21,as:20,gas:41,zmv:12,v4:192,e2:40,d1:40,pj:106,pg:48,aprov:64.2,cam:0,caz:0,cav:0,h715:14,men:2,gpp:0.2,pago:1},
+{ano:2026,col:4,nome:"Leudes",pos:"MEI",pts:280,g:55,as:26,gas:81,zmv:5,v4:204,e2:34,d1:34,pj:101,pg:51,aprov:67.3,cam:0,caz:0,cav:0,h715:11,men:1,gpp:0.54,pago:0},
+{ano:2026,col:5,nome:"Geromel",pos:"ZAG",pts:253,g:6,as:8,gas:14,zmv:29,v4:176,e2:36,d1:29,pj:90,pg:43,aprov:66.9,cam:3,caz:1,cav:0,h715:20,men:1,gpp:0.07,pago:1},
 {ano:2026,col:6,nome:"Jubrant",pos:"ALA",pts:233,g:12,as:12,gas:24,zmv:8,v4:152,e2:24,d1:44,pj:95,pg:38,aprov:57.9,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.13,pago:1},
 {ano:2026,col:7,nome:"MM",pos:"ATA",pts:232,g:41,as:19,gas:60,zmv:0,v4:140,e2:38,d1:46,pj:99,pg:35,aprov:56.6,cam:0,caz:0,cav:0,h715:8,men:0,gpp:0.41,pago:1},
 {ano:2026,col:8,nome:"Nestor",pos:"ZAG",pts:213,g:0,as:0,gas:0,zmv:13,v4:132,e2:34,d1:35,pj:85,pg:33,aprov:59.1,cam:1,caz:0,cav:0,h715:13,men:0,gpp:0,pago:1},
 {ano:2026,col:9,nome:"Júnior",pos:"MEI",pts:195,g:10,as:9,gas:19,zmv:6,v4:120,e2:28,d1:35,pj:79,pg:30,aprov:57.9,cam:2,caz:0,cav:0,h715:14,men:0,gpp:0.13,pago:1},
-{ano:2026,col:10,nome:"Carluxo",pos:"ZAG",pts:194,g:1,as:2,gas:3,zmv:14,v4:132,e2:24,d1:27,pj:72,pg:33,aprov:63.5,cam:3,caz:1,cav:0,h715:17,men:1,gpp:0.01,pago:1},
+{ano:2026,col:10,nome:"Carluxo",pos:"ZAG",pts:192,g:1,as:2,gas:3,zmv:14,v4:132,e2:24,d1:27,pj:72,pg:33,aprov:63.5,cam:3,caz:1,cav:0,h715:17,men:1,gpp:0.01,pago:1},
 {ano:2026,col:11,nome:"Moisés",pos:"MEI",pts:191,g:33,as:25,gas:58,zmv:0,v4:136,e2:22,d1:26,pj:70,pg:34,aprov:65.7,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.47,pago:0},
 {ano:2026,col:12,nome:"Neto",pos:"MEI",pts:191,g:13,as:13,gas:26,zmv:1,v4:132,e2:30,d1:18,pj:66,pg:32,aprov:68.2,cam:0,caz:0,cav:0,h715:11,men:0,gpp:0.2,pago:0},
-{ano:2026,col:13,nome:"Mauricinho",pos:"MEI",pts:181,g:28,as:28,gas:56,zmv:0,v4:108,e2:32,d1:37,pj:80,pg:26,aprov:55.3,cam:0,caz:0,cav:0,h715:6,men:2,gpp:0.35,pago:0},
+{ano:2026,col:13,nome:"Mauricinho",pos:"MEI",pts:177,g:28,as:28,gas:56,zmv:0,v4:108,e2:32,d1:37,pj:80,pg:26,aprov:55.3,cam:0,caz:0,cav:0,h715:6,men:2,gpp:0.35,pago:0},
 {ano:2026,col:14,nome:"Juliano",pos:"ALA",pts:172,g:4,as:4,gas:8,zmv:14,v4:120,e2:22,d1:17,pj:56,pg:30,aprov:71,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.07,pago:1},
 {ano:2026,col:15,nome:"Álvaro",pos:"ZAG",pts:155,g:0,as:1,gas:1,zmv:5,v4:96,e2:16,d1:44,pj:74,pg:24,aprov:52.7,cam:0,caz:0,cav:1,h715:2,men:0,gpp:0,pago:1},
 {ano:2026,col:16,nome:"Eduardo",pos:"ZAG",pts:152,g:0,as:9,gas:9,zmv:11,v4:92,e2:24,d1:26,pj:60,pg:23,aprov:59.2,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0,pago:0},
 {ano:2026,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:145,g:3,as:2,gas:5,zmv:11,v4:92,e2:22,d1:24,pj:56,pg:23,aprov:61.6,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.05,pago:0},
-{ano:2026,col:18,nome:"Marcão",pos:"ZAG",pts:141,g:9,as:3,gas:12,zmv:11,v4:104,e2:14,d1:24,pj:57,pg:26,aprov:62.3,cam:0,caz:0,cav:0,h715:2,men:3,gpp:0.16,pago:0},
-{ano:2026,col:19,nome:"Marcos SR",pos:"ALA",pts:139,g:3,as:4,gas:7,zmv:6,v4:88,e2:24,d1:20,pj:54,pg:23,aprov:61.1,cam:0,caz:0,cav:0,h715:8,men:1,gpp:0.06,pago:1},
-{ano:2026,col:20,nome:"Aldo",pos:"ATA",pts:135,g:40,as:8,gas:48,zmv:0,v4:88,e2:16,d1:27,pj:56,pg:21,aprov:58.5,cam:0,caz:0,cav:0,h715:5,men:1,gpp:0.71,pago:1},
+{ano:2026,col:18,nome:"Marcão",pos:"ZAG",pts:135,g:9,as:3,gas:12,zmv:11,v4:104,e2:14,d1:24,pj:57,pg:26,aprov:62.3,cam:0,caz:0,cav:0,h715:2,men:3,gpp:0.16,pago:0},
+{ano:2026,col:19,nome:"Marcos SR",pos:"ALA",pts:137,g:3,as:4,gas:7,zmv:6,v4:88,e2:24,d1:20,pj:54,pg:23,aprov:61.1,cam:0,caz:0,cav:0,h715:8,men:1,gpp:0.06,pago:1},
+{ano:2026,col:20,nome:"Aldo",pos:"ATA",pts:133,g:40,as:8,gas:48,zmv:0,v4:88,e2:16,d1:27,pj:56,pg:21,aprov:58.5,cam:0,caz:0,cav:0,h715:5,men:1,gpp:0.71,pago:1},
 {ano:2026,col:21,nome:"Chico Gol",pos:"ATA",pts:133,g:36,as:17,gas:53,zmv:0,v4:88,e2:18,d1:21,pj:52,pg:22,aprov:61.1,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.69,pago:1},
-{ano:2026,col:22,nome:"Sodré",pos:"ATA",pts:130,g:31,as:30,gas:61,zmv:2,v4:108,e2:10,d1:13,pj:45,pg:27,aprov:72.8,cam:0,caz:0,cav:0,h715:5,men:6,gpp:0.69,pago:0},
-{ano:2026,col:23,nome:"Ugo",pos:"ZAG",pts:126,g:6,as:4,gas:10,zmv:15,v4:108,e2:16,d1:9,pj:44,pg:27,aprov:75.6,cam:2,caz:0,cav:2,h715:3,men:2,gpp:0.14,pago:0},
-{ano:2026,col:24,nome:"Vagner Paes",pos:"ATA",pts:123,g:12,as:14,gas:26,zmv:0,v4:80,e2:20,d1:24,pj:54,pg:20,aprov:57.4,cam:0,caz:0,cav:0,h715:4,men:5,gpp:0.22,pago:1},
+{ano:2026,col:22,nome:"Sodré",pos:"ATA",pts:118,g:31,as:30,gas:61,zmv:2,v4:108,e2:10,d1:13,pj:45,pg:27,aprov:72.8,cam:0,caz:0,cav:0,h715:5,men:6,gpp:0.69,pago:0},
+{ano:2026,col:23,nome:"Ugo",pos:"ZAG",pts:122,g:6,as:4,gas:10,zmv:15,v4:108,e2:16,d1:9,pj:44,pg:27,aprov:75.6,cam:2,caz:0,cav:2,h715:3,men:2,gpp:0.14,pago:0},
+{ano:2026,col:24,nome:"Vagner Paes",pos:"ATA",pts:113,g:12,as:14,gas:26,zmv:0,v4:80,e2:20,d1:24,pj:54,pg:20,aprov:57.4,cam:0,caz:0,cav:0,h715:4,men:5,gpp:0.22,pago:1},
 {ano:2026,col:25,nome:"Denilson",pos:"ALA",pts:120,g:23,as:7,gas:30,zmv:0,v4:68,e2:14,d1:32,pj:54,pg:18,aprov:52.8,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.43,pago:1},
-{ano:2026,col:26,nome:"Marcondes",pos:"MEI",pts:113,g:7,as:7,gas:14,zmv:0,v4:84,e2:12,d1:15,pj:42,pg:21,aprov:66.1,cam:0,caz:0,cav:0,h715:3,men:1,gpp:0.17,pago:0},
+{ano:2026,col:26,nome:"Marcondes",pos:"MEI",pts:111,g:7,as:7,gas:14,zmv:0,v4:84,e2:12,d1:15,pj:42,pg:21,aprov:66.1,cam:0,caz:0,cav:0,h715:3,men:1,gpp:0.17,pago:0},
 {ano:2026,col:27,nome:"Matheus irmão Marcão",pos:"MEI",pts:106,g:13,as:16,gas:29,zmv:0,v4:80,e2:16,d1:9,pj:38,pg:20,aprov:69.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.34,pago:0},
-{ano:2026,col:28,nome:"Lucas Falcão",pos:"ATA",pts:104,g:10,as:10,gas:20,zmv:0,v4:64,e2:12,d1:23,pj:46,pg:16,aprov:53.8,cam:1,caz:0,cav:0,h715:7,men:1,gpp:0.22,pago:0},
+{ano:2026,col:28,nome:"Lucas Falcão",pos:"ATA",pts:102,g:10,as:10,gas:20,zmv:0,v4:64,e2:12,d1:23,pj:46,pg:16,aprov:53.8,cam:1,caz:0,cav:0,h715:7,men:1,gpp:0.22,pago:0},
 {ano:2026,col:29,nome:"Marcelo",pos:"MEI",pts:103,g:3,as:9,gas:12,zmv:0,v4:68,e2:10,d1:20,pj:43,pg:18,aprov:57,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.07,pago:1},
-{ano:2026,col:30,nome:"Emanuel",pos:"MEI",pts:102,g:3,as:8,gas:11,zmv:1,v4:76,e2:10,d1:19,pj:43,pg:19,aprov:61,cam:0,caz:0,cav:0,h715:1,men:4,gpp:0.07,pago:0},
+{ano:2026,col:30,nome:"Emanuel",pos:"MEI",pts:94,g:3,as:8,gas:11,zmv:1,v4:76,e2:10,d1:19,pj:43,pg:19,aprov:61,cam:0,caz:0,cav:0,h715:1,men:4,gpp:0.07,pago:0},
 {ano:2026,col:31,nome:"Emanuel - Theo",pos:"MEI",pts:82,g:5,as:3,gas:8,zmv:0,v4:60,e2:10,d1:10,pj:30,pg:15,aprov:66.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.17,pago:0},
-{ano:2026,col:32,nome:"Leandro Sampaio",pos:"ZAG",pts:77,g:4,as:2,gas:6,zmv:4,v4:52,e2:8,d1:14,pj:30,pg:13,aprov:61.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.13,pago:1},
+{ano:2026,col:32,nome:"Leandro Sampaio",pos:"ZAG",pts:73,g:4,as:2,gas:6,zmv:4,v4:52,e2:8,d1:14,pj:30,pg:13,aprov:61.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.13,pago:1},
 {ano:2026,col:33,nome:"Alberlan",pos:"ALA",pts:77,g:7,as:3,gas:10,zmv:3,v4:52,e2:8,d1:12,pj:28,pg:13,aprov:64.3,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.25,pago:0},
-{ano:2026,col:34,nome:"Flávio Augusto",pos:"ATA",pts:66,g:0,as:4,gas:4,zmv:0,v4:36,e2:12,d1:17,pj:32,pg:9,aprov:50.8,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:1},
-{ano:2026,col:35,nome:"Pedro",pos:"ATA",pts:58,g:7,as:7,gas:14,zmv:0,v4:44,e2:6,d1:7,pj:21,pg:11,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:1},
-{ano:2026,col:36,nome:"Gutemberg",pos:"ATA",pts:49,g:5,as:6,gas:11,zmv:1,v4:32,e2:10,d1:15,pj:28,pg:8,aprov:50.9,cam:0,caz:0,cav:0,h715:1,men:9,gpp:0.18,pago:0},
+{ano:2026,col:34,nome:"Flávio Augusto",pos:"ATA",pts:62,g:0,as:4,gas:4,zmv:0,v4:36,e2:12,d1:17,pj:32,pg:9,aprov:50.8,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:1},
+{ano:2026,col:35,nome:"Pedro",pos:"ATA",pts:56,g:7,as:7,gas:14,zmv:0,v4:44,e2:6,d1:7,pj:21,pg:11,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:1},
+{ano:2026,col:36,nome:"Gutemberg",pos:"ATA",pts:31,g:5,as:6,gas:11,zmv:1,v4:32,e2:10,d1:15,pj:28,pg:8,aprov:50.9,cam:0,caz:0,cav:0,h715:1,men:9,gpp:0.18,pago:0},
 {ano:2026,col:37,nome:"Diogo Leão",pos:"MEI",pts:47,g:2,as:0,gas:2,zmv:0,v4:36,e2:2,d1:7,pj:17,pg:9,aprov:66.2,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.12,pago:0},
 {ano:2026,col:38,nome:"Vinicius",pos:"ZAG",pts:44,g:1,as:1,gas:2,zmv:4,v4:28,e2:6,d1:6,pj:16,pg:7,aprov:62.5,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.06,pago:0},
-{ano:2026,col:39,nome:"Wagner Melo",pos:"ATA",pts:41,g:14,as:5,gas:19,zmv:0,v4:20,e2:10,d1:17,pj:27,pg:5,aprov:43.5,cam:0,caz:0,cav:0,h715:4,men:10,gpp:0.52,pago:0},
+{ano:2026,col:39,nome:"Wagner Melo",pos:"ATA",pts:21,g:14,as:5,gas:19,zmv:0,v4:20,e2:10,d1:17,pj:27,pg:5,aprov:43.5,cam:0,caz:0,cav:0,h715:4,men:10,gpp:0.52,pago:0},
 {ano:2026,col:40,nome:"Régis",pos:"ZAG",pts:38,g:0,as:1,gas:1,zmv:1,v4:20,e2:8,d1:9,pj:17,pg:5,aprov:54.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
-{ano:2026,col:41,nome:"David Pereira",pos:"ATA",pts:36,g:0,as:0,gas:0,zmv:2,v4:24,e2:4,d1:7,pj:15,pg:5,aprov:58.3,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:0},
+{ano:2026,col:41,nome:"David Pereira",pos:"ATA",pts:32,g:0,as:0,gas:0,zmv:2,v4:24,e2:4,d1:7,pj:15,pg:5,aprov:58.3,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:0},
 {ano:2026,col:42,nome:"Arthur",pos:"ALA",pts:35,g:0,as:0,gas:0,zmv:0,v4:16,e2:10,d1:7,pj:16,pg:4,aprov:51.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0,pago:0},
 {ano:2026,col:43,nome:"Jefferson",pos:"ATA",pts:35,g:4,as:6,gas:10,zmv:0,v4:28,e2:2,d1:5,pj:12,pg:8,aprov:72.9,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:0},
-{ano:2026,col:44,nome:"Guedes",pos:"ZAG",pts:29,g:0,as:0,gas:0,zmv:2,v4:12,e2:6,d1:6,pj:12,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:6,men:1,gpp:0,pago:0},
+{ano:2026,col:44,nome:"Guedes",pos:"ZAG",pts:27,g:0,as:0,gas:0,zmv:2,v4:12,e2:6,d1:6,pj:12,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:6,men:1,gpp:0,pago:0},
 {ano:2026,col:45,nome:"James",pos:"ZAG",pts:22,g:0,as:0,gas:0,zmv:2,v4:20,e2:2,d1:1,pj:6,pg:5,aprov:91.7,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2026,col:46,nome:"Rodrigo Uchôa",pos:"MEI",pts:15,g:3,as:0,gas:3,zmv:0,v4:4,e2:6,d1:4,pj:8,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.38,pago:0},
-{ano:2026,col:47,nome:"Henrique Vasconcellos",pos:"ZAG",pts:13,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0,pago:0},
+{ano:2026,col:47,nome:"Henrique Vasconcellos",pos:"ZAG",pts:9,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0,pago:0},
 {ano:2026,col:48,nome:"Bebeto",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2026,col:49,nome:"Bruninho",pos:"ATA",pts:8,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.25,pago:0},
 {ano:2026,col:50,nome:"Falcão",pos:"ATA",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:51,nome:"Reims",pos:"MEI",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
+{ano:2026,col:51,nome:"Reims",pos:"MEI",pts:4,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
 {ano:2026,col:52,nome:"Dênio",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
 {ano:2026,col:53,nome:"Zé Pressão",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2026,col:54,nome:"Wlade",pos:"ATA",pts:4,g:1,as:0,gas:1,zmv:0,v4:0,e2:0,d1:3,pj:3,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.33,pago:0},
@@ -1388,7 +1593,7 @@ const EMBEDDED=[
 {ano:2026,col:77,nome:"Sérgio Ludmer",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2026,col:78,nome:"Tamerson",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
 {ano:2026,col:79,nome:"Tuk",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:80,nome:"Rodrigo Bonfim",pos:"ALA",pts:-1,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0}
+{ano:2026,col:80,nome:"Rodrigo Bonfim",pos:"ALA",pts:-3,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0}
 ];
 
 // ════════════════════════════════════════════
@@ -1398,10 +1603,10 @@ const P=['#16a34a','#22d3ee','#f59e0b','#f97316','#a855f7','#3b82f6','#ec4899','
 const TOP_OPTS=[5,8,10,15,20,0]; // 0=Todos
 
 // Per-chart top-N state (initial default)
-const TS={Ranking:10,Aprov:10,Dist:10,Heat:10,IEG:10,Off:10,Eff:10,GoalYear:10,ZMV:10,Reg:10,Disc:10,DiscImp:10,FP:10,Evol:8,PtsYear:8,Table:0};
+const TS={GC:10,Ranking:10,Aprov:10,Dist:10,Heat:10,IEG:10,Off:10,Eff:10,GoalYear:10,ZMV:10,Reg:10,Disc:10,DiscImp:10,FP:10,Evol:8,PtsYear:8,Table:0};
 
 // Map: domId -> key
-const TN_MAP={tnRanking:'Ranking',tnAprov:'Aprov',tnDist:'Dist',tnHeat:'Heat',tnIEG:'IEG',tnOff:'Off',tnEff:'Eff',tnGoalYear:'GoalYear',tnZMV:'ZMV',tnReg:'Reg',tnDisc:'Disc',tnDiscImp:'DiscImp',tnFP:'FP',tnEvol:'Evol',tnPtsYear:'PtsYear',tnTable:'Table'};
+const TN_MAP={tnRanking:'Ranking',tnAprov:'Aprov',tnDist:'Dist',tnHeat:'Heat',tnIEG:'IEG',tnOff:'Off',tnEff:'Eff',tnGoalYear:'GoalYear',tnZMV:'ZMV',tnReg:'Reg',tnDisc:'Disc',tnDiscImp:'DiscImp',tnFP:'FP',tnGC:'GC',tnEvol:'Evol',tnPtsYear:'PtsYear',tnTable:'Table'};
 
 let rawData=[],filteredData=[],charts={},searchQ='',curPage=1;
 const isDark=()=>document.documentElement.classList.contains('dark');
@@ -1422,7 +1627,7 @@ function setTop(key,n,btn){
   btn.closest('.tn-group').querySelectorAll('.tn').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   const a=aggData(filteredData);
-  ({Ranking:()=>chartRanking(a),Aprov:()=>chartAprov(a),Dist:()=>chartDist(a),Heat:()=>renderHeatmap(a),IEG:()=>renderIEG(a),Off:()=>chartOff(a),Eff:()=>chartEff(a),GoalYear:()=>chartGoalYear(),ZMV:()=>chartZMV(a),Reg:()=>renderRegularity(),Disc:()=>chartDisc(a),DiscImp:()=>chartDiscImp(a),FP:()=>renderFairPlay(a),Evol:()=>chartEvol(),PtsYear:()=>chartPtsYear(),Table:()=>renderTable(1)})[key]?.();
+  ({Ranking:()=>chartRanking(a),Aprov:()=>chartAprov(a),Dist:()=>chartDist(a),Heat:()=>renderHeatmap(a),IEG:()=>renderIEG(a),Off:()=>chartOff(a),Eff:()=>chartEff(a),GoalYear:()=>chartGoalYear(),ZMV:()=>chartZMV(a),Reg:()=>renderRegularity(),Disc:()=>chartDisc(a),DiscImp:()=>chartDiscImp(a),FP:()=>renderFairPlay(a),GC:()=>chartGC(a),Evol:()=>chartEvol(),PtsYear:()=>chartPtsYear(),Table:()=>renderTable(1)})[key]?.();
 }
 function buildAllBtns(){Object.entries(TN_MAP).forEach(([id,k])=>buildBtns(id,k));}
 
@@ -1442,6 +1647,7 @@ function parseUpload(rows){
   return rows.map(r=>{const k=Object.keys(r);const n=x=>+String(x).replace(',','.').replace('%','').trim()||0;return{ano:+r[k[0]]||+r['Ano dos dados']||0,col:n(r['Colocação']),nome:r['Jogador']||r['Nome']||'',pts:n(r['Pontos']),g:n(r['G']),as:n(r['AS']),gas:n(r['G+AS']),pos:r['pos']||r['Posição']||'',zmv:n(r['ZMV']),v4:n(r['V + 4']||r['V+4']),e2:n(r['E + 2']||r['E+2']),d1:n(r['D + 1']||r['D+1']),pj:n(r['PJ']),pg:n(r['PG']),aprov:n(r['%']),cam:n(r['CAM - 1']),caz:n(r['CAZ - 2']),cav:n(r['CAV - 3']||r['CAV - 2']),h715:n(r['7h15 + 1']),men:n(r['MEN - 1']),gpp:n(r['Gols/Partida']),...(Object.prototype.hasOwnProperty.call(r,'$')?{pago:/\$/.test(String(r['$']))?1:0}:{})};}).filter(r=>r.ano>0&&r.nome);
 }
 function init(){
+  try{ if(window.JOGOS){ rawData = JOGOS.mergeRaw(rawData); filteredData = rawData.slice(); } }catch(e){ console.warn('JOGOS merge:', e); }
   // Normalizar campo ano em rawData para sempre ser inteiro
   rawData = rawData.map(r => ({...r, ano: r.ano ? Math.round(+r.ano) : r.ano}));
   filteredData = filteredData.map(r => ({...r, ano: r.ano ? Math.round(+r.ano) : r.ano}));
@@ -1507,14 +1713,14 @@ function applyFilters(){
 // ════════════════════════════════════════════
 function aggData(data){
   const m={};
-  data.forEach(r=>{if(!r.nome)return;if(!m[r.nome])m[r.nome]={nome:r.nome,pos:r.pos||'',pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,cam:0,caz:0,cav:0,h715:0,men:0};const x=m[r.nome];if(r.pos&&String(r.pos).trim())x.pos=String(r.pos).trim().toUpperCase();x.pts+=(+r.pts||0);x.g+=(+r.g||0);x.as+=(+r.as||0);x.gas+=(+r.gas||0);x.zmv+=(+r.zmv||0);x.v4+=(+r.v4||0);x.e2+=(+r.e2||0);x.d1+=(+r.d1||0);x.pj+=(+r.pj||0);x.pg+=(+r.pg||0);x.cam+=(+r.cam||0);x.caz+=(+r.caz||0);x.cav+=(+r.cav||0);x.h715+=(+r.h715||0);x.men+=(+r.men||0);});
+  data.forEach(r=>{if(!r.nome)return;if(!m[r.nome])m[r.nome]={nome:r.nome,pos:r.pos||'',pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,cam:0,caz:0,cav:0,h715:0,men:0,gc:0,penm:0};const x=m[r.nome];if(r.pos&&String(r.pos).trim())x.pos=String(r.pos).trim().toUpperCase();x.pts+=(+r.pts||0);x.g+=(+r.g||0);x.as+=(+r.as||0);x.gas+=(+r.gas||0);x.zmv+=(+r.zmv||0);x.v4+=(+r.v4||0);x.e2+=(+r.e2||0);x.d1+=(+r.d1||0);x.pj+=(+r.pj||0);x.pg+=(+r.pg||0);x.cam+=(+r.cam||0);x.caz+=(+r.caz||0);x.cav+=(+r.cav||0);x.h715+=(+r.h715||0);x.men+=(+r.men||0);x.gc+=(+r.gc||0);x.penm+=(+r.men||0)*(+r.ano<=2025?2:3);});
   return Object.values(m).map(p=>{
     // Aproveitamento = soma dos pontos de resultado (V+E+D) ÷ (PJ × 4) × 100
     // V×4 + E×2 + D×1 = pontos de resultado bruto
     // Máximo possível = PJ × 4 (se ganhou tudo)
     const ptsResult = p.v4 + p.e2 + p.d1;
     p.aprov = p.pj>0 ? +(ptsResult/(p.pj*4)*100).toFixed(1) : 0;
-    p.gpp=p.pj>0?+(p.g/p.pj).toFixed(2):0;p.gaspp=p.pj>0?+(p.gas/p.pj).toFixed(2):0;p.pen=p.cam+p.caz*2+p.cav*3+p.men;return p;}).sort((a,b)=>b.pts-a.pts);
+    p.gpp=p.pj>0?+(p.g/p.pj).toFixed(2):0;p.gaspp=p.pj>0?+(p.gas/p.pj).toFixed(2):0;p.pen=p.cam+p.caz*2+p.cav*3+p.penm;return p;}).sort((a,b)=>b.pts-a.pts);
 }
 function calcIEG(p,all){
   const mx=f=>Math.max(...all.map(f))||1;
@@ -1540,7 +1746,7 @@ function renderAll(){
     chartRanking(a);chartAprov(a);chartDist(a);
     chartOff(a);chartEff(a);chartGoalYear();
     chartZMV(a);
-    chartDisc(a);chartDiscImp(a);
+    chartDisc(a);chartDiscImp(a);chartGC(a);
     chartEvol();chartPtsYear();
     renderHeatmap(a);renderIEG(a);renderFairPlay(a);renderRegularity();
     renderTable(1);renderRadar();renderSelecao();
@@ -1726,6 +1932,14 @@ function renderIEG(a){
   const d=sl(a.map(p=>({...p,ieg:calcIEG(p,a)})).sort((x,y)=>y.ieg-x.ieg),'IEG');
   document.getElementById('iegList').innerHTML=d.map((p,i)=>`<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.8rem;font-weight:700;flex:1">${p.nome}</span><span style="font-size:.73rem;font-weight:800;color:var(--grass)">${p.ieg}/100</span><div class="pbar"><div class="pfill" style="width:${p.ieg}%"></div></div></div>`).join('');
 }
+function chartGC(a){
+  const wrap=document.getElementById('gcWrap'),nota=document.getElementById('gcNota');if(!wrap)return;
+  const all=[...a].filter(p=>p.gc>0).sort((x,y)=>y.gc-x.gc||x.nome.localeCompare(y.nome,'pt-BR'));
+  if(!all.length){wrap.style.display='none';if(nota)nota.style.display='block';if(charts.cGC){charts.cGC.destroy();delete charts.cGC;}return;}
+  wrap.style.display='block';if(nota)nota.style.display='none';
+  const d=sl(all,'GC'),cd=gc();wrap.style.height=Math.max(150,d.length*30+60)+'px';
+  mc('cGC',{type:'bar',data:{labels:d.map(p=>p.nome),datasets:[{label:'Gols contra',data:d.map(p=>p.gc),backgroundColor:'#ec4899cc',borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{...cd.plugins,legend:{display:false},datalabels:{color:'#fff',anchor:'center',align:'center',font:{size:10,weight:'bold'},formatter:v=>v}},scales:{x:{...cd.scales.x,ticks:{...(cd.scales.x.ticks||{}),precision:0,stepSize:1}},y:{...cd.scales.y,ticks:{...(cd.scales.y.ticks||{}),font:{size:9}}}}},plugins:[ChartDataLabels]});
+}
 function renderFairPlay(a){
   const d=sl([...a].sort((x,y)=>x.pen-y.pen),'FP');const mx=Math.max(...a.map(p=>p.pen))||1;
   document.getElementById('fpList').innerHTML=d.map((p,i)=>`<div class="row-item"><div class="rb ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${i+1}</div><span style="font-size:.8rem;font-weight:700;flex:1">${p.nome}</span><span class="badge" style="background:${p.pen===0?'#16a34a22':p.pen<4?'#f59e0b22':'#ef444422'};color:${p.pen===0?'#16a34a':p.pen<4?'#f59e0b':'#ef4444'}">${p.pen===0?'✅ Sem punições':'-'+p.pen+' pts'}</span><div class="pbar"><div style="height:100%;border-radius:3px;background:${p.pen===0?'#16a34a':p.pen<4?'#f59e0b':'#ef4444'};width:${(p.pen/mx)*100}%"></div></div></div>`).join('');
@@ -1846,11 +2060,12 @@ function renderTab(tab){
   }
   if(tab==='attack'){chartOff(a);chartEff(a);chartGoalYear();}
   if(tab==='defense'){chartZMV(a);renderRegularity();}
-  if(tab==='discipline'){chartDisc(a);chartDiscImp(a);renderFairPlay(a);}
+  if(tab==='discipline'){chartDisc(a);chartDiscImp(a);chartGC(a);renderFairPlay(a);}
   if(tab==='evolution'){chartEvol();chartPtsYear();}
   if(tab==='profile'){renderRadar();}
   if(tab==='table'){renderTable(1);}
   if(tab==='selecao'){renderSelecao();}
+  if(tab==='jogos'&&window.JOGOS){JOGOS.abrirAba();}
 }
 
 // ════════════════════════════════════════════
@@ -2965,7 +3180,7 @@ async function saveToStorage(){
   }
   const now = new Date();
   const fmt = now.toLocaleDateString('pt-BR')+' '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  const payload = {data:rawData, date:fmt, total:rawData.length, baseSig:_embSig()};
+  const payload = {data:(window.JOGOS?JOGOS.baseParaSalvar():rawData), date:fmt, total:rawData.length, baseSig:_embSig()};
 
   // Salvar no localStorage (sessão local)
   try{
@@ -2982,7 +3197,7 @@ async function saveToStorage(){
     }
     return String(v);
   }
-  const linhas = rawData.map(r => {
+  const linhas = (window.JOGOS?JOGOS.baseParaSalvar():rawData).map(r => {
     const posStr = r.pos ? ',pos:"'+r.pos+'"' : '';
     return '{ano:'+r.ano+',col:'+(r.col||0)+',nome:"'+r.nome+'"'+posStr
       +',pts:'+fv(r.pts)+',g:'+fv(r.g)+',as:'+fv(r.as)+',gas:'+fv(r.gas)
@@ -2994,7 +3209,7 @@ async function saveToStorage(){
   const novoEmbedded = 'const EMBEDDED=[\n' + linhas.join(',\n') + '\n];';
 
   // Pegar o HTML atual da página e substituir o EMBEDDED
-  const htmlAtual = document.documentElement.outerHTML;
+  const htmlAtual = window.JOGOS ? JOGOS.limparHTML(document.documentElement.outerHTML) : document.documentElement.outerHTML;
   // Usar âncora de comentário única para localizar o bloco EMBEDDED
   const _ANCHOR_START = '// EMBEDDED DATA — Parebas';
   const _ANCHOR_END   = '\n];';
@@ -4230,6 +4445,7 @@ function gerarPDF(modo){
 
 
 window.addEventListener('load',()=>{
+  try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth<=768){Chart.defaults.font.size=10;} }catch(e){}
   try{ const found=loadFromStorage(); if(!found) loadEmbedded(); }catch(e){ loadEmbedded(); }
   // Pré-preencher link do Apps Script se não houver vínculo salvo
   (function(){
@@ -4245,4 +4461,1180 @@ window.addEventListener('load',()=>{
 });
 </script>
 
-<div style="position: fixed; bottom: 1.5rem; right: 1.5rem; background: rgb(22, 163, 74); color: rgb(255, 255, 255); padding: 0.75rem 1.2rem; border-radius: 0.65rem; font-weight: 700; font-size: 0.85rem; z-index: 9999; box-shadow: rgba(0, 0, 0, 0.333) 0px 4px 20px; max-width: 340px;">✅ Base importada! 101 registros — Anos: 2024, 2025, 2026</div></body></html>
+<div id="jgModal" class="jg-modal"><div id="jgSheet" class="jg-sheet"></div></div>
+<script id="jogosScript">
+/* ══════════════════════════════════════════════════════════════
+   JOGOS DO ANO — núcleo: utilitários, SHA-256, agregação e mescla
+   Pontos = V×4 + E×2 + D×1 + 7h15 − CAM − CAZ×2 − CAV×3 − MEN
+   (fórmula conferida contra as 262 linhas da planilha rev01)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+const JG = window.JOGOS = {
+  dados: null, ano: null, per: 'mes', met: 'aprov', jog: '',
+  admin: false, baseSnap: {}, ui: null, form: null, mf: null,
+  pend: {dias: [], del: [], meta: false},
+  fonte: 'nenhuma', sync: {estado: 'ocioso', msg: ''},
+  PASS_HASH: 'f1d8d8afb781553e714b8a3530032f6d3db5be29eee3709e41a634546bd1977a',
+  KEYS: {cache: 'parebas_jogos_cache', cfg: 'parebas_gh_cfg', tok: 'parebas_gh_token', auth: 'parebas_jogos_auth'},
+  CFG_PADRAO: {owner: 'diretoria01lancer', repo: 'perebas', branch: 'main', path: 'jogos.json'},
+  MIN_JOGOS: 5
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MES3 = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const DSEM = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const fmtData = iso => iso ? iso.slice(8,10) + '/' + iso.slice(5,7) + '/' + iso.slice(0,4) : '';
+const diaSemana = iso => DSEM[new Date(iso + 'T12:00:00').getDay()];
+const nf = (v, d) => Number(v).toLocaleString('pt-BR', {minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d});
+const hoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const dataValida = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T12:00:00')) && new Date(s + 'T12:00:00').toISOString().slice(0,10) === s;
+Object.assign(JG, {$, esc, norm, MESES, MES3, fmtData, diaSemana, nf, hoje, dataValida});
+
+JG.vazio = () => ({versao: 1, atualizadoEm: null, senhaHash: '', jogadores: {}, pagos: {}, aplicados: [], dias: []});
+JG.dados = JG.vazio();
+
+/* ── SHA-256 (independente de crypto.subtle: funciona em file:// e http) ── */
+JG.sha256 = function(str){
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+  const K = [], H = [];
+  for (let n = 2, c = 0; c < 64; n++) {
+    let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; }
+    if (p) { if (c < 8) H.push(frac(Math.sqrt(n))); K.push(frac(Math.cbrt(n))); c++; }
+  }
+  const b = Array.from(new TextEncoder().encode(str)), l = b.length * 8;
+  b.push(0x80); while (b.length % 64 !== 56) b.push(0);
+  for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
+  let h = H.slice(); const w = new Array(64);
+  for (let i = 0; i < b.length; i += 64) {
+    for (let t = 0; t < 16; t++) w[t] = (b[i+4*t] << 24) | (b[i+4*t+1] << 16) | (b[i+4*t+2] << 8) | b[i+4*t+3];
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(w[t-15],7) ^ rotr(w[t-15],18) ^ (w[t-15] >>> 3);
+      const s1 = rotr(w[t-2],17) ^ rotr(w[t-2],19) ^ (w[t-2] >>> 10);
+      w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+    }
+    let [a, bb, c, d, e, f, g, hh] = h;
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25), ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + K[t] + w[t]) | 0;
+      const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22), mj = (a & bb) ^ (a & c) ^ (bb & c);
+      const t2 = (S0 + mj) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    h = [h[0]+a|0, h[1]+bb|0, h[2]+c|0, h[3]+d|0, h[4]+e|0, h[5]+f|0, h[6]+g|0, h[7]+hh|0];
+  }
+  return h.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
+};
+
+/* ── Dados auxiliares ── */
+JG.diasDoAno = ano => JG.dados.dias.filter(d => +d.data.slice(0,4) === +ano).sort((a,b) => a.data < b.data ? -1 : 1);
+JG.anos = () => [...new Set(JG.dados.dias.map(d => +d.data.slice(0,4)))].sort((a,b) => a - b);
+
+// linhas do dashboard que NÃO vieram das partidas (base importada/embutida), mais as guardadas em snapshot
+JG.baseRows = () => {
+  const b = (typeof rawData !== 'undefined' ? rawData : []).filter(r => !r._jg);
+  const anos = new Set(b.map(r => +r.ano));
+  Object.keys(JG.baseSnap).forEach(a => { if (!anos.has(+a)) JG.baseSnap[a].forEach(r => b.push(r)); });
+  return b;
+};
+JG.baseParaSalvar = () => JG.baseRows();
+
+JG.roster = () => {
+  const s = new Set(Object.keys(JG.dados.jogadores));
+  JG.baseRows().forEach(r => r.nome && s.add(r.nome));
+  JG.dados.dias.forEach(d => {
+    (d.chegaram||[]).concat(d.men||[]).forEach(n => s.add(n));
+    Object.keys(d.times||{}).forEach(l => (d.times[l]||[]).forEach(n => s.add(n)));
+    (d.partidas||[]).forEach(p => (p.A||[]).concat(p.B||[]).forEach(n => s.add(n)));
+  });
+  return [...s].sort((a,b) => a.localeCompare(b, 'pt-BR'));
+};
+JG.canon = nome => {
+  const n = norm(nome); if (!n) return '';
+  const hit = JG.roster().find(x => norm(x) === n);
+  return hit || String(nome).replace(/\s+/g, ' ').trim();
+};
+JG.posDe = nome => {
+  const j = JG.dados.jogadores[nome]; if (j && j.pos) return j.pos;
+  const rs = JG.baseRows().filter(r => r.nome === nome && r.pos).sort((a,b) => b.ano - a.ano);
+  return rs.length ? String(rs[0].pos).toUpperCase() : 'MEI';
+};
+JG.pagoDe = (nome, ano) => {
+  const p = JG.dados.pagos[ano] && JG.dados.pagos[ano][nome];
+  if (p === 0 || p === 1) return p;
+  const r = JG.baseRows().find(r => r.nome === nome && +r.ano === +ano && (r.pago === 0 || r.pago === 1));
+  return r ? r.pago : 1; // regra atual: todos adimplentes, salvo marcação contrária
+};
+
+/* ── Agregação: partidas → totais por jogador ── */
+JG.agregar = function(dias){
+  const P = {};
+  const get = n => P[n] || (P[n] = {nome: n, pj: 0, v: 0, e: 0, d: 0, g: 0, as: 0, cam: 0, caz: 0, cav: 0, h715: 0, zmv: 0, men: 0, menp: 0, gc: 0, dias: 0});
+  dias.forEach(dia => {
+    const pres = new Set();
+    (dia.partidas || []).forEach(p => {
+      ['A','B'].forEach(t => (p[t] || []).forEach(n => {
+        const x = get(n); x.pj++; pres.add(n);
+        if (p.res === 'E') x.e++; else if (p.res === t) x.v++; else if (p.res === 'A' || p.res === 'B') x.d++;
+      }));
+      (p.zmv || []).forEach(n => { get(n).zmv++; }); // ZMV vale por partida
+      Object.keys(p.ev || {}).forEach(n => {
+        const e = p.ev[n], x = get(n);
+        x.g += +e.g || 0; x.gc += +e.gc || 0; x.as += +e.as || 0; x.cam += +e.cam || 0; x.caz += +e.caz || 0; x.cav += +e.cav || 0;
+      });
+    });
+    (dia.chegaram || []).forEach(n => { get(n).h715++; pres.add(n); });
+    (dia.men || []).forEach(n => { const x = get(n); x.men++; x.menp += JG.pesoMen(String(dia.data).slice(0, 4)); });
+    pres.forEach(n => get(n).dias++);
+  });
+  return P;
+};
+/* Placar da partida. Regra do racha para gol contra (GC): tira 1 gol do time de quem fez e soma 1 ao adversário.
+   JG.REGRA_GC = 'padrao' passa a só somar 1 ao adversário (regra oficial do futebol). O GC nunca desconta pontos do jogador. */
+JG.REGRA_GC = 'liquido';
+JG.placar = p => {
+  const soma = (t, k) => (p[t] || []).reduce((a, n) => a + ((p.ev && p.ev[n] && +p.ev[n][k]) || 0), 0);
+  const ga = soma('A', 'g'), gb = soma('B', 'g'), ca = soma('A', 'gc'), cb = soma('B', 'gc');
+  return JG.REGRA_GC === 'padrao' ? [ga + cb, gb + ca] : [Math.max(0, ga - ca + cb), Math.max(0, gb - cb + ca)]; // placar nunca fica negativo
+};
+/* MEN (marcou e não foi): −2 pontos em 2024 e 2025; −3 a partir de 2026. */
+JG.pesoMen = ano => +ano <= 2025 ? 2 : 3;
+JG.pontos = x => 4*x.v + 2*x.e + x.d + x.h715 - x.cam - 2*x.caz - 3*x.cav - (x.menp !== undefined ? x.menp : x.men * 3);
+JG.aprov = x => x.pj ? (4*x.v + 2*x.e + x.d) / (4*x.pj) * 100 : 0;
+
+// linhas no formato interno do dashboard (mesmos campos do EMBEDDED)
+JG.linhasDash = function(ano){
+  const P = JG.agregar(JG.diasDoAno(ano));
+  const arr = Object.values(P).map(x => {
+    const v4 = 4*x.v, e2 = 2*x.e, d1 = x.d;
+    return {
+      ano: +ano, col: 0, nome: x.nome, pos: JG.posDe(x.nome), pts: JG.pontos(x), g: x.g, as: x.as, gas: x.g + x.as,
+      zmv: x.zmv, v4, e2, d1, pj: x.pj, pg: x.v, aprov: x.pj ? +((v4+e2+d1)/(x.pj*4)*100).toFixed(1) : 0,
+      cam: x.cam, caz: x.caz, cav: x.cav, h715: x.h715, men: x.men, gc: x.gc, gpp: x.pj ? +(x.g/x.pj).toFixed(2) : 0,
+      pago: JG.pagoDe(x.nome, ano), _jg: 1
+    };
+  });
+  arr.sort((a,b) => b.pts - a.pts || b.aprov - a.aprov || b.gas - a.gas || a.nome.localeCompare(b.nome, 'pt-BR'));
+  arr.forEach((r,i) => r.col = i + 1);
+  return arr;
+};
+
+/* ── Mescla com o dashboard (idempotente) ── */
+JG.anoAplicado = ano => JG.dados.aplicados.includes(+ano);
+JG.mergeRaw = function(raw){
+  let base = raw.filter(r => !r._jg);
+  const anosBase = new Set(base.map(r => +r.ano));
+  // snapshots: se a base importada trouxe o ano de volta, o snapshot é atualizado
+  Object.keys(JG.baseSnap).forEach(a => { if (anosBase.has(+a)) delete JG.baseSnap[a]; });
+  const anosJogos = JG.anos();
+  const aplicar = anosJogos.filter(a => {
+    const temBase = anosBase.has(a) || !!JG.baseSnap[a];
+    return !temBase || JG.anoAplicado(a);
+  });
+  const out = [];
+  base.forEach(r => {
+    if (aplicar.includes(+r.ano)) { (JG.baseSnap[r.ano] = JG.baseSnap[r.ano] || []).push(r); }
+    else out.push(r);
+  });
+  // anos que deixaram de ser aplicados voltam do snapshot
+  Object.keys(JG.baseSnap).forEach(a => {
+    if (!aplicar.includes(+a)) { JG.baseSnap[a].forEach(r => out.push(r)); delete JG.baseSnap[a]; }
+  });
+  aplicar.forEach(a => JG.linhasDash(a).forEach(r => out.push(r)));
+  return out;
+};
+
+/* ── Conferência: números das partidas × resumo anterior ── */
+JG.conferir = function(ano){
+  const antes = (JG.baseSnap[ano] || (typeof rawData !== 'undefined' ? rawData.filter(r => !r._jg && +r.ano === +ano) : []));
+  const novas = JG.linhasDash(ano);
+  const campos = [['pts','Pontos'],['pj','PJ'],['pg','PG'],['g','G'],['as','AS'],['zmv','ZMV'],['h715','7h15'],['cam','CAM'],['caz','CAZ'],['cav','CAV'],['men','MEN']];
+  const A = {}, N = {};
+  antes.forEach(r => A[norm(r.nome)] = r); novas.forEach(r => N[norm(r.nome)] = r);
+  const difs = []; let iguais = 0;
+  Object.keys(Object.assign({}, A, N)).forEach(k => {
+    const a = A[k], n = N[k];
+    if (!a) { difs.push({nome: n.nome, so: 'partidas', campos: []}); return; }
+    if (!n) { difs.push({nome: a.nome, so: 'resumo', campos: []}); return; }
+    const cs = campos.filter(c => (+a[c[0]] || 0) !== (+n[c[0]] || 0)).map(c => ({c: c[1], antes: +a[c[0]] || 0, depois: +n[c[0]] || 0}));
+    if (cs.length) difs.push({nome: n.nome, so: '', campos: cs}); else iguais++;
+  });
+  difs.sort((x,y) => y.campos.length - x.campos.length);
+  return {temAntes: antes.length > 0, totalAntes: antes.length, totalNovas: novas.length, iguais, difs};
+};
+
+
+/* ── Prêmios: Maestro do ano e melhor da posição ──
+   Índice = média de 3 notas (0 a 100, posto percentil entre os elegíveis):
+   1) pontos por jogo, comparado na mesma posição; 2) saldo de gols em campo por jogo; 3) % de jogos vencidos com gol ou assistência. */
+JG.premios = function(ano, min){
+  const dias = JG.diasDoAno(ano), S = {};
+  const get = n => S[n] || (S[n] = {nome: n, pj: 0, sal: 0, dec: 0});
+  dias.forEach(d => (d.partidas || []).forEach(p => {
+    const [sa, sb] = JG.placar(p);
+    ['A', 'B'].forEach(t => (p[t] || []).forEach(n => {
+      const x = get(n); x.pj++; x.sal += (t === 'A' ? sa - sb : sb - sa);
+      if (p.res === t) { const e = (p.ev || {})[n] || {}; if ((+e.g || 0) > 0 || (+e.as || 0) > 0) x.dec++; }
+    }));
+  }));
+  const ag = JG.agregar(dias);
+  const all = Object.values(S).filter(x => x.pj >= min).map(x => ({
+    nome: x.nome, pos: JG.posDe(x.nome), pj: x.pj,
+    ptj: JG.pontos(ag[x.nome]) / x.pj, salj: x.sal / x.pj, dec: x.dec / x.pj * 100
+  }));
+  const pr = (arr, v) => { let l = 0, e = 0; arr.forEach(a => { if (Math.abs(a - v) < 1e-9) e++; else if (a < v) l++; }); return (l + e / 2) / arr.length * 100; };
+  const porPos = {}; all.forEach(x => (porPos[x.pos] = porPos[x.pos] || []).push(x));
+  all.forEach(x => {
+    const g = porPos[x.pos].length >= 3 ? porPos[x.pos] : all;
+    x.fallback = porPos[x.pos].length < 3;
+    x.n1 = pr(g.map(y => y.ptj), x.ptj); x.n2 = pr(all.map(y => y.salj), x.salj); x.n3 = pr(all.map(y => y.dec), x.dec);
+    x.indice = (x.n1 + x.n2 + x.n3) / 3;
+  });
+  const ord = (a, b) => b.indice - a.indice || b.ptj - a.ptj || a.nome.localeCompare(b.nome, 'pt-BR');
+  all.sort(ord);
+  const melhores = {};
+  Object.keys(porPos).forEach(p => { if (porPos[p].length >= 5) melhores[p] = porPos[p].slice().sort(ord)[0]; });
+  const qtd = {}; Object.keys(porPos).forEach(p => qtd[p] = porPos[p].length);
+  return {min, lista: all, maestro: all[0] || null, melhores, qtd};
+};
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   JOGOS DO ANO — persistência: cache local + jogos.json no GitHub
+   Leitura pública: jogos.json servido pelo GitHub Pages.
+   Escrita: API de contents do GitHub com token do próprio usuário
+   (guardado só neste aparelho; nunca vai para o código da página).
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, {esc} = JG;
+
+const b64enc = s => { const by = new TextEncoder().encode(s); let bin = ''; const CH = 0x8000;
+  for (let i = 0; i < by.length; i += CH) bin += String.fromCharCode.apply(null, by.subarray(i, i + CH)); return btoa(bin); };
+const b64dec = s => { const bin = atob(String(s).replace(/\s/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
+const clone = o => JSON.parse(JSON.stringify(o));
+
+JG.cfg = () => { let c = {}; try { c = JSON.parse(localStorage.getItem(JG.KEYS.cfg) || '{}'); } catch (e) {} return Object.assign({}, JG.CFG_PADRAO, c); };
+JG.token = () => { try { return localStorage.getItem(JG.KEYS.tok) || ''; } catch (e) { return ''; } };
+JG.temPend = () => JG.pend.dias.length > 0 || JG.pend.del.length > 0 || JG.pend.meta;
+
+JG.normalizar = function(j){
+  const d = JG.vazio(); if (!j || typeof j !== 'object') return d;
+  d.versao = 1; d.atualizadoEm = j.atualizadoEm || null; d.senhaHash = j.senhaHash || '';
+  d.jogadores = j.jogadores && typeof j.jogadores === 'object' ? j.jogadores : {};
+  d.pagos = j.pagos && typeof j.pagos === 'object' ? j.pagos : {};
+  d.aplicados = Array.isArray(j.aplicados) ? j.aplicados.map(Number) : [];
+  d.dias = (Array.isArray(j.dias) ? j.dias : []).filter(x => x && JG.dataValida(x.data)).map(x => ({
+    data: x.data, chegaram: x.chegaram || [], men: x.men || [],
+    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {})),
+    _times: x.times,
+    _zmvDia: x.zmv || []
+  })).map(x => { // formato antigo (ZMV por dia) passa para a 1ª partida
+    if (x._zmvDia.length && x.partidas.length) x.partidas[0].zmv = [...new Set(x.partidas[0].zmv.concat(x._zmvDia))];
+    delete x._zmvDia;
+    const tm = {}; ['A', 'B', 'C', 'D'].forEach(l => { const a = x._times && Array.isArray(x._times[l]) ? x._times[l] : []; if (a.length) tm[l] = a.slice(); });
+    delete x._times; if (Object.keys(tm).length) x.times = tm;
+    return x;
+  }).sort((a, b) => a.data < b.data ? -1 : 1);
+  return d;
+};
+
+JG.serializar = d => {
+  const topo = {versao: 1, atualizadoEm: d.atualizadoEm, senhaHash: d.senhaHash || '', jogadores: d.jogadores, pagos: d.pagos, aplicados: d.aplicados};
+  const t = JSON.stringify(topo); // remove a chave final e acrescenta uma linha por dia
+  return t.slice(0, -1) + ',"dias":[\n' + d.dias.map(x => JSON.stringify(x)).join(',\n') + '\n]}\n';
+};
+
+/* ── cache local ── */
+JG.salvarCache = function(){
+  try { localStorage.setItem(JG.KEYS.cache, JSON.stringify({dados: JG.dados, pend: JG.pend})); } catch (e) {}
+};
+JG.carregarCache = function(){
+  try {
+    const c = JSON.parse(localStorage.getItem(JG.KEYS.cache) || 'null');
+    if (c && c.dados) { JG.dados = JG.normalizar(c.dados); JG.pend = Object.assign({dias: [], del: [], meta: false}, c.pend || {}); JG.fonte = 'cache'; }
+  } catch (e) {}
+};
+
+/* ── marcações de alteração pendente ── */
+JG.marcarDia = dt => { if (!JG.pend.dias.includes(dt)) JG.pend.dias.push(dt); JG.pend.del = JG.pend.del.filter(x => x !== dt); };
+JG.marcarDel = dt => { if (!JG.pend.del.includes(dt)) JG.pend.del.push(dt); JG.pend.dias = JG.pend.dias.filter(x => x !== dt); };
+JG.marcarMeta = () => { JG.pend.meta = true; };
+
+// aplica as pendências locais por cima de uma versão remota
+JG.aplicarPend = function(remoto){
+  const m = JG.normalizar(clone(remoto)), loc = JG.dados;
+  const tira = dt => { m.dias = m.dias.filter(x => x.data !== dt); };
+  JG.pend.dias.forEach(dt => { const d = loc.dias.find(x => x.data === dt); tira(dt); if (d) m.dias.push(clone(d)); });
+  JG.pend.del.forEach(tira);
+  if (JG.pend.meta) {
+    m.jogadores = Object.assign({}, m.jogadores, loc.jogadores);
+    Object.keys(loc.pagos).forEach(a => { m.pagos[a] = Object.assign({}, m.pagos[a] || {}, loc.pagos[a]); });
+    m.aplicados = loc.aplicados.slice();
+    if (loc.senhaHash) m.senhaHash = loc.senhaHash;
+  }
+  m.dias.sort((a, b) => a.data < b.data ? -1 : 1);
+  return m;
+};
+
+/* ── leitura pública (GitHub Pages) ── */
+JG.buscarRemoto = async function(){
+  try {
+    const cfg = JG.cfg();
+    const url = cfg.path + (cfg.path.includes('?') ? '&' : '?') + 'v=' + Date.now();
+    const r = await fetch(url, {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const remoto = JG.normalizar(await r.json());
+    JG.dados = JG.temPend() ? JG.aplicarPend(remoto) : remoto;
+    JG.fonte = 'github'; JG.salvarCache(); return true;
+  } catch (e) { if (JG.fonte !== 'cache') JG.fonte = 'nenhuma'; return false; }
+};
+
+/* ── escrita (API do GitHub) ── */
+async function erroGH(res){
+  let msg = ''; try { msg = (await res.json()).message || ''; } catch (e) {}
+  if (res.status === 401) return 'Token inválido ou expirado. Gere um novo e reconecte.';
+  if (res.status === 403 || res.status === 404) return 'Sem permissão neste repositório. O token precisa de "Contents: Read and write" no repositório correto.';
+  return 'GitHub respondeu ' + res.status + (msg ? ': ' + msg : '');
+}
+const hdrs = (tok, raw) => ({Authorization: 'Bearer ' + tok, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'});
+const urlC = cfg => 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + cfg.path.split('/').map(encodeURIComponent).join('/');
+
+async function ghGet(cfg, tok){
+  const u = urlC(cfg) + '?ref=' + encodeURIComponent(cfg.branch);
+  const r = await fetch(u, {headers: hdrs(tok), cache: 'no-store'});
+  if (r.status === 404) return {sha: null, dados: null};
+  if (!r.ok) throw new Error(await erroGH(r));
+  const j = await r.json(); let txt;
+  if (j.content && j.encoding === 'base64') txt = b64dec(j.content);
+  else { const r2 = await fetch(u, {headers: hdrs(tok, true), cache: 'no-store'}); if (!r2.ok) throw new Error(await erroGH(r2)); txt = await r2.text(); }
+  return {sha: j.sha, dados: JSON.parse(txt)};
+}
+
+JG.testarConexao = async function(cfg, tok){
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo, {headers: hdrs(tok), cache: 'no-store'});
+  if (!r.ok) throw new Error(await erroGH(r));
+  const j = await r.json();
+  return {nome: j.full_name, privado: !!j.private, push: !(j.permissions && j.permissions.push === false)};
+};
+
+JG.setSync = function(estado, msg){ JG.sync = {estado, msg: msg || ''}; if (JG.atualizarStatus) JG.atualizarStatus(); };
+
+JG.sincronizar = async function(msg){
+  const tok = JG.token(), cfg = JG.cfg();
+  if (!tok) { JG.setSync('local', 'Salvo só neste aparelho. Conecte o GitHub para publicar.'); return {ok: false, motivo: 'sem-token'}; }
+  if (!JG.temPend()) { JG.setSync('ok', 'Tudo sincronizado.'); return {ok: true, nada: true}; }
+  JG.setSync('enviando', 'Enviando ao GitHub…');
+  try {
+    for (let t = 0; t < 4; t++) {
+      const {sha, dados} = await ghGet(cfg, tok);
+      const m = JG.aplicarPend(dados || JG.vazio());
+      m.atualizadoEm = new Date().toISOString();
+      const body = {message: msg || 'Jogos: atualização pelo dashboard', content: b64enc(JG.serializar(m)), branch: cfg.branch};
+      if (sha) body.sha = sha;
+      const res = await fetch(urlC(cfg), {method: 'PUT', headers: Object.assign({'Content-Type': 'application/json'}, hdrs(tok)), body: JSON.stringify(body)});
+      if (res.ok) {
+        JG.dados = m; JG.pend = {dias: [], del: [], meta: false}; JG.fonte = 'github'; JG.salvarCache();
+        JG.setSync('ok', 'Publicado no GitHub.'); return {ok: true};
+      }
+      if (res.status === 409 || res.status === 422) continue; // alguém gravou antes: busca de novo e refaz
+      throw new Error(await erroGH(res));
+    }
+    throw new Error('Não consegui gravar após 4 tentativas: o arquivo mudou várias vezes. Tente de novo.');
+  } catch (e) {
+    let m = e.message || String(e);
+    if (e instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(m)) m = 'Sem conexão com o GitHub. O lançamento ficou salvo neste aparelho e será enviado quando houver internet (toque em "Enviar agora").';
+    JG.setSync('erro', m); return {ok: false, motivo: 'erro', msg: m};
+  }
+};
+
+// grava localmente, atualiza o dashboard e tenta publicar
+JG.persistir = async function(msg){
+  JG.dados.atualizadoEm = new Date().toISOString();
+  JG.salvarCache();
+  JG.reaplicar();
+  return JG.sincronizar(msg);
+};
+
+JG.reaplicar = function(){
+  try { if (typeof init === 'function' && typeof rawData !== 'undefined') init(); } catch (e) { console.warn('reaplicar:', e); }
+  if (JG.render) JG.render();
+};
+
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   JOGOS DO ANO — aba: botões por ano, resumo, períodos e partidas
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, {$, esc, nf, fmtData, diaSemana, MES3, MESES} = JG;
+JG.ACTS = {}; JG.CHG = {};
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-jg]'); if (b && JG.ACTS[b.dataset.jg]) { if (b.tagName !== 'INPUT') e.preventDefault(); JG.ACTS[b.dataset.jg](b.dataset, b, e); } });
+document.addEventListener('change', e => { const n = e.target && e.target.dataset && e.target.dataset.jgch; if (n && JG.CHG[n]) JG.CHG[n](e.target.value, e.target); });
+document.addEventListener('input', e => { const n = e.target && e.target.dataset && e.target.dataset.jgin; if (n && JG.CHG[n]) JG.CHG[n](e.target.value, e.target); });
+
+/* ── Períodos e métricas ── */
+const PERS = {
+  mes: {nome: 'Mensal', n: 12, lab: i => MES3[i] + '/' + JG.ano, idx: m => m},
+  bim: {nome: 'Bimestral', n: 6, lab: i => MES3[2*i] + '–' + MES3[2*i+1] + '/' + JG.ano, idx: m => m >> 1},
+  tri: {nome: 'Trimestral', n: 4, lab: i => (i+1) + 'º tri/' + JG.ano, idx: m => Math.floor(m / 3)},
+  sem: {nome: 'Semestral', n: 2, lab: i => (i+1) + 'º sem/' + JG.ano, idx: m => m >= 6 ? 1 : 0}
+};
+const sum = (o, k) => Object.values(o).reduce((s, x) => s + (x[k] || 0), 0);
+const MET = {
+  aprov: {nome: 'Aproveitamento (%)', fn: x => x.pj ? JG.aprov(x) : null, fmt: v => nf(v, 1) + '%', melhor: 'max'},
+  ptj:   {nome: 'Pontos por jogo', fn: x => x.pj ? JG.pontos(x) / x.pj : null, fmt: v => nf(v, 2), melhor: 'max'},
+  pts:   {nome: 'Pontos', fn: x => (x.pj || x.h715 || x.men) ? JG.pontos(x) : null, fmt: v => nf(v, 0), melhor: 'max'},
+  gpj:   {nome: 'Gols por jogo', fn: x => x.pj ? x.g / x.pj : null, fmt: v => nf(v, 2), melhor: 'max'},
+  gaspj: {nome: 'G+AS por jogo', fn: x => x.pj ? (x.g + x.as) / x.pj : null, fmt: v => nf(v, 2), melhor: 'max'},
+  pres:  {nome: 'Presença antes das 7h15 (%)', fn: x => x.dias ? x.h715 / x.dias * 100 : null, fmt: v => nf(v, 0) + '%', melhor: 'max'},
+  disc:  {nome: 'Cartões por jogo', fn: x => x.pj ? (x.cam + x.caz + x.cav) / x.pj : null, fmt: v => nf(v, 2), melhor: 'min'}
+};
+JG.MET = MET; JG.PERS = PERS;
+
+JG.porPeriodo = function(ano, per){
+  const P = PERS[per], dias = JG.diasDoAno(ano), blocos = {};
+  dias.forEach(d => { const i = P.idx(+d.data.slice(5, 7) - 1); (blocos[i] = blocos[i] || []).push(d); });
+  const ids = Object.keys(blocos).map(Number).sort((a, b) => a - b);
+  const jog = {}, grupo = {};
+  ids.forEach(i => {
+    const A = JG.agregar(blocos[i]);
+    Object.keys(A).forEach(n => { (jog[n] = jog[n] || {})[i] = A[n]; });
+    const g = {pj: 0, v: 0, e: 0, d: 0, g: 0, as: 0, cam: 0, caz: 0, cav: 0, h715: 0, zmv: 0, men: 0, menp: 0, dias: 0};
+    Object.keys(g).forEach(k => g[k] = sum(A, k)); grupo[i] = g;
+  });
+  return {ids, labels: ids.map(i => P.lab(i)), jog, grupo, nDias: dias.length};
+};
+
+// melhor/pior período de uma série (usa só períodos com amostra mínima, se houver)
+function extremos(serie, met){
+  const ok = serie.filter(s => s.v != null && s.pj >= JG.MIN_JOGOS), base = ok.length ? ok : serie.filter(s => s.v != null);
+  if (!base.length) return {};
+  const melhor = MET[met].melhor === 'min' ? (a, b) => a.v < b.v : (a, b) => a.v > b.v;
+  let best = base[0], worst = base[0];
+  base.forEach(s => { if (melhor(s, best)) best = s; if (melhor(worst, s)) worst = s; });
+  return {best, worst, amostraOk: ok.length > 0};
+}
+
+/* ── Topo: status, barra de admin, botões de ano ── */
+JG.atualizarStatus = function(){
+  const el = $('jgStatus'); if (!el) return;
+  const s = JG.sync || {}; let txt = '', cls = '';
+  const quant = JG.pend.dias.length + JG.pend.del.length + (JG.pend.meta ? 1 : 0);
+  if (s.estado === 'enviando') { txt = '⏳ Enviando ao GitHub…'; cls = 'warn'; }
+  else if (s.estado === 'erro') { txt = '⚠️ ' + s.msg; cls = 'err'; }
+  else if (quant) { txt = '⏳ ' + quant + ' alteração(ões) só neste aparelho' + (JG.token() ? '' : ' · conecte o GitHub'); cls = 'warn'; }
+  else if (JG.fonte === 'github') { txt = '✅ Dados do GitHub' + (JG.dados.atualizadoEm ? ' · ' + new Date(JG.dados.atualizadoEm).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}) : ''); cls = 'ok'; }
+  else if (JG.fonte === 'cache') { txt = 'Dados guardados neste aparelho'; }
+  else { txt = 'Nenhuma partida publicada ainda'; }
+  el.className = 'jg-status ' + cls; el.textContent = txt;
+  const bs = $('jgBtnSync'); if (bs) bs.style.display = (quant && JG.token()) ? '' : 'none';
+};
+
+JG.render = function(){
+  const root = $('jgConteudo'); if (!root) return;
+  const anos = JG.anos();
+  if (!anos.includes(JG.ano)) JG.ano = anos.length ? anos[anos.length - 1] : null;
+  document.body.classList.toggle('jg-admin-on', !!JG.admin);
+  JG.atualizarStatus();
+  $('jgAnos').innerHTML = anos.map(a => '<button class="jg-ano' + (a === JG.ano ? ' on' : '') + '" data-jg="ano" data-a="' + a + '">' + a + '</button>').join('');
+  if (!JG.ano) {
+    root.innerHTML = '<div class="jg-vazio">Nenhuma partida registrada ainda.<span class="jg-adm"> Use <b>Lançar partidas do dia</b> ou <b>Importar Excel</b> para começar.</span></div>';
+    return;
+  }
+  root.innerHTML = resumoAno(JG.ano) + blocoAplicacao(JG.ano) + blocoPeriodos(JG.ano) + blocoPremios(JG.ano) + listaPartidas(JG.ano);
+  desenharGrafico();
+};
+
+function resumoAno(ano){
+  const dias = JG.diasDoAno(ano), P = JG.agregar(dias);
+  const partidas = dias.reduce((s, d) => s + (d.partidas || []).length, 0);
+  const t = k => sum(P, k);
+  const cards = [
+    ['Dias de jogo', dias.length], ['Partidas', partidas], ['Jogadores', Object.keys(P).length],
+    ['Gols', t('g')], ['Assistências', t('as')],
+    ['Cartões', '🟨 ' + t('cam') + ' · 🟦 ' + t('caz') + ' · 🟥 ' + t('cav')]
+  ];
+  return '<div class="jg-cards">' + cards.map(c => '<div class="jg-card"><div class="jg-card-v">' + esc(c[1]) + '</div><div class="jg-card-l">' + esc(c[0]) + '</div></div>').join('') + '</div>';
+}
+
+function blocoAplicacao(ano){
+  const temBase = !!JG.baseSnap[ano] || (typeof rawData !== 'undefined' && rawData.some(r => !r._jg && +r.ano === +ano));
+  const ap = JG.anoAplicado(ano);
+  let txt, cls = '';
+  if (!temBase) { txt = '🆕 Ano sem resumo anterior: os números do dashboard vêm direto das partidas.'; cls = 'ok'; }
+  else if (ap) { txt = '✅ Os números de ' + ano + ' no dashboard são calculados a partir das partidas.'; cls = 'ok'; }
+  else { txt = '⏳ O dashboard ainda mostra o resumo anterior de ' + ano + '. Confira as diferenças e aplique para trocar.'; cls = 'warn'; }
+  const btn = temBase ? '<button class="jg-btn jg-adm" data-jg="conferir" data-a="' + ano + '">Conferir e ' + (ap ? 'rever' : 'aplicar') + '</button>' : '';
+  return '<div class="jg-aviso ' + cls + '"><span>' + txt + '</span>' + btn + '</div>';
+}
+
+/* ── Períodos ── */
+function blocoPeriodos(ano){
+  const dados = JG.porPeriodo(ano, JG.per), M = MET[JG.met];
+  const optP = Object.keys(PERS).map(k => '<option value="' + k + '"' + (k === JG.per ? ' selected' : '') + '>' + PERS[k].nome + '</option>').join('');
+  const optM = Object.keys(MET).map(k => '<option value="' + k + '"' + (k === JG.met ? ' selected' : '') + '>' + MET[k].nome + '</option>').join('');
+  const nomes = Object.keys(dados.jog).filter(n => Object.values(dados.jog[n]).some(x => x.pj > 0)).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const optJ = '<option value="">Todos os jogadores</option>' + nomes.map(n => '<option' + (n === JG.jog ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
+  let h = '<div class="jg-sec"><div class="jg-sec-h"><b>📈 Evolução por período</b><span class="jg-dica">Em que época do ano cada jogador rende mais</span></div>';
+  h += '<div class="jg-ctrl"><select data-jgch="per">' + optP + '</select><select data-jgch="met">' + optM + '</select><select data-jgch="jog">' + optJ + '</select></div>';
+  if (!dados.ids.length) return h + '<div class="jg-vazio">Sem partidas neste ano.</div></div>';
+  const serieG = dados.ids.map(i => ({v: M.fn(dados.grupo[i]), pj: dados.grupo[i].pj, i}));
+  const ex = extremos(serieG, JG.met);
+  if (ex.best) h += '<div class="jg-insight">Melhor período do grupo em <b>' + esc(M.nome.toLowerCase()) + '</b>: <b>' + esc(PERS[JG.per].lab(ex.best.i)) + '</b> (' + M.fmt(ex.best.v) + '). Pior: <b>' + esc(PERS[JG.per].lab(ex.worst.i)) + '</b> (' + M.fmt(ex.worst.v) + ').' + (ex.amostraOk ? '' : ' <i>Poucos jogos por período: leitura com cautela.</i>') + '</div>';
+  h += '<div class="jg-chart"><canvas id="jgChartPer"></canvas></div>';
+  if (JG.jog && dados.jog[JG.jog]) h += tabelaJogador(dados, JG.jog);
+  else h += tabelaGeral(dados, nomes, M);
+  h += '<div class="jg-nota">Células claras têm menos de ' + JG.MIN_JOGOS + ' jogos no período e não entram na escolha do melhor. ★ marca o melhor período de cada linha.</div></div>';
+  return h;
+}
+
+function celula(v, pj, M, best, t){
+  if (v == null) return '<td class="jg-c jg-nd">—</td>';
+  const a = (0.10 + 0.45 * t).toFixed(2);
+  return '<td class="jg-c' + (pj < JG.MIN_JOGOS ? ' jg-dim' : '') + (best ? ' jg-best' : '') + '" style="background:rgba(22,163,74,' + a + ')" title="' + pj + ' jogo(s)">' + M.fmt(v) + (best ? ' ★' : '') + '</td>';
+}
+function linhaSerie(rotulo, serie, met, cls){
+  const M = MET[met], vals = serie.filter(s => s.v != null).map(s => s.v);
+  const mn = Math.min(...vals), mx = Math.max(...vals), ex = extremos(serie, met);
+  const tds = serie.map(s => {
+    let t = (s.v != null && mx > mn) ? (s.v - mn) / (mx - mn) : 0.3; if (M.melhor === 'min' && s.v != null && mx > mn) t = 1 - t;
+    return celula(s.v, s.pj, M, ex.best && ex.best.i === s.i, t);
+  }).join('');
+  return '<tr class="' + (cls || '') + '"><th class="jg-sticky">' + rotulo + '</th>' + tds + '<td class="jg-c jg-mel">' + (ex.best ? esc(PERS[JG.per].lab(ex.best.i)) : '—') + '</td></tr>';
+}
+function tabelaGeral(dados, nomes, M){
+  const lab = dados.labels.map(l => '<th>' + esc(l) + '</th>').join('');
+  let h = '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Jogador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
+  h += linhaSerie('Grupo', dados.ids.map(i => ({v: M.fn(dados.grupo[i]), pj: dados.grupo[i].pj, i})), JG.met, 'jg-grupo');
+  const tot = n => Object.values(dados.jog[n]).reduce((s, x) => s + x.pj, 0);
+  nomes.sort((a, b) => tot(b) - tot(a) || a.localeCompare(b, 'pt-BR')).forEach(n => {
+    h += linhaSerie(esc(n), dados.ids.map(i => {
+      const x = dados.jog[n][i]; return {v: x ? M.fn(x) : null, pj: x ? x.pj : 0, i};
+    }), JG.met);
+  });
+  return h + '</tbody></table></div>';
+}
+function tabelaJogador(dados, nome){
+  const lab = dados.labels.map(l => '<th>' + esc(l) + '</th>').join('');
+  let h = '<div class="jg-insight"><b>' + esc(nome) + '</b>: ' + Object.keys(MET).map(k => {
+    const s = dados.ids.map(i => {const x = dados.jog[nome][i]; return {v: x ? MET[k].fn(x) : null, pj: x ? x.pj : 0, i};});
+    const ex = extremos(s, k); return ex.best ? esc(MET[k].nome) + ': ' + esc(PERS[JG.per].lab(ex.best.i)) : null;
+  }).filter(Boolean).slice(0, 3).join(' · ') + '</div>';
+  h += '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Indicador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
+  Object.keys(MET).forEach(k => {
+    h += linhaSerie(esc(MET[k].nome), dados.ids.map(i => {const x = dados.jog[nome][i]; return {v: x ? MET[k].fn(x) : null, pj: x ? x.pj : 0, i};}), k);
+  });
+  const pjs = '<tr class="jg-grupo"><th class="jg-sticky">Jogos</th>' + dados.ids.map(i => '<td class="jg-c">' + ((dados.jog[nome][i] || {}).pj || 0) + '</td>').join('') + '<td class="jg-c">—</td></tr>';
+  return h + pjs + '</tbody></table></div>';
+}
+
+function desenharGrafico(){
+  const cv = $('jgChartPer'); if (!cv || typeof Chart === 'undefined' || !JG.ano) return;
+  if (JG.chart) { try { JG.chart.destroy(); } catch (e) {} JG.chart = null; }
+  const dados = JG.porPeriodo(JG.ano, JG.per), M = MET[JG.met];
+  const ds = [{label: 'Grupo', data: dados.ids.map(i => { const v = M.fn(dados.grupo[i]); return v == null ? null : +v.toFixed(2); }), borderColor: '#16a34a', backgroundColor: '#16a34a33', tension: .25, spanGaps: true, pointRadius: 4}];
+  if (JG.jog && dados.jog[JG.jog]) ds.push({label: JG.jog, data: dados.ids.map(i => { const x = dados.jog[JG.jog][i]; const v = x ? M.fn(x) : null; return v == null ? null : +v.toFixed(2); }), borderColor: '#f59e0b', backgroundColor: '#f59e0b33', tension: .25, spanGaps: true, pointRadius: 4});
+  const cor = (getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#7aab84').trim();
+  JG.chart = new Chart(cv, {type: 'line', data: {labels: dados.labels, datasets: ds}, options: {responsive: true, maintainAspectRatio: false,
+    plugins: {legend: {display: ds.length > 1, labels: {color: cor}}, datalabels: {display: false}, title: {display: true, text: M.nome, color: cor}},
+    scales: {x: {ticks: {color: cor}, grid: {color: '#7aab8422'}}, y: {ticks: {color: cor}, grid: {color: '#7aab8422'}}}}});
+}
+
+/* ── Lista de partidas ── */
+const placar = p => JG.placar(p);
+JG.resTxt = (r, p) => r === 'A' ? 'Time ' + ((p && p.tA) || 'A') + ' venceu' : r === 'B' ? 'Time ' + ((p && p.tB) || 'B') + ' venceu' : r === 'E' ? 'Empate' : 'Sem resultado';
+function chipsEv(p){
+  return Object.keys(p.ev || {}).map(n => {
+    const e = p.ev[n], t = [];
+    if (+e.g) t.push('⚽' + e.g); if (+e.as) t.push('🅰' + e.as); if (+e.cam) t.push('🟨' + e.cam); if (+e.caz) t.push('🟦' + e.caz); if (+e.cav) t.push('🟥' + e.cav); if (+e.gc) t.push('🙃' + e.gc);
+    return t.length ? '<span class="jg-ch">' + esc(n) + ' ' + t.join(' ') + '</span>' : '';
+  }).join('');
+}
+function listaPartidas(ano){
+  const dias = JG.diasDoAno(ano).slice().reverse(), meses = {};
+  dias.forEach(d => { const m = +d.data.slice(5, 7); (meses[m] = meses[m] || []).push(d); });
+  const ordem = Object.keys(meses).map(Number).sort((a, b) => b - a);
+  let h = '<div class="jg-sec"><div class="jg-sec-h"><b>🗓️ Partidas de ' + ano + '</b><span class="jg-dica">' + dias.length + ' dia(s) de jogo</span></div>';
+  ordem.forEach((m, k) => {
+    const ds = meses[m], np = ds.reduce((s, d) => s + d.partidas.length, 0);
+    h += '<details class="jg-mes"' + (k === 0 ? ' open' : '') + '><summary>' + MESES[m - 1] + ' <span class="jg-dica">' + ds.length + ' dia(s) · ' + np + ' partida(s)</span></summary>';
+    ds.forEach(d => {
+      const jogs = new Set(); d.partidas.forEach(p => (p.A || []).concat(p.B || []).forEach(n => jogs.add(n)));
+      h += '<div class="jg-dia"><div class="jg-dia-h"><b>' + diaSemana(d.data) + ' ' + fmtData(d.data) + '</b><span class="jg-dica">' + d.partidas.length + ' partida(s) · ' + jogs.size + ' jogadores</span>' +
+        '<span class="jg-adm jg-acoes"><button class="jg-mini" data-jg="editarDia" data-d="' + d.data + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirDia" data-d="' + d.data + '">Excluir</button></span></div>';
+      const lst = (rot, a) => (a && a.length) ? '<div class="jg-lin"><b>' + rot + ':</b> ' + a.map(esc).join(', ') + '</div>' : '';
+      h += lst('⏰ Antes das 7h15', d.chegaram) + lst('🚫 Marcou e não foi', d.men) + Object.keys(d.times || {}).sort().map(l => lst('👥 Time ' + l, d.times[l])).join('');
+      d.partidas.forEach((p, i) => {
+        const [ga, gb] = placar(p), pl = (ga + gb) ? ga + ' × ' + gb : '';
+        h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (p.n || i + 1) + '</b><span class="jg-res r' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span>' + (pl ? '<span class="jg-pl">' + pl + '</span>' : '') + (p.pen ? '<span class="jg-dica">🥅 Pênaltis: Time ' + (p.pen === 'A' ? (p.tA || 'A') : (p.tB || 'B')) + '</span>' : '') + '</div>' +
+          '<div class="jg-times"><div class="jg-t jg-tA"><b>' + (p.tA || 'A') + '</b> ' + (p.A || []).map(esc).join(', ') + '</div><div class="jg-t jg-tB"><b>' + (p.tB || 'B') + '</b> ' + (p.B || []).map(esc).join(', ') + '</div></div>' +
+          '<div class="jg-evs">' + chipsEv(p) + '</div>' + ((p.zmv || []).length ? '<div class="jg-lin">🛡️ <b>Zaga menos vazada:</b> ' + p.zmv.map(esc).join(', ') + '</div>' : '') + '</div>';
+      });
+      h += '</div>';
+    });
+    h += '</details>';
+  });
+  return h + '</div>';
+}
+
+/* ── Ações da aba ── */
+JG.ACTS.ano = d => { JG.ano = +d.a; JG.render(); };
+JG.CHG.per = v => { JG.per = v; JG.render(); };
+JG.CHG.met = v => { JG.met = v; JG.render(); };
+JG.CHG.jog = v => { JG.jog = v; JG.render(); };
+JG.CHG.minPrem = v => { JG.minPrem = +v || 10; JG.render(); };
+
+/* ── Prêmios ── */
+function blocoPremios(ano){
+  const min = JG.minPrem || 10, R = JG.premios(ano, min), sg = v => (v > 0 ? '+' : '') + nf(v, 2);
+  let h = '<div class="jg-sec"><div class="jg-sec-h"><b>🏅 Prêmios de ' + ano + '</b><span class="jg-dica">Maestro do ano e melhor da posição</span></div>';
+  h += '<div class="jg-ctrl" style="grid-template-columns:1fr"><select data-jgch="minPrem">' + [3, 5, 8, 10, 15].map(n => '<option value="' + n + '"' + (n === min ? ' selected' : '') + '>Mínimo de ' + n + ' jogos' + (n === 10 ? ' (padrão)' : '') + '</option>').join('') + '</select></div>';
+  if (!R.lista.length) return h + '<div class="jg-vazio">Nenhum jogador chegou a ' + min + ' jogos com partida lançada em ' + ano + '. Reduza o mínimo para ver uma prévia.</div></div>';
+  h += '<div class="jg-cards"><div class="jg-card"><div class="jg-card-v">🏆 ' + esc(R.maestro.nome) + '</div><div class="jg-card-l">Maestro do ano · índice ' + nf(R.maestro.indice, 1) + '</div></div>' +
+    Object.keys(R.melhores).sort().map(p => '<div class="jg-card"><div class="jg-card-v">' + esc(R.melhores[p].nome) + '</div><div class="jg-card-l">Melhor ' + esc(p) + ' · índice ' + nf(R.melhores[p].indice, 1) + '</div></div>').join('') + '</div>';
+  const sem = Object.keys(R.qtd).filter(p => !R.melhores[p]);
+  if (sem.length) h += '<div class="jg-nota">Sem prêmio de posição (menos de 5 elegíveis): ' + sem.map(p => esc(p) + ' (' + R.qtd[p] + ')').join(', ') + '.</div>';
+  h += '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Jogador</th><th>Pos.</th><th>Jogos</th><th>Pts/jogo</th><th>Saldo/jogo</th><th>Decisivo</th><th>Nota 1</th><th>Nota 2</th><th>Nota 3</th><th>Índice</th></tr></thead><tbody>';
+  h += R.lista.slice(0, 20).map((x, i) => '<tr><th class="jg-sticky">' + (i + 1) + '. ' + esc(x.nome) + '</th><td>' + esc(x.pos) + '</td><td>' + x.pj + '</td><td>' + nf(x.ptj, 2) + '</td><td>' + sg(x.salj) + '</td><td>' + nf(x.dec, 0) + '%</td><td>' + nf(x.n1, 0) + (x.fallback ? '*' : '') + '</td><td>' + nf(x.n2, 0) + '</td><td>' + nf(x.n3, 0) + '</td><td><b>' + nf(x.indice, 1) + '</b></td></tr>').join('');
+  h += '</tbody></table></div><div class="jg-nota"><b>Como é calculado.</b> Cada nota vai de 0 a 100 e mostra a posição do jogador entre os elegíveis (mínimo de ' + min + ' jogos). Nota 1: pontos por jogo, comparado só com a mesma posição (* = posição com menos de 3 elegíveis, comparado com todos). Nota 2: saldo de gols do time nas partidas em que ele jogou, por jogo. Nota 3: percentual de jogos vencidos em que ele fez ou assistiu um gol. Índice: média simples das três notas. Gol contra entra no saldo pela regra do racha e não desconta pontos do jogador.</div></div>';
+  return h;
+}
+
+// chamado pelo switchTab('jogos')
+JG.abrirAba = function(){ JG.render(); };
+
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   JOGOS DO ANO — lançamento (mobile primeiro): senha, dia, partida,
+   eventos, jogadores, conexão GitHub, importação e conferência
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, {$, esc, norm, fmtData, diaSemana, nf, hoje, dataValida} = JG;
+const clone = o => JSON.parse(JSON.stringify(o));
+const uniq = a => [...new Set(a)];
+const toast = (m, c) => { try { showToast(m, c || '#16a34a'); } catch (e) { console.log(m); } };
+
+/* ── pilha de telas ── */
+JG.ui = {pilha: [], tela: null, params: {}};
+const SC = {};
+function modal(){ return $('jgModal'); }
+function desenhar(){
+  const f = SC[JG.ui.tela]; if (!f) return;
+  const sheet = $('jgSheet'); sheet.innerHTML = f(JG.ui.params);
+  modal().classList.add('open'); document.body.classList.add('jg-no-scroll');
+  const foco = sheet.querySelector('[data-jgfoco]'); if (foco) setTimeout(() => foco.focus(), 30);
+}
+function ir(t, p){ if (JG.ui.tela) JG.ui.pilha.push({tela: JG.ui.tela, params: JG.ui.params}); JG.ui.tela = t; JG.ui.params = p || {}; desenhar(); }
+function trocar(t, p){ JG.ui.tela = t; JG.ui.params = p || {}; desenhar(); }
+function voltar(){ const p = JG.ui.pilha.pop(); if (p) { JG.ui.tela = p.tela; JG.ui.params = p.params; desenhar(); } else fechar(); }
+function fechar(){ JG.ui = {pilha: [], tela: null, params: {}}; modal().classList.remove('open'); document.body.classList.remove('jg-no-scroll'); $('jgSheet').innerHTML = ''; }
+JG.fecharTela = fechar;
+const cab = (titulo, extra) => '<div class="jg-sh-h"><button class="jg-x" data-jg="voltar" aria-label="Voltar">←</button><b>' + esc(titulo) + '</b>' + (extra || '') + '</div>';
+const rod = html => '<div class="jg-sh-f">' + html + '</div>';
+const chips = (a, vazio) => (a && a.length) ? a.map(n => '<span class="jg-ch">' + esc(n) + '</span>').join('') : '<span class="jg-dica">' + (vazio || 'ninguém') + '</span>';
+
+/* ── sessão de lançamento ── */
+JG.restaurarSessao = function(){
+  try { const t = +localStorage.getItem(JG.KEYS.auth) || 0; JG.admin = t > Date.now(); } catch (e) { JG.admin = false; }
+};
+JG.hashAtual = () => JG.dados.senhaHash || JG.PASS_HASH;
+SC.login = () => cab('Entrar para lançar') + '<div class="jg-sh-b"><p class="jg-dica">Senha de lançamento da diretoria. Vale por 8 horas neste aparelho.</p><input type="password" id="jgSenha" class="jg-in" autocomplete="current-password" placeholder="Senha" data-jgfoco data-jgenter="entrar"><div class="jg-erro" id="jgErro"></div></div>' + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="entrar">Entrar</button>');
+JG.ACTS.login = () => ir('login');
+JG.ACTS.entrar = () => {
+  const v = ($('jgSenha') || {}).value || '';
+  if (JG.sha256(v) !== JG.hashAtual()) { $('jgErro').textContent = 'Senha incorreta.'; return; }
+  JG.admin = true; try { localStorage.setItem(JG.KEYS.auth, String(Date.now() + 8 * 3600 * 1000)); } catch (e) {}
+  fechar(); JG.render(); toast('🔓 Lançamento liberado neste aparelho');
+};
+JG.ACTS.sair = () => { JG.admin = false; try { localStorage.removeItem(JG.KEYS.auth); } catch (e) {} JG.render(); };
+JG.ACTS.voltar = () => voltar();
+JG.ACTS.fechar = () => fechar();
+document.addEventListener('keydown', e => { const a = e.target && e.target.dataset && e.target.dataset.jgenter; if (a && e.key === 'Enter' && JG.ACTS[a]) { e.preventDefault(); JG.ACTS[a]({}, e.target, e); } });
+const exigeAdmin = f => (...a) => { if (!JG.admin) { ir('login'); return; } f(...a); };
+
+/* ══ Dia ══ */
+const LET = ['A', 'B', 'C', 'D'];
+const timesVazio = () => ({A: [], B: [], C: [], D: []});
+const prepForm = f => {
+  f.times = Object.assign(timesVazio(), f.times || {});
+  let nt = 2; LET.forEach((l, i) => { if (f.times[l].length) nt = Math.max(nt, i + 1); });
+  f.partidas.forEach(p => { nt = Math.max(nt, LET.indexOf(p.tA || 'A') + 1, LET.indexOf(p.tB || 'B') + 1); });
+  f.nt = nt; return f;
+};
+const donoRoster = n => LET.find(l => (JG.form.times[l] || []).includes(n)) || '';
+const diaVazio = () => prepForm({data: hoje(), chegaram: [], men: [], partidas: [], original: null});
+JG.ACTS.novoDia = exigeAdmin(() => { JG.form = diaVazio(); JG.ui = {pilha: [], tela: null, params: {}}; ir('dia'); });
+JG.ACTS.editarDia = exigeAdmin(d => {
+  const x = JG.dados.dias.find(y => y.data === d.d); if (!x) return;
+  JG.form = prepForm(clone(x)); JG.form.original = x.data; JG.ui = {pilha: [], tela: null, params: {}}; ir('dia');
+});
+JG.ACTS.excluirDia = exigeAdmin(d => {
+  if (!confirm('Excluir todas as partidas de ' + fmtData(d.d) + '? Isso não pode ser desfeito pelo dashboard.')) return;
+  JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.d); JG.marcarDel(d.d);
+  JG.persistir('Jogos: exclusão do dia ' + fmtData(d.d)).then(r => toast(r.ok ? '🗑️ Dia excluído e publicado' : '🗑️ Dia excluído neste aparelho', r.ok ? '#16a34a' : '#f59e0b'));
+});
+
+function blocoSel(rot, alvo, lista){
+  return '<div class="jg-bl"><div class="jg-bl-h"><b>' + rot + '</b><span class="jg-dica">' + lista.length + '</span><button class="jg-mini" data-jg="sel" data-alvo="' + alvo + '">Selecionar</button></div><div class="jg-chs">' + chips(lista) + '</div></div>';
+}
+SC.dia = () => {
+  const f = JG.form, existe = JG.dados.dias.find(x => x.data === f.data && x.data !== f.original);
+  let h = cab(f.original ? 'Editar dia' : 'Lançar dia') + '<div class="jg-sh-b">';
+  h += '<label class="jg-lb">Data do dia</label><input type="date" id="jgData" class="jg-in" value="' + esc(f.data) + '" data-jgch="fdata">';
+  if (existe) h += '<div class="jg-aviso warn"><span>Já existe um dia em ' + fmtData(f.data) + '. Ao salvar, ele será substituído.</span><button class="jg-mini" data-jg="carregarExistente">Carregar o existente</button></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times do dia</b><span class="jg-dica">opcional: já preenche as partidas</span></div>';
+  LET.slice(0, f.nt).forEach(l => { h += '<div class="jg-trow"><b>Time ' + l + '</b><span class="jg-dica">' + f.times[l].length + '</span><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Selecionar</button></div><div class="jg-chs">' + chips(f.times[l], 'sem jogadores') + '</div>'; });
+  h += '<div class="jg-acoes" style="margin:.5rem 0 0">' + (f.nt < 4 ? '<button class="jg-mini" data-jg="maisTime">＋ Time ' + LET[f.nt] + '</button>' : '') + (f.nt > 2 && !f.times[LET[f.nt - 1]].length && !f.partidas.some(p => p.tA === LET[f.nt - 1] || p.tB === LET[f.nt - 1]) ? '<button class="jg-mini" data-jg="menosTime">Remover time ' + LET[f.nt - 1] + '</button>' : '') + '</div></div>';
+  h += blocoSel('⏰ Chegaram antes das 7h15 (jogam a 1ª partida)', 'chegaram', f.chegaram) + blocoSel('🚫 Marcou e não foi (MEN, vale pelo dia)', 'men', f.men);
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Partidas do dia</b><span class="jg-dica">' + f.partidas.length + '</span></div>';
+  if (!f.partidas.length) h += '<div class="jg-dica">Nenhuma partida ainda.</div>';
+  f.partidas.forEach((p, i) => {
+    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res r' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' +
+      '<div class="jg-acoes"><button class="jg-mini" data-jg="editarPartida" data-i="' + i + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirPartida" data-i="' + i + '">Excluir</button></div></div>';
+  });
+  h += '<button class="jg-btn jg-grande" data-jg="novaPartida">＋ Nova partida</button></div>';
+  h += '<div class="jg-erro" id="jgErro"></div></div>';
+  return h + rod('<button class="jg-btn" data-jg="fechar">Cancelar</button><button class="jg-btn jg-pri" data-jg="salvarDia">Salvar dia</button>');
+};
+JG.CHG.fdata = v => { JG.form.data = v; desenhar(); };
+JG.ACTS.carregarExistente = () => { const x = JG.dados.dias.find(y => y.data === JG.form.data); if (x) { JG.form = prepForm(clone(x)); JG.form.original = x.data; desenhar(); } };
+JG.ACTS.excluirPartida = d => { if (confirm('Excluir o jogo ' + (+d.i + 1) + ' deste dia?')) { JG.form.partidas.splice(+d.i, 1); desenhar(); } };
+
+JG.ACTS.salvarDia = async () => {
+  const f = JG.form, err = m => { $('jgErro').textContent = m; };
+  if (!dataValida(f.data)) return err('Informe uma data válida.');
+  if (!f.partidas.length && !confirm('Este dia não tem partidas. Salvar mesmo assim (só com 7h15, ZMV e MEN)?')) return;
+  const sem = f.partidas.findIndex(p => !(p.A || []).length || !(p.B || []).length || !p.res);
+  if (sem >= 0) return err('O jogo ' + (sem + 1) + ' precisa ter jogadores nos dois times e um resultado.');
+  const dia = {data: f.data, chegaram: uniq(f.chegaram), men: uniq(f.men),
+    partidas: f.partidas.map((p, i) => Object.assign((i === 0 && p.pen && p.res === 'E' && f.nt > 2) ? {pen: p.pen} : {}, {n: i + 1, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res, zmv: uniq((p.zmv || []).filter(n => p.A.includes(n) || p.B.includes(n))), ev: limpaEv(p)}))};
+  const tm = {}; LET.forEach(l => { const a = uniq(f.times[l] || []); if (a.length) tm[l] = a; });
+  const dupl = uniq(LET.reduce((s, l) => s.concat(tm[l] || []), []).filter((n, i, a) => a.indexOf(n) !== i));
+  if (dupl.length) return err('Jogador em dois times do dia: ' + dupl.join(', ') + '. Para um jogador trocar de time, ajuste só na partida.');
+  if (Object.keys(tm).length) dia.times = tm;
+  const fora = dia.chegaram.filter(n => dia.partidas.length && !dia.partidas[0].A.concat(dia.partidas[0].B).includes(n));
+  if (fora.length && !confirm('Quem chega antes das 7h15 joga a 1ª partida, mas estes não estão nela: ' + fora.join(', ') + '. Salvar mesmo assim?')) return;
+  const outro = JG.dados.dias.find(x => x.data === dia.data && x.data !== f.original);
+  if (outro && !confirm('Já existe um dia em ' + fmtData(dia.data) + '. Substituir?')) return;
+  if (f.original && f.original !== dia.data) { JG.dados.dias = JG.dados.dias.filter(x => x.data !== f.original); JG.marcarDel(f.original); }
+  JG.dados.dias = JG.dados.dias.filter(x => x.data !== dia.data); JG.dados.dias.push(dia);
+  JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1);
+  registrarNomes(dia); JG.marcarDia(dia.data); JG.marcarMeta();
+  JG.ano = +dia.data.slice(0, 4); fechar();
+  const r = await JG.persistir('Jogos: ' + fmtData(dia.data) + ' (' + dia.partidas.length + ' partida(s))');
+  toast(r.ok ? '✅ Dia salvo e publicado no GitHub' : (r.motivo === 'sem-token' ? '💾 Dia salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ Salvo neste aparelho, mas não publicou: ' + (r.msg || '')), r.ok ? '#16a34a' : '#f59e0b');
+};
+function limpaEv(p){
+  const ok = new Set((p.A || []).concat(p.B || [])), out = {};
+  Object.keys(p.ev || {}).forEach(n => {
+    if (!ok.has(n)) return; const e = p.ev[n], o = {};
+    ['g', 'as', 'cam', 'caz', 'cav', 'gc'].forEach(k => { if (+e[k] > 0) o[k] = +e[k]; });
+    if (Object.keys(o).length) out[n] = o;
+  });
+  return out;
+}
+function registrarNomes(dia){
+  const todos = new Set(dia.chegaram.concat(dia.men));
+  Object.keys(dia.times || {}).forEach(l => dia.times[l].forEach(n => todos.add(n)));
+  dia.partidas.forEach(p => p.A.concat(p.B).forEach(n => todos.add(n)));
+  todos.forEach(n => { if (!JG.dados.jogadores[n]) JG.dados.jogadores[n] = {pos: JG.posDe(n)}; });
+}
+
+/* ══ Seletor de jogadores ══ */
+function listaOrdenada(){
+  const dias = JG.dados.dias.slice().sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 2), rec = new Set();
+  dias.forEach(d => (d.partidas || []).forEach(p => (p.A || []).concat(p.B || []).forEach(n => rec.add(n))));
+  const r = JG.roster(); return {rec: r.filter(n => rec.has(n)), outros: r.filter(n => !rec.has(n))};
+}
+const alvoArr = alvo => /^t[A-D]$/.test(alvo) ? JG.form.times[alvo[1]] : (alvo === 'A' || alvo === 'B' || alvo === 'pzmv') ? JG.mf[alvo === 'pzmv' ? 'zmv' : alvo] : JG.form[alvo];
+JG.ACTS.sel = d => {
+  const alvo = d.alvo, tit = {chegaram: 'Chegaram antes das 7h15', pzmv: 'Zaga menos vazada da partida', men: 'Marcou e não foi', A: 'Jogadores do Time ' + (JG.mf && JG.mf.tA), B: 'Jogadores do Time ' + (JG.mf && JG.mf.tB)}[alvo] || 'Time ' + alvo[1] + ' do dia';
+  ir('pick', {alvo, tit});
+};
+SC.pick = p => {
+  const arr = alvoArr(p.alvo), eTime = /^t[A-D]$/.test(p.alvo), bloq = new Set(p.alvo === 'A' ? JG.mf.B : p.alvo === 'B' ? JG.mf.A : eTime ? LET.filter(l => l !== p.alvo[1]).reduce((s, l) => s.concat(JG.form.times[l]), []) : []);
+  const letraLado = p.alvo === 'A' ? JG.mf.tA : p.alvo === 'B' ? JG.mf.tB : '';
+  let {rec, outros} = listaOrdenada();
+  if (p.alvo === 'pzmv') { const jogam = new Set(JG.mf.A.concat(JG.mf.B)); rec = rec.filter(n => jogam.has(n)); outros = outros.filter(n => jogam.has(n)); if (!jogam.size) outros = []; }
+  const lin = n => '<label class="jg-li' + (bloq.has(n) ? ' dis' : '') + '" data-nome="' + esc(norm(n)) + '"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '"' + (arr.includes(n) ? ' checked' : '') + (bloq.has(n) ? ' disabled' : '') + '><span>' + esc(n) + '</span><em>' + esc(JG.posDe(n)) + '</em>' + (bloq.has(n) ? '<small>' + (eTime ? 'no time ' + donoRoster(n) : 'no outro time') + '</small>' : (letraLado && donoRoster(n) && donoRoster(n) !== letraLado ? '<small>do time ' + donoRoster(n) + '</small>' : '')) + '</label>';
+  let h = cab(p.tit, '<span class="jg-dica" id="jgCont">' + arr.length + ' selecionado(s)</span>') + '<div class="jg-sh-b">';
+  h += '<input type="search" class="jg-in" placeholder="Buscar jogador…" data-jgin="busca" autocomplete="off">';
+  if (rec.length) h += '<div class="jg-gr">Jogaram nos últimos dias</div>' + rec.map(lin).join('');
+  h += '<div class="jg-gr">Todos os jogadores</div>' + outros.map(lin).join('');
+  h += '<details class="jg-novo"><summary>＋ Novo jogador</summary><input class="jg-in" id="jgNovoNome" placeholder="Nome (como no dashboard)"><select class="jg-in" id="jgNovoPos"><option>ATA</option><option selected>MEI</option><option>ALA</option><option>ZAG</option><option>GOL</option></select><button class="jg-btn jg-pri" data-jg="addJog">Adicionar e selecionar</button><div class="jg-erro" id="jgErro"></div></details></div>';
+  return h + rod('<button class="jg-btn jg-pri jg-grande" data-jg="voltar">Concluir</button>');
+};
+JG.CHG.busca = v => {
+  const q = norm(v); document.querySelectorAll('#jgSheet .jg-li').forEach(l => { l.style.display = (!q || l.dataset.nome.includes(q)) ? '' : 'none'; });
+};
+JG.ACTS.tg = (d, b) => {
+  const arr = alvoArr(JG.ui.params.alvo), i = arr.indexOf(d.n);
+  if (b.checked && i < 0) arr.push(d.n); else if (!b.checked && i >= 0) arr.splice(i, 1);
+  const c = $('jgCont'); if (c) c.textContent = arr.length + ' selecionado(s)';
+};
+// checkbox: o clique já alterna; o delegado dispara no click do input
+JG.ACTS.addJog = () => {
+  const nome = (($('jgNovoNome') || {}).value || '').replace(/\s+/g, ' ').trim(), pos = ($('jgNovoPos') || {}).value || 'MEI';
+  if (nome.length < 2) { $('jgErro').textContent = 'Digite o nome do jogador.'; return; }
+  const c = JG.canon(nome), existe = JG.roster().some(x => norm(x) === norm(c));
+  if (!JG.dados.jogadores[c]) { JG.dados.jogadores[c] = {pos: existe ? JG.posDe(c) : pos}; JG.marcarMeta(); }
+  const arr = alvoArr(JG.ui.params.alvo); if (!arr.includes(c)) arr.push(c);
+  desenhar();
+};
+
+/* ══ Partida ══ */
+// Rotação: o 1º jogo é A x B; quem vence (ou ganha nos pênaltis se empatar) fica para o 2º jogo contra C.
+// Depois, o time que entrou no jogo anterior joga de novo (mesmo se perdeu) contra o próximo da fila.
+function proxPar(f){
+  const P = f.partidas, L = LET.slice(0, f.nt);
+  if (f.nt < 3 || !P.length) return ['A', 'B'];
+  const t1 = [P[0].tA || 'A', P[0].tB || 'B'];
+  const s = P[0].res === 'A' ? t1[0] : P[0].res === 'B' ? t1[1] : P[0].pen === 'B' ? t1[1] : t1[0], l = s === t1[0] ? t1[1] : t1[0];
+  let fila = L.filter(x => !t1.includes(x)).concat([l]), fica = s;
+  for (let k = 1; k < P.length; k++) {
+    const a = P[k].tA || 'A', b = P[k].tB || 'B', ent = fica === a ? b : fica === b ? a : (fila.includes(b) ? b : a);
+    fila = fila.filter(x => x !== ent); if (!fila.includes(fica)) fila.push(fica); fica = ent;
+  }
+  return [fica, fila[0]];
+}
+JG.ACTS.maisTime = () => { if (JG.form.nt < 4) JG.form.nt++; desenhar(); };
+JG.ACTS.menosTime = () => { if (JG.form.nt > 2) JG.form.nt--; desenhar(); };
+JG.ACTS.novaPartida = () => {
+  const f = JG.form, par = proxPar(f), tA = par[0], tB = par[1];
+  JG.mf = {idx: -1, pen: '', sug: f.partidas.length > 0 && f.nt > 2, tA, tB, A: f.times[tA].slice(), B: f.times[tB].filter(n => !f.times[tA].includes(n)), res: '', zmv: [], ev: {}, evt: null, msg: '', erro: ''}; ir('partida');
+};
+JG.ACTS.letra = d => {
+  const m = JG.mf, lado = d.lado, outro = lado === 'A' ? 'B' : 'A', L = d.l;
+  if (m['t' + outro] === L) return;
+  m['t' + lado] = L; const ros = JG.form.times[L];
+  if (ros.length) m[lado] = ros.filter(n => !m[outro].includes(n));
+  m.erro = ''; desenhar();
+};
+JG.ACTS.editarPartida = d => { const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
+const EVN = {g: ['⚽', 'Gol'], gc: ['🙃', 'Gol contra'], cam: ['🟨', 'Cartão amarelo'], caz: ['🟦', 'Cartão azul'], cav: ['🟥', 'Cartão vermelho']};
+function tokensEv(n){
+  const e = JG.mf.ev[n] || {}, t = [];
+  [['g', '⚽'], ['as', '🅰'], ['gc', '🙃'], ['cam', '🟨'], ['caz', '🟦'], ['cav', '🟥']].forEach(([k, ic]) => { if (+e[k] > 0) t.push('<button class="jg-tk" data-jg="evMenos" data-n="' + esc(n) + '" data-k="' + k + '" title="Tocar remove 1">' + ic + e[k] + '</button>'); });
+  return t.length ? '<span class="jg-ch jg-chev"><b>' + esc(n) + '</b> ' + t.join('') + '</span>' : '';
+}
+function placarMF(){ return JG.placar({A: JG.mf.A, B: JG.mf.B, ev: JG.mf.ev}); }
+SC.partida = () => {
+  const m = JG.mf, [ga, gb] = placarMF(), e = m.evt;
+  let h = cab('Jogo ' + (m.idx >= 0 ? m.idx + 1 : JG.form.partidas.length + 1) + ' · ' + m.tA + ' × ' + m.tB) + '<div class="jg-sh-b">';
+  const lado = (ld, cls) => {
+    const letra = m['t' + ld], outra = m['t' + (ld === 'A' ? 'B' : 'A')], nt = JG.form.nt, ros = JG.form.times[letra] || [];
+    const emprest = n => { const o = donoRoster(n); return o && o !== letra ? o : ''; };
+    const ausentes = ros.filter(n => !m.A.includes(n) && !m.B.includes(n));
+    return '<div class="jg-bl ' + cls + '"><div class="jg-bl-h"><b>Time ' + letra + '</b><span class="jg-dica">' + m[ld].length + '</span><button class="jg-mini" data-jg="sel" data-alvo="' + ld + '">Selecionar</button></div>' +
+      (nt > 2 ? '<div class="jg-letras">' + LET.slice(0, nt).map(l => '<button class="jg-lt' + (l === letra ? ' on' : '') + '"' + (l === outra ? ' disabled' : '') + ' data-jg="letra" data-lado="' + ld + '" data-l="' + l + '">' + l + '</button>').join('') + '</div>' : '') +
+      '<div class="jg-chs">' + (m[ld].length ? m[ld].map(n => '<span class="jg-ch' + (emprest(n) ? ' jg-emp' : '') + '">' + esc(n) + (emprest(n) ? ' <small>↔ ' + emprest(n) + '</small>' : '') + '</span>').join('') : '<span class="jg-dica">ninguém</span>') + '</div>' +
+      (ausentes.length ? '<div class="jg-dica" style="margin-top:.3rem">Do time ' + letra + ' fora desta partida: ' + ausentes.map(esc).join(', ') + '</div>' : '') + '</div>';
+  };
+  if (m.sug) h += '<div class="jg-dica">Sugestão pela rotação: Time ' + m.tA + ' × Time ' + m.tB + '. Você pode trocar as letras.</div>';
+  h += lado('A', 'jg-blA') + lado('B', 'jg-blB');
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Resultado</b></div><div class="jg-seg">' +
+    [['A', 'Time ' + m.tA + ' venceu'], ['E', 'Empate'], ['B', 'Time ' + m.tB + ' venceu']].map(r => '<button class="jg-sg' + (m.res === r[0] ? ' on' : '') + '" data-jg="res" data-r="' + r[0] + '">' + r[1] + '</button>').join('') + '</div></div>';
+  if (ehPrimeira(m) && JG.form.nt > 2 && m.res === 'E') h += '<div class="jg-bl"><div class="jg-bl-h"><b>🥅 Pênaltis: quem fica para o próximo jogo?</b></div><div class="jg-seg" style="grid-template-columns:1fr 1fr">' + [['A', m.tA], ['B', m.tB]].map(r => '<button class="jg-sg' + (m.pen === r[0] ? ' on' : '') + '" data-jg="pen" data-p="' + r[0] + '">Time ' + r[1] + '</button>').join('') + '</div></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>🛡️ Zaga menos vazada</b><span class="jg-dica">' + m.zmv.length + '</span><button class="jg-mini" data-jg="sel" data-alvo="pzmv">Selecionar</button></div><div class="jg-chs">' + chips(m.zmv, 'ninguém (opcional)') + '</div></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Eventos</b><span class="jg-dica">toque para registrar</span></div>';
+  if (!e) {
+    h += '<div class="jg-evbtn">' + Object.keys(EVN).map(k => '<button class="jg-eb" data-jg="evIni" data-t="' + k + '"><span>' + EVN[k][0] + '</span>' + EVN[k][1] + '</button>').join('') + '</div>';
+  } else {
+    const prompt = e.passo === 'ast' ? 'Assistência de quem? (gol de ' + esc(e.jog) + ')' : EVN[e.tipo][0] + ' ' + EVN[e.tipo][1] + ': quem?';
+    h += '<div class="jg-aviso warn"><span>' + prompt + '</span><button class="jg-mini" data-jg="evCancel">Cancelar</button></div><div class="jg-grid">';
+    const opc = e.passo === 'ast' ? (m.A.includes(e.jog) ? m.A : m.B).filter(n => n !== e.jog) : m.A.concat(m.B);
+    h += opc.map(n => '<button class="jg-pl-b ' + (m.A.includes(n) ? 'tA' : 'tB') + '" data-jg="' + (e.passo === 'ast' ? 'evAst' : 'evJog') + '" data-n="' + esc(n) + '">' + esc(n) + '</button>').join('');
+    if (e.passo === 'ast') h += '<button class="jg-pl-b semast" data-jg="evAst" data-n="">Sem assistência</button>';
+    h += '</div>';
+  }
+  if (m.msg) h += '<div class="jg-ok">' + esc(m.msg) + '</div>';
+  const res = m.A.concat(m.B).map(tokensEv).join('');
+  h += '<div class="jg-chs">' + (res || '<span class="jg-dica">Nenhum evento ainda.</span>') + '</div></div>';
+  const temGC = m.A.concat(m.B).some(n => m.ev[n] && +m.ev[n].gc > 0);
+  h += '<div class="jg-dica">Placar pelos gols' + (temGC ? ' (com gols contra)' : '') + ': <b>' + ga + ' × ' + gb + '</b>' + ((ga + gb) && m.res && ((ga > gb && m.res !== 'A') || (gb > ga && m.res !== 'B') || (ga === gb && m.res !== 'E')) ? ' <span class="jg-alerta">não bate com o resultado escolhido</span>' : '') + '</div>';
+  if (m.erro) h += '<div class="jg-erro">' + esc(m.erro) + '</div>';
+  h += '</div>';
+  return h + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="concluirPartida">Concluir partida</button>');
+};
+const ehPrimeira = m => m.idx === 0 || (m.idx < 0 && JG.form.partidas.length === 0);
+JG.ACTS.pen = d => { JG.mf.pen = d.p; desenhar(); };
+JG.ACTS.res = d => { JG.mf.res = d.r; if (d.r !== 'E') JG.mf.pen = ''; desenhar(); };
+JG.ACTS.evIni = d => { if (!JG.mf.A.length && !JG.mf.B.length) { JG.mf.erro = 'Selecione os jogadores dos times primeiro.'; return desenhar(); } JG.mf.erro = ''; JG.mf.evt = {tipo: d.t, passo: 'jog'}; JG.mf.msg = ''; desenhar(); };
+JG.ACTS.evCancel = () => { JG.mf.evt = null; desenhar(); };
+const somaEv = (n, k, v) => { const e = JG.mf.ev[n] = JG.mf.ev[n] || {}; e[k] = (+e[k] || 0) + v; if (e[k] <= 0) delete e[k]; if (!Object.keys(e).length) delete JG.mf.ev[n]; };
+JG.ACTS.evJog = d => {
+  const e = JG.mf.evt;
+  if (e.tipo === 'g') { e.passo = 'ast'; e.jog = d.n; return desenhar(); }
+  somaEv(d.n, e.tipo, 1); JG.mf.msg = EVN[e.tipo][0] + ' ' + EVN[e.tipo][1] + ' registrado: ' + d.n; JG.mf.evt = null; desenhar();
+};
+JG.ACTS.evAst = d => {
+  const e = JG.mf.evt; somaEv(e.jog, 'g', 1); if (d.n) somaEv(d.n, 'as', 1);
+  JG.mf.msg = '⚽ Gol de ' + e.jog + (d.n ? ' (assistência de ' + d.n + ')' : ' (sem assistência)'); JG.mf.evt = null; desenhar();
+};
+JG.ACTS.evMenos = d => { somaEv(d.n, d.k, -1); JG.mf.msg = 'Removido 1 de ' + d.n; desenhar(); };
+JG.ACTS.concluirPartida = () => {
+  const m = JG.mf;
+  if (!m.A.length || !m.B.length) { m.erro = 'Selecione ao menos um jogador em cada time.'; return desenhar(); }
+  if (m.A.some(n => m.B.includes(n))) { m.erro = 'Um jogador não pode estar nos dois times da mesma partida: ' + m.A.filter(n => m.B.includes(n)).join(', ') + '.'; return desenhar(); }
+  if (m.tA === m.tB) { m.erro = 'Escolha dois times diferentes.'; return desenhar(); }
+  if (!m.res) { m.erro = 'Escolha o resultado da partida.'; return desenhar(); }
+  const comPen = ehPrimeira(m) && JG.form.nt > 2 && m.res === 'E';
+  if (comPen && !m.pen) { m.erro = 'Empate no 1º jogo: informe quem venceu nos pênaltis para definir quem fica.'; return desenhar(); }
+  const p = Object.assign(comPen ? {pen: m.pen} : {}, {tA: m.tA, tB: m.tB, A: m.A.slice(), B: m.B.slice(), res: m.res, zmv: m.zmv.filter(n => m.A.includes(n) || m.B.includes(n)), ev: limpaEv(m)});
+  if (m.idx >= 0) JG.form.partidas[m.idx] = p; else JG.form.partidas.push(p);
+  voltar();
+};
+
+/* ══ Jogadores (cadastro: posição e $ do ano) ══ */
+JG.ACTS.jogadores = exigeAdmin(() => { JG.ui = {pilha: [], tela: null, params: {}}; ir('jog'); });
+SC.jog = () => {
+  const ano = JG.ano || new Date().getFullYear();
+  let h = cab('Jogadores', '<span class="jg-dica">$ de ' + ano + '</span>') + '<div class="jg-sh-b"><input type="search" class="jg-in" placeholder="Buscar jogador…" data-jgin="buscaJ" autocomplete="off">';
+  h += JG.roster().map(n => '<div class="jg-lj" data-nome="' + esc(norm(n)) + '"><span class="jg-nm">' + esc(n) + '</span><select class="jg-in jg-sp" data-jgch="posJ" data-n="' + esc(n) + '">' +
+    ['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].map(p => '<option' + (JG.posDe(n) === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>' +
+    '<label class="jg-pg"><input type="checkbox" data-jgch="pagoJ" data-n="' + esc(n) + '"' + (JG.pagoDe(n, ano) === 1 ? ' checked' : '') + '>$</label></div>').join('');
+  h += '<details class="jg-novo"><summary>＋ Novo jogador</summary><input class="jg-in" id="jgNovoNome" placeholder="Nome"><select class="jg-in" id="jgNovoPos"><option>ATA</option><option selected>MEI</option><option>ALA</option><option>ZAG</option><option>GOL</option></select><button class="jg-btn jg-pri" data-jg="addJogCad">Adicionar</button><div class="jg-erro" id="jgErro"></div></details></div>';
+  return h + rod('<button class="jg-btn jg-pri jg-grande" data-jg="salvarJog">Salvar cadastro</button>');
+};
+JG.CHG.buscaJ = v => { const q = norm(v); document.querySelectorAll('#jgSheet .jg-lj').forEach(l => { l.style.display = (!q || l.dataset.nome.includes(q)) ? '' : 'none'; }); };
+JG.CHG.posJ = (v, el) => { (JG.dados.jogadores[el.dataset.n] = JG.dados.jogadores[el.dataset.n] || {}).pos = v; JG.marcarMeta(); };
+JG.CHG.pagoJ = (v, el) => { const a = JG.ano || new Date().getFullYear(); (JG.dados.pagos[a] = JG.dados.pagos[a] || {})[el.dataset.n] = el.checked ? 1 : 0; JG.marcarMeta(); };
+JG.ACTS.addJogCad = () => {
+  const nome = (($('jgNovoNome') || {}).value || '').replace(/\s+/g, ' ').trim(), pos = $('jgNovoPos').value;
+  if (nome.length < 2) { $('jgErro').textContent = 'Digite o nome.'; return; }
+  const c = JG.canon(nome); (JG.dados.jogadores[c] = JG.dados.jogadores[c] || {}).pos = pos; JG.marcarMeta(); desenhar();
+};
+JG.ACTS.salvarJog = async () => {
+  fechar(); const r = await JG.persistir('Jogos: cadastro de jogadores'); toast(r.ok ? '✅ Cadastro publicado' : '💾 Cadastro salvo neste aparelho', r.ok ? '#16a34a' : '#f59e0b');
+};
+
+/* ══ Conexão GitHub / senha ══ */
+JG.ACTS.gh = exigeAdmin(() => { JG.ui = {pilha: [], tela: null, params: {}}; ir('gh'); });
+SC.gh = () => {
+  const c = JG.cfg(), tem = !!JG.token();
+  return cab('Conexão com o GitHub') + '<div class="jg-sh-b">' +
+    '<div class="jg-aviso ' + (tem ? 'ok' : 'warn') + '"><span>' + (tem ? '✅ Token guardado neste aparelho.' : 'Sem token: os jogos ficam só neste aparelho.') + '</span></div>' +
+    '<label class="jg-lb">Repositório</label><div class="jg-2"><input class="jg-in" id="ghOwner" value="' + esc(c.owner) + '" placeholder="dono"><input class="jg-in" id="ghRepo" value="' + esc(c.repo) + '" placeholder="repositório"></div>' +
+    '<div class="jg-2"><div><label class="jg-lb">Branch</label><input class="jg-in" id="ghBranch" value="' + esc(c.branch) + '"></div><div><label class="jg-lb">Arquivo de dados</label><input class="jg-in" id="ghPath" value="' + esc(c.path) + '"></div></div>' +
+    '<label class="jg-lb">Token de acesso</label><input type="password" class="jg-in" id="ghTok" autocomplete="off" placeholder="' + (tem ? 'já salvo (digite para trocar)' : 'github_pat_…') + '">' +
+    '<details class="jg-novo"><summary>Como gerar o token</summary><ol class="jg-ol"><li>No GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li><li>Em Repository access, escolha <b>Only select repositories</b> e marque só o repositório do dashboard.</li><li>Em Permissions, Repository permissions, deixe <b>Contents: Read and write</b>.</li><li>Gere, copie e cole acima. O token fica só neste aparelho e nunca entra no código da página.</li></ol></details>' +
+    '<div class="jg-erro" id="jgErro"></div><div id="jgOkMsg" class="jg-ok"></div>' +
+    '<button class="jg-btn" data-jg="trocarSenha">Alterar a senha de lançamento</button></div>' +
+    rod((tem ? '<button class="jg-btn jg-perigo" data-jg="desconectar">Desconectar</button>' : '<button class="jg-btn" data-jg="fechar">Fechar</button>') + '<button class="jg-btn jg-pri" data-jg="salvarGh">Testar e salvar</button>');
+};
+JG.ACTS.salvarGh = async () => {
+  const cfg = {owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(), branch: $('ghBranch').value.trim() || 'main', path: $('ghPath').value.trim() || 'jogos.json'};
+  const tok = $('ghTok').value.trim() || JG.token(), er = $('jgErro'), ok = $('jgOkMsg'); er.textContent = ''; ok.textContent = '';
+  if (!cfg.owner || !cfg.repo) { er.textContent = 'Informe dono e repositório.'; return; }
+  if (!tok) { er.textContent = 'Cole o token de acesso.'; return; }
+  ok.textContent = 'Testando…';
+  try {
+    const r = await JG.testarConexao(cfg, tok);
+    if (!r.push) { ok.textContent = ''; er.textContent = 'Conectou em ' + r.nome + ', mas o token não tem permissão de escrita.'; return; }
+    localStorage.setItem(JG.KEYS.cfg, JSON.stringify(cfg)); localStorage.setItem(JG.KEYS.tok, tok);
+    ok.textContent = '✅ Conectado a ' + r.nome + '. Os próximos lançamentos serão publicados automaticamente.';
+    JG.atualizarStatus(); if (JG.temPend()) JG.sincronizar('Jogos: envio das alterações pendentes').then(() => JG.render());
+  } catch (e) { ok.textContent = ''; er.textContent = e.message || String(e); }
+};
+JG.ACTS.desconectar = () => { if (!confirm('Remover o token deste aparelho? Os jogos novos passam a ficar só aqui.')) return; try { localStorage.removeItem(JG.KEYS.tok); } catch (e) {} desenhar(); JG.atualizarStatus(); };
+JG.ACTS.sync = async () => { const r = await JG.sincronizar('Jogos: envio manual'); JG.render(); toast(r.ok ? '✅ Enviado ao GitHub' : '⚠️ ' + (r.msg || 'Não foi possível enviar'), r.ok ? '#16a34a' : '#f59e0b'); };
+JG.ACTS.trocarSenha = () => ir('senha');
+SC.senha = () => cab('Alterar senha de lançamento') + '<div class="jg-sh-b"><p class="jg-dica">A nova senha vale para todos os aparelhos depois que for publicada no GitHub. Só quem tem o token consegue publicar a troca.</p><input type="password" class="jg-in" id="sn1" placeholder="Nova senha (mín. 6 caracteres)" autocomplete="new-password" data-jgfoco><input type="password" class="jg-in" id="sn2" placeholder="Repita a nova senha" autocomplete="new-password"><div class="jg-erro" id="jgErro"></div></div>' + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="salvarSenha">Salvar senha</button>');
+JG.ACTS.salvarSenha = async () => {
+  const a = $('sn1').value, b = $('sn2').value;
+  if (a.length < 6) { $('jgErro').textContent = 'Use ao menos 6 caracteres.'; return; }
+  if (a !== b) { $('jgErro').textContent = 'As senhas não conferem.'; return; }
+  if (!JG.token()) { $('jgErro').textContent = 'Conecte o GitHub antes: sem token a troca ficaria só neste aparelho.'; return; }
+  JG.dados.senhaHash = JG.sha256(a); JG.marcarMeta(); fechar();
+  const r = await JG.persistir('Jogos: troca da senha de lançamento'); toast(r.ok ? '🔑 Senha alterada e publicada' : '⚠️ ' + (r.msg || 'Não publicou'), r.ok ? '#16a34a' : '#f59e0b');
+};
+
+/* ══ Conferência e aplicação do ano ao dashboard ══ */
+JG.ACTS.conferir = exigeAdmin(d => { JG.ui = {pilha: [], tela: null, params: {}}; ir('conf', {ano: +d.a}); });
+SC.conf = p => {
+  const c = JG.conferir(p.ano), ap = JG.anoAplicado(p.ano);
+  let h = cab('Conferência de ' + p.ano) + '<div class="jg-sh-b">';
+  h += '<div class="jg-cards"><div class="jg-card"><div class="jg-card-v">' + c.totalAntes + '</div><div class="jg-card-l">jogadores no resumo atual</div></div><div class="jg-card"><div class="jg-card-v">' + c.totalNovas + '</div><div class="jg-card-l">jogadores nas partidas</div></div><div class="jg-card"><div class="jg-card-v">' + c.iguais + '</div><div class="jg-card-l">idênticos</div></div><div class="jg-card"><div class="jg-card-v">' + c.difs.length + '</div><div class="jg-card-l">com diferença</div></div></div>';
+  if (!c.difs.length) h += '<div class="jg-aviso ok"><span>As partidas reproduzem exatamente o resumo atual.</span></div>';
+  else {
+    h += '<p class="jg-dica">Aplicar troca o resumo de ' + p.ano + ' pelos números das partidas. Diferenças esperadas vêm de partidas faltando ou de critérios diferentes entre a planilha antiga e o lançamento.</p><div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Jogador</th><th>Diferenças (resumo → partidas)</th></tr></thead><tbody>';
+    h += c.difs.slice(0, 60).map(x => '<tr><th class="jg-sticky">' + esc(x.nome) + '</th><td class="jg-dif">' + (x.so === 'partidas' ? 'só nas partidas' : x.so === 'resumo' ? 'só no resumo anterior' : x.campos.map(k => esc(k.c) + ' ' + k.antes + ' → ' + k.depois).join(' · ')) + '</td></tr>').join('');
+    h += '</tbody></table></div>' + (c.difs.length > 60 ? '<div class="jg-dica">Mostrando 60 de ' + c.difs.length + '.</div>' : '');
+  }
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="fechar">Fechar</button>' + (ap ? '<button class="jg-btn jg-perigo" data-jg="aplicar" data-a="' + p.ano + '" data-v="0">Voltar ao resumo anterior</button>' : '<button class="jg-btn jg-pri" data-jg="aplicar" data-a="' + p.ano + '" data-v="1">Aplicar ao dashboard</button>'));
+};
+JG.ACTS.aplicar = async d => {
+  const a = +d.a, on = d.v === '1';
+  JG.dados.aplicados = JG.dados.aplicados.filter(x => x !== a); if (on) JG.dados.aplicados.push(a); JG.marcarMeta(); fechar();
+  const r = await JG.persistir('Jogos: ' + (on ? 'aplicação' : 'reversão') + ' do ano ' + a + ' no dashboard');
+  toast(on ? '✅ ' + a + ' agora usa os números das partidas' : '↩️ ' + a + ' voltou ao resumo anterior', r.ok ? '#16a34a' : '#f59e0b');
+};
+
+/* ══ Importação de Excel ══ */
+const ALIAS = Object.assign(Object.create(null), {data: 'data', dia: 'data', datadojogo: 'data', datajogo: 'data', jogo: 'jogo', partida: 'jogo', njogo: 'jogo', numjogo: 'jogo', npartida: 'jogo', numpartida: 'jogo', rodada: 'jogo', time: 'time', equipe: 'time', cor: 'time', lado: 'time',
+  jogador: 'jogador', nome: 'jogador', atleta: 'jogador', posicao: 'pos', pos: 'pos', resultado: 'res', res: 'res', vev: 'res', situacao: 'res', g: 'g', gol: 'g', gols: 'g', as: 'as', ast: 'as', assist: 'as', assistencia: 'as', assistencias: 'as',
+  cam: 'cam', amarelo: 'cam', cartaoamarelo: 'cam', caz: 'caz', azul: 'caz', cartaoazul: 'caz', cav: 'cav', vermelho: 'cav', cartaovermelho: 'cav', zmv: 'zmv', zagamenosvazada: 'zmv', gc: 'gc', golcontra: 'gc', golscontra: 'gc', penaltis: 'pen', penalti: 'pen', pen: 'pen', venceupenaltis: 'pen',
+  '7h15': 'h715', h715: 'h715', antes7h15: 'h715', presenca: 'h715', pontual: 'h715', men: 'men', marcouenaofoi: 'men', '$': 'pago', pago: 'pago', adimplente: 'pago'});
+const chaveNorm = k => norm(String(k).replace(/\s*[+\-−–]\s*\d+\s*$/, '')).replace(/[^a-z0-9$]/g, '');
+const flag = v => { if (typeof v === 'number') return v > 0; const s = norm(v); return ['x', 'sim', 's', '$', 'true', '1', 'ok', 'v'].includes(s) || s === '✓'; };
+const cont = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? Math.round(n) : 0; };
+function paraISO(v){
+  if (v instanceof Date && !isNaN(v)) return new Date(v.getTime() + 12 * 3600 * 1000).toISOString().slice(0, 10);
+  if (typeof v === 'number' && v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 86400 * 1000)).toISOString().slice(0, 10);
+  const s = String(v == null ? '' : v).trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+  if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/))) return (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  return '';
+}
+function codRes(v){ const s = norm(v); if (!s) return ''; if ('vgw'.includes(s[0]) && s !== 'd') return 'V'; if (s[0] === 'e') return 'E'; if ('dpl'.includes(s[0])) return 'D'; return ''; }
+
+JG.importarLinhas = function(rows){
+  const out = {dias: [], novos: {}, pagos: {}, avisos: [], erros: [], nLinhas: 0, ignoradas: 0};
+  const dias = {}, aviso = m => { if (!out.avisos.includes(m)) out.avisos.push(m); };
+  let temPagoCol = false, semJogoAviso = false;
+  rows.forEach((raw, li) => {
+    const r = {}; Object.keys(raw).forEach(k => { const a = ALIAS[chaveNorm(k)]; if (a && r[a] === undefined) r[a] = raw[k]; if (a === 'pago') temPagoCol = true; });
+    const nome = String(r.jogador == null ? '' : r.jogador).replace(/\s+/g, ' ').trim(), dt = paraISO(r.data);
+    if (!nome && !dt) { out.ignoradas++; return; }
+    if (!dt) { out.erros.push('Linha ' + (li + 2) + ': data inválida ou ausente (' + esc(String(r.data == null ? '' : r.data)) + ').'); return; }
+    if (!nome) { out.ignoradas++; return; }
+    out.nLinhas++;
+    const jog = JG.canon(nome);
+    if (!JG.roster().some(x => norm(x) === norm(jog)) && !out.novos[jog]) { const p = String(r.pos || '').toUpperCase().trim(); out.novos[jog] = ['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].includes(p) ? p : 'MEI'; if (!['ATA', 'MEI', 'ALA', 'ZAG', 'GOL'].includes(p)) aviso('Jogador novo sem posição válida (assumi MEI): ' + jog); }
+    const D = dias[dt] = dias[dt] || {data: dt, chegaram: new Set(), men: new Set(), jogos: {}};
+    if (flag(r.h715)) D.chegaram.add(jog); if (flag(r.men)) D.men.add(jog);
+    let jk = r.jogo === undefined || String(r.jogo).trim() === '' ? '' : String(r.jogo).trim();
+    if (!jk) { jk = '1'; if (!semJogoAviso) { semJogoAviso = true; aviso('Linhas sem número de jogo foram agrupadas como Jogo 1 do dia.'); } }
+    const J = D.jogos[jk] = D.jogos[jk] || {k: jk, linhas: [], zmv: new Set(), pen: new Set()};
+    if (flag(r.zmv)) J.zmv.add(jog); if (flag(r.pen)) J.pen.add(jog);
+    J.linhas.push({jog, time: String(r.time == null ? '' : r.time).trim(), res: codRes(r.res), g: cont(r.g), as: cont(r.as), cam: cont(r.cam), caz: cont(r.caz), cav: cont(r.cav), gc: cont(r.gc)});
+    if (temPagoCol && r.pago !== undefined && String(r.pago).trim() !== '') { const a = +dt.slice(0, 4); (out.pagos[a] = out.pagos[a] || {})[jog] = flag(r.pago) ? 1 : 0; }
+  });
+  Object.keys(dias).sort().forEach(dt => {
+    const nErrAntes = out.erros.length;
+    const D = dias[dt], dia = {data: dt, chegaram: [...D.chegaram], men: [...D.men], partidas: []};
+    Object.keys(D.jogos).sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0) || a.localeCompare(b)).forEach((k, i) => {
+      const J = D.jogos[k], tag = fmtData(dt) + ' jogo ' + k;
+      const rotulos = uniq(J.linhas.map(l => l.time).filter(Boolean));
+      let A = [], B = [], res = '', tA = 'A', tB = 'B';
+      if (rotulos.length > 2) { out.erros.push(tag + ': mais de dois times na mesma partida (' + rotulos.map(esc).join(', ') + ').'); return; }
+      const letraDe = x => { const m = String(x).trim().match(/^(?:time|equipe)?\s*([a-d])$/i); return m ? m[1].toUpperCase() : ''; };
+      if (rotulos.length && rotulos.every(letraDe)) rotulos.sort((a, b) => letraDe(a) < letraDe(b) ? -1 : 1);
+      if (rotulos.length === 2 || (rotulos.length === 1 && J.linhas.every(l => l.time))) {
+        A = uniq(J.linhas.filter(l => l.time === rotulos[0]).map(l => l.jog)); B = rotulos[1] ? uniq(J.linhas.filter(l => l.time === rotulos[1]).map(l => l.jog)) : [];
+      } else {
+        A = uniq(J.linhas.filter(l => l.res === 'V').map(l => l.jog)); B = uniq(J.linhas.filter(l => l.res === 'D').map(l => l.jog));
+        const sobra = uniq(J.linhas.filter(l => l.res !== 'V' && l.res !== 'D').map(l => l.jog));
+        if (sobra.length && !(A.length && B.length)) { out.erros.push(tag + ': sem coluna Time e sem vitória/derrota para separar os times.'); return; }
+        if (sobra.length) aviso(tag + ': jogadores sem resultado definido foram ignorados (' + sobra.length + ').');
+      }
+      if (!A.length || !B.length) { out.erros.push(tag + ': não consegui montar dois times com jogadores.'); return; }
+      if (rotulos.length === 2 && rotulos.every(letraDe)) { tA = letraDe(rotulos[0]); tB = letraDe(rotulos[1]); }
+      const dois = A.filter(n => B.includes(n)); if (dois.length) { out.erros.push(tag + ': jogador nos dois times da mesma partida (' + dois.join(', ') + ').'); return; }
+      const rA = J.linhas.filter(l => A.includes(l.jog) && l.res).map(l => l.res), rB = J.linhas.filter(l => B.includes(l.jog) && l.res).map(l => l.res);
+      const mod = a => a.length ? a.sort((x, y) => a.filter(v => v === y).length - a.filter(v => v === x).length)[0] : '';
+      const ra = mod(rA.slice()), rb = mod(rB.slice());
+      if (ra === 'V') res = 'A'; else if (ra === 'D') res = 'B'; else if (ra === 'E') res = 'E'; else if (rb === 'V') res = 'B'; else if (rb === 'D') res = 'A'; else if (rb === 'E') res = 'E';
+      if (ra && rb && ((ra === 'V' && rb !== 'D') || (ra === 'D' && rb !== 'V') || (ra === 'E' && rb !== 'E'))) aviso(tag + ': resultados dos dois times são incoerentes; usei o do Time A.');
+      if (!res) { out.erros.push(tag + ': sem resultado (V/E/D) em nenhuma linha.'); return; }
+      const ev = {}, vistos = {};
+      J.linhas.forEach(l => {
+        if (!A.includes(l.jog) && !B.includes(l.jog)) return;
+        if (vistos[l.jog]) aviso(tag + ': ' + l.jog + ' aparece em mais de uma linha; somei os eventos.'); vistos[l.jog] = 1;
+        const e = ev[l.jog] = ev[l.jog] || {}; ['g', 'as', 'cam', 'caz', 'cav', 'gc'].forEach(c => { if (l[c]) e[c] = (e[c] || 0) + l[c]; });
+        if (!Object.keys(e).length) delete ev[l.jog];
+      });
+      const penA = !dia.partidas.length && res === 'E' ? (A.some(n => J.pen.has(n)) ? 'A' : B.some(n => J.pen.has(n)) ? 'B' : '') : '';
+      dia.partidas.push(Object.assign(penA ? {pen: penA} : {}, {n: dia.partidas.length + 1, tA, tB, A, B, res, zmv: [...J.zmv].filter(n => A.includes(n) || B.includes(n)), ev}));
+    });
+    if (dia.partidas.length) { const p1 = dia.partidas[0].A.concat(dia.partidas[0].B), fora = dia.chegaram.filter(n => !p1.includes(n)); if (fora.length) aviso(fmtData(dt) + ': marcados como 7h15 mas fora da 1ª partida do dia (' + fora.join(', ') + ').'); }
+    if (dia.partidas.length) out.dias.push(dia); else if (out.erros.length === nErrAntes) out.erros.push(fmtData(dt) + ': nenhuma partida válida.');
+  });
+  return out;
+};
+
+JG.lerArquivo = function(buf){
+  const wb = XLSX.read(buf, {type: 'array', cellDates: true}); let rows = [];
+  wb.SheetNames.forEach(sn => { if (/leia|readme|instru|modelo|premissa|pendenc/i.test(sn)) return; rows = rows.concat(XLSX.utils.sheet_to_json(wb.Sheets[sn], {defval: '', raw: true})); });
+  return JG.importarLinhas(rows);
+};
+JG.ACTS.importar = exigeAdmin(() => { JG.ui = {pilha: [], tela: null, params: {}}; JG.imp = null; ir('imp'); });
+SC.imp = () => {
+  let h = cab('Importar Excel de partidas') + '<div class="jg-sh-b">';
+  h += '<p class="jg-dica">Uma linha por jogador em cada partida, com as colunas do modelo. Pode subir um ano inteiro de uma vez; datas já existentes são substituídas.</p><button class="jg-btn" data-jg="modelo">Baixar modelo em Excel</button>';
+  h += '<label class="jg-lb">Arquivo (.xlsx, .xls ou .csv)</label><input type="file" id="jgArq" class="jg-in" accept=".xlsx,.xls,.csv" data-jgch="arq"><div class="jg-erro" id="jgErro"></div>';
+  const r = JG.imp;
+  if (r) {
+    const anos = uniq(r.dias.map(d => d.data.slice(0, 4))), np = r.dias.reduce((s, d) => s + d.partidas.length, 0), novos = Object.keys(r.novos);
+    h += '<div class="jg-cards"><div class="jg-card"><div class="jg-card-v">' + r.dias.length + '</div><div class="jg-card-l">dias</div></div><div class="jg-card"><div class="jg-card-v">' + np + '</div><div class="jg-card-l">partidas</div></div><div class="jg-card"><div class="jg-card-v">' + novos.length + '</div><div class="jg-card-l">jogadores novos</div></div><div class="jg-card"><div class="jg-card-v">' + anos.join(', ') + '</div><div class="jg-card-l">ano(s)</div></div></div>';
+    if (novos.length) h += '<div class="jg-lin"><b>Novos:</b> ' + novos.map(n => esc(n) + ' (' + r.novos[n] + ')').join(', ') + '</div>';
+    if (r.erros.length) h += '<div class="jg-aviso err"><span><b>Não importados (' + r.erros.length + '):</b><br>' + r.erros.slice(0, 12).join('<br>') + (r.erros.length > 12 ? '<br>…' : '') + '</span></div>';
+    if (r.avisos.length) h += '<div class="jg-aviso warn"><span><b>Atenção (' + r.avisos.length + '):</b><br>' + r.avisos.slice(0, 10).map(esc).join('<br>') + '</span></div>';
+  }
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="fechar">Cancelar</button>' + (r && r.dias.length ? '<button class="jg-btn jg-pri" data-jg="confImp">Importar ' + r.dias.length + ' dia(s)</button>' : ''));
+};
+JG.CHG.arq = (v, el) => {
+  const f = el.files && el.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { JG.imp = JG.lerArquivo(new Uint8Array(rd.result)); desenhar(); } catch (e) { $('jgErro').textContent = 'Não consegui ler o arquivo: ' + (e.message || e); } };
+  rd.readAsArrayBuffer(f);
+};
+JG.ACTS.confImp = async () => {
+  const r = JG.imp; if (!r || !r.dias.length) return;
+  r.dias.forEach(d => { JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.data); JG.dados.dias.push(d); JG.marcarDia(d.data); });
+  JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1);
+  Object.keys(r.novos).forEach(n => { JG.dados.jogadores[n] = {pos: r.novos[n]}; });
+  Object.keys(r.pagos).forEach(a => { JG.dados.pagos[a] = Object.assign(JG.dados.pagos[a] || {}, r.pagos[a]); });
+  JG.marcarMeta(); JG.ano = +r.dias[r.dias.length - 1].data.slice(0, 4); JG.imp = null; fechar();
+  const res = await JG.persistir('Jogos: importação de ' + r.dias.length + ' dia(s) do Excel');
+  toast(res.ok ? '✅ ' + r.dias.length + ' dia(s) importados e publicados' : '💾 ' + r.dias.length + ' dia(s) importados neste aparelho', res.ok ? '#16a34a' : '#f59e0b');
+};
+JG.ACTS.modelo = () => {
+  const cab = ['Data', 'Jogo', 'Time', 'Jogador', 'Posição', 'Resultado', 'G', 'AS', 'CAM', 'CAZ', 'CAV', 'ZMV', '7h15', 'MEN', '$', 'Pênaltis', 'GC'];
+  const L = [cab,
+    ['10/01/2027', 1, 'A', 'Jogador Exemplo 1', 'ATA', 'V', 2, 0, 0, 0, 0, '', 'x', '', '$'],
+    ['10/01/2027', 1, 'A', 'Jogador Exemplo 2', 'MEI', 'V', 0, 2, 1, 0, 0, '', 'x', '', '$'],
+    ['10/01/2027', 1, 'B', 'Jogador Exemplo 3', 'ZAG', 'D', 1, 0, 0, 0, 0, 'x', '', '', '$'],
+    ['10/01/2027', 1, 'B', 'Jogador Exemplo 4', 'GOL', 'D', 0, 0, 0, 0, 0, 'x', 'x', '', '']];
+  const ins = [['Como preencher'], ['1. Uma linha por jogador em cada partida. Time: A, B, C ou D (o time que jogou aquela partida; um jogador pode mudar de time entre partidas, mas não ficar nos dois lados da mesma).'], ['2. Resultado: V (vitória), E (empate) ou D (derrota), do ponto de vista do time do jogador.'], ['3. G, AS, CAM, CAZ, CAV e GC (gol contra) são quantidades naquela partida. O gol contra não desconta ponto do jogador: tira 1 gol do time dele e soma 1 ao adversário.'], ['4. ZMV vale por partida (x na linha do jogador naquela partida). 7h15 vale pela 1ª partida do dia e MEN vale pelo dia: marque x em qualquer linha do jogador naquele dia.'], ['5. A coluna $ é opcional (vazio = adimplente) e vale para o ano da data. Use 0 ou "não" para inadimplente.'], ['6. Pênaltis (opcional): só no 1º jogo do dia, se empatar, marque x nos jogadores do time que venceu nos pênaltis. Isso só define quem fica para o 2º jogo e não conta como vitória.'], ['7. Pode ter vários dias e anos na mesma aba.']];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(L), 'PARTIDAS'); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ins), 'LEIAME');
+  XLSX.writeFile(wb, 'modelo_jogos_do_ano.xlsx');
+};
+
+/* ── chegada: restaurar sessão e carregar dados ── */
+JG.boot = async function(){
+  JG.carregarCache(); JG.restaurarSessao();
+  JG.reaplicar();
+  const ok = await JG.buscarRemoto();
+  JG.reaplicar();
+  if (JG.temPend() && JG.token() && ok) JG.sincronizar('Jogos: envio das alterações pendentes').then(() => JG.render());
+};
+window.addEventListener('load', () => { try { JG.boot(); } catch (e) { console.warn('JOGOS boot:', e); } });
+
+/* HTML limpo para o "Salvar e Publicar": sem avisos soltos e sem estado de administrador */
+JG.limparHTML = function(html){
+  try {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    ['jgSheet', 'jgConteudo', 'jgAnos'].forEach(id => { const e = doc.getElementById(id); if (e) e.innerHTML = ''; });
+    const m = doc.getElementById('jgModal'); if (m) m.className = 'jg-modal';
+    doc.body.classList.remove('jg-admin-on', 'jg-no-scroll'); if (!doc.body.getAttribute('class')) doc.body.removeAttribute('class');
+    // avisos soltos (toast) que ficaram gravados no HTML
+    [...doc.body.children].forEach(e => { if (e.tagName === 'DIV' && /position:\s*fixed/.test(e.getAttribute('style') || '') && /z-index:\s*9999/.test(e.getAttribute('style') || '')) e.remove(); });
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  } catch (e) { return html; }
+};
+
+})();
+
+</script>
+</body></html>
