@@ -2060,7 +2060,34 @@ const TN_MAP={tnRanking:'Ranking',tnAprov:'Aprov',tnDist:'Dist',tnHeat:'Heat',tn
 let rawData=[],filteredData=[],charts={},searchQ='',curPage=1;
 const isDark=()=>document.documentElement.classList.contains('dark');
 const gc=()=>({color:isDark()?'#eef1ff':'#0b1233',plugins:{legend:{labels:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}}},scales:{x:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}},y:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}}}});
-const mc=(id,cfg)=>{if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,cfg);return charts[id];};
+/* Gráficos: o rótulo de valor no fim da barra e os nomes longos precisam caber no canvas (celular) */
+function quebraNome(s,max,linhas){
+  s=String(s); if(s.length<=max) return s;
+  const pal=s.split(' '), lin=[]; let cur='';
+  pal.forEach(p=>{ if(!cur) cur=p; else if((cur+' '+p).length<=max) cur+=' '+p; else { lin.push(cur); cur=p; } });
+  if(cur) lin.push(cur);
+  let r=lin.slice(0,linhas);
+  if(lin.length>linhas) r[linhas-1]=r[linhas-1]+' '+lin.slice(linhas).join(' ');
+  r=r.map(x=>x.length>max?x.slice(0,max-1)+'…':x);
+  return r.length===1?r[0]:r;
+}
+function ajustaGrafico(cfg){
+  const o=cfg.options||(cfg.options={}), t=cfg.type;
+  if(t!=='bar'&&t!=='line') return;
+  const mob=window.innerWidth<=768, H=o.indexAxis==='y';
+  const dl=(o.plugins&&o.plugins.datalabels)||null;
+  const fim=!!(dl&&dl.anchor==='end'&&dl.display!==false);
+  const L=o.layout=Object.assign({},o.layout);
+  const pd=L.padding=Object.assign({top:0,right:0,bottom:0,left:0},(L.padding&&typeof L.padding==='object')?L.padding:{});
+  if(t==='bar'&&fim){ if(H) pd.right=Math.max(pd.right,mob?52:44); else pd.top=Math.max(pd.top,28); }
+  if(t==='line'&&dl&&dl.display!==false) pd.right=Math.max(pd.right,mob?24:16);
+  if(mob&&H&&o.scales&&o.scales.y&&cfg.data&&Array.isArray(cfg.data.labels)){
+    const lab=cfg.data.labels, n=lab.length, tk=o.scales.y.ticks=Object.assign({},o.scales.y.ticks);
+    const nome=v=>String(lab[v]!=null?lab[v]:v);
+    tk.callback=n<=12 ? (v=>quebraNome(nome(v),15,2)) : (v=>{const s=nome(v);return s.length>15?s.slice(0,14)+'…':s;});
+  }
+}
+const mc=(id,cfg)=>{if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;try{ajustaGrafico(cfg);}catch(e){console.warn('ajustaGrafico',e);}charts[id]=new Chart(el,cfg);return charts[id];};
 const dc=()=>{Object.values(charts).forEach(c=>c&&c.destroy());charts={};};
 const sl=(arr,key)=>{const n=TS[key];return n===0?arr:arr.slice(0,n);};
 
