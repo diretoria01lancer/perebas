@@ -1058,6 +1058,13 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
 .jg-per tr.jg-grupo th{font-weight:800}
 .jg-per .jg-sticky{text-align:left!important}
 .jg-per td.jg-mel,.jg-per td.jg-nd{color:var(--muted)!important}
+/* tabela completa: fundo azul e linhas brancas, mesmo com estilos externos */
+html.dark #ptable table{background:#0f1846!important;border-collapse:collapse!important}
+html.dark #ptable tbody,html.dark #ptable thead,html.dark #ptable tr{background:transparent!important}
+html.dark #ptable td{background:#0f1846!important}
+html.dark #ptable th{background:#1b2766!important;color:#c3ccff!important}
+html.dark #ptable th,html.dark #ptable td{border:1px solid rgba(255,255,255,.6)!important}
+html.dark #ptable tbody tr:hover td{background:#1a2560!important}
 </style>
 </head>
 <body>
@@ -7369,6 +7376,10 @@ JG.ACTS.sair = JG.ACTS.sbSair = async () => {
 /* ══ administração: convites, papéis, migração e backup ══ */
 JG.sbAc = {dados: null, erro: '', ultimo: null, carregando: false};
 const siteUrl = () => location.origin + location.pathname;
+/* passo a passo do ícone na tela inicial, anexado às mensagens de acesso */
+const passosIcone = () => '\n\n📲 Para criar o ícone do app na tela inicial do celular:' +
+  '\n\niPhone (abra o link no Safari):\n1. Toque no botão Compartilhar.\n2. Escolha "Adicionar à Tela de Início".\n3. Toque em "Adicionar".' +
+  '\n\nAndroid (abra o link no Chrome):\n1. Toque no menu de três pontos.\n2. Escolha "Adicionar à tela inicial" ou "Instalar app".\n3. Confirme.';
 JG.ACTS.acessos = I.exigeAdmin(async () => { JG.ui = {pilha: [], tela: null, params: {}}; JG.sbAc.ultimo = null; ir('acessos'); await recarregarAcessos(); });
 async function recarregarAcessos(){
   JG.sbAc.carregando = true; JG.sbAc.erro = ''; if (JG.ui.tela === 'acessos') desenhar();
@@ -7387,7 +7398,7 @@ SC.acessos = () => {
     '<select class="jg-in" id="sbNovoJog" aria-label="Nome de jogador"><option value="">Sem vínculo</option>' + JG.roster().map(n => '<option>' + esc(n) + '</option>').join('') + '</select>' +
     '<button class="jg-btn jg-pri" data-jg="sbCriarUsuario">Criar usuário</button><div class="jg-erro" id="jgErroNovo" style="display:block"></div></div>';
   if (A.ultimo) {
-    const c = A.ultimo, txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "👤 Entrar" e use o e-mail ' + c.email + ' com a senha provisória ' + c.senha + '. Depois, troque a senha em "Trocar senha".';
+    const c = A.ultimo, txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "👤 Entrar" e use o e-mail ' + c.email + ' com a senha provisória ' + c.senha + '. Depois, troque a senha em "Trocar senha".' + passosIcone();
     h += '<div class="jg-bl"><div class="jg-bl-h"><b>Usuário criado: ' + esc(c.email) + '</b></div><div class="jg-codigo">' + esc(c.senha) + '</div><div class="jg-dica">Senha provisória, mostrada só agora. Envie apenas ao próprio jogador.</div>' +
       '<div class="jg-acoes"><button class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div></div>';
   }
@@ -7513,7 +7524,7 @@ JG.ACTS.sbAcessoTemp = async () => {
       await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
     }
     JG.cad.email = email; JG.cad.situacao = 'aguardando'; if (JG.sits) JG.sits[jogador] = 'aguardando'; const sn = $('cadSinal'); if (sn) sn.outerHTML = JG.sinalAcesso('aguardando');
-    const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.';
+    const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.' + passosIcone();
     ok.textContent = 'Senha temporária definida. Envie os dados somente ao próprio jogador.';
     msg.innerHTML = '<div class="jg-acoes"><button type="button" class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div>';
   } catch (e) { er.textContent = e.message; }
