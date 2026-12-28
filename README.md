@@ -6487,7 +6487,16 @@ function fmtTel(v){
 const ano = () => JG.anoCad || JG.ano || JG.anoPadrao();
 const apelidosDe = n => ((JG.dados.jogadores[n] || {}).apelidos || []);
 JG.cadFiltro = JG.cadFiltro || 'todos';
-JG.ACTS.jogadores = (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; ir('jog'); };
+JG.ACTS.jogadores = (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; JG.cadSinal = ''; ir('jog'); carregarSinais(); };
+/* sinais de acesso de todos os jogadores, só para administradores */
+const SINAIS = [['ativado', '🟢 Ativado pelo usuário'], ['aguardando', '🟡 Aguardando o primeiro acesso'], ['pendente', '🟡 Cadastro aguardando autorização'], ['bloqueado', '🔴 Acesso bloqueado'], ['sem_acesso', '⚪ Sem acesso criado']];
+async function carregarSinais(){
+  JG.sits = null;
+  if (!(JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin)) return;
+  try { JG.sits = await JG.sbRpc('acesso_situacoes', {}) || {}; if (JG.ui.tela === 'jog') desenhar(); } catch (e) {}
+}
+const sinalDe = n => (JG.sits && JG.sits[n]) || 'sem_acesso';
+JG.CHG.cadSinal = v => { JG.cadSinal = v; desenhar(); };
 const ST = {1: {c: 'ad', t: 'Adimplente'}, 0: {c: 'in', t: 'Inadimplente'}, 2: {c: 'cv', t: 'Convidado'}};
 const linhas = () => JG.roster().map(n => ({n, ap: apelidosDe(n), pos: JG.posDe(n), st: JG.pagoDe(n, ano()), tel: !!(JG.dados.jogadores[n] || {}).tel}));
 const indicadoDe = n => (JG.dados.jogadores[n] || {}).indicado || '';
@@ -6497,7 +6506,8 @@ SC.jog = () => {
   const conta = {}; L.forEach(x => { const i = indicadoDe(x.n); if (i) conta[i] = (conta[i] || 0) + 1; });
   const fi = (conta[JG.cadIndic] || JG.cadIndic === '-') ? JG.cadIndic : '';
   const passInd = x => !fi || (fi === '-' ? !indicadoDe(x.n) : indicadoDe(x.n) === fi);
-  const pass = x => passInd(x) && passChip(x);
+  const fs = JG.sits ? (JG.cadSinal || '') : '';
+  const pass = x => passInd(x) && passChip(x) && (!fs || sinalDe(x.n) === fs);
   const passChip = x => f === 'inad' ? x.st === 0 : f === 'conv' ? x.st === 2 : f === 'semtel' ? !x.tel : f === 'novos' ? novos.includes(x.n) : true;
   const chip = (k, t, n) => '<button class="jg-fl' + (f === k ? ' on' : '') + '" data-jg="cadFiltro" data-f="' + k + '">' + t + (n != null ? ' <b>' + n + '</b>' : '') + '</button>';
   let h = cab('Cadastro de jogadores', '<span class="jg-dica">' + L.length + ' jogadores</span>') + '<div class="jg-sh-b">';
@@ -6516,11 +6526,13 @@ SC.jog = () => {
   h += '<div class="jg-fls">' + chip('todos', 'Todos') + chip('inad', 'Inadimplentes', L.filter(x => x.st === 0).length) + chip('conv', 'Convidados', L.filter(x => x.st === 2).length) + chip('semtel', 'Sem telefone', L.filter(x => !x.tel).length) + (novos.length ? chip('novos', 'Novos da IA', novos.length) : '') + '</div>';
   h += '<select class="jg-in" data-jgch="cadInd" aria-label="Filtrar por quem indicou"><option value="">Indicação: todos</option><option value="-"' + (fi === '-' ? ' selected' : '') + '>Sem indicação informada</option>' +
     Object.keys(conta).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(i => '<option value="' + esc(i) + '"' + (fi === i ? ' selected' : '') + '>Indicados por ' + esc(i) + ' (' + conta[i] + ')</option>').join('') + '</select>';
+  if (JG.sits) h += '<select class="jg-in" data-jgch="cadSinal" aria-label="Filtrar pelo sinal de acesso"><option value="">Sinal de acesso: todos</option>' +
+    SINAIS.map(o => '<option value="' + o[0] + '"' + (fs === o[0] ? ' selected' : '') + '>' + o[1] + ' (' + L.filter(x => sinalDe(x.n) === o[0]).length + ')</option>').join('') + '</select>';
   h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. ' + (mu ? 'Toque nos jogadores para marcar.' : 'Toque no nome para editar a ficha ou na bandeira para mudar a situação.') + '</div>';
   const flags = x => '<span class="jg-flags" role="group" aria-label="Situação">' + [[1, 'Adimplente', 'ad'], [0, 'Inadimplente', 'in'], [2, 'Convidado', 'cv']].map(o => '<button type="button" class="jg-flag ' + o[2] + (x.st === o[0] ? ' on' : '') + '" data-jg="cadFlag" data-n="' + esc(x.n) + '" data-v="' + o[0] + '" aria-pressed="' + (x.st === o[0]) + '">' + o[1] + '</button>').join('') + '</span>';
   h += L.filter(pass).map(x => '<div class="jg-lj jg-cad' + (mu && JG.cadSel.has(x.n) ? ' sel' : '') + '" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' +
     '<button type="button" class="jg-cad-main" data-jg="' + (mu ? 'cadSel' : 'jogEdit') + '" data-n="' + esc(x.n) + '">' + (mu ? '<span class="jg-ck"></span>' : '') + JG.avatar(x.n) +
-    '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + (indicadoDe(x.n) ? '<span class="jg-dica" style="display:block">Indicado por ' + esc(indicadoDe(x.n)) + '</span>' : '') + '</span>' +
+    '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + (indicadoDe(x.n) ? '<span class="jg-dica" style="display:block">Indicado por ' + esc(indicadoDe(x.n)) + '</span>' : '') + (fs ? '<span class="jg-dica" style="display:block">' + SINAIS.find(o => o[0] === fs)[1] + '</span>' : '') + '</span>' +
     '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>' + (mu ? '' : flags(x)) + '</div>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
   return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
 };
@@ -7500,7 +7512,7 @@ JG.ACTS.sbAcessoTemp = async () => {
       await JG.sbRpc('usuario_preautorizar', {email, jogador});
       await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
     }
-    JG.cad.email = email; JG.cad.situacao = 'aguardando'; const sn = $('cadSinal'); if (sn) sn.outerHTML = JG.sinalAcesso('aguardando');
+    JG.cad.email = email; JG.cad.situacao = 'aguardando'; if (JG.sits) JG.sits[jogador] = 'aguardando'; const sn = $('cadSinal'); if (sn) sn.outerHTML = JG.sinalAcesso('aguardando');
     const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.';
     ok.textContent = 'Senha temporária definida. Envie os dados somente ao próprio jogador.';
     msg.innerHTML = '<div class="jg-acoes"><button type="button" class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div>';
