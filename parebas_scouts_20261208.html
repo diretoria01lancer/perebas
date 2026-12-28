@@ -1392,10 +1392,11 @@ html.dark #ptable tbody tr:hover td{background:#1a2560!important}
       <div class="cf"><p class="sec">🔎 Análise individual de desempenho</p><div class="cf-right"><button class="btn ana-print" id="anaPrint" onclick="ANALISE.imprimir()" title="Imprimir ou salvar em PDF a análise do jogador selecionado">🖨️ Imprimir análise</button><div class="info-wrap"><button class="info-btn" tabindex="0">!</button><div class="info-tip"><strong>Análise individual</strong><p>Escolha um jogador para ver a evolução dele por ano (base do dashboard), por mês de um ano ou com os meses de todos os anos lado a lado (partidas da aba Jogos do ano), com o melhor e o pior período, a posição no ranking e comentários.</p><p>A visão por mês só aparece para anos que têm partidas lançadas ou importadas na aba Jogos do ano. O filtro $ do topo vale para os rankings.</p></div></div></div></div>
       <div class="ana-ctrl">
         <select id="anaJog" aria-label="Jogador" onchange="renderAnalise()"><option></option></select>
-        <select id="anaModo" aria-label="Visão" onchange="renderAnalise()"><option value="ano">Evolução por ano</option><option value="mes">Evolução por mês (um ano)</option><option value="comp">Meses lado a lado entre anos</option></select>
+        <select id="anaModo" aria-label="Visão" onchange="if(window.ANALISE)ANALISE.foco=0;renderAnalise()"><option value="ano">Evolução por ano</option><option value="mes">Evolução por mês (um ano)</option><option value="comp">Meses lado a lado entre anos</option></select>
         <select id="anaAno" aria-label="Ano" onchange="renderAnalise()" style="display:none"></select>
         <select id="anaMet" aria-label="Indicador" onchange="renderAnalise()"></select>
       </div>
+      <div class="jg-fls" id="anaAnos" style="margin-bottom:.8rem" role="group" aria-label="Anos em que o jogador jogou"></div>
       <div id="anaCorpo"></div>
     </div>
     <div class="card" style="padding:1.1rem">
@@ -7361,7 +7362,7 @@ SC.conta = () => {
 JG.ACTS.sbMeuDesempenho = () => JG.verMeuDesempenho();
 JG.verMeuDesempenho = function(){
   const n = JG.eu && JG.eu.jogador; if (!n) return;
-  fechar(); if (window.ANALISE) window.ANALISE.pref = n;
+  fechar(); if (window.ANALISE) { window.ANALISE.pref = n; window.ANALISE.foco = 0; const m = $('anaModo'); if (m) m.value = 'ano'; }
   const b = document.querySelector('.tab-btn[onclick*="\'profile\'"]'); if (b && typeof switchTab === 'function') switchTab('profile', b);
   try { if (window.renderAnalise) window.renderAnalise(); } catch (e) { console.warn(e); }
 };
@@ -7638,6 +7639,22 @@ A.linhas = () => {
 };
 A.jogadores = () => [...new Set(A.linhas().filter(r => +r.pj > 0).map(r => r.nome).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 A.anosMes = () => (window.JOGOS ? JOGOS.anos() : []);
+/* botões dos anos em que o jogador jogou */
+A.foco = 0;
+A.anosDe = nome => [...new Set(A.linhas().filter(r => r.nome === nome && +r.pj > 0).map(r => +r.ano))].sort();
+A.botoesAnos = jog => {
+  const el = $('anaAnos'); if (!el) return;
+  const anos = A.anosDe(jog), modo = $('anaModo').value || 'ano', sel = modo === 'mes' ? +$('anaAno').value : modo === 'ano' ? A.foco : -1;
+  const visivel = a => A.linhas().some(r => r.nome === jog && +r.ano === a && +r.pj > 0 && okRow(r));
+  const bt = (a, t, ok) => '<button type="button" class="jg-fl' + (sel === a ? ' on' : '') + '"' + (ok ? ' onclick="ANALISE.verAno(' + a + ')"' : ' disabled style="opacity:.4" title="Fora do filtro $ neste ano"') + '>' + t + '</button>';
+  el.innerHTML = anos.length ? bt(0, 'Todos os anos', true) + anos.map(a => bt(a, a, visivel(a))).join('') : '';
+};
+A.verAno = a => {
+  const porMes = a && A.anosMes().includes(a);
+  A.foco = porMes ? 0 : a; $('anaModo').value = porMes ? 'mes' : 'ano';
+  if (porMes) { if (![...$('anaAno').options].some(o => +o.value === a)) $('anaAno').add(new Option(a, a)); $('anaAno').value = a; }
+  A.render();
+};
 
 /* ── cálculo dos períodos ── */
 function periodosAno(nome){
@@ -7672,7 +7689,8 @@ function resumoMes(nome, ano){
 
 A.calc = function(nome, modo, ano, met){
   const M = MET[met] || MET.aprov;
-  const per = modo === 'mes' ? periodosMes(nome, ano) : periodosAno(nome);
+  let per = modo === 'mes' ? periodosMes(nome, ano) : periodosAno(nome);
+  if (modo === 'ano' && A.foco) per = per.filter(p => p.id === A.foco);
   per.forEach(p => {
     p.v = p.me ? M.get(p.me) : null;
     p.grupo = media(p.pool, M.get);
@@ -7884,6 +7902,9 @@ A.render = function(){
   const modo = $('anaModo').value || 'ano';
   const anos = A.anosMes(); let ano = +$('anaAno').value; if (!anos.includes(ano)) ano = anos.length ? anos[anos.length - 1] : 0;
   $('anaAno').innerHTML = opt(anos, ano); $('anaAno').style.display = modo === 'mes' ? '' : 'none';
+  if (A.focoJog !== jog) { A.focoJog = jog; A.foco = 0; }
+  if (A.foco && !A.anosDe(jog).includes(A.foco)) A.foco = 0;
+  A.botoesAnos(jog);
   if (!$('anaMet').options.length) $('anaMet').innerHTML = Object.keys(MET).map(k => '<option value="' + k + '">' + MET[k].nome + '</option>').join('');
   const met = $('anaMet').value || 'aprov';
   if (modo === 'comp' && !anos.length) { root.innerHTML = '<div class="ana-vazio">Ainda não há partidas na aba <b>Jogos do ano</b>. A comparação mensal entre anos usa essas partidas: lance os jogos ou importe o histórico das planilhas de cada ano.</div>'; if (charts.cAna) { charts.cAna.destroy(); delete charts.cAna; } return; }
