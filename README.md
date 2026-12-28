@@ -1324,6 +1324,7 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
     <button class="tab-btn" onclick="switchTab('table',this)">📋 Tabela</button>
     <button class="tab-btn" onclick="switchTab('selecao',this)">🏆 Seleção</button>
     <button class="tab-btn" onclick="switchTab('jogos',this)">🗓️ Jogos do ano</button>
+    <button class="tab-btn" onclick="switchTab('acesso',this)">🔐 Acesso</button>
   </div>
   <div id="poverview" class="panel active" style="display:grid;gap:1.1rem">
     <div id="ov-row1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.1rem">
@@ -1398,8 +1399,15 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
   <div id="pjogos" class="panel">
     <div class="card" style="padding:1.1rem">
       <div class="cf"><p class="sec">🗓️ Jogos do ano</p><div class="cf-right"><span id="jgStatus" class="jg-status">Carregando…</span></div></div>
+      <div id="jgAnos" class="jg-anos"></div>
+      <div id="jgConteudo"></div>
+    </div>
+  </div>
+  <div id="pacesso" class="panel">
+    <div class="card" style="padding:1.1rem">
+      <div class="cf"><p class="sec">🔐 Acesso</p></div>
       <div class="jg-bar">
-        <button class="jg-btn jg-pub" data-jg="login">🔒 Entrar para lançar</button>
+        <button class="jg-btn jg-pub" data-jg="login">🔒 Entrar</button>
         <button class="jg-btn jg-pri jg-adm" data-jg="novoDia">＋ Lançar partidas do dia</button>
         <button class="jg-btn jg-adm" data-jg="importar">📥 Importar Excel</button>
         <button class="jg-btn jg-adm" data-jg="jogadores">👥 Cadastro de jogadores</button>
@@ -1408,8 +1416,6 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
         <button class="jg-btn jg-adm" id="jgBtnSync" data-jg="sync" style="display:none">🔄 Enviar agora</button>
         <button class="jg-btn jg-adm" data-jg="sair">Sair</button>
       </div>
-      <div id="jgAnos" class="jg-anos"></div>
-      <div id="jgConteudo"></div>
     </div>
   </div>
   <div id="pselecao" class="panel">
@@ -5472,11 +5478,11 @@ JG.render = function(){
   JG.atualizarStatus();
   $('jgAnos').innerHTML = anos.map(a => '<button class="jg-ano' + (a === JG.ano ? ' on' : '') + '" data-jg="ano" data-a="' + a + '">' + a + '</button>').join('');
   if (!JG.ano) {
-    root.innerHTML = '<div class="jg-vazio">Nenhuma partida registrada ainda.<span class="jg-adm"> Use <b>Lançar partidas do dia</b> ou <b>Importar Excel</b> para começar.</span></div>';
+    root.innerHTML = '<div class="jg-vazio">Nenhuma partida registrada ainda.<span class="jg-adm"> Na aba <b>Acesso</b>, use <b>Lançar partidas do dia</b> ou <b>Importar Excel</b> para começar.</span></div>';
     return;
   }
   if (!JG.diasDoAno(JG.ano).length) {
-    root.innerHTML = '<div class="jg-vazio">Temporada ' + JG.ano + ' ainda sem partidas.<span class="jg-adm"> Use <b>Lançar partidas do dia</b> para começar. Antes do primeiro jogo, ajuste a situação dos jogadores em <b>Jogadores</b> (ano ' + JG.ano + '). O ano já aparece no dashboard e entra nos rankings assim que o primeiro dia for salvo.</span></div>';
+    root.innerHTML = '<div class="jg-vazio">Temporada ' + JG.ano + ' ainda sem partidas.<span class="jg-adm"> Na aba <b>Acesso</b>, use <b>Lançar partidas do dia</b> para começar. Antes do primeiro jogo, ajuste a situação dos jogadores em <b>Jogadores</b> (ano ' + JG.ano + '). O ano já aparece no dashboard e entra nos rankings assim que o primeiro dia for salvo.</span></div>';
     return;
   }
   root.innerHTML = resumoAno(JG.ano) + blocoAplicacao(JG.ano) + blocoPeriodos(JG.ano) + listaPartidas(JG.ano);
@@ -7118,7 +7124,7 @@ SC.conta = () => {
 };
 JG.ACTS.sbTelaVincular = () => ir('vincular', {});
 JG.ACTS.sbMeuDesempenho = () => JG.verMeuDesempenho();
-JG.ACTS.sbIrJogos = () => { fechar(); const b = document.querySelector('.tab-btn[onclick*="\'jogos\'"]'); if (b && typeof switchTab === 'function') switchTab('jogos', b); };
+JG.ACTS.sbIrJogos = () => { fechar(); const b = document.querySelector('.tab-btn[onclick*="\'acesso\'"]'); if (b && typeof switchTab === 'function') switchTab('acesso', b); };
 JG.verMeuDesempenho = function(){
   const n = JG.eu && JG.eu.jogador; if (!n) return;
   fechar(); if (window.ANALISE) window.ANALISE.pref = n;
@@ -7164,12 +7170,36 @@ SC.acessos = () => {
       (JG.eu.master && !p.master ? '<button class="jg-mini" data-jg="sbPapel" data-u="' + esc(p.user_id) + '" data-a="' + (p.admin ? 0 : 1) + '">' + (p.admin ? 'Remover admin' : 'Tornar admin') + '</button>' : '') +
       (p.jogador && (!p.master || p.user_id === D.eu_id) ? '<button class="jg-mini" data-jg="sbDesvincular" data-u="' + esc(p.user_id) + '">Desvincular</button>' : '') + '</div>').join('') + '</div>';
   }
+  if (JG.eu.master) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Histórico de edições</b></div><div class="jg-dica">Tudo o que administradores e usuários alteraram.</div><button class="jg-btn" data-jg="sbHistorico">📜 Ver histórico</button></div>';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Dados</b></div><div class="jg-dica">Cópia de segurança: o plano gratuito do Supabase não faz backup automático. Baixe o arquivo de vez em quando e guarde com cuidado: ele contém os telefones.</div>' +
     '<button class="jg-btn" data-jg="sbBackup">💾 Baixar backup (.json)</button>' +
     '<details class="jg-novo"><summary>Migrar do GitHub (uma vez)</summary><div class="jg-dica">Copia para o banco todos os dias, o cadastro e as situações do arquivo ' + esc(JG.cfg().path) + ' publicado neste site. Dias com a mesma data são substituídos pelos do arquivo.</div><button class="jg-btn jg-perigo" data-jg="sbMigrar">Migrar agora</button></details>' +
     '<div class="jg-erro" id="jgErro"></div><div class="jg-ok" id="jgOkMsg"></div></div></div>';
   return h + rod('<button class="jg-btn" data-jg="fechar">Fechar</button>');
 };
+
+/* ══ histórico de edições (só o administrador master) ══ */
+JG.sbHist = {itens: [], mais: false, erro: '', carregando: false};
+async function lerHistorico(antes){
+  const H = JG.sbHist; H.carregando = true; H.erro = ''; if (JG.ui.tela === 'historico') desenhar();
+  try { const x = await JG.sbRpc('historico_listar', antes ? {antes} : {}); H.itens = antes ? H.itens.concat(x.itens) : x.itens; H.mais = x.mais; }
+  catch (e) { H.erro = e.message; }
+  H.carregando = false; if (JG.ui.tela === 'historico') desenhar();
+}
+const dtHora = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}); };
+SC.historico = () => {
+  const H = JG.sbHist;
+  let h = cab('Histórico de edições') + '<div class="jg-sh-b">';
+  if (H.erro) h += '<div class="jg-erro" style="display:block">' + esc(H.erro) + '</div>';
+  h += H.itens.map(x => '<div class="jg-ac"><b>' + esc(x.area + (x.item ? ': ' + x.item : '')) + '</b><span class="jg-dica">' + esc(x.acao + (x.detalhe ? ' · ' + x.detalhe : '')) + '<br>' + esc(dtHora(x.em) + ' · ' + x.autor + ' (' + x.papel + ')') + '</span></div>').join('');
+  if (H.carregando) h += '<div class="jg-dica">Carregando…</div>';
+  else if (!H.itens.length && !H.erro) h += '<div class="jg-dica">Nenhuma edição registrada ainda.</div>';
+  else if (H.mais) h += '<button class="jg-btn" data-jg="sbHistMais">Ver mais antigas</button>';
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Voltar</button><button class="jg-btn" data-jg="fechar">Fechar</button>');
+};
+JG.ACTS.sbHistorico = () => { if (!JG.eu.master) return; JG.sbHist = {itens: [], mais: false, erro: '', carregando: true}; ir('historico'); lerHistorico(); };
+JG.ACTS.sbHistMais = () => { const u = JG.sbHist.itens[JG.sbHist.itens.length - 1]; if (u) lerHistorico(u.id); };
+
 async function acaoAdm(fn, args, depois){
   try { const r = await JG.sbRpc(fn, args); if (depois) await depois(r); } catch (e) { JG.sbAc.erro = e.message; if (JG.ui.tela === 'acessos') desenhar(); return; }
   await recarregarAcessos();
