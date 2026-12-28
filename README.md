@@ -1039,7 +1039,14 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 /* tabelas do torneio: cores do app, mesmo com estilos externos */
-.jg-cls{width:100%!important;background:transparent!important}.jg-cls tbody,.jg-cls tr,.jg-cls td{background:transparent!important}.jg-cls th{position:static!important;background:var(--surf2)!important;color:var(--muted)!important}.jg-cls td,.jg-cls td b{color:var(--text)!important}.jg-cls th,.jg-cls td{border-width:0 0 1px!important;border-style:solid!important;border-color:var(--border)!important;padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}
+.jg-cls{display:table!important;table-layout:auto!important;width:100%!important;max-width:none!important;margin:0!important;background:transparent!important}
+.jg-cls tbody{display:table-row-group!important}.jg-cls tr{display:table-row!important}
+.jg-cls tbody,.jg-cls tr,.jg-cls td{background:transparent!important}
+.jg-cls th{position:static!important;background:var(--surf2)!important;color:var(--muted)!important}
+.jg-cls td,.jg-cls td b{color:var(--text)!important}
+.jg-cls th,.jg-cls td{display:table-cell!important;border-width:0 0 1px!important;border-style:solid!important;border-color:var(--border)!important;padding:8px 2px!important;letter-spacing:0!important;vertical-align:middle!important}
+.jg-cls th,.jg-cls td{text-align:center!important}
+.jg-cls th:first-child,.jg-cls td:first-child{width:36%!important;padding-left:8px!important;text-align:left!important}
 </style>
 </head>
 <body>
