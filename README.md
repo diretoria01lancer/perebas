@@ -1793,31 +1793,31 @@ const EMBEDDED=[
 {ano:2024,col:5,nome:"Theo",pos:"MEI",pts:324,g:36,as:40,gas:76,zmv:5,v4:204,e2:46,d1:47,pj:121,pg:51,aprov:61.4,cam:1,caz:0,cav:0,h715:28,men:0,gpp:0.3,pago:1},
 {ano:2024,col:6,nome:"Bruno Marcel",pos:"ATA",pts:317,g:67,as:40,gas:107,zmv:0,v4:208,e2:48,d1:52,pj:127,pg:52,aprov:60.6,cam:2,caz:0,cav:0,h715:13,men:1,gpp:0.53,pago:1},
 {ano:2024,col:7,nome:"Goleiro - Wesley",pos:"GOL",pts:305,g:0,as:2,gas:2,zmv:0,v4:192,e2:46,d1:48,pj:118,pg:49,aprov:60.6,cam:1,caz:0,cav:0,h715:20,men:0,gpp:0,pago:1},
-{ano:2024,col:8,nome:"Moisés",pos:"MEI",pts:256,g:45,as:30,gas:75,zmv:1,v4:184,e2:54,d1:23,pj:95,pg:45,aprov:68.7,cam:1,caz:0,cav:0,h715:16,men:10,gpp:0.47,pago:0},
-{ano:2024,col:9,nome:"Marcondes",pos:"MEI",pts:254,g:35,as:20,gas:55,zmv:0,v4:168,e2:56,d1:34,pj:104,pg:43,aprov:62,cam:0,caz:0,cav:0,h715:16,men:10,gpp:0.34,pago:0},
+{ano:2024,col:8,nome:"Moisés",pos:"MEI",pts:256,g:45,as:30,gas:75,zmv:1,v4:184,e2:54,d1:23,pj:95,pg:45,aprov:68.7,cam:1,caz:0,cav:0,h715:16,men:10,gpp:0.47,pago:1},
+{ano:2024,col:9,nome:"Marcondes",pos:"MEI",pts:254,g:35,as:20,gas:55,zmv:0,v4:168,e2:56,d1:34,pj:104,pg:43,aprov:62,cam:0,caz:0,cav:0,h715:16,men:10,gpp:0.34,pago:1},
 {ano:2024,col:10,nome:"Nestor",pos:"ZAG",pts:259,g:7,as:9,gas:16,zmv:1,v4:144,e2:56,d1:35,pj:99,pg:37,aprov:59.3,cam:0,caz:0,cav:0,h715:24,men:0,gpp:0.07,pago:1},
-{ano:2024,col:11,nome:"Roberto",pos:"ATA",pts:248,g:50,as:25,gas:75,zmv:0,v4:164,e2:28,d1:38,pj:92,pg:41,aprov:62.5,cam:0,caz:0,cav:0,h715:18,men:0,gpp:0.54,pago:0},
+{ano:2024,col:11,nome:"Roberto",pos:"ATA",pts:248,g:50,as:25,gas:75,zmv:0,v4:164,e2:28,d1:38,pj:92,pg:41,aprov:62.5,cam:0,caz:0,cav:0,h715:18,men:0,gpp:0.54,pago:1},
 {ano:2024,col:12,nome:"Goleiro - Muralha",pos:"GOL",pts:247,g:0,as:3,gas:3,zmv:0,v4:140,e2:50,d1:40,pj:99,pg:35,aprov:58.1,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0,pago:1},
 {ano:2024,col:13,nome:"Álvaro",pos:"ZAG",pts:238,g:7,as:3,gas:10,zmv:2,v4:160,e2:36,d1:41,pj:99,pg:40,aprov:59.8,cam:2,caz:1,cav:0,h715:9,men:2,gpp:0.07,pago:1},
 {ano:2024,col:14,nome:"Eduardo",pos:"ZAG",pts:239,g:10,as:21,gas:31,zmv:10,v4:140,e2:38,d1:42,pj:95,pg:36,aprov:57.9,cam:2,caz:0,cav:0,h715:21,men:0,gpp:0.11,pago:1},
-{ano:2024,col:15,nome:"Jorge",pos:"ZAG",pts:212,g:6,as:6,gas:12,zmv:21,v4:120,e2:46,d1:33,pj:86,pg:30,aprov:57.8,cam:1,caz:0,cav:0,h715:16,men:1,gpp:0.07,pago:0},
+{ano:2024,col:15,nome:"Jorge",pos:"ZAG",pts:212,g:6,as:6,gas:12,zmv:21,v4:120,e2:46,d1:33,pj:86,pg:30,aprov:57.8,cam:1,caz:0,cav:0,h715:16,men:1,gpp:0.07,pago:1},
 {ano:2024,col:16,nome:"Guedes",pos:"ZAG",pts:197,g:1,as:4,gas:5,zmv:12,v4:104,e2:30,d1:32,pj:73,pg:27,aprov:56.8,cam:1,caz:0,cav:0,h715:34,men:1,gpp:0.01,pago:1},
 {ano:2024,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:195,g:3,as:7,gas:10,zmv:12,v4:108,e2:32,d1:38,pj:81,pg:28,aprov:54.9,cam:2,caz:0,cav:0,h715:19,men:0,gpp:0.04,pago:1},
 {ano:2024,col:18,nome:"Ronaldo",pos:"ATA",pts:190,g:28,as:20,gas:48,zmv:0,v4:112,e2:30,d1:31,pj:74,pg:31,aprov:58.4,cam:0,caz:0,cav:0,h715:17,men:0,gpp:0.38,pago:1},
 {ano:2024,col:19,nome:"Emanuel",pos:"MEI",pts:180,g:4,as:13,gas:17,zmv:11,v4:128,e2:30,d1:20,pj:67,pg:31,aprov:66.4,cam:1,caz:0,cav:0,h715:5,men:1,gpp:0.06,pago:1},
-{ano:2024,col:20,nome:"Rodrigo Uchôa",pos:"ATA",pts:167,g:19,as:20,gas:39,zmv:0,v4:112,e2:18,d1:24,pj:61,pg:27,aprov:63.1,cam:0,caz:0,cav:0,h715:13,men:0,gpp:0.31,pago:0},
+{ano:2024,col:20,nome:"Rodrigo Uchôa",pos:"ATA",pts:167,g:19,as:20,gas:39,zmv:0,v4:112,e2:18,d1:24,pj:61,pg:27,aprov:63.1,cam:0,caz:0,cav:0,h715:13,men:0,gpp:0.31,pago:1},
 {ano:2024,col:21,nome:"Goleiro - Alan",pos:"GOL",pts:158,g:0,as:4,gas:4,zmv:0,v4:96,e2:34,d1:19,pj:60,pg:24,aprov:62.1,cam:0,caz:0,cav:0,h715:9,men:0,gpp:0,pago:1},
-{ano:2024,col:22,nome:"Diogo Prata",pos:"ATA",pts:154,g:23,as:12,gas:35,zmv:0,v4:108,e2:22,d1:20,pj:58,pg:26,aprov:64.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.4,pago:0},
-{ano:2024,col:23,nome:"Cláudio Pirulito",pos:"ATA",pts:150,g:15,as:6,gas:21,zmv:0,v4:96,e2:24,d1:22,pj:58,pg:25,aprov:61.2,cam:4,caz:0,cav:0,h715:14,men:1,gpp:0.26,pago:0},
+{ano:2024,col:22,nome:"Diogo Prata",pos:"ATA",pts:154,g:23,as:12,gas:35,zmv:0,v4:108,e2:22,d1:20,pj:58,pg:26,aprov:64.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.4,pago:1},
+{ano:2024,col:23,nome:"Cláudio Pirulito",pos:"ATA",pts:150,g:15,as:6,gas:21,zmv:0,v4:96,e2:24,d1:22,pj:58,pg:25,aprov:61.2,cam:4,caz:0,cav:0,h715:14,men:1,gpp:0.26,pago:1},
 {ano:2024,col:24,nome:"Sodré",pos:"ATA",pts:146,g:22,as:29,gas:51,zmv:3,v4:92,e2:26,d1:28,pj:64,pg:23,aprov:57,cam:0,caz:0,cav:0,h715:10,men:5,gpp:0.34,pago:1},
 {ano:2024,col:25,nome:"Marcos SR",pos:"ALA",pts:149,g:1,as:12,gas:13,zmv:7,v4:68,e2:30,d1:31,pj:63,pg:19,aprov:51.2,cam:1,caz:0,cav:0,h715:23,men:1,gpp:0.02,pago:1},
-{ano:2024,col:26,nome:"Matheus irmão Marcão",pos:"ALA",pts:145,g:21,as:8,gas:29,zmv:0,v4:108,e2:26,d1:13,pj:53,pg:27,aprov:69.3,cam:1,caz:0,cav:0,h715:7,men:4,gpp:0.4,pago:0},
+{ano:2024,col:26,nome:"Matheus irmão Marcão",pos:"ALA",pts:145,g:21,as:8,gas:29,zmv:0,v4:108,e2:26,d1:13,pj:53,pg:27,aprov:69.3,cam:1,caz:0,cav:0,h715:7,men:4,gpp:0.4,pago:1},
 {ano:2024,col:27,nome:"Marcos Correia",pos:"MEI",pts:143,g:13,as:7,gas:20,zmv:0,v4:88,e2:34,d1:18,pj:57,pg:22,aprov:61.4,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.23,pago:1},
-{ano:2024,col:28,nome:"Aldo",pos:"ATA",pts:140,g:39,as:7,gas:46,zmv:0,v4:92,e2:16,d1:27,pj:58,pg:23,aprov:58.2,cam:1,caz:0,cav:0,h715:12,men:3,gpp:0.67,pago:0},
+{ano:2024,col:28,nome:"Aldo",pos:"ATA",pts:140,g:39,as:7,gas:46,zmv:0,v4:92,e2:16,d1:27,pj:58,pg:23,aprov:58.2,cam:1,caz:0,cav:0,h715:12,men:3,gpp:0.67,pago:1},
 {ano:2024,col:29,nome:"Mauricinho",pos:"MEI",pts:135,g:21,as:17,gas:38,zmv:0,v4:64,e2:38,d1:24,pj:59,pg:17,aprov:53.4,cam:0,caz:0,cav:0,h715:17,men:4,gpp:0.36,pago:1},
 {ano:2024,col:30,nome:"Juliano",pos:"ALA",pts:133,g:3,as:6,gas:9,zmv:9,v4:80,e2:24,d1:23,pj:55,pg:20,aprov:57.7,cam:3,caz:0,cav:0,h715:15,men:3,gpp:0.05,pago:1},
 {ano:2024,col:31,nome:"MM",pos:"ATA",pts:114,g:18,as:14,gas:32,zmv:0,v4:64,e2:22,d1:26,pj:53,pg:16,aprov:52.8,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0.34,pago:1},
-{ano:2024,col:32,nome:"Moacyr",pos:"ZAG",pts:106,g:2,as:8,gas:10,zmv:6,v4:64,e2:22,d1:14,pj:41,pg:15,aprov:61,cam:2,caz:0,cav:0,h715:8,men:0,gpp:0.05,pago:0},
+{ano:2024,col:32,nome:"Moacyr",pos:"ZAG",pts:106,g:2,as:8,gas:10,zmv:6,v4:64,e2:22,d1:14,pj:41,pg:15,aprov:61,cam:2,caz:0,cav:0,h715:8,men:0,gpp:0.05,pago:1},
 {ano:2024,col:33,nome:"Goleiro - Zé Cabeleira",pos:"GOL",pts:98,g:0,as:1,gas:1,zmv:0,v4:60,e2:14,d1:18,pj:40,pg:16,aprov:57.5,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0,pago:1},
 {ano:2024,col:34,nome:"Floriano",pos:"MEI",pts:81,g:9,as:6,gas:15,zmv:0,v4:60,e2:12,d1:12,pj:32,pg:14,aprov:65.6,cam:0,caz:0,cav:0,h715:5,men:4,gpp:0.28,pago:1},
 {ano:2024,col:35,nome:"Flávio Augusto",pos:"ATA",pts:79,g:3,as:1,gas:4,zmv:2,v4:52,e2:16,d1:17,pj:38,pg:14,aprov:55.9,cam:2,caz:0,cav:0,h715:4,men:4,gpp:0.08,pago:1},
@@ -1830,72 +1830,72 @@ const EMBEDDED=[
 {ano:2024,col:42,nome:"Dênio",pos:"ATA",pts:60,g:4,as:3,gas:7,zmv:0,v4:36,e2:10,d1:13,pj:26,pg:9,aprov:56.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.15,pago:1},
 {ano:2024,col:43,nome:"Sérgio Ludmer",pos:"ATA",pts:59,g:7,as:1,gas:8,zmv:0,v4:32,e2:16,d1:10,pj:26,pg:7,aprov:55.8,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0.27,pago:1},
 {ano:2024,col:44,nome:"Goleiro - Nubank",pos:"GOL",pts:56,g:0,as:0,gas:0,zmv:0,v4:32,e2:14,d1:8,pj:23,pg:8,aprov:58.7,cam:1,caz:0,cav:0,h715:3,men:0,gpp:0,pago:1},
-{ano:2024,col:45,nome:"Ricardo",pos:"ZAG",pts:52,g:0,as:2,gas:2,zmv:6,v4:36,e2:8,d1:8,pj:21,pg:9,aprov:61.9,cam:0,caz:0,cav:0,h715:8,men:4,gpp:0,pago:0},
-{ano:2024,col:46,nome:"Davi irmão Marcão",pos:"MEI",pts:44,g:5,as:5,gas:10,zmv:0,v4:32,e2:4,d1:9,pj:19,pg:8,aprov:59.2,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.26,pago:0},
+{ano:2024,col:45,nome:"Ricardo",pos:"ZAG",pts:52,g:0,as:2,gas:2,zmv:6,v4:36,e2:8,d1:8,pj:21,pg:9,aprov:61.9,cam:0,caz:0,cav:0,h715:8,men:4,gpp:0,pago:1},
+{ano:2024,col:46,nome:"Davi irmão Marcão",pos:"MEI",pts:44,g:5,as:5,gas:10,zmv:0,v4:32,e2:4,d1:9,pj:19,pg:8,aprov:59.2,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.26,pago:1},
 {ano:2024,col:47,nome:"Leilton",pos:"ZAG",pts:45,g:2,as:2,gas:4,zmv:4,v4:28,e2:8,d1:7,pj:18,pg:8,aprov:59.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.11,pago:1},
-{ano:2024,col:48,nome:"Lucas Gameleira",pos:"ATA",pts:44,g:3,as:1,gas:4,zmv:3,v4:32,e2:4,d1:4,pj:14,pg:8,aprov:71.4,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.21,pago:0},
-{ano:2024,col:49,nome:"James",pos:"ZAG",pts:42,g:2,as:7,gas:9,zmv:1,v4:28,e2:2,d1:9,pj:17,pg:8,aprov:57.4,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0.12,pago:0},
-{ano:2024,col:50,nome:"Bebeto",pos:"ATA",pts:40,g:3,as:2,gas:5,zmv:0,v4:28,e2:6,d1:4,pj:14,pg:6,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.21,pago:0},
-{ano:2024,col:51,nome:"Tuk",pos:"ZAG",pts:36,g:0,as:4,gas:4,zmv:3,v4:28,e2:0,d1:4,pj:11,pg:7,aprov:72.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0,pago:0},
-{ano:2024,col:52,nome:"Bruninho - Dudu",pos:"ATA",pts:32,g:3,as:0,gas:3,zmv:0,v4:12,e2:12,d1:6,pj:15,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.2,pago:0},
-{ano:2024,col:53,nome:"Wlade",pos:"ATA",pts:26,g:3,as:1,gas:4,zmv:0,v4:16,e2:6,d1:3,pj:10,pg:4,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.3,pago:0},
-{ano:2024,col:54,nome:"Cláudio - Geromel",pos:"ATA",pts:24,g:7,as:1,gas:8,zmv:0,v4:16,e2:4,d1:3,pj:9,pg:4,aprov:63.9,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.78,pago:0},
-{ano:2024,col:55,nome:"Talvanes - Convidado",pos:"ATA",pts:24,g:1,as:5,gas:6,zmv:0,v4:20,e2:2,d1:1,pj:7,pg:5,aprov:82.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.14,pago:0},
+{ano:2024,col:48,nome:"Lucas Gameleira",pos:"ATA",pts:44,g:3,as:1,gas:4,zmv:3,v4:32,e2:4,d1:4,pj:14,pg:8,aprov:71.4,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.21,pago:1},
+{ano:2024,col:49,nome:"James",pos:"ZAG",pts:42,g:2,as:7,gas:9,zmv:1,v4:28,e2:2,d1:9,pj:17,pg:8,aprov:57.4,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0.12,pago:1},
+{ano:2024,col:50,nome:"Bebeto",pos:"ATA",pts:40,g:3,as:2,gas:5,zmv:0,v4:28,e2:6,d1:4,pj:14,pg:6,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.21,pago:1},
+{ano:2024,col:51,nome:"Tuk",pos:"ZAG",pts:36,g:0,as:4,gas:4,zmv:3,v4:28,e2:0,d1:4,pj:11,pg:7,aprov:72.7,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0,pago:1},
+{ano:2024,col:52,nome:"Bruninho - Dudu",pos:"ATA",pts:32,g:3,as:0,gas:3,zmv:0,v4:12,e2:12,d1:6,pj:15,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.2,pago:1},
+{ano:2024,col:53,nome:"Wlade",pos:"ATA",pts:26,g:3,as:1,gas:4,zmv:0,v4:16,e2:6,d1:3,pj:10,pg:4,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.3,pago:1},
+{ano:2024,col:54,nome:"Cláudio - Geromel",pos:"ATA",pts:24,g:7,as:1,gas:8,zmv:0,v4:16,e2:4,d1:3,pj:9,pg:4,aprov:63.9,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.78,pago:1},
+{ano:2024,col:55,nome:"Talvanes - Convidado",pos:"ATA",pts:24,g:1,as:5,gas:6,zmv:0,v4:20,e2:2,d1:1,pj:7,pg:5,aprov:82.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.14,pago:1},
 {ano:2024,col:56,nome:"Gabriel Neves",pos:"MEI",pts:23,g:4,as:3,gas:7,zmv:0,v4:16,e2:2,d1:4,pj:9,pg:4,aprov:61.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.44,pago:1},
-{ano:2024,col:57,nome:"Matheus Cláudio",pos:"ALA",pts:23,g:2,as:3,gas:5,zmv:1,v4:16,e2:4,d1:2,pj:8,pg:4,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:58,nome:"Wagner Melo",pos:"ATA",pts:21,g:3,as:6,gas:9,zmv:0,v4:12,e2:6,d1:3,pj:9,pg:4,aprov:58.3,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:0},
-{ano:2024,col:59,nome:"Rodrigo - Denio",pos:"ATA",pts:19,g:2,as:3,gas:5,zmv:0,v4:16,e2:4,d1:4,pj:9,pg:4,aprov:66.7,cam:1,caz:0,cav:0,h715:0,men:2,gpp:0.22,pago:0},
-{ano:2024,col:60,nome:"Lucas Falcão",pos:"ATA",pts:21,g:1,as:0,gas:1,zmv:1,v4:16,e2:2,d1:3,pj:8,pg:3,aprov:65.6,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.13,pago:0},
-{ano:2024,col:61,nome:"Tomás",pos:"MEI",pts:20,g:3,as:2,gas:5,zmv:0,v4:8,e2:4,d1:7,pj:11,pg:2,aprov:43.2,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.27,pago:0},
-{ano:2024,col:62,nome:"Zé Luis",pos:"ATA",pts:20,g:0,as:0,gas:0,zmv:0,v4:12,e2:4,d1:3,pj:8,pg:3,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:63,nome:"Chiburú",pos:"ZAG",pts:18,g:2,as:1,gas:3,zmv:0,v4:8,e2:8,d1:1,pj:7,pg:2,aprov:60.7,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.29,pago:0},
+{ano:2024,col:57,nome:"Matheus Cláudio",pos:"ALA",pts:23,g:2,as:3,gas:5,zmv:1,v4:16,e2:4,d1:2,pj:8,pg:4,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:1},
+{ano:2024,col:58,nome:"Wagner Melo",pos:"ATA",pts:21,g:3,as:6,gas:9,zmv:0,v4:12,e2:6,d1:3,pj:9,pg:4,aprov:58.3,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:1},
+{ano:2024,col:59,nome:"Rodrigo - Denio",pos:"ATA",pts:19,g:2,as:3,gas:5,zmv:0,v4:16,e2:4,d1:4,pj:9,pg:4,aprov:66.7,cam:1,caz:0,cav:0,h715:0,men:2,gpp:0.22,pago:1},
+{ano:2024,col:60,nome:"Lucas Falcão",pos:"ATA",pts:21,g:1,as:0,gas:1,zmv:1,v4:16,e2:2,d1:3,pj:8,pg:3,aprov:65.6,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.13,pago:1},
+{ano:2024,col:61,nome:"Tomás",pos:"MEI",pts:20,g:3,as:2,gas:5,zmv:0,v4:8,e2:4,d1:7,pj:11,pg:2,aprov:43.2,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.27,pago:1},
+{ano:2024,col:62,nome:"Zé Luis",pos:"ATA",pts:20,g:0,as:0,gas:0,zmv:0,v4:12,e2:4,d1:3,pj:8,pg:3,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:63,nome:"Chiburú",pos:"ZAG",pts:18,g:2,as:1,gas:3,zmv:0,v4:8,e2:8,d1:1,pj:7,pg:2,aprov:60.7,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.29,pago:1},
 {ano:2024,col:64,nome:"Goleiro - Bruno",pos:"GOL",pts:18,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:3,pj:7,pg:3,aprov:60.7,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
-{ano:2024,col:65,nome:"Henrique Vasconcellos",pos:"ATA",pts:18,g:0,as:1,gas:1,zmv:1,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
+{ano:2024,col:65,nome:"Henrique Vasconcellos",pos:"ATA",pts:18,g:0,as:1,gas:1,zmv:1,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
 {ano:2024,col:66,nome:"Goleiro - Berg",pos:"GOL",pts:17,g:0,as:0,gas:0,zmv:0,v4:16,e2:0,d1:1,pj:4,pg:3,aprov:106.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
-{ano:2024,col:67,nome:"Hugo - Theo",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:68,nome:"Pedro",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:2,v4:8,e2:4,d1:3,pj:7,pg:2,aprov:53.6,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0,pago:0},
-{ano:2024,col:69,nome:"Arthur",pos:"ZAG",pts:13,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:3,pj:6,pg:3,aprov:62.5,cam:0,caz:0,cav:0,h715:2,men:2,gpp:0.5,pago:0},
-{ano:2024,col:70,nome:"Edson - Convidado",pos:"ALA",pts:14,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:1,pj:4,pg:3,aprov:81.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.75,pago:0},
-{ano:2024,col:71,nome:"Lucas Mirindiba",pos:"MEI",pts:13,g:3,as:2,gas:5,zmv:0,v4:8,e2:0,d1:7,pj:9,pg:2,aprov:41.7,cam:0,caz:0,cav:1,h715:1,men:0,gpp:0.33,pago:0},
-{ano:2024,col:72,nome:"Valdir - Elvis",pos:"ATA",pts:13,g:0,as:0,gas:0,zmv:0,v4:12,e2:0,d1:0,pj:3,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:73,nome:"Day - Eduardo",pos:"ATA",pts:11,g:2,as:2,gas:4,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:0},
-{ano:2024,col:74,nome:"Isael - Convidado",pos:"ATA",pts:10,g:1,as:0,gas:1,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.25,pago:0},
-{ano:2024,col:75,nome:"Domni - Dudu",pos:"ALA",pts:11,g:0,as:1,gas:1,zmv:0,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:81.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:76,nome:"Elisson - Régis",pos:"ZAG",pts:11,g:0,as:0,gas:0,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:77,nome:"Luiz irmão Sérgio",pos:"MEI",pts:11,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:4,pj:4,pg:0,aprov:87.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:78,nome:"Biru Biru - Convidado",pos:"ATA",pts:10,g:2,as:4,gas:6,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
-{ano:2024,col:79,nome:"Danilo Guedes",pos:"ZAG",pts:10,g:1,as:0,gas:1,zmv:0,v4:4,e2:4,d1:1,pj:4,pg:1,aprov:56.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:80,nome:"Branco",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:1,aprov:62.5,cam:1,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:81,nome:"Lhuan - Convidado",pos:"MEI",pts:9,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:4,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:82,nome:"Mateus Pirulito",pos:"ALA",pts:9,g:0,as:2,gas:2,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:83,nome:"Fábio",pos:"MEI",pts:8,g:2,as:0,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
-{ano:2024,col:84,nome:"Paulinho",pos:"MEI",pts:6,g:2,as:4,gas:6,zmv:0,v4:4,e2:4,d1:2,pj:5,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.4,pago:0},
-{ano:2024,col:85,nome:"Gabriel - Convidado",pos:"MEI",pts:8,g:1,as:2,gas:3,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:86,nome:"Raphael Kapazi",pos:"ZAG",pts:7,g:1,as:0,gas:1,zmv:1,v4:0,e2:4,d1:3,pj:5,pg:0,aprov:35,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.2,pago:0},
-{ano:2024,col:87,nome:"Daniel Filho Nestor",pos:"ZAG",pts:8,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:88,nome:"Lucas Maranhão",pos:"ATA",pts:8,g:0,as:1,gas:1,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:89,nome:"Douglas - Eduardo",pos:"ALA",pts:7,g:2,as:1,gas:3,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:0},
-{ano:2024,col:90,nome:"Men - Roberto",pos:"MEI",pts:7,g:1,as:0,gas:1,zmv:0,v4:4,e2:0,d1:3,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:0},
-{ano:2024,col:91,nome:"André - Piseiro",pos:"ZAG",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:92,nome:"Ewerton - Convidado",pos:"MEI",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:93,nome:"Macinho",pos:"MEI",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:87.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:94,nome:"Falcão",pos:"ATA",pts:6,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:87.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
-{ano:2024,col:95,nome:"Luan - Mauricinho",pos:"MEI",pts:6,g:1,as:1,gas:2,zmv:0,v4:0,e2:2,d1:3,pj:4,pg:0,aprov:31.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:0},
-{ano:2024,col:96,nome:"Deninho",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:2,pj:5,pg:1,aprov:60,cam:0,caz:0,cav:0,h715:1,men:3,gpp:0,pago:0},
-{ano:2024,col:97,nome:"Franklin - Convidado",pos:"MEI",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:98,nome:"Silvio",pos:"ATA",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:99,nome:"Gilson - Geromel",pos:"ZAG",pts:5,g:4,as:0,gas:4,zmv:0,v4:0,e2:4,d1:1,pj:3,pg:0,aprov:41.7,cam:0,caz:0,cav:0,h715:0,men:0,gpp:1.33,pago:0},
-{ano:2024,col:100,nome:"Pedrinho",pos:"ATA",pts:5,g:2,as:0,gas:2,zmv:0,v4:0,e2:0,d1:4,pj:4,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:0},
-{ano:2024,col:101,nome:"Veras",pos:"ATA",pts:5,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:67,nome:"Hugo - Theo",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:68,nome:"Pedro",pos:"ATA",pts:16,g:0,as:0,gas:0,zmv:2,v4:8,e2:4,d1:3,pj:7,pg:2,aprov:53.6,cam:1,caz:0,cav:0,h715:2,men:0,gpp:0,pago:1},
+{ano:2024,col:69,nome:"Arthur",pos:"ZAG",pts:13,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:3,pj:6,pg:3,aprov:62.5,cam:0,caz:0,cav:0,h715:2,men:2,gpp:0.5,pago:1},
+{ano:2024,col:70,nome:"Edson - Convidado",pos:"ALA",pts:14,g:3,as:1,gas:4,zmv:0,v4:12,e2:0,d1:1,pj:4,pg:3,aprov:81.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.75,pago:1},
+{ano:2024,col:71,nome:"Lucas Mirindiba",pos:"MEI",pts:13,g:3,as:2,gas:5,zmv:0,v4:8,e2:0,d1:7,pj:9,pg:2,aprov:41.7,cam:0,caz:0,cav:1,h715:1,men:0,gpp:0.33,pago:1},
+{ano:2024,col:72,nome:"Valdir - Elvis",pos:"ATA",pts:13,g:0,as:0,gas:0,zmv:0,v4:12,e2:0,d1:0,pj:3,pg:3,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:73,nome:"Day - Eduardo",pos:"ATA",pts:11,g:2,as:2,gas:4,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:1},
+{ano:2024,col:74,nome:"Isael - Convidado",pos:"ATA",pts:10,g:1,as:0,gas:1,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.25,pago:1},
+{ano:2024,col:75,nome:"Domni - Dudu",pos:"ALA",pts:11,g:0,as:1,gas:1,zmv:0,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:81.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:76,nome:"Elisson - Régis",pos:"ZAG",pts:11,g:0,as:0,gas:0,zmv:0,v4:8,e2:2,d1:1,pj:4,pg:2,aprov:68.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:77,nome:"Luiz irmão Sérgio",pos:"MEI",pts:11,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:4,pj:4,pg:0,aprov:87.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:78,nome:"Biru Biru - Convidado",pos:"ATA",pts:10,g:2,as:4,gas:6,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:2,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:1},
+{ano:2024,col:79,nome:"Danilo Guedes",pos:"ZAG",pts:10,g:1,as:0,gas:1,zmv:0,v4:4,e2:4,d1:1,pj:4,pg:1,aprov:56.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:1},
+{ano:2024,col:80,nome:"Branco",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:2,pj:4,pg:1,aprov:62.5,cam:1,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:81,nome:"Lhuan - Convidado",pos:"MEI",pts:9,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:4,pj:5,pg:1,aprov:40,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:82,nome:"Mateus Pirulito",pos:"ALA",pts:9,g:0,as:2,gas:2,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:83,nome:"Fábio",pos:"MEI",pts:8,g:2,as:0,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:1},
+{ano:2024,col:84,nome:"Paulinho",pos:"MEI",pts:6,g:2,as:4,gas:6,zmv:0,v4:4,e2:4,d1:2,pj:5,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.4,pago:1},
+{ano:2024,col:85,nome:"Gabriel - Convidado",pos:"MEI",pts:8,g:1,as:2,gas:3,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:1},
+{ano:2024,col:86,nome:"Raphael Kapazi",pos:"ZAG",pts:7,g:1,as:0,gas:1,zmv:1,v4:0,e2:4,d1:3,pj:5,pg:0,aprov:35,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.2,pago:1},
+{ano:2024,col:87,nome:"Daniel Filho Nestor",pos:"ZAG",pts:8,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:88,nome:"Lucas Maranhão",pos:"ATA",pts:8,g:0,as:1,gas:1,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:89,nome:"Douglas - Eduardo",pos:"ALA",pts:7,g:2,as:1,gas:3,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:1},
+{ano:2024,col:90,nome:"Men - Roberto",pos:"MEI",pts:7,g:1,as:0,gas:1,zmv:0,v4:4,e2:0,d1:3,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:1},
+{ano:2024,col:91,nome:"André - Piseiro",pos:"ZAG",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:92,nome:"Ewerton - Convidado",pos:"MEI",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:3,pj:4,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:93,nome:"Macinho",pos:"MEI",pts:7,g:0,as:1,gas:1,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:87.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:94,nome:"Falcão",pos:"ATA",pts:6,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:1,pj:2,pg:1,aprov:87.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:1},
+{ano:2024,col:95,nome:"Luan - Mauricinho",pos:"MEI",pts:6,g:1,as:1,gas:2,zmv:0,v4:0,e2:2,d1:3,pj:4,pg:0,aprov:31.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.25,pago:1},
+{ano:2024,col:96,nome:"Deninho",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:4,e2:6,d1:2,pj:5,pg:1,aprov:60,cam:0,caz:0,cav:0,h715:1,men:3,gpp:0,pago:1},
+{ano:2024,col:97,nome:"Franklin - Convidado",pos:"MEI",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:98,nome:"Silvio",pos:"ATA",pts:6,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:2,pj:3,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:99,nome:"Gilson - Geromel",pos:"ZAG",pts:5,g:4,as:0,gas:4,zmv:0,v4:0,e2:4,d1:1,pj:3,pg:0,aprov:41.7,cam:0,caz:0,cav:0,h715:0,men:0,gpp:1.33,pago:1},
+{ano:2024,col:100,nome:"Pedrinho",pos:"ATA",pts:5,g:2,as:0,gas:2,zmv:0,v4:0,e2:0,d1:4,pj:4,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.5,pago:1},
+{ano:2024,col:101,nome:"Veras",pos:"ATA",pts:5,g:0,as:1,gas:1,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
 {ano:2024,col:102,nome:"Goleiro - Douglas Irmão Ricardo",pos:"GOL",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
-{ano:2024,col:103,nome:"Lucas - Bruno",pos:"MEI",pts:4,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:104,nome:"Mascarenhas",pos:"ALA",pts:4,g:0,as:0,gas:0,zmv:1,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:105,nome:"Rafael - Roberto",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2024,col:106,nome:"Soteldo",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:2,pj:2,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2024,col:107,nome:"Marcão",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:103,nome:"Lucas - Bruno",pos:"MEI",pts:4,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:104,nome:"Mascarenhas",pos:"ALA",pts:4,g:0,as:0,gas:0,zmv:1,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:105,nome:"Rafael - Roberto",pos:"ATA",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2024,col:106,nome:"Soteldo",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:2,pj:2,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:1},
+{ano:2024,col:107,nome:"Marcão",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
 {ano:2024,col:108,nome:"Leandro Sampaio",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
-{ano:2024,col:109,nome:"Heloísio",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2024,col:110,nome:"Mateus Maranhão",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2024,col:109,nome:"Heloísio",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2024,col:110,nome:"Mateus Maranhão",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
 {ano:2025,col:1,nome:"Elvis",pos:"ATA",pts:353,g:84,as:48,gas:132,zmv:0,v4:236,e2:56,d1:36,pj:123,pg:58,aprov:66.7,cam:1,caz:0,cav:0,h715:28,men:1,gpp:0.68,pago:1},
 {ano:2025,col:2,nome:"Jubrant",pos:"ZAG",pts:344,g:17,as:33,gas:50,zmv:23,v4:220,e2:54,d1:45,pj:127,pg:55,aprov:62.8,cam:3,caz:0,cav:0,h715:30,men:1,gpp:0.13,pago:1},
 {ano:2025,col:3,nome:"Theo",pos:"MEI",pts:343,g:41,as:29,gas:70,zmv:14,v4:200,e2:62,d1:52,pj:134,pg:50,aprov:58.6,cam:2,caz:0,cav:0,h715:31,men:0,gpp:0.31,pago:1},
@@ -1936,116 +1936,116 @@ const EMBEDDED=[
 {ano:2025,col:38,nome:"Carluxo",pos:"ZAG",pts:29,g:0,as:3,gas:3,zmv:5,v4:16,e2:6,d1:4,pj:11,pg:4,aprov:59.1,cam:1,caz:0,cav:0,h715:4,men:0,gpp:0,pago:1},
 {ano:2025,col:39,nome:"Flávio Augusto",pos:"ATA",pts:25,g:2,as:0,gas:2,zmv:2,v4:12,e2:8,d1:3,pj:10,pg:3,aprov:57.5,cam:0,caz:0,cav:0,h715:4,men:1,gpp:0.2,pago:1},
 {ano:2025,col:40,nome:"José Augusto - Guto",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
-{ano:2025,col:41,nome:"James",pos:"ZAG",pts:100,g:1,as:6,gas:7,zmv:8,v4:68,e2:14,d1:14,pj:38,pg:17,aprov:63.2,cam:1,caz:0,cav:0,h715:5,men:0,gpp:0.03,pago:0},
-{ano:2025,col:42,nome:"Bebeto",pos:"ATA",pts:87,g:12,as:3,gas:15,zmv:0,v4:68,e2:10,d1:8,pj:30,pg:15,aprov:71.7,cam:0,caz:0,cav:1,h715:4,men:0,gpp:0.4,pago:0},
-{ano:2025,col:43,nome:"Marcondes",pos:"MEI",pts:62,g:5,as:3,gas:8,zmv:0,v4:44,e2:16,d1:8,pj:27,pg:11,aprov:63,cam:0,caz:0,cav:0,h715:2,men:4,gpp:0.19,pago:0},
-{ano:2025,col:44,nome:"Bruninho - Dudu",pos:"ATA",pts:49,g:12,as:4,gas:16,zmv:1,v4:36,e2:4,d1:6,pj:17,pg:9,aprov:67.6,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.71,pago:0},
-{ano:2025,col:45,nome:"Marcão",pos:"ZAG",pts:46,g:0,as:1,gas:1,zmv:3,v4:20,e2:16,d1:13,pj:26,pg:5,aprov:47.1,cam:1,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2025,col:46,nome:"Moisés",pos:"MEI",pts:45,g:7,as:5,gas:12,zmv:0,v4:36,e2:6,d1:4,pj:16,pg:9,aprov:71.9,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.44,pago:0},
-{ano:2025,col:47,nome:"Tamerson",pos:"ZAG",pts:37,g:1,as:0,gas:1,zmv:4,v4:24,e2:8,d1:3,pj:13,pg:6,aprov:67.3,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.08,pago:0},
-{ano:2025,col:48,nome:"Lucas Falcão",pos:"ATA",pts:40,g:6,as:5,gas:11,zmv:0,v4:20,e2:6,d1:8,pj:16,pg:5,aprov:53.1,cam:1,caz:0,cav:0,h715:7,men:0,gpp:0.38,pago:0},
-{ano:2025,col:49,nome:"Diogo Prata",pos:"ALA",pts:21,g:2,as:2,gas:4,zmv:0,v4:12,e2:8,d1:2,pj:9,pg:3,aprov:61.1,cam:2,caz:0,cav:0,h715:1,men:0,gpp:0.22,pago:0},
-{ano:2025,col:50,nome:"Cláudio Pirulito",pos:"ATA",pts:18,g:0,as:0,gas:0,zmv:0,v4:8,e2:8,d1:3,pj:9,pg:2,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0,pago:0},
-{ano:2025,col:51,nome:"Rodrigo Bonfim",pos:"ALA",pts:18,g:1,as:0,gas:1,zmv:0,v4:8,e2:10,d1:1,pj:8,pg:2,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.13,pago:0},
-{ano:2025,col:52,nome:"Ramon",pos:"ZAG",pts:17,g:0,as:1,gas:1,zmv:0,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:53,nome:"Ronaldo",pos:"ATA",pts:14,g:0,as:1,gas:1,zmv:0,v4:8,e2:4,d1:2,pj:6,pg:2,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:54,nome:"Falcão",pos:"ATA",pts:20,g:6,as:0,gas:6,zmv:0,v4:12,e2:2,d1:5,pj:9,pg:3,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:0},
-{ano:2025,col:55,nome:"Sérgio Ludmer",pos:"ATA",pts:13,g:1,as:2,gas:3,zmv:0,v4:8,e2:2,d1:3,pj:7,pg:2,aprov:46.4,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.14,pago:0},
-{ano:2025,col:56,nome:"Moacyr",pos:"ZAG",pts:10,g:0,as:1,gas:1,zmv:1,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:81.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:57,nome:"Pedrinho",pos:"ATA",pts:16,g:4,as:0,gas:4,zmv:0,v4:16,e2:2,d1:2,pj:7,pg:4,aprov:71.4,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.57,pago:0},
-{ano:2025,col:58,nome:"Bruno Sardinha",pos:"MEI",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:59,nome:"Zé Luis",pos:"ATA",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:60,nome:"Floriano",pos:"MEI",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:61,nome:"Matheus irmão Marcão",pos:"MEI",pts:3,g:1,as:0,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:0},
-{ano:2025,col:62,nome:"Tuk",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2025,col:63,nome:"Davi irmão Marcão",pos:"MEI",pts:1,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2025,col:64,nome:"Marcos Correia",pos:"MEI",pts:1,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2025,col:65,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:66,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:67,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:68,nome:"Raphael Kapazi",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:69,nome:"Ricardo",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:70,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2025,col:71,nome:"Rodrigo Uchôa",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
+{ano:2025,col:41,nome:"James",pos:"ZAG",pts:100,g:1,as:6,gas:7,zmv:8,v4:68,e2:14,d1:14,pj:38,pg:17,aprov:63.2,cam:1,caz:0,cav:0,h715:5,men:0,gpp:0.03,pago:1},
+{ano:2025,col:42,nome:"Bebeto",pos:"ATA",pts:87,g:12,as:3,gas:15,zmv:0,v4:68,e2:10,d1:8,pj:30,pg:15,aprov:71.7,cam:0,caz:0,cav:1,h715:4,men:0,gpp:0.4,pago:1},
+{ano:2025,col:43,nome:"Marcondes",pos:"MEI",pts:62,g:5,as:3,gas:8,zmv:0,v4:44,e2:16,d1:8,pj:27,pg:11,aprov:63,cam:0,caz:0,cav:0,h715:2,men:4,gpp:0.19,pago:1},
+{ano:2025,col:44,nome:"Bruninho - Dudu",pos:"ATA",pts:49,g:12,as:4,gas:16,zmv:1,v4:36,e2:4,d1:6,pj:17,pg:9,aprov:67.6,cam:0,caz:0,cav:0,h715:3,men:0,gpp:0.71,pago:1},
+{ano:2025,col:45,nome:"Marcão",pos:"ZAG",pts:46,g:0,as:1,gas:1,zmv:3,v4:20,e2:16,d1:13,pj:26,pg:5,aprov:47.1,cam:1,caz:0,cav:0,h715:0,men:1,gpp:0,pago:1},
+{ano:2025,col:46,nome:"Moisés",pos:"MEI",pts:45,g:7,as:5,gas:12,zmv:0,v4:36,e2:6,d1:4,pj:16,pg:9,aprov:71.9,cam:1,caz:0,cav:0,h715:2,men:1,gpp:0.44,pago:1},
+{ano:2025,col:47,nome:"Tamerson",pos:"ZAG",pts:37,g:1,as:0,gas:1,zmv:4,v4:24,e2:8,d1:3,pj:13,pg:6,aprov:67.3,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.08,pago:1},
+{ano:2025,col:48,nome:"Lucas Falcão",pos:"ATA",pts:40,g:6,as:5,gas:11,zmv:0,v4:20,e2:6,d1:8,pj:16,pg:5,aprov:53.1,cam:1,caz:0,cav:0,h715:7,men:0,gpp:0.38,pago:1},
+{ano:2025,col:49,nome:"Diogo Prata",pos:"ALA",pts:21,g:2,as:2,gas:4,zmv:0,v4:12,e2:8,d1:2,pj:9,pg:3,aprov:61.1,cam:2,caz:0,cav:0,h715:1,men:0,gpp:0.22,pago:1},
+{ano:2025,col:50,nome:"Cláudio Pirulito",pos:"ATA",pts:18,g:0,as:0,gas:0,zmv:0,v4:8,e2:8,d1:3,pj:9,pg:2,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0,pago:1},
+{ano:2025,col:51,nome:"Rodrigo Bonfim",pos:"ALA",pts:18,g:1,as:0,gas:1,zmv:0,v4:8,e2:10,d1:1,pj:8,pg:2,aprov:59.4,cam:0,caz:0,cav:0,h715:1,men:1,gpp:0.13,pago:1},
+{ano:2025,col:52,nome:"Ramon",pos:"ZAG",pts:17,g:0,as:1,gas:1,zmv:0,v4:12,e2:4,d1:1,pj:6,pg:3,aprov:70.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:53,nome:"Ronaldo",pos:"ATA",pts:14,g:0,as:1,gas:1,zmv:0,v4:8,e2:4,d1:2,pj:6,pg:2,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:54,nome:"Falcão",pos:"ATA",pts:20,g:6,as:0,gas:6,zmv:0,v4:12,e2:2,d1:5,pj:9,pg:3,aprov:52.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.67,pago:1},
+{ano:2025,col:55,nome:"Sérgio Ludmer",pos:"ATA",pts:13,g:1,as:2,gas:3,zmv:0,v4:8,e2:2,d1:3,pj:7,pg:2,aprov:46.4,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.14,pago:1},
+{ano:2025,col:56,nome:"Moacyr",pos:"ZAG",pts:10,g:0,as:1,gas:1,zmv:1,v4:4,e2:6,d1:3,pj:4,pg:1,aprov:81.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:57,nome:"Pedrinho",pos:"ATA",pts:16,g:4,as:0,gas:4,zmv:0,v4:16,e2:2,d1:2,pj:7,pg:4,aprov:71.4,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0.57,pago:1},
+{ano:2025,col:58,nome:"Bruno Sardinha",pos:"MEI",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:59,nome:"Zé Luis",pos:"ATA",pts:8,g:0,as:0,gas:0,zmv:0,v4:0,e2:8,d1:4,pj:4,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:60,nome:"Floriano",pos:"MEI",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:61,nome:"Matheus irmão Marcão",pos:"MEI",pts:3,g:1,as:0,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.5,pago:1},
+{ano:2025,col:62,nome:"Tuk",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:1,pg:0,aprov:75,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2025,col:63,nome:"Davi irmão Marcão",pos:"MEI",pts:1,g:0,as:1,gas:1,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:1},
+{ano:2025,col:64,nome:"Marcos Correia",pos:"MEI",pts:1,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:1},
+{ano:2025,col:65,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:66,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:67,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:68,nome:"Raphael Kapazi",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:69,nome:"Ricardo",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:70,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2025,col:71,nome:"Rodrigo Uchôa",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
 {ano:2026,col:1,nome:"Bruno Marcel",pos:"ATA",pts:357,g:96,as:55,gas:151,zmv:0,v4:248,e2:40,d1:55,pj:135,pg:62,aprov:63.5,cam:0,caz:0,cav:0,h715:14,men:0,gpp:0.71,pago:1},
 {ano:2026,col:2,nome:"Elvis",pos:"ATA",pts:334,g:88,as:66,gas:154,zmv:0,v4:224,e2:38,d1:59,pj:132,pg:57,aprov:60.8,cam:0,caz:0,cav:0,h715:16,men:1,gpp:0.67,pago:1},
 {ano:2026,col:3,nome:"Theo",pos:"MEI",pts:280,g:21,as:20,gas:41,zmv:12,v4:192,e2:40,d1:40,pj:106,pg:48,aprov:64.2,cam:0,caz:0,cav:0,h715:14,men:2,gpp:0.2,pago:1},
-{ano:2026,col:4,nome:"Leudes",pos:"MEI",pts:280,g:55,as:26,gas:81,zmv:5,v4:204,e2:34,d1:34,pj:101,pg:51,aprov:67.3,cam:0,caz:0,cav:0,h715:11,men:1,gpp:0.54,pago:0},
+{ano:2026,col:4,nome:"Leudes",pos:"MEI",pts:280,g:55,as:26,gas:81,zmv:5,v4:204,e2:34,d1:34,pj:101,pg:51,aprov:67.3,cam:0,caz:0,cav:0,h715:11,men:1,gpp:0.54,pago:1},
 {ano:2026,col:5,nome:"Geromel",pos:"ZAG",pts:253,g:6,as:8,gas:14,zmv:29,v4:176,e2:36,d1:29,pj:90,pg:43,aprov:66.9,cam:3,caz:1,cav:0,h715:20,men:1,gpp:0.07,pago:1},
 {ano:2026,col:6,nome:"Jubrant",pos:"ALA",pts:233,g:12,as:12,gas:24,zmv:8,v4:152,e2:24,d1:44,pj:95,pg:38,aprov:57.9,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.13,pago:1},
 {ano:2026,col:7,nome:"MM",pos:"ATA",pts:232,g:41,as:19,gas:60,zmv:0,v4:140,e2:38,d1:46,pj:99,pg:35,aprov:56.6,cam:0,caz:0,cav:0,h715:8,men:0,gpp:0.41,pago:1},
 {ano:2026,col:8,nome:"Nestor",pos:"ZAG",pts:213,g:0,as:0,gas:0,zmv:13,v4:132,e2:34,d1:35,pj:85,pg:33,aprov:59.1,cam:1,caz:0,cav:0,h715:13,men:0,gpp:0,pago:1},
 {ano:2026,col:9,nome:"Júnior",pos:"MEI",pts:195,g:10,as:9,gas:19,zmv:6,v4:120,e2:28,d1:35,pj:79,pg:30,aprov:57.9,cam:2,caz:0,cav:0,h715:14,men:0,gpp:0.13,pago:1},
 {ano:2026,col:10,nome:"Carluxo",pos:"ZAG",pts:192,g:1,as:2,gas:3,zmv:14,v4:132,e2:24,d1:27,pj:72,pg:33,aprov:63.5,cam:3,caz:1,cav:0,h715:17,men:1,gpp:0.01,pago:1},
-{ano:2026,col:11,nome:"Moisés",pos:"MEI",pts:191,g:33,as:25,gas:58,zmv:0,v4:136,e2:22,d1:26,pj:70,pg:34,aprov:65.7,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.47,pago:0},
-{ano:2026,col:12,nome:"Neto",pos:"MEI",pts:191,g:13,as:13,gas:26,zmv:1,v4:132,e2:30,d1:18,pj:66,pg:32,aprov:68.2,cam:0,caz:0,cav:0,h715:11,men:0,gpp:0.2,pago:0},
-{ano:2026,col:13,nome:"Mauricinho",pos:"MEI",pts:177,g:28,as:28,gas:56,zmv:0,v4:108,e2:32,d1:37,pj:80,pg:26,aprov:55.3,cam:0,caz:0,cav:0,h715:6,men:2,gpp:0.35,pago:0},
+{ano:2026,col:11,nome:"Moisés",pos:"MEI",pts:191,g:33,as:25,gas:58,zmv:0,v4:136,e2:22,d1:26,pj:70,pg:34,aprov:65.7,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.47,pago:1},
+{ano:2026,col:12,nome:"Neto",pos:"MEI",pts:191,g:13,as:13,gas:26,zmv:1,v4:132,e2:30,d1:18,pj:66,pg:32,aprov:68.2,cam:0,caz:0,cav:0,h715:11,men:0,gpp:0.2,pago:1},
+{ano:2026,col:13,nome:"Mauricinho",pos:"MEI",pts:177,g:28,as:28,gas:56,zmv:0,v4:108,e2:32,d1:37,pj:80,pg:26,aprov:55.3,cam:0,caz:0,cav:0,h715:6,men:2,gpp:0.35,pago:1},
 {ano:2026,col:14,nome:"Juliano",pos:"ALA",pts:172,g:4,as:4,gas:8,zmv:14,v4:120,e2:22,d1:17,pj:56,pg:30,aprov:71,cam:1,caz:0,cav:0,h715:14,men:0,gpp:0.07,pago:1},
 {ano:2026,col:15,nome:"Álvaro",pos:"ZAG",pts:155,g:0,as:1,gas:1,zmv:5,v4:96,e2:16,d1:44,pj:74,pg:24,aprov:52.7,cam:0,caz:0,cav:1,h715:2,men:0,gpp:0,pago:1},
-{ano:2026,col:16,nome:"Eduardo",pos:"ZAG",pts:152,g:0,as:9,gas:9,zmv:11,v4:92,e2:24,d1:26,pj:60,pg:23,aprov:59.2,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0,pago:0},
-{ano:2026,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:145,g:3,as:2,gas:5,zmv:11,v4:92,e2:22,d1:24,pj:56,pg:23,aprov:61.6,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.05,pago:0},
-{ano:2026,col:18,nome:"Marcão",pos:"ZAG",pts:135,g:9,as:3,gas:12,zmv:11,v4:104,e2:14,d1:24,pj:57,pg:26,aprov:62.3,cam:0,caz:0,cav:0,h715:2,men:3,gpp:0.16,pago:0},
+{ano:2026,col:16,nome:"Eduardo",pos:"ZAG",pts:152,g:0,as:9,gas:9,zmv:11,v4:92,e2:24,d1:26,pj:60,pg:23,aprov:59.2,cam:1,caz:0,cav:0,h715:11,men:0,gpp:0,pago:1},
+{ano:2026,col:17,nome:"Victor Uchôa",pos:"ZAG",pts:145,g:3,as:2,gas:5,zmv:11,v4:92,e2:22,d1:24,pj:56,pg:23,aprov:61.6,cam:0,caz:0,cav:0,h715:7,men:0,gpp:0.05,pago:1},
+{ano:2026,col:18,nome:"Marcão",pos:"ZAG",pts:135,g:9,as:3,gas:12,zmv:11,v4:104,e2:14,d1:24,pj:57,pg:26,aprov:62.3,cam:0,caz:0,cav:0,h715:2,men:3,gpp:0.16,pago:1},
 {ano:2026,col:19,nome:"Marcos SR",pos:"ALA",pts:137,g:3,as:4,gas:7,zmv:6,v4:88,e2:24,d1:20,pj:54,pg:23,aprov:61.1,cam:0,caz:0,cav:0,h715:8,men:1,gpp:0.06,pago:1},
 {ano:2026,col:20,nome:"Aldo",pos:"ATA",pts:133,g:40,as:8,gas:48,zmv:0,v4:88,e2:16,d1:27,pj:56,pg:21,aprov:58.5,cam:0,caz:0,cav:0,h715:5,men:1,gpp:0.71,pago:1},
 {ano:2026,col:21,nome:"Chico Gol",pos:"ATA",pts:133,g:36,as:17,gas:53,zmv:0,v4:88,e2:18,d1:21,pj:52,pg:22,aprov:61.1,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.69,pago:1},
-{ano:2026,col:22,nome:"Sodré",pos:"ATA",pts:118,g:31,as:30,gas:61,zmv:2,v4:108,e2:10,d1:13,pj:45,pg:27,aprov:72.8,cam:0,caz:0,cav:0,h715:5,men:6,gpp:0.69,pago:0},
-{ano:2026,col:23,nome:"Ugo",pos:"ZAG",pts:122,g:6,as:4,gas:10,zmv:15,v4:108,e2:16,d1:9,pj:44,pg:27,aprov:75.6,cam:2,caz:0,cav:2,h715:3,men:2,gpp:0.14,pago:0},
+{ano:2026,col:22,nome:"Sodré",pos:"ATA",pts:118,g:31,as:30,gas:61,zmv:2,v4:108,e2:10,d1:13,pj:45,pg:27,aprov:72.8,cam:0,caz:0,cav:0,h715:5,men:6,gpp:0.69,pago:1},
+{ano:2026,col:23,nome:"Ugo",pos:"ZAG",pts:122,g:6,as:4,gas:10,zmv:15,v4:108,e2:16,d1:9,pj:44,pg:27,aprov:75.6,cam:2,caz:0,cav:2,h715:3,men:2,gpp:0.14,pago:1},
 {ano:2026,col:24,nome:"Vagner Paes",pos:"ATA",pts:113,g:12,as:14,gas:26,zmv:0,v4:80,e2:20,d1:24,pj:54,pg:20,aprov:57.4,cam:0,caz:0,cav:0,h715:4,men:5,gpp:0.22,pago:1},
 {ano:2026,col:25,nome:"Denilson",pos:"ALA",pts:120,g:23,as:7,gas:30,zmv:0,v4:68,e2:14,d1:32,pj:54,pg:18,aprov:52.8,cam:0,caz:0,cav:0,h715:6,men:0,gpp:0.43,pago:1},
-{ano:2026,col:26,nome:"Marcondes",pos:"MEI",pts:111,g:7,as:7,gas:14,zmv:0,v4:84,e2:12,d1:15,pj:42,pg:21,aprov:66.1,cam:0,caz:0,cav:0,h715:3,men:1,gpp:0.17,pago:0},
-{ano:2026,col:27,nome:"Matheus irmão Marcão",pos:"MEI",pts:106,g:13,as:16,gas:29,zmv:0,v4:80,e2:16,d1:9,pj:38,pg:20,aprov:69.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.34,pago:0},
-{ano:2026,col:28,nome:"Lucas Falcão",pos:"ATA",pts:102,g:10,as:10,gas:20,zmv:0,v4:64,e2:12,d1:23,pj:46,pg:16,aprov:53.8,cam:1,caz:0,cav:0,h715:7,men:1,gpp:0.22,pago:0},
+{ano:2026,col:26,nome:"Marcondes",pos:"MEI",pts:111,g:7,as:7,gas:14,zmv:0,v4:84,e2:12,d1:15,pj:42,pg:21,aprov:66.1,cam:0,caz:0,cav:0,h715:3,men:1,gpp:0.17,pago:1},
+{ano:2026,col:27,nome:"Matheus irmão Marcão",pos:"MEI",pts:106,g:13,as:16,gas:29,zmv:0,v4:80,e2:16,d1:9,pj:38,pg:20,aprov:69.1,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.34,pago:1},
+{ano:2026,col:28,nome:"Lucas Falcão",pos:"ATA",pts:102,g:10,as:10,gas:20,zmv:0,v4:64,e2:12,d1:23,pj:46,pg:16,aprov:53.8,cam:1,caz:0,cav:0,h715:7,men:1,gpp:0.22,pago:1},
 {ano:2026,col:29,nome:"Marcelo",pos:"MEI",pts:103,g:3,as:9,gas:12,zmv:0,v4:68,e2:10,d1:20,pj:43,pg:18,aprov:57,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.07,pago:1},
-{ano:2026,col:30,nome:"Emanuel",pos:"MEI",pts:94,g:3,as:8,gas:11,zmv:1,v4:76,e2:10,d1:19,pj:43,pg:19,aprov:61,cam:0,caz:0,cav:0,h715:1,men:4,gpp:0.07,pago:0},
-{ano:2026,col:31,nome:"Emanuel - Theo",pos:"MEI",pts:82,g:5,as:3,gas:8,zmv:0,v4:60,e2:10,d1:10,pj:30,pg:15,aprov:66.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.17,pago:0},
+{ano:2026,col:30,nome:"Emanuel",pos:"MEI",pts:94,g:3,as:8,gas:11,zmv:1,v4:76,e2:10,d1:19,pj:43,pg:19,aprov:61,cam:0,caz:0,cav:0,h715:1,men:4,gpp:0.07,pago:1},
+{ano:2026,col:31,nome:"Emanuel - Theo",pos:"MEI",pts:82,g:5,as:3,gas:8,zmv:0,v4:60,e2:10,d1:10,pj:30,pg:15,aprov:66.7,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.17,pago:1},
 {ano:2026,col:32,nome:"Leandro Sampaio",pos:"ZAG",pts:73,g:4,as:2,gas:6,zmv:4,v4:52,e2:8,d1:14,pj:30,pg:13,aprov:61.7,cam:0,caz:0,cav:0,h715:5,men:2,gpp:0.13,pago:1},
-{ano:2026,col:33,nome:"Alberlan",pos:"ALA",pts:77,g:7,as:3,gas:10,zmv:3,v4:52,e2:8,d1:12,pj:28,pg:13,aprov:64.3,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.25,pago:0},
+{ano:2026,col:33,nome:"Alberlan",pos:"ALA",pts:77,g:7,as:3,gas:10,zmv:3,v4:52,e2:8,d1:12,pj:28,pg:13,aprov:64.3,cam:0,caz:0,cav:0,h715:5,men:0,gpp:0.25,pago:1},
 {ano:2026,col:34,nome:"Flávio Augusto",pos:"ATA",pts:62,g:0,as:4,gas:4,zmv:0,v4:36,e2:12,d1:17,pj:32,pg:9,aprov:50.8,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:1},
 {ano:2026,col:35,nome:"Pedro",pos:"ATA",pts:56,g:7,as:7,gas:14,zmv:0,v4:44,e2:6,d1:7,pj:21,pg:11,aprov:67.9,cam:0,caz:0,cav:0,h715:2,men:1,gpp:0.33,pago:1},
-{ano:2026,col:36,nome:"Gutemberg",pos:"ATA",pts:31,g:5,as:6,gas:11,zmv:1,v4:32,e2:10,d1:15,pj:28,pg:8,aprov:50.9,cam:0,caz:0,cav:0,h715:1,men:9,gpp:0.18,pago:0},
-{ano:2026,col:37,nome:"Diogo Leão",pos:"MEI",pts:47,g:2,as:0,gas:2,zmv:0,v4:36,e2:2,d1:7,pj:17,pg:9,aprov:66.2,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.12,pago:0},
-{ano:2026,col:38,nome:"Vinicius",pos:"ZAG",pts:44,g:1,as:1,gas:2,zmv:4,v4:28,e2:6,d1:6,pj:16,pg:7,aprov:62.5,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.06,pago:0},
-{ano:2026,col:39,nome:"Wagner Melo",pos:"ATA",pts:21,g:14,as:5,gas:19,zmv:0,v4:20,e2:10,d1:17,pj:27,pg:5,aprov:43.5,cam:0,caz:0,cav:0,h715:4,men:10,gpp:0.52,pago:0},
+{ano:2026,col:36,nome:"Gutemberg",pos:"ATA",pts:31,g:5,as:6,gas:11,zmv:1,v4:32,e2:10,d1:15,pj:28,pg:8,aprov:50.9,cam:0,caz:0,cav:0,h715:1,men:9,gpp:0.18,pago:1},
+{ano:2026,col:37,nome:"Diogo Leão",pos:"MEI",pts:47,g:2,as:0,gas:2,zmv:0,v4:36,e2:2,d1:7,pj:17,pg:9,aprov:66.2,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0.12,pago:1},
+{ano:2026,col:38,nome:"Vinicius",pos:"ZAG",pts:44,g:1,as:1,gas:2,zmv:4,v4:28,e2:6,d1:6,pj:16,pg:7,aprov:62.5,cam:0,caz:0,cav:0,h715:4,men:0,gpp:0.06,pago:1},
+{ano:2026,col:39,nome:"Wagner Melo",pos:"ATA",pts:21,g:14,as:5,gas:19,zmv:0,v4:20,e2:10,d1:17,pj:27,pg:5,aprov:43.5,cam:0,caz:0,cav:0,h715:4,men:10,gpp:0.52,pago:1},
 {ano:2026,col:40,nome:"Régis",pos:"ZAG",pts:38,g:0,as:1,gas:1,zmv:1,v4:20,e2:8,d1:9,pj:17,pg:5,aprov:54.4,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
-{ano:2026,col:41,nome:"David Pereira",pos:"ATA",pts:32,g:0,as:0,gas:0,zmv:2,v4:24,e2:4,d1:7,pj:15,pg:5,aprov:58.3,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:0},
-{ano:2026,col:42,nome:"Arthur",pos:"ALA",pts:35,g:0,as:0,gas:0,zmv:0,v4:16,e2:10,d1:7,pj:16,pg:4,aprov:51.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0,pago:0},
-{ano:2026,col:43,nome:"Jefferson",pos:"ATA",pts:35,g:4,as:6,gas:10,zmv:0,v4:28,e2:2,d1:5,pj:12,pg:8,aprov:72.9,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:0},
-{ano:2026,col:44,nome:"Guedes",pos:"ZAG",pts:27,g:0,as:0,gas:0,zmv:2,v4:12,e2:6,d1:6,pj:12,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:6,men:1,gpp:0,pago:0},
-{ano:2026,col:45,nome:"James",pos:"ZAG",pts:22,g:0,as:0,gas:0,zmv:2,v4:20,e2:2,d1:1,pj:6,pg:5,aprov:95.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:46,nome:"Rodrigo Uchôa",pos:"MEI",pts:15,g:3,as:0,gas:3,zmv:0,v4:4,e2:6,d1:4,pj:8,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.38,pago:0},
-{ano:2026,col:47,nome:"Henrique Vasconcellos",pos:"ZAG",pts:9,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0,pago:0},
-{ano:2026,col:48,nome:"Bebeto",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2026,col:49,nome:"Bruninho - Dudu",pos:"ATA",pts:8,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.25,pago:0},
-{ano:2026,col:50,nome:"Falcão",pos:"ATA",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:51,nome:"Reims",pos:"MEI",pts:4,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0},
-{ano:2026,col:52,nome:"Dênio",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:0},
-{ano:2026,col:53,nome:"Zé Luis",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:54,nome:"Wlade",pos:"ATA",pts:4,g:1,as:0,gas:1,zmv:0,v4:0,e2:0,d1:3,pj:3,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.33,pago:0},
-{ano:2026,col:55,nome:"Moacyr",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:56,nome:"Bruno Sardinha",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:57,nome:"Cláudio Pirulito",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:58,nome:"Davi irmão Marcão",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:59,nome:"Davi Noca",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:60,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:61,nome:"Diogo Prata",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:62,nome:"Floriano",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:63,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:64,nome:"Jorge",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:65,nome:"José Augusto - Guto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:67,nome:"Leandro Miranda",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:68,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:69,nome:"Marcos Correia",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:70,nome:"Netinho",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:71,nome:"Pedrinho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:72,nome:"Ramon",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:73,nome:"Raphael Kapazi",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:74,nome:"Ricardo",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:75,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:76,nome:"Ronaldo",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:77,nome:"Sérgio Ludmer",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:78,nome:"Tamerson",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:79,nome:"Tuk",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:0},
-{ano:2026,col:80,nome:"Rodrigo Bonfim",pos:"ALA",pts:-3,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:0}
+{ano:2026,col:41,nome:"David Pereira",pos:"ATA",pts:32,g:0,as:0,gas:0,zmv:2,v4:24,e2:4,d1:7,pj:15,pg:5,aprov:58.3,cam:0,caz:0,cav:0,h715:3,men:2,gpp:0,pago:1},
+{ano:2026,col:42,nome:"Arthur",pos:"ALA",pts:35,g:0,as:0,gas:0,zmv:0,v4:16,e2:10,d1:7,pj:16,pg:4,aprov:51.6,cam:0,caz:0,cav:0,h715:2,men:0,gpp:0,pago:1},
+{ano:2026,col:43,nome:"Jefferson",pos:"ATA",pts:35,g:4,as:6,gas:10,zmv:0,v4:28,e2:2,d1:5,pj:12,pg:8,aprov:72.9,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.33,pago:1},
+{ano:2026,col:44,nome:"Guedes",pos:"ZAG",pts:27,g:0,as:0,gas:0,zmv:2,v4:12,e2:6,d1:6,pj:12,pg:3,aprov:50,cam:0,caz:0,cav:0,h715:6,men:1,gpp:0,pago:1},
+{ano:2026,col:45,nome:"James",pos:"ZAG",pts:22,g:0,as:0,gas:0,zmv:2,v4:20,e2:2,d1:1,pj:6,pg:5,aprov:95.8,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:46,nome:"Rodrigo Uchôa",pos:"MEI",pts:15,g:3,as:0,gas:3,zmv:0,v4:4,e2:6,d1:4,pj:8,pg:1,aprov:43.8,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.38,pago:1},
+{ano:2026,col:47,nome:"Henrique Vasconcellos",pos:"ZAG",pts:9,g:0,as:0,gas:0,zmv:0,v4:12,e2:2,d1:1,pj:5,pg:3,aprov:75,cam:0,caz:0,cav:0,h715:0,men:2,gpp:0,pago:1},
+{ano:2026,col:48,nome:"Bebeto",pos:"ATA",pts:9,g:0,as:0,gas:0,zmv:0,v4:8,e2:0,d1:0,pj:2,pg:2,aprov:100,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2026,col:49,nome:"Bruninho - Dudu",pos:"ATA",pts:8,g:1,as:1,gas:2,zmv:0,v4:4,e2:2,d1:2,pj:4,pg:1,aprov:50,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0.25,pago:1},
+{ano:2026,col:50,nome:"Falcão",pos:"ATA",pts:7,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:51,nome:"Reims",pos:"MEI",pts:4,g:0,as:0,gas:0,zmv:0,v4:4,e2:2,d1:1,pj:3,pg:1,aprov:58.3,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:1},
+{ano:2026,col:52,nome:"Dênio",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:2,pj:3,pg:0,aprov:33.3,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0,pago:1},
+{ano:2026,col:53,nome:"Zé Luis",pos:"ATA",pts:5,g:0,as:0,gas:0,zmv:0,v4:4,e2:0,d1:1,pj:2,pg:1,aprov:62.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:54,nome:"Wlade",pos:"ATA",pts:4,g:1,as:0,gas:1,zmv:0,v4:0,e2:0,d1:3,pj:3,pg:0,aprov:25,cam:0,caz:0,cav:0,h715:1,men:0,gpp:0.33,pago:1},
+{ano:2026,col:55,nome:"Moacyr",pos:"ZAG",pts:3,g:0,as:0,gas:0,zmv:0,v4:0,e2:2,d1:1,pj:2,pg:0,aprov:37.5,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:56,nome:"Bruno Sardinha",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:57,nome:"Cláudio Pirulito",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:58,nome:"Davi irmão Marcão",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:59,nome:"Davi Noca",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:60,nome:"Deninho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:61,nome:"Diogo Prata",pos:"ALA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:62,nome:"Floriano",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:63,nome:"João Mascarenhas",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:64,nome:"Jorge",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:65,nome:"José Augusto - Guto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:67,nome:"Leandro Miranda",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:68,nome:"Leilton",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:69,nome:"Marcos Correia",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:70,nome:"Netinho",pos:"MEI",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:71,nome:"Pedrinho",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:72,nome:"Ramon",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:73,nome:"Raphael Kapazi",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:74,nome:"Ricardo",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:75,nome:"Roberto",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:76,nome:"Ronaldo",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:77,nome:"Sérgio Ludmer",pos:"ATA",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:78,nome:"Tamerson",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:79,nome:"Tuk",pos:"ZAG",pts:0,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:0,gpp:0,pago:1},
+{ano:2026,col:80,nome:"Rodrigo Bonfim",pos:"ALA",pts:-3,g:0,as:0,gas:0,zmv:0,v4:0,e2:0,d1:0,pj:0,pg:0,aprov:0,cam:0,caz:0,cav:0,h715:0,men:1,gpp:0,pago:1}
 ];
 
 // ════════════════════════════════════════════
@@ -2145,7 +2145,9 @@ function init(){
   renderAll();
 }
 // ── Filtro $ (coluna $ da planilha): ad = adimplentes (pago=1) · in = inadimplentes (pago=0) ──
-function _filtroPago(){const el=document.getElementById('fPago');return (el&&!el.disabled)?el.value:'';}
+const _ehAdm=()=>!!(window.JOGOS&&JOGOS.eu&&JOGOS.eu.admin);
+function _filtroPago(){if(!_ehAdm())return 'ad';   // fora da administração, só adimplentes de cada ano
+  const el=document.getElementById('fPago');return (el&&!el.disabled)?el.value:'';}
 function _pagoR(r){var o=(window.JOGOS&&JOGOS.pagoMarcado)?JOGOS.pagoMarcado(r.nome,r.ano):null;return (o===null||o===undefined)?r.pago:o;}
 function _okPago(r){const sp=_filtroPago();if(!sp)return true;const p=_pagoR(r);return sp==='ad'?p===1:(sp==='in'?p===0:p===2);}
 // Colocação dentro do filtro $: a coluna Colocação da planilha é o ranking global do ano (todos os jogadores).
@@ -2169,6 +2171,7 @@ function buildPagoFilter(){
     +'<option value="ad">$ Adimplentes ('+ad+')</option>'
     +'<option value="in">Inadimplentes ('+inn+')</option>'
     +'<option value="cv">Convidados ('+cv+')</option>';
+  if(!_ehAdm()){el.innerHTML='<option value="ad">$ Adimplentes</option>';el.disabled=true;el.value='ad';filteredData=rawData.filter(r=>_okPago(r));el.title='O ranking mostra somente os adimplentes de cada ano';return;}
   el.disabled=false;el.value=_atual;el.dataset.built='1';
   if(_atual) filteredData=rawData.filter(r=>_okPago(r));
   el.title='Coluna $ da planilha: com $ = adimplente · vazia = inadimplente (contagem em registros jogador/ano)';
@@ -5521,6 +5524,27 @@ function tabelaTorneio(d){
     C.map((t, i) => '<tr style="border-top:1px solid var(--border)"><td style="text-align:left;padding:4px 0">' + (i + 1) + 'º ' + esc(nomeT(d, t.l)) + '</td><td><b>' + t.pts + '</b></td><td>' + t.j + '</td><td>' + t.v + '</td><td>' + t.e + '</td><td>' + t.d + '</td><td>' + (t.gp - t.gc) + '</td><td>' + t.gp + '</td><td>' + (t.fp ? '-' + t.fp : '0') + '</td></tr>').join('') + '</table>' + legendaRegras();
 }
 /* Destaques calculados só com os jogos do torneio (fase de pontos e final). Sem presença 7h15: o peso de 10% dela sai do IEG, redistribuído. */
+/* Seleção do torneio no mesmo campo da aba Seleção. O desenho é copiado de lá, com ids próprios para não colidir. */
+let campoSeq = 0;
+function campoSelecao(ordem, posT){
+  const orig = document.querySelector('.campo-wrapper > svg'), n = ++campoSeq;
+  const svg = orig ? orig.outerHTML.replace(/\bid="([^"]+)"/g, 'id="$1-t' + n + '"').replace(/url\(#([^)"']+)\)/g, 'url(#$1-t' + n + ')').replace(/href="#([^"]+)"/g, 'href="#$1-t' + n + '"') : '';
+  const por = ps => ordem.filter(x => ps.includes(posT(x)));
+  const ata = por(['ATA']), mei = por(['MEI']), def = por(['ZAG', 'ALA']), gol = por(['GOL']);
+  const carta = (x, cls, vaga, num, left, top) => {
+    const ini = '<div class="jcard ' + cls + '" style="left:' + left + '%;top:' + top + '%">';
+    if (!x) return ini + '<div class="jcard-avatar" style="opacity:.35;background:#334155">?</div><div class="jcard-pos" style="opacity:.6">' + vaga + '</div></div>';
+    const stat = cls === 'ata' ? x.g + 'G · ' + x.as + 'AS' : cls === 'gol' ? x.pj + ' jogos' : cls === 'meia' ? Math.round(x.aprov) + '% aprov.' : 'ZMV ' + x.zmv + ' · ' + Math.round(x.aprov) + '%';
+    const curto = x.nome.replace(/^Goleiro\s*-?\s*/i, '');
+    return ini + '<div class="jcard-avatar">' + esc(curto.split(' ')[0].substring(0, 8)) + '<div class="jcard-num">' + num + '</div></div><div class="jcard-nome">' + esc(curto) + '</div><div class="jcard-pos">' + esc(posT(x)) + ' · IEG ' + x.ieg + '</div><div class="jcard-stat">' + stat + '</div></div>';
+  };
+  return '<div class="jg-campo" style="margin-top:.6rem;text-align:center"><b>⭐ Seleção do torneio</b><div class="campo-wrapper" style="margin:.5rem auto 0">' + svg + '<div class="campo-overlay">' +
+    carta(gol[0], 'gol', 'GOL', 1, 50, 7) +
+    carta(def[1], 'zag', 'ZAG/ALA', 4, 17, 30) + carta(def[0], 'zag', 'ZAG/ALA', 3, 50, 30) + carta(def[2], 'zag', 'ZAG/ALA', 5, 83, 30) +
+    carta(mei[0], 'meia', 'MEI', 6, 28, 51) + carta(mei[1], 'meia', 'MEI', 7, 72, 51) +
+    carta(ata[0], 'ata', 'ATA', 1, 32, 71) + carta(ata[1], 'ata', 'ATA', 2, 68, 71) +
+    '</div></div></div>';
+}
 function destaquesTorneio(d){
   const A = Object.values(JG.agregar([d])).filter(x => x.pj > 0).map(x => Object.assign(x, {pts: JG.pontos(x), gas: x.g + x.as, pen: x.cam + 2*x.caz + 3*x.cav, aprov: (4*x.v + 2*x.e + x.d) / (x.pj*4) * 100, gpp: x.g / x.pj}));
   if (!(d.partidas || []).length || !A.length) return '';
@@ -5534,14 +5558,7 @@ function destaquesTorneio(d){
   const nomes = L => L.length > 3 ? L.length + ' empatados' : L.map(x => esc(x.nome) + posTag(x)).join(', ');
   /* Seleção do torneio: mesma formação da Seleção do Ano (2 ATA, 2 MEI, 3 ZAG/ALA, 1 GOL), pelo IEG do torneio. */
   const ordem = A.slice().sort((x, y) => y.ieg - x.ieg || y.pts - x.pts || y.gas - x.gas || y.zmv - x.zmv || x.pen - y.pen || x.nome.localeCompare(y.nome));
-  const selecao = '<div style="margin-top:.6rem;border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center"><b>⭐ Seleção do torneio</b>' +
-    [['Ataque', ['ATA'], 2], ['Meio', ['MEI'], 2], ['Defesa', ['ZAG', 'ALA'], 3], ['Gol', ['GOL'], 1]].map(([rotulo, ps, n]) => {
-      const L = ordem.filter(x => ps.includes(posT(x))).slice(0, n);
-      return '<div class="jg-dica" style="margin-top:.5rem">' + rotulo + '</div><div style="display:flex;justify-content:center;gap:6px">' + Array.from({length: n}, (_, i) => {
-        const x = L[i];
-        return '<div style="flex:0 1 32%;min-width:0;border:1px ' + (x ? 'solid' : 'dashed') + ' var(--border);border-radius:8px;padding:6px 3px;overflow-wrap:anywhere">' + (x ? '<b style="font-size:.78rem">' + esc(x.nome) + '</b><div class="jg-dica">' + esc(posT(x)) + ' · IEG ' + x.ieg + '</div>' : '<span class="jg-dica">vaga sem ' + ps.join('/') + '</span>') + '</div>';
-      }).join('') + '</div>';
-    }).join('') + '</div>';
+  const selecao = campoSelecao(ordem, posT);
   const item = (icone, rotulo, base, k, fmt) => {
     const m = Math.max(...base.map(x => x[k]));
     return '<div style="border:1px solid var(--border);border-radius:10px;padding:8px"><div class="jg-dica">' + icone + ' ' + rotulo + '</div><b>' + (m > 0 ? nomes(base.filter(x => x[k] === m)) : '—') + '</b><div class="jg-dica">' + (m > 0 ? fmt(m) : 'sem registro') + '</div></div>';
@@ -5550,7 +5567,7 @@ function destaquesTorneio(d){
   const limpos = A.filter(x => !x.fp);
   const fair = '<div style="border:1px solid var(--border);border-radius:10px;padding:8px"><div class="jg-dica">🤝 Fair Play</div><b>' + (limpos.length ? nomes(limpos) : nomes(A.filter(x => x.fp === Math.min(...A.map(y => y.fp))))) + '</b><div class="jg-dica">' + (limpos.length ? 'sem cartão' : '-' + Math.min(...A.map(y => y.fp)) + ' pts') + '</div></div>';
   const br = (v, c) => v.toFixed(c).replace('.', ',');
-  let h = '<style>.jg-dest th,.jg-dest td{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}</style><details class="jg-dest" style="margin:.5rem 0"><summary class="jg-btn" style="display:block;text-align:center;cursor:pointer;list-style:none">📊 Destaques do torneio</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.5rem">';
+  let h = '<style>.jg-campo .jcard .jcard-avatar{width:54px;height:54px}.jg-campo .jcard.meia .jcard-avatar{width:62px;height:62px}.jg-campo .jcard.ata .jcard-avatar,.jg-campo .jcard.gol .jcard-avatar{width:66px;height:66px}@media(max-width:600px){.jg-campo .jcard .jcard-avatar{width:44px;height:44px}.jg-campo .jcard.meia .jcard-avatar{width:50px;height:50px}.jg-campo .jcard.ata .jcard-avatar,.jg-campo .jcard.gol .jcard-avatar{width:54px;height:54px}}.jg-dest th,.jg-dest td{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}</style><details class="jg-dest" style="margin:.5rem 0"><summary class="jg-btn" style="display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;cursor:pointer;list-style:none">📊 Destaques do torneio</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.5rem">';
   h += item('🏆', 'Líder', A, 'pts', v => v + ' pts') + item('⚽', 'Artilheiro', A, 'g', v => v + ' gol(s)') + item('🎯', 'Assistências', A, 'as', v => v + ' assist.') +
     item('🔥', 'Melhor G+AS', A, 'gas', v => v + ' partic.') + item('🛡️', 'Melhor ZMV', A, 'zmv', v => v + ' jogo(s)') + item('📈', 'Aproveitamento', assiduos, 'aprov', v => br(v, 1) + '%') +
     item('⭐', 'Gols/jogo', assiduos, 'gpp', v => br(v, 2) + '/j') + fair + item('🎖️', 'MVP / IEG', A, 'ieg', v => 'IEG ' + v);
@@ -6453,9 +6470,15 @@ JG.cadFiltro = JG.cadFiltro || 'todos';
 JG.ACTS.jogadores = (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; ir('jog'); };
 const ST = {1: {c: 'ad', t: 'Adimplente'}, 0: {c: 'in', t: 'Inadimplente'}, 2: {c: 'cv', t: 'Convidado'}};
 const linhas = () => JG.roster().map(n => ({n, ap: apelidosDe(n), pos: JG.posDe(n), st: JG.pagoDe(n, ano()), tel: !!(JG.dados.jogadores[n] || {}).tel}));
+const indicadoDe = n => (JG.dados.jogadores[n] || {}).indicado || '';
+JG.CHG.cadInd = v => { JG.cadIndic = v; desenhar(); };
 SC.jog = () => {
   const L = linhas(), f = JG.cadFiltro, novos = JG.iaNovos || [];
-  const pass = x => f === 'inad' ? x.st === 0 : f === 'conv' ? x.st === 2 : f === 'semtel' ? !x.tel : f === 'novos' ? novos.includes(x.n) : true;
+  const conta = {}; L.forEach(x => { const i = indicadoDe(x.n); if (i) conta[i] = (conta[i] || 0) + 1; });
+  const fi = (conta[JG.cadIndic] || JG.cadIndic === '-') ? JG.cadIndic : '';
+  const passInd = x => !fi || (fi === '-' ? !indicadoDe(x.n) : indicadoDe(x.n) === fi);
+  const pass = x => passInd(x) && passChip(x);
+  const passChip = x => f === 'inad' ? x.st === 0 : f === 'conv' ? x.st === 2 : f === 'semtel' ? !x.tel : f === 'novos' ? novos.includes(x.n) : true;
   const chip = (k, t, n) => '<button class="jg-fl' + (f === k ? ' on' : '') + '" data-jg="cadFiltro" data-f="' + k + '">' + t + (n != null ? ' <b>' + n + '</b>' : '') + '</button>';
   let h = cab('Cadastro de jogadores', '<span class="jg-dica">' + L.length + ' jogadores</span>') + '<div class="jg-sh-b">';
   const mu = !!JG.cadMulti;
@@ -6471,11 +6494,13 @@ SC.jog = () => {
     '<div class="jg-dica" style="margin-top:.4rem">Reiniciar deixa todos inadimplentes até o pagamento ser marcado; os convidados continuam convidados.</div></details>';
   h += '<input type="search" class="jg-in" placeholder="Buscar por nome ou apelido…" data-jgin="buscaJ" autocomplete="off" style="margin-top:.5rem">';
   h += '<div class="jg-fls">' + chip('todos', 'Todos') + chip('inad', 'Inadimplentes', L.filter(x => x.st === 0).length) + chip('conv', 'Convidados', L.filter(x => x.st === 2).length) + chip('semtel', 'Sem telefone', L.filter(x => !x.tel).length) + (novos.length ? chip('novos', 'Novos da IA', novos.length) : '') + '</div>';
+  h += '<select class="jg-in" data-jgch="cadInd" aria-label="Filtrar por quem indicou"><option value="">Indicação: todos</option><option value="-"' + (fi === '-' ? ' selected' : '') + '>Sem indicação informada</option>' +
+    Object.keys(conta).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(i => '<option value="' + esc(i) + '"' + (fi === i ? ' selected' : '') + '>Indicados por ' + esc(i) + ' (' + conta[i] + ')</option>').join('') + '</select>';
   h += '<div class="jg-dica" style="margin:.2rem 0 .4rem">Situação referente a ' + ano() + '. ' + (mu ? 'Toque nos jogadores para marcar.' : 'Toque no nome para editar a ficha ou na bandeira para mudar a situação.') + '</div>';
   const flags = x => '<span class="jg-flags" role="group" aria-label="Situação">' + [[1, 'Adimplente', 'ad'], [0, 'Inadimplente', 'in'], [2, 'Convidado', 'cv']].map(o => '<button type="button" class="jg-flag ' + o[2] + (x.st === o[0] ? ' on' : '') + '" data-jg="cadFlag" data-n="' + esc(x.n) + '" data-v="' + o[0] + '" aria-pressed="' + (x.st === o[0]) + '">' + o[1] + '</button>').join('') + '</span>';
   h += L.filter(pass).map(x => '<div class="jg-lj jg-cad' + (mu && JG.cadSel.has(x.n) ? ' sel' : '') + '" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' +
     '<button type="button" class="jg-cad-main" data-jg="' + (mu ? 'cadSel' : 'jogEdit') + '" data-n="' + esc(x.n) + '">' + (mu ? '<span class="jg-ck"></span>' : '') + JG.avatar(x.n) +
-    '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + '</span>' +
+    '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + (indicadoDe(x.n) ? '<span class="jg-dica" style="display:block">Indicado por ' + esc(indicadoDe(x.n)) + '</span>' : '') + '</span>' +
     '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>' + (mu ? '' : flags(x)) + '</div>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
   return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
 };
@@ -6536,7 +6561,9 @@ JG.ACTS.jogNovo = async () => { await garantirChave(); JG.cad = {novo: true, nom
 JG.ACTS.jogEdit = async d => {
   const n = d.n, j = JG.dados.jogadores[n] || {}; let tel = '', travado = false;
   if (await garantirChave()) tel = await JG.telDe(n); else if (j.tel) travado = true;
-  JG.cad = {novo: false, nome: n, tel, travado}; ir('jogEd');
+  let email = '';
+  if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { const p = (await JG.sbRpc('acessos_listar', {})).perfis.find(x => x.jogador === n); if (p) email = p.email; } catch (e) {} }
+  JG.cad = {novo: false, nome: n, tel, travado, email}; ir('jogEd');
 };
 JG.ACTS.jogNovosIA = () => { JG.cadFiltro = 'novos'; ir('jog'); };
 SC.jogEd = () => {
@@ -6550,6 +6577,8 @@ SC.jogEd = () => {
   if (!c.novo) h += '<div class="jg-dica">O nome não pode ser alterado aqui porque está ligado a todas as partidas e estatísticas.</div>';
   h += '<label class="jg-lb">Apelido (separe vários por vírgula)</label><input class="jg-in" id="cadAp" value="' + esc(ap) + '" placeholder="Como aparece na súmula, ex.: Dudu" autocomplete="off">';
   h += '<label class="jg-lb">Posição</label><select class="jg-in" id="cadPos">' + POS.map(p => '<option' + (p === pos ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
+  h += '<label class="jg-lb">Indicado para o racha por</label><select class="jg-in" id="cadInd"><option value="">Não informado</option>' +
+    [...new Set(JG.roster().concat(j.indicado ? [j.indicado] : []))].filter(x => x !== n).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(x => '<option' + (x === j.indicado ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>';
   h += '<label class="jg-lb">Situação em ' + ano() + '</label><div class="jg-seg tres">' + [[1, 'Adimplente'], [0, 'Inadimplente'], [2, 'Convidado']].map(o => '<label><input type="radio" name="cadAd" value="' + o[0] + '"' + (st === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>' +
     '<div class="jg-dica">Convidado joga eventualmente e não é mensalista: fica fora do ranking padrão (que mostra só adimplentes) e aparece nos filtros Todos e Convidados.</div>';
   h += '<label class="jg-lb">Telefone de contato</label>';
@@ -6558,6 +6587,12 @@ SC.jogEd = () => {
   else if (c.travado || (!JG.telDesbloqueado() && !c.novo && j.tel)) h += '<div class="jg-aviso warn"><span>🔒 Telefones protegidos. Digite a senha de lançamento para ver ou alterar.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else if (!JG.telDesbloqueado()) h += '<div class="jg-aviso warn"><span>🔒 Digite a senha de lançamento para guardar telefones neste aparelho.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else h += '<input class="jg-in" id="cadTel" type="tel" inputmode="tel" value="' + esc(c.tel) + '" placeholder="(82) 99999-9999" autocomplete="off"><div class="jg-dica">' + (JG.SB && JG.SB.ativo() ? '🔒 Visível só para administradores e para o próprio jogador (quando ele tem acesso).' : '🔒 Guardado criptografado: só quem tem a senha de lançamento consegue ler.') + '</div>';
+  if (!c.novo && JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Acesso do jogador</b></div><div class="jg-dica">No primeiro acesso, o jogador é levado a criar a própria senha.</div>' +
+    '<input type="email" id="cadEmail" class="jg-in" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="E-mail do jogador" value="' + esc(c.email || '') + '">' +
+    '<label class="jg-lb">Senha temporária</label><input type="text" id="cadSenhaTemp" class="jg-in" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + JG.senhaProvisoria() + '">' +
+    '<button type="button" class="jg-btn jg-pri" data-jg="sbAcessoTemp">🔑 Vincular com senha temporária</button>' +
+    '<button type="button" class="jg-btn" data-jg="sbVincularEmail" style="margin-top:.4rem">✉️ Enviar link por e-mail</button>' +
+    '<div class="jg-erro" id="jgErroEmail" style="display:block"></div><div class="jg-ok" id="jgOkEmail"></div><div id="cadMsgAcesso"></div></div>';
   h += '<div class="jg-erro" id="jgErro"></div></div>';
   return h + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="jogSalvar">Salvar cadastro</button>');
 };
@@ -6576,6 +6611,7 @@ JG.ACTS.cadDesbloq = async () => {
 };
 function lerForm(){ const g = id => ($(id) || {}).value, ad = document.querySelector('input[name="cadAd"]:checked'); return {nome: g('cadNome'), ap: g('cadAp'), pos: g('cadPos'), ad: ad ? ad.value : null}; }
 function restaurar(r){ if (!r) return; const s = (id, v) => { if ($(id) && v != null) $(id).value = v; }; s('cadNome', r.nome); s('cadAp', r.ap); s('cadPos', r.pos); if (r.ad != null) { const x = document.querySelector('input[name="cadAd"][value="' + r.ad + '"]'); if (x) x.checked = true; } }
+const campo_ = id => (($(id) || {}).value || '');
 JG.ACTS.jogSalvar = async () => {
   const c = JG.cad, er = $('jgErro'); er.textContent = '';
   const nome = c.novo ? JG.canon(JG.nomeProprio($('cadNome').value || '')) : c.nome;
@@ -6585,6 +6621,7 @@ JG.ACTS.jogSalvar = async () => {
   for (const a of aps) { const d = JG.roster().find(x => x !== nome && (norm(x) === norm(a) || apelidosDe(x).some(y => norm(y) === norm(a)))); if (d) { er.textContent = 'O apelido “' + a + '” já pertence a ' + d + '.'; return; } }
   const pos = $('cadPos').value, adEl = document.querySelector('input[name="cadAd"]:checked'), sit = adEl ? +adEl.value : 1;
   const j = Object.assign({}, JG.dados.jogadores[nome] || {}); j.pos = pos;
+  const ind = campo_('cadInd'); if (ind) j.indicado = ind; else delete j.indicado;
   if (c.foto !== undefined) { if (c.foto) j.foto = c.foto; else delete j.foto; }
   if (aps.length) j.apelidos = aps; else delete j.apelidos;
   const campo = $('cadTel');
@@ -7023,7 +7060,7 @@ JG.TXT = {em: '', conecte: 'Entre como administrador para publicar.', alvo: 'ban
 let S = null, renovando = null;
 const lerSessao = () => { try { S = JSON.parse(lsGet(LS.sess) || 'null'); } catch (e) { S = null; } if (S && !S.access_token) S = null; };
 const gravarSessao = s => { S = s || null; lsSet(LS.sess, s ? JSON.stringify(s) : null); };
-const sessDe = j => ({access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: {id: (j.user || {}).id, email: (j.user || {}).email}});
+const sessDe = j => ({access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: {id: (j.user || {}).id, email: (j.user || {}).email}, trocar: !!((j.user || {}).user_metadata || {}).trocar_senha});
 
 const MSG = {
   invalid_credentials: 'E-mail ou senha incorretos.',
@@ -7202,6 +7239,7 @@ JG.ACTS.sbEntrar = async () => {
   try { const j = await bruto('/auth/v1/token?grant_type=password', 'POST', {email: em, password: sn}); gravarSessao(sessDe(j)); }
   catch (e) { er.textContent = e.message; trava('#jgSheet .jg-btn', false); return; }
   await depoisDeEntrar();
+  if (S && S.trocar) { JG.ui = {pilha: [], tela: null, params: {}}; ir('senhaNova', {prim: true}); return; }
   if (JG.eu.logado && !JG.eu.admin && JG.eu.status !== 'aprovado') { JG.ui = {pilha: [], tela: null, params: {}}; trocar('conta', {}); return; }
   fechar(); toast('Bem-vindo, ' + rotulo(JG.eu));
   if (JG.eu.jogador && !JG.eu.admin) JG.verMeuDesempenho();
@@ -7243,17 +7281,19 @@ JG.ACTS.sbEsqueci = async () => {
   catch (e) { er.textContent = e.message; }
 };
 
-SC.senhaNova = p => cab((p && p.rec) ? 'Defina a nova senha' : 'Trocar senha') + '<div class="jg-sh-b">' +
+SC.senhaNova = p => cab((p && p.prim) ? 'Crie a sua senha' : (p && p.rec) ? 'Defina a nova senha' : 'Trocar senha') + '<div class="jg-sh-b">' +
+  ((p && p.prim) ? '<p class="jg-dica">Você entrou com uma senha temporária. Crie agora a sua senha pessoal.</p>' : '') +
   '<input type="password" id="sbSenha" class="jg-in" autocomplete="new-password" placeholder="Nova senha (mínimo 6 caracteres)" data-jgfoco>' +
   '<input type="password" id="sbSenha2" class="jg-in" autocomplete="new-password" placeholder="Repita a nova senha" data-jgenter="sbSalvarSenha">' +
-  '<div class="jg-erro" id="jgErro"></div></div>' + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="sbSalvarSenha">Salvar senha</button>');
+  '<div class="jg-erro" id="jgErro"></div></div>' + rod(((p && p.prim) ? '<button class="jg-btn" data-jg="sbSair">Sair</button>' : '<button class="jg-btn" data-jg="voltar">Cancelar</button>') + '<button class="jg-btn jg-pri" data-jg="sbSalvarSenha">Salvar senha</button>');
 JG.ACTS.sbTrocarSenha = () => ir('senhaNova', {});
 JG.ACTS.sbSalvarSenha = async () => {
   const a = campo('sbSenha'), b = campo('sbSenha2'), er = $('jgErro'); er.textContent = '';
   if (a.length < 6) { er.textContent = 'A senha precisa ter ao menos 6 caracteres.'; return; }
   if (a !== b) { er.textContent = 'As senhas não conferem.'; return; }
-  try { await http('/auth/v1/user', 'PUT', {password: a}); } catch (e) { er.textContent = e.message; return; }
-  toast('Senha alterada'); if (JG.ui.params && JG.ui.params.rec) { await depoisDeEntrar(); fechar(); } else voltar();
+  try { await http('/auth/v1/user', 'PUT', {password: a, data: {trocar_senha: false}}); } catch (e) { er.textContent = e.message; return; }
+  if (S && S.trocar) gravarSessao(Object.assign({}, S, {trocar: false}));
+  toast('Senha alterada'); if (JG.ui.params && (JG.ui.params.rec || JG.ui.params.prim)) { await depoisDeEntrar(); fechar(); } else voltar();
 };
 
 SC.conta = () => {
@@ -7280,6 +7320,10 @@ SC.conta = () => {
     const m = (fn, rot) => '<button class="jg-btn jg-grande" onclick="JOGOS.fecharTela();' + fn + '" style="margin-top:.5rem">' + rot + '</button>';
     h += m('downloadModelo()', '📄 Modelo CSV') + m('openPwd()', '📂 Importar Base') + m('saveToStorage()', '💾 Salvar');
   }
+  /* manuais em PDF: jogador baixa o do usuário, administrador o dele, master os dois */
+  const manual = (arq, rot) => '<a class="jg-btn jg-grande" href="' + arq + '" download target="_blank" rel="noopener" style="margin-top:.5rem;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none">' + rot + '</a>';
+  if (e.master) h += manual('manual_usuario_perebas.pdf', '📘 Baixar manual do usuário') + manual('manual_administrador_perebas.pdf', '📕 Baixar manual do administrador');
+  else h += e.admin ? manual('manual_administrador_perebas.pdf', '📕 Baixar manual') : manual('manual_usuario_perebas.pdf', '📘 Baixar manual');
   h += '<button class="jg-btn" data-jg="sbTrocarSenha" style="margin-top:.5rem">🔑 Trocar senha</button></div>';
   return h + rod('<button class="jg-btn" data-jg="fechar">Fechar</button><button class="jg-btn jg-perigo" data-jg="sbSair">Sair</button>');
 };
@@ -7375,6 +7419,7 @@ JG.ACTS.sbAprovar = d => acaoAdm('cadastro_decidir', {user_id: d.u, decisao: 'ap
 JG.ACTS.sbRecusar = d => { if (!confirm('Negar o acesso desta conta?')) return; acaoAdm('cadastro_decidir', {user_id: d.u, decisao: 'recusar'}, recarregarEu); };
 JG.CHG.sbVinculo = (v, el) => acaoAdm('acesso_alterar', {user_id: el.dataset.u, jogador: v}, recarregarEu);
 const senhaProvisoria = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789', a = new Uint32Array(10); crypto.getRandomValues(a); return Array.from(a, x => c[x % c.length]).join(''); };
+JG.senhaProvisoria = senhaProvisoria;
 JG.ACTS.sbCriarUsuario = async () => {
   const nome = campo('sbNovoNome').trim().replace(/\s+/g, ' '), email = campo('sbNovoEmail').trim().toLowerCase(), jogador = campo('sbNovoJog'), er = $('jgErroNovo'); er.textContent = '';
   if (nome.length < 3) { er.textContent = 'Informe o nome do jogador.'; return; }
@@ -7383,11 +7428,54 @@ JG.ACTS.sbCriarUsuario = async () => {
   trava('#jgSheet .jg-btn', true);
   try {
     await JG.sbRpc('usuario_preautorizar', {email, jogador});
-    await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome}});   // a sessão do administrador continua a mesma
+    await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome, trocar_senha: true}});   // a sessão do administrador continua a mesma
   } catch (e) { er.textContent = e.message; trava('#jgSheet .jg-btn', false); return; }
   JG.sbAc.ultimo = {email, senha};
   await recarregarAcessos();
   toast('Usuário criado');
+};
+/* cria o acesso do jogador com senha temporária, trocada no primeiro acesso */
+JG.ACTS.sbAcessoTemp = async () => {
+  const jogador = JG.cad.nome, email = campo('cadEmail').trim().toLowerCase(), senha = campo('cadSenhaTemp').trim(), er = $('jgErroEmail'), ok = $('jgOkEmail'), msg = $('cadMsgAcesso');
+  er.textContent = ''; ok.textContent = ''; msg.innerHTML = '';
+  if (!EMAIL.test(email)) { er.textContent = 'Informe um e-mail válido.'; return; }
+  if (senha.length < 6) { er.textContent = 'A senha temporária precisa ter ao menos 6 caracteres.'; return; }
+  trava('#jgSheet .jg-btn', true);
+  try {
+    const perfis = (await JG.sbRpc('acessos_listar', {})).perfis;
+    const doJogador = perfis.find(p => p.jogador === jogador), doEmail = perfis.find(p => (p.email || '').toLowerCase() === email);
+    if (doJogador || doEmail) throw new Error((doJogador ? jogador + ' já tem acesso (' + doJogador.email + ').' : 'Este e-mail já tem conta.') + ' Não dá para trocar a senha de uma conta existente por aqui.');
+    await JG.sbRpc('usuario_preautorizar', {email, jogador});
+    await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
+    JG.cad.email = email;
+    const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.';
+    ok.textContent = 'Acesso criado. Envie os dados somente ao próprio jogador.';
+    msg.innerHTML = '<div class="jg-acoes"><button type="button" class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div>';
+  } catch (e) { er.textContent = e.message; }
+  trava('#jgSheet .jg-btn', false);
+};
+
+/* vincula um e-mail a um jogador já cadastrado e envia o link para criar a senha */
+JG.ACTS.sbVincularEmail = async () => {
+  const jogador = JG.cad.nome, email = campo('cadEmail').trim().toLowerCase(), er = $('jgErroEmail'), ok = $('jgOkEmail'); er.textContent = ''; ok.textContent = '';
+  if (!EMAIL.test(email)) { er.textContent = 'Informe um e-mail válido.'; return; }
+  if (!confirm('Vincular ' + email + ' a ' + jogador + ' e enviar o e-mail para criar a senha?')) return;
+  trava('#jgSheet .jg-btn', true);
+  let vinculado = false;
+  try {
+    const perfis = (await JG.sbRpc('acessos_listar', {})).perfis;
+    const doJogador = perfis.find(p => p.jogador === jogador), doEmail = perfis.find(p => (p.email || '').toLowerCase() === email);
+    if (doJogador && (doJogador.email || '').toLowerCase() !== email) throw new Error(jogador + ' já está ligado ao e-mail ' + doJogador.email + '. O administrador master precisa desligar essa conta em "Acessos e dados".');
+    if (doEmail && doEmail.jogador !== jogador) throw new Error(doEmail.jogador ? 'Este e-mail já está ligado a ' + doEmail.jogador + '.' : 'Este e-mail já tem conta. O administrador master faz o vínculo em "Acessos e dados".');
+    if (!doEmail) {
+      await JG.sbRpc('usuario_preautorizar', {email, jogador});
+      await bruto('/auth/v1/signup', 'POST', {email, password: senhaProvisoria() + senhaProvisoria(), data: {nome: jogador}});   // senha aleatória que ninguém vê
+    }
+    vinculado = true; JG.cad.email = email;
+    await bruto('/auth/v1/recover?redirect_to=' + encodeURIComponent(siteUrl()), 'POST', {email});
+    ok.textContent = 'E-mail enviado. Peça ao jogador para conferir também o spam.';
+  } catch (e) { er.textContent = (vinculado ? 'O e-mail foi vinculado, mas a mensagem não saiu: ' : '') + (/not authorized/i.test(e.message) ? 'o envio de e-mails para jogadores ainda não foi configurado no Supabase (SMTP).' : e.message); }
+  trava('#jgSheet .jg-btn', false);
 };
 JG.ACTS.sbPapel = d => { if (+d.a === 0 && !confirm('Remover o acesso de administrador desta conta?')) return; acaoAdm('acesso_alterar', {user_id: d.u, admin: +d.a === 1}, async () => { JG.rev = null; await JG.buscarRemoto(); JG.reaplicar(); }); };
 JG.ACTS.sbDesvincular = d => { if (!confirm('Desligar esta conta do nome de jogador?')) return; acaoAdm('acesso_alterar', {user_id: d.u, desvincular: true}, async () => { JG.rev = null; await JG.buscarRemoto(); }); };
@@ -7442,6 +7530,7 @@ JG.boot = async function(){
   const st = lerEstado(); if (st && JG.fonte === 'cache' && S) { JG.rev = st.rev; JG.vers = st.vers || {}; JG.remMeta = st.rem || null; JG.sigEu = st.sig || null; }
   JG.reaplicar(); JG.atualizarConta();
   if (rec) { JG.ui = {pilha: [], tela: null, params: {}}; ir('senhaNova', {rec: true}); }
+  else if (S && S.trocar) { JG.ui = {pilha: [], tela: null, params: {}}; ir('senhaNova', {prim: true}); }
   const ok = await JG.buscarRemoto(); JG.reaplicar(); JG.atualizarConta();
   if (JG.temPend() && JG.admin && ok) JG.sincronizar('Jogos: envio das alterações pendentes').then(() => JG.render());
   let ciclo = 0;                              // consulta a cada 5 s; com envio pendente, nova tentativa só a cada 60 s
