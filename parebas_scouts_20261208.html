@@ -6649,6 +6649,23 @@ JG.CHG.cadFoto = async (v, el) => {
   el.value = '';
 };
 JG.ACTS.cadFotoDel = () => { JG.cad.foto = ''; mostraFoto(''); };
+/* foto enviada pelo próprio usuário, em Minha conta */
+async function salvarMinhaFoto(foto){
+  const n = JG.eu && JG.eu.jogador, er = $('jgErroFoto'); if (!n) return; if (er) er.textContent = '';
+  try {
+    const r = await JG.sbRpc('minha_foto_definir', {foto});
+    const j = Object.assign({}, JG.dados.jogadores[n] || {}, {foto_em: r.foto_em}); if (foto) j.foto = foto; else delete j.foto;
+    JG.dados.jogadores[n] = j; if (JG.atualizarFotos) JG.atualizarFotos(); desenhar(); toast(foto ? '✅ Foto salva' : 'Foto removida', '#5aa81a');
+  } catch (e) { if (er) er.textContent = e.message || 'Não consegui salvar a foto.'; }
+}
+JG.CHG.minhaFoto = async (v, el) => {
+  const f = el.files && el.files[0]; if (!f) return; const er = $('jgErroFoto'); if (er) er.textContent = '';
+  let d = '';
+  try { d = await fotoQuadrada(f, 128); if (!FOTO_OK.test(d)) throw new Error('Formato de imagem não suportado.'); }
+  catch (e) { if (er) er.textContent = e.message || 'Não consegui ler a foto.'; el.value = ''; return; }
+  el.value = ''; await salvarMinhaFoto(d);
+};
+JG.ACTS.minhaFotoDel = async () => { if (confirm('Remover a sua foto do site?')) await salvarMinhaFoto(''); };
 JG.ACTS.cadDesbloq = async () => {
   const er = $('jgErro'); er.textContent = '';
   try { await JG.telDesbloquear(($('cadSenha') || {}).value || ''); const c = JG.cad, nome = ($('cadNome') || {}).value || c.nome; if (!c.novo) c.tel = await JG.telDe(c.nome); c.travado = false; c._rascunho = lerForm(); desenhar(); restaurar(c._rascunho); }
@@ -7339,6 +7356,10 @@ SC.conta = () => {
   } else if (e.jogador) {
     h += '<div class="jg-lj"><span class="jg-nm">Situação em ' + ano + '</span><b>' + esc(ST[JG.pagoDe(e.jogador, ano)] || '') + '</b></div>';
     if (j && j.tel) h += '<div class="jg-lj"><span class="jg-nm">Telefone cadastrado</span><b>' + esc(j.tel) + '</b></div>';
+    if (JG.SB && JG.SB.ativo() && e.status !== 'recusado') h += '<label class="jg-lb">Minha foto</label><div class="jg-foto">' + JG.avatar(e.jogador, 'g') +
+      '<div class="jg-foto-bt"><label class="jg-btn">📷 Tirar foto<input type="file" accept="image/*" capture="user" hidden data-jgch="minhaFoto"></label><label class="jg-btn">🖼️ Galeria<input type="file" accept="image/*" hidden data-jgch="minhaFoto"></label>' +
+      (JG.fotoDe(e.jogador) ? '<button type="button" class="jg-btn" data-jg="minhaFotoDel">Remover</button>' : '') + '</div></div>' +
+      '<div class="jg-dica">A foto aparece <b>publicamente</b> no site, ao lado do seu nome.</div><div class="jg-erro" id="jgErroFoto"></div>';
     h += '<button class="jg-btn jg-pri jg-grande" data-jg="sbMeuDesempenho">📈 Ver meu desempenho</button>';
   } else {
     h += '<div class="jg-dica">Sua conta ainda não está ligada a um nome de jogador. O administrador master faz essa ligação em Acessos e dados.</div>';
