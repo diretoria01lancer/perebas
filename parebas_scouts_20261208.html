@@ -5067,6 +5067,7 @@ JG.agregar = function(dias){
   dias.forEach(dia => {
     const pres = new Set();
     (dia.partidas || []).forEach(p => {
+      if (p.wo) return; // WO não conta jogo nem estatística individual
       ['A','B'].forEach(t => (p[t] || []).forEach(n => {
         const x = get(n); x.pj++; pres.add(n);
         if (p.res === 'E') x.e++; else if (p.res === t) x.v++; else if (p.res === 'A' || p.res === 'B') x.d++;
@@ -5087,6 +5088,7 @@ JG.agregar = function(dias){
    JG.REGRA_GC = 'padrao' passa a só somar 1 ao adversário (regra oficial do futebol). O GC nunca desconta pontos do jogador. */
 JG.REGRA_GC = 'liquido';
 JG.placar = p => {
+  if (p.wo) return [p.res === 'A' ? 1 : 0, p.res === 'B' ? 1 : 0]; // WO: 1×0, sem gol de jogador
   const soma = (t, k) => (p[t] || []).reduce((a, n) => a + ((p.ev && p.ev[n] && +p.ev[n][k]) || 0), 0);
   const ga = soma('A', 'g'), gb = soma('B', 'g'), ca = soma('A', 'gc'), cb = soma('B', 'gc');
   return JG.REGRA_GC === 'padrao' ? [ga + cb, gb + ca] : [Math.max(0, ga - ca + cb), Math.max(0, gb - cb + ca)]; // placar nunca fica negativo
@@ -5242,7 +5244,7 @@ JG.normalizar = function(j){
   d.aplicados = Array.isArray(j.aplicados) ? j.aplicados.map(Number) : [];
   d.dias = (Array.isArray(j.dias) ? j.dias : []).filter(x => x && JG.dataValida(x.data)).map(x => ({
     data: x.data, chegaram: x.chegaram || [], men: x.men || [],
-    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, p.fim ? {fim: 1} : {}, p.nA ? {nA: String(p.nA), nB: String(p.nB || '')} : {}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {})),
+    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, p.fim ? {fim: 1} : {}, p.wo ? {wo: 1} : {}, p.golA ? {golA: String(p.golA)} : {}, p.golB ? {golB: String(p.golB)} : {}, p.nA ? {nA: String(p.nA), nB: String(p.nB || '')} : {}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {})),
     _times: x.times, _torneio: x.torneio,
     _zmvDia: x.zmv || []
   })).map(x => { // formato antigo (ZMV por dia) passa para a 1ª partida
@@ -5250,7 +5252,7 @@ JG.normalizar = function(j){
     delete x._zmvDia;
     const tm = {}; ['A', 'B', 'C', 'D'].forEach(l => { const a = x._times && Array.isArray(x._times[l]) ? x._times[l] : []; if (a.length) tm[l] = a.slice(); });
     delete x._times; if (Object.keys(tm).length) x.times = tm;
-    if (x._torneio && typeof x._torneio === 'object') x.torneio = {nome: String(x._torneio.nome || 'Torneio'), nomes: Object.assign({}, x._torneio.nomes)};
+    if (x._torneio && typeof x._torneio === 'object') x.torneio = {nome: String(x._torneio.nome || 'Torneio'), nomes: Object.assign({}, x._torneio.nomes), gols: Object.assign({}, x._torneio.gols), desp: (x._torneio.desp || []).slice()};
     delete x._torneio;
     return x;
   }).sort((a, b) => a.data < b.data ? -1 : 1);
@@ -5475,14 +5477,34 @@ JG.render = function(){
 
 const nomeT = (d, l) => (d.torneio && d.torneio.nomes && String(d.torneio.nomes[l] || '').trim()) || 'Time ' + l;
 const timesDe = d => ['A', 'B', 'C', 'D'].filter(l => d.times && (d.times[l] || []).length);
+/* Fair Play do torneio, por jogador e por partida (regulamento): amarelo 1, azul 2, vermelho indireto 3, vermelho direto 5 (amarelo + direto = 5). */
+const penDisc = e => (+e.cvi > 0 ? 3 : (+e.cav > 0 ? 5 : (+e.cam || 0))) + 2 * (+e.caz || 0);
+const chaveEmpate = t => [t.pts, t.gp - t.gc, t.gp, t.fp].join('|');
+/* empate total na linha de corte da final (2º e 3º): decide-se nos pênaltis, informado em torneio.desp */
+function empateCorte(d){
+  const C = classificacao(d);
+  if (C.length < 3 || paresFaltando(d).length || chaveEmpate(C[1]) !== chaveEmpate(C[2])) return null;
+  const grupo = C.filter(t => chaveEmpate(t) === chaveEmpate(C[1])).map(t => t.l), vagas = 2 - C.findIndex(t => t.l === grupo[0]);
+  const desp = (d.torneio && d.torneio.desp) || [];
+  return {grupo, vagas, resolvido: desp.slice(0, vagas).filter(l => grupo.includes(l)).length === vagas};
+}
+const REGRAS = [
+  ['Disputa', ['Pontos corridos, com 4 equipes que se enfrentam uma única vez, em confrontos definidos previamente por sorteio.', 'Vitória 3 pontos, empate 1 ponto, derrota 0.', 'As duas equipes melhor classificadas disputam a final, em jogo único. A vencedora é a campeã.']],
+  ['Critérios de desempate, na ordem', ['1. Pontos obtidos.', '2. Saldo de gols.', '3. Gols marcados.', '4. Fair Play: cartão amarelo menos 1 ponto; azul menos 2; vermelho indireto (segundo amarelo) menos 3; vermelho direto menos 5; amarelo + vermelho direto menos 5.', '5. Disputa de pênaltis.']],
+  ['Outras regras', ['Jogos de 15 minutos, com intervalo de 5 minutos entre eles.', '7 jogadores em cada equipe.', 'Substituições à vontade, com anuência do árbitro.', 'Goleiros definidos por sorteio antes dos jogos.', 'Tiro inicial definido por sorteio antes dos jogos.', 'Cada time tem um capitão responsável por montar o time.', 'Mínimo de 5 jogadores por time no horário marcado, ou WO = 1×0.', 'Final será decidida por pênaltis.']]
+];
+const legendaRegras = () => '<details class="jg-regras" style="margin:.5rem 0;text-align:left;font-size:.75rem"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-weight:800">!</span><b>Regras e desempates</b></summary><div class="jg-dica" style="margin-top:.4rem">Na tabela: P pontos, J jogos, V vitórias, E empates, D derrotas, SG saldo de gols, GP gols marcados, FP Fair Play.</div>' +
+  REGRAS.map(([tit, itens]) => '<div style="margin-top:.5rem"><b>' + tit + '</b>' + itens.map(i => '<div class="jg-dica" style="margin-top:.15rem">' + i + '</div>').join('') + '</div>').join('') + '</details>';
 function classificacao(d){
-  const T = {}; timesDe(d).forEach(l => { T[l] = {l, pts: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0}; });
+  const T = {}; timesDe(d).forEach(l => { T[l] = {l, pts: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, fp: 0}; });
   (d.partidas || []).forEach(p => {
     const a = T[p.tA], b = T[p.tB]; if (p.fim || !a || !b || !p.res) return;
+    [['A', a], ['B', b]].forEach(([lado, t]) => (p[lado] || []).forEach(n => { t.fp += penDisc((p.ev || {})[n] || {}); }));
     const [ga, gb] = JG.placar(p); a.j++; b.j++; a.gp += ga; a.gc += gb; b.gp += gb; b.gc += ga;
     if (p.res === 'E') { a.e++; b.e++; a.pts++; b.pts++; } else { const w = p.res === 'A' ? a : b, q = w === a ? b : a; w.v++; w.pts += 3; q.d++; }
   });
-  return Object.values(T).sort((x, y) => y.pts - x.pts || y.v - x.v || (y.gp - y.gc) - (x.gp - x.gc) || y.gp - x.gp || x.l.localeCompare(y.l));
+  const desp = (d.torneio && d.torneio.desp) || [], pos = l => { const i = desp.indexOf(l); return i < 0 ? 9 : i; };
+  return Object.values(T).sort((x, y) => y.pts - x.pts || (y.gp - y.gc) - (x.gp - x.gc) || y.gp - x.gp || x.fp - y.fp || pos(x.l) - pos(y.l) || x.l.localeCompare(y.l));
 }
 function paresFaltando(d){
   const L = timesDe(d), o = [];
@@ -5495,8 +5517,8 @@ function campeao(d){
 }
 function tabelaTorneio(d){
   const C = classificacao(d); if (!C.length) return '';
-  return '<table style="width:100%;border-collapse:collapse;font-size:.8rem;text-align:center"><tr><th style="text-align:left">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr>' +
-    C.map((t, i) => '<tr style="border-top:1px solid var(--border)"><td style="text-align:left;padding:4px 0">' + (i + 1) + 'º ' + esc(nomeT(d, t.l)) + '</td><td><b>' + t.pts + '</b></td><td>' + t.j + '</td><td>' + t.v + '</td><td>' + t.e + '</td><td>' + t.d + '</td><td>' + (t.gp - t.gc) + '</td></tr>').join('') + '</table>';
+  return '<style>.jg-cls th{position:static!important}.jg-cls th,.jg-cls td{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}</style><table class="jg-cls" style="width:100%;border-collapse:collapse;font-size:.8rem;text-align:center"><tr><th style="text-align:left">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>FP</th></tr>' +
+    C.map((t, i) => '<tr style="border-top:1px solid var(--border)"><td style="text-align:left;padding:4px 0">' + (i + 1) + 'º ' + esc(nomeT(d, t.l)) + '</td><td><b>' + t.pts + '</b></td><td>' + t.j + '</td><td>' + t.v + '</td><td>' + t.e + '</td><td>' + t.d + '</td><td>' + (t.gp - t.gc) + '</td><td>' + t.gp + '</td><td>' + (t.fp ? '-' + t.fp : '0') + '</td></tr>').join('') + '</table>' + legendaRegras();
 }
 /* Destaques calculados só com os jogos do torneio (fase de pontos e final). Sem presença 7h15: o peso de 10% dela sai do IEG, redistribuído. */
 function destaquesTorneio(d){
@@ -5506,24 +5528,27 @@ function destaquesTorneio(d){
   const mPts = div(mx('pts')), mGas = div(mx('gas')), mZmv = div(mx('zmv')), mPen = div(mx('pen'));
   A.forEach(x => { x.ieg = Math.round((x.pts/mPts*.3 + x.gas/mGas*.2 + x.aprov/100*.2 + x.zmv/mZmv*.1 + (1 - x.pen/mPen)*.1) / .9 * 100); });
   const assiduos = A.filter(x => x.pj >= mx('pj') / 2);
-  const posTag = x => ' <span class="jg-dica" style="font-weight:600">' + esc(JG.posDe(x.nome)) + '</span>';
+  const noGol = {}; (d.partidas || []).forEach(p => [p.golA, p.golB].forEach(n => { if (n) noGol[n] = (noGol[n] || 0) + 1; }));
+  const posT = x => (noGol[x.nome] || 0) * 2 >= x.pj ? 'GOL' : JG.posDe(x.nome);
+  const posTag = x => ' <span class="jg-dica" style="font-weight:600">' + esc(posT(x)) + '</span>';
   const nomes = L => L.length > 3 ? L.length + ' empatados' : L.map(x => esc(x.nome) + posTag(x)).join(', ');
   /* Seleção do torneio: mesma formação da Seleção do Ano (2 ATA, 2 MEI, 3 ZAG/ALA, 1 GOL), pelo IEG do torneio. */
   const ordem = A.slice().sort((x, y) => y.ieg - x.ieg || y.pts - x.pts || y.gas - x.gas || y.zmv - x.zmv || x.pen - y.pen || x.nome.localeCompare(y.nome));
   const selecao = '<div style="margin-top:.6rem;border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center"><b>⭐ Seleção do torneio</b>' +
     [['Ataque', ['ATA'], 2], ['Meio', ['MEI'], 2], ['Defesa', ['ZAG', 'ALA'], 3], ['Gol', ['GOL'], 1]].map(([rotulo, ps, n]) => {
-      const L = ordem.filter(x => ps.includes(JG.posDe(x.nome))).slice(0, n);
+      const L = ordem.filter(x => ps.includes(posT(x))).slice(0, n);
       return '<div class="jg-dica" style="margin-top:.5rem">' + rotulo + '</div><div style="display:flex;justify-content:center;gap:6px">' + Array.from({length: n}, (_, i) => {
         const x = L[i];
-        return '<div style="flex:0 1 32%;min-width:0;border:1px ' + (x ? 'solid' : 'dashed') + ' var(--border);border-radius:8px;padding:6px 3px;overflow-wrap:anywhere">' + (x ? '<b style="font-size:.78rem">' + esc(x.nome) + '</b><div class="jg-dica">' + esc(JG.posDe(x.nome)) + ' · IEG ' + x.ieg + '</div>' : '<span class="jg-dica">vaga sem ' + ps.join('/') + '</span>') + '</div>';
+        return '<div style="flex:0 1 32%;min-width:0;border:1px ' + (x ? 'solid' : 'dashed') + ' var(--border);border-radius:8px;padding:6px 3px;overflow-wrap:anywhere">' + (x ? '<b style="font-size:.78rem">' + esc(x.nome) + '</b><div class="jg-dica">' + esc(posT(x)) + ' · IEG ' + x.ieg + '</div>' : '<span class="jg-dica">vaga sem ' + ps.join('/') + '</span>') + '</div>';
       }).join('') + '</div>';
     }).join('') + '</div>';
   const item = (icone, rotulo, base, k, fmt) => {
     const m = Math.max(...base.map(x => x[k]));
     return '<div style="border:1px solid var(--border);border-radius:10px;padding:8px"><div class="jg-dica">' + icone + ' ' + rotulo + '</div><b>' + (m > 0 ? nomes(base.filter(x => x[k] === m)) : '—') + '</b><div class="jg-dica">' + (m > 0 ? fmt(m) : 'sem registro') + '</div></div>';
   };
-  const limpos = A.filter(x => !x.pen);
-  const fair = '<div style="border:1px solid var(--border);border-radius:10px;padding:8px"><div class="jg-dica">🤝 Fair Play</div><b>' + (limpos.length ? nomes(limpos) : nomes(A.filter(x => x.pen === Math.min(...A.map(y => y.pen))))) + '</b><div class="jg-dica">' + (limpos.length ? 'sem cartão' : '-' + Math.min(...A.map(y => y.pen)) + ' pts') + '</div></div>';
+  A.forEach(x => { x.fp = (d.partidas || []).reduce((s, p) => s + ((p.A || []).concat(p.B || []).includes(x.nome) ? penDisc((p.ev || {})[x.nome] || {}) : 0), 0); });
+  const limpos = A.filter(x => !x.fp);
+  const fair = '<div style="border:1px solid var(--border);border-radius:10px;padding:8px"><div class="jg-dica">🤝 Fair Play</div><b>' + (limpos.length ? nomes(limpos) : nomes(A.filter(x => x.fp === Math.min(...A.map(y => y.fp))))) + '</b><div class="jg-dica">' + (limpos.length ? 'sem cartão' : '-' + Math.min(...A.map(y => y.fp)) + ' pts') + '</div></div>';
   const br = (v, c) => v.toFixed(c).replace('.', ',');
   let h = '<style>.jg-dest th,.jg-dest td{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}</style><details class="jg-dest" style="margin:.5rem 0"><summary class="jg-btn" style="display:block;text-align:center;cursor:pointer;list-style:none">📊 Destaques do torneio</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.5rem">';
   h += item('🏆', 'Líder', A, 'pts', v => v + ' pts') + item('⚽', 'Artilheiro', A, 'g', v => v + ' gol(s)') + item('🎯', 'Assistências', A, 'as', v => v + ' assist.') +
@@ -5542,7 +5567,7 @@ function blocoTorneios(ano){
   });
   return h + '</div>';
 }
-JG.T = {nomeT, timesDe, classificacao, paresFaltando, campeao, tabelaTorneio, destaquesTorneio};
+JG.T = {nomeT, timesDe, classificacao, paresFaltando, campeao, tabelaTorneio, destaquesTorneio, empateCorte};
 function resumoAno(ano){
   const dias = JG.diasDoAno(ano), P = JG.agregar(dias);
   const partidas = dias.reduce((s, d) => s + (d.partidas || []).length, 0);
@@ -5661,10 +5686,10 @@ function listaPartidas(ano){
       h += '<div class="jg-dia"><div class="jg-dia-h"><b>' + diaSemana(d.data) + ' ' + fmtData(d.data) + (d.torneio ? ' · 🏆 ' + esc(d.torneio.nome) : '') + '</b><span class="jg-dica">' + d.partidas.length + ' partida(s) · ' + jogs.size + ' jogadores</span>' +
         '<span class="jg-adm jg-acoes"><button class="jg-mini" data-jg="editarDia" data-d="' + d.data + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirDia" data-d="' + d.data + '">Excluir</button></span></div>';
       const lst = (rot, a) => (a && a.length) ? '<div class="jg-lin"><b>' + rot + ':</b> ' + a.map(esc).join(', ') + '</div>' : '';
-      h += lst('⏰ Antes das 7h15', d.chegaram) + lst('🚫 Marcou e não foi', d.men) + Object.keys(d.times || {}).sort().map(l => lst('👥 ' + esc(nomeT(d, l)), d.times[l])).join('');
+      h += lst('⏰ Antes das 7h15', d.chegaram) + lst('🚫 Marcou e não foi', d.men) + Object.keys(d.times || {}).sort().map(l => { const g = d.torneio && d.torneio.gols && d.torneio.gols[l]; return lst('👥 ' + esc(nomeT(d, l)), g ? ['🧤 ' + g].concat(d.times[l].filter(n => n !== g)) : d.times[l]); }).join('');
       d.partidas.forEach((p, i) => {
         const [ga, gb] = placar(p), pl = (ga + gb) ? ga + ' × ' + gb : '';
-        h += '<div class="jg-p"><div class="jg-p-h"><b>' + (p.fim ? '🏆 Final' : 'Jogo ' + (p.n || i + 1)) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span>' + (pl ? '<span class="jg-pl">' + pl + '</span>' : '') + (p.pen ? '<span class="jg-dica">🥅 Pênaltis: ' + esc(p.pen === 'A' ? (p.nA || 'Time ' + (p.tA || 'A')) : (p.nB || 'Time ' + (p.tB || 'B'))) + '</span>' : '') + '</div>' +
+        h += '<div class="jg-p"><div class="jg-p-h"><b>' + (p.fim ? '🏆 Final' : 'Jogo ' + (p.n || i + 1)) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + (p.wo ? ' (WO)' : '') + '</span>' + (pl ? '<span class="jg-pl">' + pl + '</span>' : '') + (p.pen ? '<span class="jg-dica">🥅 Pênaltis: ' + esc(p.pen === 'A' ? (p.nA || 'Time ' + (p.tA || 'A')) : (p.nB || 'Time ' + (p.tB || 'B'))) + '</span>' : '') + '</div>' +
           '<div class="jg-times"><div class="jg-t jg-tA"><b>' + esc(p.nA || p.tA || 'A') + '</b> ' + (p.A || []).map(esc).join(', ') + '</div><div class="jg-t jg-tB"><b>' + esc(p.nB || p.tB || 'B') + '</b> ' + (p.B || []).map(esc).join(', ') + '</div></div>' +
           '<div class="jg-evs">' + chipsEv(p) + '</div>' + ((p.zmv || []).length ? '<div class="jg-lin">🛡️ <b>Zaga menos vazada:</b> ' + p.zmv.map(esc).join(', ') + '</div>' : '') + '</div>';
       });
@@ -5751,9 +5776,21 @@ JG.ACTS.novoDia = exigeAdmin(() => { JG.form = diaVazio(); JG.ui = {pilha: [], t
 JG.ACTS.novoTorneio = exigeAdmin(() => { JG.form = diaVazio(); JG.form.torneio = {nome: '', nomes: {}}; JG.form.data = ''; /* quem lança informa a data dos jogos */ JG.ui = {pilha: [], tela: null, params: {}}; ir('dia'); });
 JG.CHG.torNome = v => { JG.form.torneio.nome = v; };
 JG.CHG.torTime = (v, el) => { JG.form.torneio.nomes[el.dataset.l] = v; };
+JG.CHG.torDesp = (v, el) => { const t = JG.form.torneio; t.desp = (t.desp || []).slice(); t.desp[+el.dataset.i] = v; desenhar(); };
+JG.CHG.torGol = (v, el) => { (JG.form.torneio.gols = JG.form.torneio.gols || {})[el.dataset.l] = v; desenhar(); };
+JG.CHG.golP = (v, el) => {
+  const m = JG.mf, L = el.dataset.lado, o = L === 'A' ? 'B' : 'A';
+  if (v && m[o].includes(v)) { m.erro = v + ' já está no outro time desta partida.'; return desenhar(); }
+  m.erro = ''; porGol(m, L, v); desenhar();
+};
 JG.ACTS.torJogo = d => {
   const f = JG.form;
-  JG.mf = {idx: -1, pen: '', fim: d.f ? 1 : 0, sug: false, tA: d.a, tB: d.b, A: f.times[d.a].slice(), B: f.times[d.b].slice(), res: '', zmv: [], ev: {}, evt: null, msg: '', erro: ''}; ir('partida');
+  JG.mf = {idx: -1, pen: '', fim: d.f ? 1 : 0, sug: false, tA: d.a, tB: d.b, A: f.times[d.a].slice(), B: f.times[d.b].slice(), res: '', zmv: [], ev: {}, evt: null, msg: '', erro: '', golA: '', golB: ''};
+  const gols = f.torneio.gols || {};
+  if (gols[d.a]) porGol(JG.mf, 'A', gols[d.a]);
+  if (gols[d.b] && !JG.mf.A.includes(gols[d.b])) porGol(JG.mf, 'B', gols[d.b]);
+  else if (gols[d.b]) JG.mf.msg = gols[d.b] + ' é o goleiro dos dois times: escolha o goleiro do ' + nomeT(f, d.b) + '.';
+  ir('partida');
 };
 JG.ACTS.editarDia = exigeAdmin(d => {
   const x = JG.dados.dias.find(y => y.data === d.d); if (!x) return;
@@ -5771,14 +5808,36 @@ function blocoSel(rot, alvo, lista){
 /* torneio pode ser lançado com antecedência: até 90 dias à frente (trava erro de digitação no ano) */
 const DIAS_A_FRENTE = 90;
 const dataLimite = () => { const d = new Date(); d.setDate(d.getDate() + DIAS_A_FRENTE); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+/* goleiro pode servir a mais de um time (rodízio), mas não pode ser jogador de linha de outro */
+function opcoesGol(atual, bloqueados){
+  const nomes = JG.roster().filter(n => n === atual || !bloqueados.includes(n));
+  if (atual && !nomes.includes(atual)) nomes.unshift(atual);
+  const op = n => '<option value="' + esc(n) + '"' + (n === atual ? ' selected' : '') + '>' + esc(n) + '</option>';
+  const g = nomes.filter(n => JG.posDe(n) === 'GOL'), o = nomes.filter(n => JG.posDe(n) !== 'GOL');
+  return '<option value="">Sem goleiro definido</option>' + (g.length ? '<optgroup label="Goleiros cadastrados">' + g.map(op).join('') + '</optgroup>' : '') + '<optgroup label="Outros jogadores">' + o.map(op).join('') + '</optgroup>';
+}
+/* troca o goleiro de um lado da partida, mantendo-o na lista de jogadores para contar nas estatísticas */
+function porGol(m, lado, nome){
+  const L = lado === 'A' ? 'A' : 'B', ant = m['gol' + L], doTime = JG.form.times[m['t' + L]] || [];
+  if (ant && !doTime.includes(ant)) m[L] = m[L].filter(n => n !== ant);
+  m['gol' + L] = nome;
+  if (nome && !m[L].includes(nome)) m[L].push(nome);
+}
+function blocoDesempate(f){
+  const E = JG.T.empateCorte(f), desp = f.torneio.desp || [];
+  let h = '<div class="jg-aviso warn"><span>Empate em todos os critérios na disputa pela final. Informe quem venceu nos pênaltis.</span></div>';
+  for (let i = 0; i < E.vagas; i++) h += '<label class="jg-dica" style="display:block;margin-bottom:.4rem">🥅 ' + (E.vagas === 1 ? 'Vaga na final' : (i + 1) + 'ª vaga na final') + ' (pênaltis)<select class="jg-in" data-jgch="torDesp" data-i="' + i + '"><option value="">Escolha o time</option>' +
+    E.grupo.filter(l => desp[i] === l || !desp.slice(0, E.vagas).includes(l)).map(l => '<option value="' + l + '"' + (desp[i] === l ? ' selected' : '') + '>' + esc(nomeT(f, l)) + '</option>').join('') + '</select></label>';
+  return h;
+}
 function telaTorneio(){
   const f = JG.form, t = f.torneio, L = LET.slice(0, f.nt), ult = LET[f.nt - 1];
   let h = cab(f.original ? 'Torneio' : 'Novo torneio') + '<div class="jg-sh-b"><label class="jg-lb">Nome do torneio</label><input class="jg-in" maxlength="60" data-jgin="torNome" value="' + esc(t.nome) + '" placeholder="Ex.: Copa de fim de ano">';
   h += '<label class="jg-lb">Data dos jogos (obrigatória)</label><input type="date" id="jgData" class="jg-in" max="' + dataLimite() + '" value="' + esc(f.data) + '" data-jgch="fdata">';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times</b><span class="jg-dica">de 2 a 4</span></div>';
-  L.forEach(l => { h += '<div class="jg-trow"><input class="jg-in" maxlength="30" data-jgin="torTime" data-l="' + l + '" value="' + esc(t.nomes[l] || '') + '" placeholder="Nome do Time ' + l + '"><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Jogadores (' + f.times[l].length + ')</button></div><div class="jg-chs">' + chips(f.times[l]) + '</div>'; });
+  L.forEach(l => { h += '<div class="jg-trow"><input class="jg-in" maxlength="30" data-jgin="torTime" data-l="' + l + '" value="' + esc(t.nomes[l] || '') + '" placeholder="Nome do Time ' + l + '"><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Jogadores (' + f.times[l].length + ')</button></div><div class="jg-chs">' + chips(f.times[l]) + '</div>'; h += '<label class="jg-dica" style="display:block;margin:.3rem 0 .6rem">🧤 Goleiro<select class="jg-in" data-jgch="torGol" data-l="' + l + '">' + opcoesGol((t.gols || {})[l] || '', LET.filter(o => o !== l).reduce((a, o) => a.concat(f.times[o]), [])) + '</select></label>'; });
   h += '<div class="jg-acoes">' + (f.nt < 4 ? '<button class="jg-mini" data-jg="maisTime">＋ Time</button>' : '') + (f.nt > 2 && !f.times[ult].length && !f.partidas.some(p => p.tA === ult || p.tB === ult) ? '<button class="jg-mini" data-jg="menosTime">Remover time</button>' : '') + '</div></div>';
-  if (timesDe(f).length >= 2) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Classificação (pontos corridos)</b></div>' + tabelaTorneio(f) + '<div class="jg-dica">Vitória 3, empate 1. Desempate: vitórias, saldo de gols e gols marcados.</div></div>';
+  if (timesDe(f).length >= 2) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Classificação (pontos corridos)</b></div>' + tabelaTorneio(f) + '</div>';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Jogos</b><span class="jg-dica">' + f.partidas.length + '</span></div>';
   f.partidas.forEach((p, i) => {
     const [ga, gb] = JG.placar(p);
@@ -5787,7 +5846,8 @@ function telaTorneio(){
   const falta = paresFaltando(f), temFinal = f.partidas.some(p => p.fim);
   if (timesDe(f).length < 2) h += '<div class="jg-dica">Escolha os jogadores de pelo menos dois times para liberar os jogos.</div>';
   else if (falta.length && !temFinal) h += falta.map(([a, b]) => '<button class="jg-btn jg-grande" data-jg="torJogo" data-a="' + a + '" data-b="' + b + '" style="margin-top:.4rem">＋ ' + esc(nomeT(f, a)) + ' × ' + esc(nomeT(f, b)) + '</button>').join('');
-  else if (!temFinal) { const C = classificacao(f); h += '<button class="jg-btn jg-pri jg-grande" data-jg="torJogo" data-a="' + C[0].l + '" data-b="' + C[1].l + '" data-f="1">🏆 Lançar final: ' + esc(nomeT(f, C[0].l)) + ' × ' + esc(nomeT(f, C[1].l)) + '</button>'; }
+  else if (!temFinal && JG.T.empateCorte(f) && !JG.T.empateCorte(f).resolvido) h += blocoDesempate(f);
+  else if (!temFinal) { const E = JG.T.empateCorte(f); if (E) h += blocoDesempate(f); const C = classificacao(f); h += '<button class="jg-btn jg-pri jg-grande" data-jg="torJogo" data-a="' + C[0].l + '" data-b="' + C[1].l + '" data-f="1">🏆 Lançar final: ' + esc(nomeT(f, C[0].l)) + ' × ' + esc(nomeT(f, C[1].l)) + '</button>'; }
   if (campeao(f)) h += '<div class="jg-aviso ok"><span>🏆 Campeão: <b>' + esc(campeao(f)) + '</b></span></div>';
   h += '</div>' + JG.T.destaquesTorneio(f) + '<div class="jg-erro" id="jgErro"></div></div>';
   return h + rod('<button class="jg-btn" data-jg="fechar">Cancelar</button><button class="jg-btn jg-pri" data-jg="salvarDia">Salvar torneio</button>');
@@ -5807,7 +5867,7 @@ SC.dia = () => {
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Partidas do dia</b><span class="jg-dica">' + f.partidas.length + '</span></div>';
   if (!f.partidas.length) h += '<div class="jg-dica">Nenhuma partida ainda.</div>';
   f.partidas.forEach((p, i) => {
-    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' +
+    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + (p.wo ? ' (WO)' : '') + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' +
       '<div class="jg-acoes"><button class="jg-mini" data-jg="editarPartida" data-i="' + i + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirPartida" data-i="' + i + '">Excluir</button></div></div>';
   });
   h += '<button class="jg-btn jg-grande" data-jg="novaPartida">＋ Nova partida</button></div>';
@@ -5832,12 +5892,17 @@ JG.ACTS.salvarDia = async () => {
   const sem = f.partidas.findIndex(p => !(p.A || []).length || !(p.B || []).length || !p.res);
   if (sem >= 0) return err('O jogo ' + (sem + 1) + ' precisa ter jogadores nos dois times e um resultado.');
   const dia = {data: f.data, chegaram: uniq(f.chegaram), men: uniq(f.men),
-    partidas: f.partidas.map((p, i) => Object.assign((p.pen && p.res === 'E' && (tor ? p.fim : i === 0 && f.nt > 2)) ? {pen: p.pen} : {}, tor ? Object.assign({nA: nomeT(f, p.tA), nB: nomeT(f, p.tB)}, p.fim ? {fim: 1} : {}) : {}, {n: i + 1, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res, zmv: uniq((p.zmv || []).filter(n => p.A.includes(n) || p.B.includes(n))), ev: limpaEv(p)}))};
+    partidas: f.partidas.map((p, i) => Object.assign((p.pen && p.res === 'E' && (tor ? p.fim : i === 0 && f.nt > 2)) ? {pen: p.pen} : {}, tor ? Object.assign({nA: nomeT(f, p.tA), nB: nomeT(f, p.tB)}, p.fim ? {fim: 1} : {}, p.golA ? {golA: p.golA} : {}, p.golB ? {golB: p.golB} : {}, p.wo ? {wo: 1} : {}) : {}, {n: i + 1, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res, zmv: uniq((p.zmv || []).filter(n => p.A.includes(n) || p.B.includes(n))), ev: limpaEv(p)}))};
   const tm = {}; LET.forEach(l => { const a = uniq(f.times[l] || []); if (a.length) tm[l] = a; });
   const dupl = uniq(LET.reduce((s, l) => s.concat(tm[l] || []), []).filter((n, i, a) => a.indexOf(n) !== i));
   if (dupl.length) return err('Jogador em dois times do dia: ' + dupl.join(', ') + '. Para um jogador trocar de time, ajuste só na partida.');
   if (Object.keys(tm).length) dia.times = tm;
-  if (tor) dia.torneio = {nome: tor.nome.trim(), nomes: Object.assign({}, tor.nomes)};
+  if (tor) {
+    const gols = {}; LET.forEach(l => { const g = (tor.gols || {})[l]; if (g && tm[l]) gols[l] = g; });
+    const conflito = uniq(Object.keys(gols).filter(l => LET.some(o => o !== l && (tm[o] || []).includes(gols[l]))).map(l => gols[l]));
+    if (conflito.length) return err('Goleiro que também é jogador de outro time: ' + conflito.join(', ') + '.');
+    dia.torneio = {nome: tor.nome.trim(), nomes: Object.assign({}, tor.nomes), gols, desp: (tor.desp || []).filter(Boolean)};
+  }
   const fora = dia.chegaram.filter(n => dia.partidas.length && !dia.partidas[0].A.concat(dia.partidas[0].B).includes(n));
   if (fora.length && !confirm('Quem chega antes das 7h15 joga a 1ª partida, mas estes não estão nela: ' + fora.join(', ') + '. Salvar mesmo assim?')) return;
   const outro = JG.dados.dias.find(x => x.data === dia.data && x.data !== f.original);
@@ -5854,7 +5919,7 @@ function limpaEv(p){
   const ok = new Set((p.A || []).concat(p.B || [])), out = {};
   Object.keys(p.ev || {}).forEach(n => {
     if (!ok.has(n)) return; const e = p.ev[n], o = {};
-    ['g', 'as', 'cam', 'caz', 'cav', 'gc'].forEach(k => { if (+e[k] > 0) o[k] = +e[k]; });
+    ['g', 'as', 'cam', 'caz', 'cav', 'cvi', 'gc'].forEach(k => { if (+e[k] > 0) o[k] = +e[k]; });
     if (Object.keys(o).length) out[n] = o;
   });
   return out;
@@ -5945,14 +6010,16 @@ JG.ACTS.letra = d => {
   if (ros.length) m[lado] = ros.filter(n => !m[outro].includes(n));
   m.erro = ''; desenhar();
 };
-JG.ACTS.editarPartida = d => { const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, fim: p.fim || 0, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
+JG.ACTS.editarPartida = d => { const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, wo: p.wo || 0, golA: p.golA || '', golB: p.golB || '', fim: p.fim || 0, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
 const EVN = {g: ['⚽', 'Gol'], gc: ['🙃', 'Gol contra'], cam: ['🟨', 'Cartão amarelo'], caz: ['🟦', 'Cartão azul'], cav: ['🟥', 'Cartão vermelho']};
 function tokensEv(n){
   const e = JG.mf.ev[n] || {}, t = [];
-  [['g', '⚽'], ['as', '🅰'], ['gc', '🙃'], ['cam', '🟨'], ['caz', '🟦'], ['cav', '🟥']].forEach(([k, ic]) => { if (+e[k] > 0) t.push('<button class="jg-tk" data-jg="evMenos" data-n="' + esc(n) + '" data-k="' + k + '" title="Tocar remove 1">' + ic + e[k] + '</button>'); });
+  [['g', '⚽'], ['as', '🅰'], ['gc', '🙃'], ['cam', '🟨'], ['caz', '🟦'], ['cav', '🟥']].forEach(([k, ic]) => { if (+e[k] > 0) t.push('<button class="jg-tk" data-jg="evMenos" data-n="' + esc(n) + '" data-k="' + k + '" title="Tocar remove 1">' + ic + e[k] + (k === 'cav' && +e.cvi ? ' (2º CA)' : '') + '</button>'); });
   return t.length ? '<span class="jg-ch jg-chev"><b>' + esc(n) + '</b> ' + t.join('') + '</span>' : '';
 }
-function placarMF(){ return JG.placar({A: JG.mf.A, B: JG.mf.B, ev: JG.mf.ev}); }
+function placarMF(){ return JG.placar({A: JG.mf.A, B: JG.mf.B, ev: JG.mf.ev, wo: JG.mf.wo, res: JG.mf.res}); }
+const evInfo = k => k === 'cvi' ? ['🟥', 'Vermelho indireto (2º amarelo)'] : (k === 'cav' && JG.form.torneio) ? ['🟥', 'Vermelho direto'] : EVN[k];
+JG.ACTS.wo = () => { JG.mf.wo = JG.mf.wo ? 0 : 1; if (JG.mf.wo) { JG.mf.ev = {}; JG.mf.zmv = []; JG.mf.evt = null; if (JG.mf.res === 'E') { JG.mf.res = ''; JG.mf.pen = ''; } } desenhar(); };
 SC.partida = () => {
   const m = JG.mf, [ga, gb] = placarMF(), e = m.evt;
   let h = cab((m.fim ? '🏆 Final' : 'Jogo ' + (m.idx >= 0 ? m.idx + 1 : JG.form.partidas.length + 1)) + ' · ' + nomeT(JG.form, m.tA) + ' × ' + nomeT(JG.form, m.tB)) + '<div class="jg-sh-b">';
@@ -5961,6 +6028,7 @@ SC.partida = () => {
     const emprest = n => { const o = donoRoster(n); return o && o !== letra ? o : ''; };
     const ausentes = ros.filter(n => !m.A.includes(n) && !m.B.includes(n));
     return '<div class="jg-bl ' + cls + '"><div class="jg-bl-h"><b>' + esc(nomeT(JG.form, letra)) + '</b><span class="jg-dica">' + m[ld].length + '</span><button class="jg-mini" data-jg="sel" data-alvo="' + ld + '">Selecionar</button></div>' +
+      (JG.form.torneio ? '<label class="jg-dica" style="display:block;margin-bottom:.4rem">🧤 Goleiro<select class="jg-in" data-jgch="golP" data-lado="' + ld + '">' + opcoesGol(m[ld].includes(m['gol' + ld]) ? m['gol' + ld] : '', []) + '</select></label>' : '') +
       (nt > 2 && !JG.form.torneio ? '<div class="jg-letras">' + LET.slice(0, nt).map(l => '<button class="jg-lt' + (l === letra ? ' on' : '') + '"' + (l === outra ? ' disabled' : '') + ' data-jg="letra" data-lado="' + ld + '" data-l="' + l + '">' + l + '</button>').join('') + '</div>' : '') +
       '<div class="jg-chs">' + (m[ld].length ? m[ld].map(n => '<span class="jg-ch' + (emprest(n) ? ' jg-emp' : '') + '">' + esc(n) + (emprest(n) ? ' <small>↔ ' + emprest(n) + '</small>' : '') + '</span>').join('') : '<span class="jg-dica">ninguém</span>') + '</div>' +
       (ausentes.length ? '<div class="jg-dica" style="margin-top:.3rem">Do time ' + letra + ' fora desta partida: ' + ausentes.map(esc).join(', ') + '</div>' : '') + '</div>';
@@ -5969,13 +6037,14 @@ SC.partida = () => {
   h += lado('A', 'jg-blA') + lado('B', 'jg-blB');
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Resultado</b></div><div class="jg-seg">' +
     [['A', esc(nomeT(JG.form, m.tA)) + ' venceu'], ['E', 'Empate'], ['B', esc(nomeT(JG.form, m.tB)) + ' venceu']].map(r => '<button class="jg-sg' + (m.res === r[0] ? ' on' : '') + '" data-jg="res" data-r="' + r[0] + '">' + r[1] + '</button>').join('') + '</div></div>';
+  if (JG.form.torneio) h += '<button class="jg-btn jg-grande' + (m.wo ? ' jg-pri' : '') + '" data-jg="wo" style="margin:.3rem 0">' + (m.wo ? '✔ WO marcado: o vencedor leva 1×0' : 'Marcar WO (menos de 5 jogadores no horário)') + '</button>';
   if (m.res === 'E' && (JG.form.torneio ? m.fim : ehPrimeira(m) && JG.form.nt > 2)) h += '<div class="jg-bl"><div class="jg-bl-h"><b>🥅 Pênaltis: ' + (JG.form.torneio ? 'quem venceu?' : 'quem fica para o próximo jogo?') + '</b></div><div class="jg-seg" style="grid-template-columns:1fr 1fr">' + [['A', m.tA], ['B', m.tB]].map(r => '<button class="jg-sg' + (m.pen === r[0] ? ' on' : '') + '" data-jg="pen" data-p="' + r[0] + '">' + esc(nomeT(JG.form, r[1])) + '</button>').join('') + '</div></div>';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>🛡️ Zaga menos vazada</b><span class="jg-dica">' + m.zmv.length + '</span><button class="jg-mini" data-jg="sel" data-alvo="pzmv">Selecionar</button></div><div class="jg-chs">' + chips(m.zmv, 'ninguém (opcional)') + '</div></div>';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Eventos</b><span class="jg-dica">toque para registrar</span></div>';
   if (!e) {
-    h += '<div class="jg-evbtn">' + Object.keys(EVN).map(k => '<button class="jg-eb" data-jg="evIni" data-t="' + k + '"><span>' + EVN[k][0] + '</span>' + EVN[k][1] + '</button>').join('') + '</div>';
+    h += '<div class="jg-evbtn">' + Object.keys(EVN).concat(JG.form.torneio ? ['cvi'] : []).map(k => '<button class="jg-eb" data-jg="evIni" data-t="' + k + '"><span>' + evInfo(k)[0] + '</span>' + evInfo(k)[1] + '</button>').join('') + '</div>';
   } else {
-    const prompt = e.passo === 'ast' ? 'Assistência de quem? (gol de ' + esc(e.jog) + ')' : EVN[e.tipo][0] + ' ' + EVN[e.tipo][1] + ': quem?';
+    const prompt = e.passo === 'ast' ? 'Assistência de quem? (gol de ' + esc(e.jog) + ')' : evInfo(e.tipo)[0] + ' ' + evInfo(e.tipo)[1] + ': quem?';
     h += '<div class="jg-aviso warn"><span>' + prompt + '</span><button class="jg-mini" data-jg="evCancel">Cancelar</button></div><div class="jg-grid">';
     const opc = e.passo === 'ast' ? (m.A.includes(e.jog) ? m.A : m.B).filter(n => n !== e.jog) : m.A.concat(m.B);
     h += opc.map(n => '<button class="jg-pl-b ' + (m.A.includes(n) ? 'tA' : 'tB') + '" data-jg="' + (e.passo === 'ast' ? 'evAst' : 'evJog') + '" data-n="' + esc(n) + '">' + esc(n) + '</button>').join('');
@@ -6000,22 +6069,23 @@ const somaEv = (n, k, v) => { const e = JG.mf.ev[n] = JG.mf.ev[n] || {}; e[k] = 
 JG.ACTS.evJog = d => {
   const e = JG.mf.evt;
   if (e.tipo === 'g') { e.passo = 'ast'; e.jog = d.n; return desenhar(); }
-  somaEv(d.n, e.tipo, 1); JG.mf.msg = EVN[e.tipo][0] + ' ' + EVN[e.tipo][1] + ' registrado: ' + d.n; JG.mf.evt = null; desenhar();
+  somaEv(d.n, e.tipo, 1); if (e.tipo === 'cvi') somaEv(d.n, 'cav', 1); JG.mf.msg = evInfo(e.tipo)[0] + ' ' + evInfo(e.tipo)[1] + ' registrado: ' + d.n; JG.mf.evt = null; desenhar();
 };
 JG.ACTS.evAst = d => {
   const e = JG.mf.evt; somaEv(e.jog, 'g', 1); if (d.n) somaEv(d.n, 'as', 1);
   JG.mf.msg = '⚽ Gol de ' + e.jog + (d.n ? ' (assistência de ' + d.n + ')' : ' (sem assistência)'); JG.mf.evt = null; desenhar();
 };
-JG.ACTS.evMenos = d => { somaEv(d.n, d.k, -1); JG.mf.msg = 'Removido 1 de ' + d.n; desenhar(); };
+JG.ACTS.evMenos = d => { somaEv(d.n, d.k, -1); const r = JG.mf.ev[d.n]; if (d.k === 'cav' && r && +r.cvi > (+r.cav || 0)) somaEv(d.n, 'cvi', -1); JG.mf.msg = 'Removido 1 de ' + d.n; desenhar(); };
 JG.ACTS.concluirPartida = () => {
   const m = JG.mf;
   if (!m.A.length || !m.B.length) { m.erro = 'Selecione ao menos um jogador em cada time.'; return desenhar(); }
   if (m.A.some(n => m.B.includes(n))) { m.erro = 'Um jogador não pode estar nos dois times da mesma partida: ' + m.A.filter(n => m.B.includes(n)).join(', ') + '.'; return desenhar(); }
   if (m.tA === m.tB) { m.erro = 'Escolha dois times diferentes.'; return desenhar(); }
   if (!m.res) { m.erro = 'Escolha o resultado da partida.'; return desenhar(); }
+  if (m.wo && m.res === 'E') { m.erro = 'No WO, escolha o time vencedor.'; return desenhar(); }
   const comPen = m.res === 'E' && (JG.form.torneio ? !!m.fim : ehPrimeira(m) && JG.form.nt > 2);
   if (comPen && !m.pen) { m.erro = JG.form.torneio ? 'Final empatada: informe quem venceu nos pênaltis.' : 'Empate no 1º jogo: informe quem venceu nos pênaltis para definir quem fica.'; return desenhar(); }
-  const p = Object.assign(comPen ? {pen: m.pen} : {}, {tA: m.tA, tB: m.tB, A: m.A.slice(), B: m.B.slice(), res: m.res, fim: JG.form.torneio && m.fim ? 1 : 0, nA: JG.form.torneio ? nomeT(JG.form, m.tA) : '', nB: JG.form.torneio ? nomeT(JG.form, m.tB) : '', zmv: m.zmv.filter(n => m.A.includes(n) || m.B.includes(n)), ev: limpaEv(m)});
+  const p = Object.assign(comPen ? {pen: m.pen} : {}, m.wo ? {wo: 1} : {}, m.golA && m.A.includes(m.golA) ? {golA: m.golA} : {}, m.golB && m.B.includes(m.golB) ? {golB: m.golB} : {}, {tA: m.tA, tB: m.tB, A: m.A.slice(), B: m.B.slice(), res: m.res, fim: JG.form.torneio && m.fim ? 1 : 0, nA: JG.form.torneio ? nomeT(JG.form, m.tA) : '', nB: JG.form.torneio ? nomeT(JG.form, m.tB) : '', zmv: m.zmv.filter(n => m.A.includes(n) || m.B.includes(n)), ev: limpaEv(m)});
   if (m.idx >= 0) JG.form.partidas[m.idx] = p; else JG.form.partidas.push(p);
   voltar();
 };
@@ -6852,7 +6922,7 @@ SC.iaRev = () => {
   const EV = [['g', '⚽'], ['as', '🅰'], ['gc', '🙃'], ['cam', '🟨'], ['caz', '🟦'], ['cav', '🟥']];
   f.partidas.forEach((p, i) => {
     const [ga, gb] = JG.placar(p), evs = Object.keys(p.ev).map(n => '<span class="jg-ch jg-chev"><b>' + esc(n) + '</b> ' + EV.filter(([k]) => p.ev[n][k]).map(([k, ic]) => ic + p.ev[n][k]).join(' ') + '</span>').join('');
-    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + '</span><span class="jg-dica">' + p.tA + ' × ' + p.tB + ' · gols ' + ga + ' × ' + gb + '</span></div>' +
+    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + (p.wo ? ' (WO)' : '') + '</span><span class="jg-dica">' + p.tA + ' × ' + p.tB + ' · gols ' + ga + ' × ' + gb + '</span></div>' +
       '<div class="jg-dica">' + p.A.length + ' × ' + p.B.length + ' jogadores' + (p.zmv.length ? ' · 🛡️ ' + p.zmv.map(esc).join(', ') : '') + '</div><div class="jg-chs">' + (evs || '<span class="jg-dica">sem eventos</span>') + '</div></div>';
   });
   if (!f.partidas.length) h += '<div class="jg-dica">Nenhuma partida lida: só os times serão preenchidos.</div>';
