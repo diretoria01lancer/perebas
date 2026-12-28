@@ -1038,6 +1038,8 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
   .kpi{border-radius:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* tabelas do torneio: cores do app, mesmo com estilos externos */
+.jg-cls{width:100%!important;background:transparent!important}.jg-cls tbody,.jg-cls tr,.jg-cls td{background:transparent!important}.jg-cls th{position:static!important;background:var(--surf2)!important;color:var(--muted)!important}.jg-cls td,.jg-cls td b{color:var(--text)!important}.jg-cls th,.jg-cls td{border-width:0 0 1px!important;border-style:solid!important;border-color:var(--border)!important;padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}
 </style>
 </head>
 <body>
@@ -5520,7 +5522,7 @@ function campeao(d){
 }
 function tabelaTorneio(d){
   const C = classificacao(d); if (!C.length) return '';
-  return '<style>.jg-cls th{position:static!important}.jg-cls th,.jg-cls td{padding-left:2px!important;padding-right:2px!important;letter-spacing:0!important}</style><table class="jg-cls" style="width:100%;border-collapse:collapse;font-size:.8rem;text-align:center"><tr><th style="text-align:left">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>FP</th></tr>' +
+  return '<table class="jg-cls" style="width:100%;border-collapse:collapse;font-size:.8rem;text-align:center"><tr><th style="text-align:left">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>GP</th><th>FP</th></tr>' +
     C.map((t, i) => '<tr style="border-top:1px solid var(--border)"><td style="text-align:left;padding:4px 0">' + (i + 1) + 'º ' + esc(nomeT(d, t.l)) + '</td><td><b>' + t.pts + '</b></td><td>' + t.j + '</td><td>' + t.v + '</td><td>' + t.e + '</td><td>' + t.d + '</td><td>' + (t.gp - t.gc) + '</td><td>' + t.gp + '</td><td>' + (t.fp ? '-' + t.fp : '0') + '</td></tr>').join('') + '</table>' + legendaRegras();
 }
 /* Destaques calculados só com os jogos do torneio (fase de pontos e final). Sem presença 7h15: o peso de 10% dela sai do IEG, redistribuído. */
@@ -5571,7 +5573,7 @@ function destaquesTorneio(d){
   h += item('🏆', 'Líder', A, 'pts', v => v + ' pts') + item('⚽', 'Artilheiro', A, 'g', v => v + ' gol(s)') + item('🎯', 'Assistências', A, 'as', v => v + ' assist.') +
     item('🔥', 'Melhor G+AS', A, 'gas', v => v + ' partic.') + item('🛡️', 'Melhor ZMV', A, 'zmv', v => v + ' jogo(s)') + item('📈', 'Aproveitamento', assiduos, 'aprov', v => br(v, 1) + '%') +
     item('⭐', 'Gols/jogo', assiduos, 'gpp', v => br(v, 2) + '/j') + fair + item('🎖️', 'MVP / IEG', A, 'ieg', v => 'IEG ' + v);
-  h += '</div>' + selecao + '<div style="overflow-x:auto;margin-top:.5rem"><table style="width:100%;border-collapse:collapse;font-size:.75rem;text-align:center"><tr><th style="text-align:left">Jogador</th><th>J</th><th>Pts</th><th>G</th><th>A</th><th>ZMV</th><th>CT</th><th>IEG</th></tr>' +
+  h += '</div>' + selecao + '<div style="overflow-x:auto;margin-top:.5rem"><table class="jg-cls" style="width:100%;border-collapse:collapse;font-size:.75rem;text-align:center"><tr><th style="text-align:left">Jogador</th><th>J</th><th>Pts</th><th>G</th><th>A</th><th>ZMV</th><th>CT</th><th>IEG</th></tr>' +
     A.slice().sort((x, y) => y.ieg - x.ieg || y.pts - x.pts || x.nome.localeCompare(y.nome)).map(x => '<tr style="border-top:1px solid var(--border)"><td style="text-align:left;padding:4px 6px 4px 0">' + esc(x.nome) + posTag(x) + '</td><td>' + x.pj + '</td><td>' + x.pts + '</td><td>' + x.g + '</td><td>' + x.as + '</td><td>' + x.zmv + '</td><td>' + (x.cam + x.caz + x.cav) + '</td><td><b>' + x.ieg + '</b></td></tr>').join('') + '</table></div>';
   return h + '<div class="jg-dica">Só os jogos deste torneio. CT = cartões. Aproveitamento e gols/jogo consideram quem jogou ao menos metade do máximo de partidas. IEG sem o item presença.</div></details>';
 }
@@ -6563,9 +6565,15 @@ JG.ACTS.jogEdit = async d => {
   if (await garantirChave()) tel = await JG.telDe(n); else if (j.tel) travado = true;
   let email = '';
   if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { const p = (await JG.sbRpc('acessos_listar', {})).perfis.find(x => x.jogador === n); if (p) email = p.email; } catch (e) {} }
-  JG.cad = {novo: false, nome: n, tel, travado, email}; ir('jogEd');
+  let situacao = '';
+  if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { situacao = (await JG.sbRpc('acesso_situacao', {jogador: n})).situacao; } catch (e) {} }
+  JG.cad = {novo: false, nome: n, tel, travado, email, situacao}; ir('jogEd');
 };
 JG.ACTS.jogNovosIA = () => { JG.cadFiltro = 'novos'; ir('jog'); };
+/* sinal de ativação do acesso, visto pelo administrador na ficha do jogador */
+const SINAL = {ativado: ['ok', '🟢 <b>Ativado pelo usuário</b>'], aguardando: ['warn', '🟡 <b>Aguardando o primeiro acesso</b><br>A senha temporária ainda não foi trocada.'], pendente: ['warn', '🟡 <b>Cadastro aguardando autorização</b>'], bloqueado: ['warn', '🔴 <b>Acesso bloqueado</b>'], sem_acesso: ['warn', '⚪ <b>Sem acesso criado</b>']};
+const sinalAcesso = k => SINAL[k] ? '<div class="jg-aviso ' + SINAL[k][0] + '" id="cadSinal"><span>' + SINAL[k][1] + '</span></div>' : '';
+JG.sinalAcesso = sinalAcesso;
 SC.jogEd = () => {
   const c = JG.cad, n = c.nome, j = JG.dados.jogadores[n] || {}, pos = c.novo ? 'MEI' : JG.posDe(n), st = c.novo ? 1 : JG.pagoDe(n, ano()), ap = (j.apelidos || []).join(', ');
   let h = cab(c.novo ? 'Novo jogador' : n) + '<div class="jg-sh-b">';
@@ -6587,7 +6595,7 @@ SC.jogEd = () => {
   else if (c.travado || (!JG.telDesbloqueado() && !c.novo && j.tel)) h += '<div class="jg-aviso warn"><span>🔒 Telefones protegidos. Digite a senha de lançamento para ver ou alterar.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else if (!JG.telDesbloqueado()) h += '<div class="jg-aviso warn"><span>🔒 Digite a senha de lançamento para guardar telefones neste aparelho.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else h += '<input class="jg-in" id="cadTel" type="tel" inputmode="tel" value="' + esc(c.tel) + '" placeholder="(82) 99999-9999" autocomplete="off"><div class="jg-dica">' + (JG.SB && JG.SB.ativo() ? '🔒 Visível só para administradores e para o próprio jogador (quando ele tem acesso).' : '🔒 Guardado criptografado: só quem tem a senha de lançamento consegue ler.') + '</div>';
-  if (!c.novo && JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Acesso do jogador</b></div><div class="jg-dica">No primeiro acesso, o jogador é levado a criar a própria senha.</div>' +
+  if (!c.novo && JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Acesso do jogador</b></div>' + sinalAcesso(c.situacao) + '<div class="jg-dica">No primeiro acesso, o jogador é levado a criar a própria senha.</div>' +
     '<input type="email" id="cadEmail" class="jg-in" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="E-mail do jogador" value="' + esc(c.email || '') + '">' +
     '<label class="jg-lb">Senha temporária</label><input type="text" id="cadSenhaTemp" class="jg-in" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + JG.senhaProvisoria() + '">' +
     '<button type="button" class="jg-btn jg-pri" data-jg="sbAcessoTemp">🔑 ' + (c.email ? 'Definir nova senha temporária' : 'Vincular com senha temporária') + '</button>' +
@@ -7474,7 +7482,7 @@ JG.ACTS.sbAcessoTemp = async () => {
       await JG.sbRpc('usuario_preautorizar', {email, jogador});
       await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
     }
-    JG.cad.email = email;
+    JG.cad.email = email; JG.cad.situacao = 'aguardando'; const sn = $('cadSinal'); if (sn) sn.outerHTML = JG.sinalAcesso('aguardando');
     const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.';
     ok.textContent = 'Senha temporária definida. Envie os dados somente ao próprio jogador.';
     msg.innerHTML = '<div class="jg-acoes"><button type="button" class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div>';
