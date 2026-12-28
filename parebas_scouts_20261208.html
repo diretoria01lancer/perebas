@@ -6601,17 +6601,37 @@ JG.ACTS.jogNovo = async () => { await garantirChave(); JG.cad = {novo: true, nom
 JG.ACTS.jogEdit = async d => {
   const n = d.n, j = JG.dados.jogadores[n] || {}; let tel = '', travado = false;
   if (await garantirChave()) tel = await JG.telDe(n); else if (j.tel) travado = true;
-  let email = '';
-  if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { const p = (await JG.sbRpc('acessos_listar', {})).perfis.find(x => x.jogador === n); if (p) email = p.email; } catch (e) {} }
+  let email = '', conta = null;
+  if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { const p = (await JG.sbRpc('acessos_listar', {})).perfis.find(x => x.jogador === n); if (p) { email = p.email; conta = p; } } catch (e) {} }
   let situacao = '';
   if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { situacao = (await JG.sbRpc('acesso_situacao', {jogador: n})).situacao; } catch (e) {} }
-  JG.cad = {novo: false, nome: n, tel, travado, email, situacao}; ir('jogEd');
+  JG.cad = {novo: false, nome: n, tel, travado, email, situacao, conta}; ir('jogEd');
 };
 JG.ACTS.jogNovosIA = () => { JG.cadFiltro = 'novos'; ir('jog'); };
 /* sinal de ativação do acesso, visto pelo administrador na ficha do jogador */
 const SINAL = {ativado: ['ok', '🟢 <b>Ativado pelo usuário</b>'], aguardando: ['warn', '🟡 <b>Aguardando o primeiro acesso</b><br>A senha temporária ainda não foi trocada.'], pendente: ['warn', '🟡 <b>Cadastro aguardando autorização</b>'], bloqueado: ['warn', '🔴 <b>Acesso bloqueado</b>'], sem_acesso: ['warn', '⚪ <b>Sem acesso criado</b>']};
 const sinalAcesso = k => SINAL[k] ? '<div class="jg-aviso ' + SINAL[k][0] + '" id="cadSinal"><span>' + SINAL[k][1] + '</span></div>' : '';
 JG.sinalAcesso = sinalAcesso;
+/* administrador secundário definido na ficha do jogador, só pelo master */
+function papelHtml(){
+  if (!(JG.eu && JG.eu.master)) return '';
+  const p = JG.cad && JG.cad.conta;
+  if (!p) return '<div class="jg-dica" style="margin-bottom:.4rem">Para torná-lo administrador, crie primeiro o acesso abaixo.</div>';
+  if (p.master) return '<div class="jg-dica" style="margin-bottom:.4rem">⭐ Administrador master.</div>';
+  if (p.status !== 'aprovado') return '<div class="jg-dica" style="margin-bottom:.4rem">Autorize o cadastro em Acessos e dados antes de torná-lo administrador.</div>';
+  return '<div class="jg-dica">Perfil atual: <b>' + (p.admin ? 'Administrador secundário' : 'Jogador') + '</b></div>' +
+    '<button type="button" class="jg-btn" data-jg="cadPapel" style="margin:.3rem 0 .6rem">' + (p.admin ? 'Remover administrador' : '🛡️ Tornar administrador secundário') + '</button><div class="jg-erro" id="jgErroPapel" style="display:block"></div>';
+}
+JG.papelHtml = papelHtml;
+JG.ACTS.cadPapel = async () => {
+  const p = JG.cad && JG.cad.conta; if (!p || !(JG.eu && JG.eu.master)) return;
+  const novo = !p.admin, n = JG.cad.nome;
+  if (!confirm(novo ? 'Tornar ' + n + ' administrador secundário?\n\nEle poderá lançar partidas, alterar o cadastro (inclusive a situação de pagamento) e criar acessos para jogadores.' : 'Remover ' + n + ' da administração?')) return;
+  try {
+    await JG.sbRpc('acesso_alterar', {user_id: p.user_id, admin: novo});
+    p.admin = novo; const el = $('cadPapel'); if (el) el.innerHTML = papelHtml(); toast(novo ? '✅ Agora é administrador' : 'Administração removida', '#5aa81a');
+  } catch (e) { const er = $('jgErroPapel'); if (er) er.textContent = e.message || 'Não consegui alterar o perfil.'; }
+};
 SC.jogEd = () => {
   const c = JG.cad, n = c.nome, j = JG.dados.jogadores[n] || {}, pos = c.novo ? 'MEI' : JG.posDe(n), st = c.novo ? 1 : JG.pagoDe(n, ano()), ap = (j.apelidos || []).join(', ');
   let h = cab(c.novo ? 'Novo jogador' : n) + '<div class="jg-sh-b">';
@@ -6633,7 +6653,7 @@ SC.jogEd = () => {
   else if (c.travado || (!JG.telDesbloqueado() && !c.novo && j.tel)) h += '<div class="jg-aviso warn"><span>🔒 Telefones protegidos. Digite a senha de lançamento para ver ou alterar.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else if (!JG.telDesbloqueado()) h += '<div class="jg-aviso warn"><span>🔒 Digite a senha de lançamento para guardar telefones neste aparelho.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else h += '<input class="jg-in" id="cadTel" type="tel" inputmode="tel" value="' + esc(c.tel) + '" placeholder="(82) 99999-9999" autocomplete="off"><div class="jg-dica">' + (JG.SB && JG.SB.ativo() ? '🔒 Visível só para administradores e para o próprio jogador (quando ele tem acesso).' : '🔒 Guardado criptografado: só quem tem a senha de lançamento consegue ler.') + '</div>';
-  if (!c.novo && JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Acesso do jogador</b></div>' + sinalAcesso(c.situacao) + '<div class="jg-dica">No primeiro acesso, o jogador é levado a criar a própria senha.</div>' +
+  if (!c.novo && JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Acesso do jogador</b></div>' + sinalAcesso(c.situacao) + '<div id="cadPapel">' + papelHtml() + '</div><div class="jg-dica">No primeiro acesso, o jogador é levado a criar a própria senha.</div>' +
     '<input type="email" id="cadEmail" class="jg-in" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="E-mail do jogador" value="' + esc(c.email || '') + '">' +
     '<label class="jg-lb">Senha temporária</label><input type="text" id="cadSenhaTemp" class="jg-in" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + JG.senhaProvisoria() + '">' +
     '<button type="button" class="jg-btn jg-pri" data-jg="sbAcessoTemp">🔑 ' + (c.email ? 'Definir nova senha temporária' : 'Vincular com senha temporária') + '</button>' +
@@ -7546,6 +7566,7 @@ JG.ACTS.sbAcessoTemp = async () => {
       await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
     }
     JG.cad.email = email; JG.cad.situacao = 'aguardando'; if (JG.sits) JG.sits[jogador] = 'aguardando'; const sn = $('cadSinal'); if (sn) sn.outerHTML = JG.sinalAcesso('aguardando');
+    try { JG.cad.conta = (await JG.sbRpc('acessos_listar', {})).perfis.find(x => x.jogador === jogador) || null; const pp = $('cadPapel'); if (pp) pp.innerHTML = JG.papelHtml(); } catch (e) {}
     const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.' + passosIcone();
     ok.textContent = 'Senha temporária definida. Envie os dados somente ao próprio jogador.';
     msg.innerHTML = '<div class="jg-acoes"><button type="button" class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div>';
