@@ -1,6 +1,8 @@
 <html lang="pt-BR" class="dark"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Perebas">
 <title>⚽ Perebas Society Laguna — Dashboard de Scouts</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -659,6 +661,17 @@ textarea.jg-in{background:var(--surf2);color:var(--text);border:1px solid var(--
 .jg-flag.on.cv{background:#f59e0b33;border-color:#f59e0b;color:#fbbf24}
 @media(max-width:480px){.jg-flags{width:100%}.jg-flag{flex:1;padding:7px 4px}}
 
+/* ── modo banco de dados (Supabase): conta, acessos e convites ── */
+.jg-sbb{display:none !important}
+body.jg-sb-on .jg-leg{display:none !important}
+body.jg-sb-on.jg-admin-on .jg-sbb{display:inline-flex !important}
+#jgContaBtn{display:none}
+body.jg-sb-on #jgContaBtn{display:inline-flex;align-items:center;gap:.3rem}
+.jg-codigo{font:700 1.55rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-align:center;padding:.75rem .4rem;border:2px dashed var(--grass);border-radius:12px;margin:.55rem 0;user-select:all;-webkit-user-select:all}
+.jg-ac{display:flex;flex-wrap:wrap;gap:.4rem .5rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.jg-ac b{flex:1 1 100%;word-break:break-all;font-size:.82rem}
+.jg-ac .jg-dica{flex:1 1 auto;margin:0}
+
 /* ══════════════════════════════════════════
    TIPOGRAFIA E LAYOUT v2 — leitura confortável em todas as abas
    Escala: base 18px no desktop, 16px no celular; nada abaixo de 12px
@@ -1290,6 +1303,7 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
       </div>
       <!-- Ações -->
       <div id="hdr-actions">
+        <button class="btn" id="jgContaBtn" data-jg="conta" style="background:#1B4E8C;color:#fff;font-weight:700;border:none" title="Entrar no sistema">👤 Entrar</button>
         <button class="btn bg2" onclick="downloadModelo()" title="Baixar modelo CSV">📄 Modelo CSV</button>
         
         <button class="btn" style="background:#5aa81a;color:#fff;font-weight:700;border:none" onclick="openPwd()">📂 Importar Base</button>
@@ -1389,7 +1403,8 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
         <button class="jg-btn jg-pri jg-adm" data-jg="novoDia">＋ Lançar partidas do dia</button>
         <button class="jg-btn jg-adm" data-jg="importar">📥 Importar Excel</button>
         <button class="jg-btn jg-adm" data-jg="jogadores">👥 Cadastro de jogadores</button>
-        <button class="jg-btn jg-adm" data-jg="gh">🔗 GitHub</button>
+        <button class="jg-btn jg-adm jg-leg" data-jg="gh">🔗 GitHub</button>
+        <button class="jg-btn jg-adm jg-sbb" data-jg="acessos">⚙️ Acessos e dados</button>
         <button class="jg-btn jg-adm" id="jgBtnSync" data-jg="sync" style="display:none">🔄 Enviar agora</button>
         <button class="jg-btn jg-adm" data-jg="sair">Sair</button>
       </div>
@@ -4967,6 +4982,10 @@ Object.assign(JG, {$, esc, norm, MESES, MES3, fmtData, diaSemana, nf, hoje, data
 
 JG.vazio = () => ({versao: 1, atualizadoEm: null, senhaHash: '', jogadores: {}, pagos: {}, aplicados: [], telSalt: '', dias: []});
 JG.dados = JG.vazio();
+/* textos que mudam conforme o destino dos dados (GitHub no modo antigo, banco no modo Supabase) */
+JG.TXT = {em: ' no GitHub', conecte: 'Conecte o GitHub para publicar.', alvo: 'GitHub', conecteCurto: 'conecte o GitHub'};
+JG.semAdmin = null;
+JG.SBCFG = {url: 'https://jsdflkvpslehinzbmrzp.supabase.co', key: 'sb_publishable_D_nXa79QvbK19SdXvHSYnQ_nvN_ihc4'}; // preenchido na montagem; vazio = modo GitHub
 
 /* ── SHA-256 (independente de crypto.subtle: funciona em file:// e http) ── */
 JG.sha256 = function(str){
@@ -5433,10 +5452,11 @@ JG.atualizarStatus = function(){
   const el = $('jgStatus'); if (!el) return;
   const s = JG.sync || {}; let txt = '', cls = '';
   const quant = JG.pend.dias.length + JG.pend.del.length + (JG.pend.meta ? 1 : 0);
-  if (s.estado === 'enviando') { txt = '⏳ Enviando ao GitHub…'; cls = 'warn'; }
+  if (s.estado === 'enviando') { txt = '⏳ Enviando ao ' + JG.TXT.alvo + '…'; cls = 'warn'; }
   else if (s.estado === 'erro') { txt = '⚠️ ' + s.msg; cls = 'err'; }
-  else if (quant) { txt = '⏳ ' + quant + ' alteração(ões) só neste aparelho' + (JG.token() ? '' : ' · conecte o GitHub'); cls = 'warn'; }
-  else if (JG.fonte === 'github') { txt = '✅ Dados do GitHub' + (JG.dados.atualizadoEm ? ' · ' + new Date(JG.dados.atualizadoEm).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}) : ''); cls = 'ok'; }
+  else if (s.estado === 'aviso') { txt = '⚠️ ' + s.msg; cls = 'warn'; }
+  else if (quant) { txt = '⏳ ' + quant + ' alteração(ões) só neste aparelho' + (JG.token() ? '' : ' · ' + JG.TXT.conecteCurto); cls = 'warn'; }
+  else if (JG.fonte === 'github' || JG.fonte === 'nuvem') { txt = '✅ Dados do ' + (JG.fonte === 'nuvem' ? 'banco' : 'GitHub') + (JG.dados.atualizadoEm ? ' · ' + new Date(JG.dados.atualizadoEm).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}) : ''); cls = 'ok'; }
   else if (JG.fonte === 'cache') { txt = 'Dados guardados neste aparelho'; }
   else { txt = 'Nenhuma partida publicada ainda'; }
   el.className = 'jg-status ' + cls; el.textContent = txt;
@@ -5653,7 +5673,7 @@ JG.ACTS.sair = () => { JG.admin = false; JG._senhaSessao = ''; if (JG.telTrancar
 JG.ACTS.voltar = () => voltar();
 JG.ACTS.fechar = () => fechar();
 document.addEventListener('keydown', e => { const a = e.target && e.target.dataset && e.target.dataset.jgenter; if (a && e.key === 'Enter' && JG.ACTS[a]) { e.preventDefault(); JG.ACTS[a]({}, e.target, e); } });
-const exigeAdmin = f => (...a) => { if (!JG.admin) { ir('login'); return; } f(...a); };
+const exigeAdmin = f => (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } f(...a); };
 
 /* ══ Dia ══ */
 const LET = ['A', 'B', 'C', 'D'];
@@ -5727,7 +5747,7 @@ JG.ACTS.salvarDia = async () => {
   registrarNomes(dia); JG.marcarDia(dia.data); JG.marcarMeta();
   JG.ano = +dia.data.slice(0, 4); JG.anoManual = true; fechar();
   const r = await JG.persistir('Jogos: ' + fmtData(dia.data) + ' (' + dia.partidas.length + ' partida(s))');
-  toast(r.ok ? '✅ Dia salvo e publicado no GitHub' : (r.motivo === 'sem-token' ? '💾 Dia salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ Salvo neste aparelho, mas não publicou: ' + (r.msg || '')), r.ok ? '#5aa81a' : '#f59e0b');
+  toast(r.ok ? '✅ Dia salvo e publicado' + JG.TXT.em : (r.motivo === 'sem-token' ? '💾 Dia salvo neste aparelho. ' + JG.TXT.conecte : '⚠️ Salvo neste aparelho, mas não publicou: ' + (r.msg || '')), r.ok ? '#5aa81a' : '#f59e0b');
 };
 function limpaEv(p){
   const ok = new Set((p.A || []).concat(p.B || [])), out = {};
@@ -5951,7 +5971,7 @@ JG.ACTS.salvarGh = async () => {
   } catch (e) { ok.textContent = ''; er.textContent = e.message || String(e); }
 };
 JG.ACTS.desconectar = () => { if (!confirm('Remover o token deste aparelho? Os jogos novos passam a ficar só aqui.')) return; try { localStorage.removeItem(JG.KEYS.tok); } catch (e) {} desenhar(); JG.atualizarStatus(); };
-JG.ACTS.sync = async () => { const r = await JG.sincronizar('Jogos: envio manual'); JG.render(); toast(r.ok ? '✅ Enviado ao GitHub' : '⚠️ ' + (r.msg || 'Não foi possível enviar'), r.ok ? '#5aa81a' : '#f59e0b'); };
+JG.ACTS.sync = async () => { const r = await JG.sincronizar('Jogos: envio manual'); JG.render(); toast(r.ok ? '✅ Enviado ao ' + JG.TXT.alvo : '⚠️ ' + (r.msg || 'Não foi possível enviar'), r.ok ? '#5aa81a' : '#f59e0b'); };
 JG.ACTS.trocarSenha = () => ir('senha');
 SC.senha = () => cab('Alterar senha de lançamento') + '<div class="jg-sh-b"><p class="jg-dica">A nova senha vale para todos os aparelhos depois que for publicada no GitHub. Só quem tem o token consegue publicar a troca.</p><input type="password" class="jg-in" id="sn1" placeholder="Nova senha (mín. 6 caracteres)" autocomplete="new-password" data-jgfoco><input type="password" class="jg-in" id="sn2" placeholder="Repita a nova senha" autocomplete="new-password"><div class="jg-erro" id="jgErro"></div></div>' + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="salvarSenha">Salvar senha</button>');
 JG.ACTS.salvarSenha = async () => {
@@ -6259,7 +6279,7 @@ function fmtTel(v){
 const ano = () => JG.anoCad || JG.ano || JG.anoPadrao();
 const apelidosDe = n => ((JG.dados.jogadores[n] || {}).apelidos || []);
 JG.cadFiltro = JG.cadFiltro || 'todos';
-JG.ACTS.jogadores = (...a) => { if (!JG.admin) { ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; ir('jog'); };
+JG.ACTS.jogadores = (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; ir('jog'); };
 const ST = {1: {c: 'ad', t: 'Adimplente'}, 0: {c: 'in', t: 'Inadimplente'}, 2: {c: 'cv', t: 'Convidado'}};
 const linhas = () => JG.roster().map(n => ({n, ap: apelidosDe(n), pos: JG.posDe(n), st: JG.pagoDe(n, ano()), tel: !!(JG.dados.jogadores[n] || {}).tel}));
 SC.jog = () => {
@@ -6305,7 +6325,7 @@ JG.ACTS.cadMAplicar = async () => {
   JG.marcarMeta(); if (JG.atualizarFotos) JG.atualizarFotos();
   JG.cadMulti = false; JG.cadSel = new Set(); desenhar(); toast('💾 ' + nomes.length + ' cadastro(s) atualizado(s)', '#1B4E8C');
   const r = await JG.persistir('Cadastro: alteração em lote (' + nomes.length + ' jogadores)');
-  toast(r.ok ? '✅ Alteração publicada no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
+  toast(r.ok ? '✅ Alteração publicada' + JG.TXT.em : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. ' + JG.TXT.conecte : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
 };
 let _tFlag = null, _nFlag = 0;
 JG.ACTS.cadFlag = d => {
@@ -6318,7 +6338,7 @@ JG.ACTS.cadFlag = d => {
   if (JG.atualizarFotos) JG.atualizarFotos();
   _nFlag++; clearTimeout(_tFlag);
   _tFlag = setTimeout(async () => { const q = _nFlag; _nFlag = 0; const r = await JG.persistir('Cadastro: situação (' + q + ' alteração(ões))');
-    toast(r.ok ? '✅ Situação publicada no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b'); }, 1500);
+    toast(r.ok ? '✅ Situação publicada' + JG.TXT.em : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. ' + JG.TXT.conecte : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b'); }, 1500);
 };
 JG.ACTS.cadFiltro = (d) => { JG.cadFiltro = d.f; desenhar(); };
 JG.ACTS.cadAno = d => { JG.anoCad = +d.a; JG.cadSel = new Set(); desenhar(); };
@@ -6335,7 +6355,7 @@ JG.ACTS.cadIniciar = async d => {
   JG.marcarMeta(); if (JG.atualizarFotos) JG.atualizarFotos(); desenhar();
   toast('💾 Situação de ' + a + ' atualizada (' + nomes.length + ' jogadores)', '#1B4E8C');
   const r = await JG.persistir('Cadastro: situação de ' + a + (copiar ? ' copiada de ' + p : ' (cobrança reiniciada)'));
-  toast(r.ok ? '✅ Situação publicada no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
+  toast(r.ok ? '✅ Situação publicada' + JG.TXT.em : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. ' + JG.TXT.conecte : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
 };
 JG.CHG.buscaJ = v => { const q = norm(v); document.querySelectorAll('#jgSheet .jg-lj').forEach(l => { l.style.display = (!q || l.dataset.nome.includes(q)) ? '' : 'none'; }); };
 
@@ -6366,7 +6386,7 @@ SC.jogEd = () => {
   else if (!JG.telSenhaPropria()) h += '<div class="jg-aviso warn"><span>O arquivo de dados é público. Para guardar telefones com segurança (criptografados), defina antes uma <b>senha própria</b> de lançamento: a senha padrão está no código do site.</span><button class="jg-mini" data-jg="trocarSenha">🔑 Definir senha</button></div>';
   else if (c.travado || (!JG.telDesbloqueado() && !c.novo && j.tel)) h += '<div class="jg-aviso warn"><span>🔒 Telefones protegidos. Digite a senha de lançamento para ver ou alterar.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
   else if (!JG.telDesbloqueado()) h += '<div class="jg-aviso warn"><span>🔒 Digite a senha de lançamento para guardar telefones neste aparelho.</span></div><input type="password" class="jg-in" id="cadSenha" placeholder="Senha de lançamento" autocomplete="current-password"><button class="jg-btn" data-jg="cadDesbloq" style="margin-top:.4rem">Desbloquear telefones</button>';
-  else h += '<input class="jg-in" id="cadTel" type="tel" inputmode="tel" value="' + esc(c.tel) + '" placeholder="(82) 99999-9999" autocomplete="off"><div class="jg-dica">🔒 Guardado criptografado: só quem tem a senha de lançamento consegue ler.</div>';
+  else h += '<input class="jg-in" id="cadTel" type="tel" inputmode="tel" value="' + esc(c.tel) + '" placeholder="(82) 99999-9999" autocomplete="off"><div class="jg-dica">' + (JG.SB && JG.SB.ativo() ? '🔒 Visível só para administradores e para o próprio jogador (quando ele tem acesso).' : '🔒 Guardado criptografado: só quem tem a senha de lançamento consegue ler.') + '</div>';
   h += '<div class="jg-erro" id="jgErro"></div></div>';
   return h + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="jogSalvar">Salvar cadastro</button>');
 };
@@ -6400,7 +6420,7 @@ JG.ACTS.jogSalvar = async () => {
   if (campo) {
     const f = fmtTel(campo.value);
     if (f === null) { er.textContent = 'Telefone inválido. Use DDD + número, ex.: (82) 99999-9999.'; return; }
-    if (f) { if (!(await garantirChave())) { er.textContent = 'Desbloqueie os telefones com a senha de lançamento.'; return; } j.tel = await cifrar(f, KEY); } else delete j.tel;
+    if (JG.SB && JG.SB.ativo()) { j.tel = f || ''; } else if (f) { if (!(await garantirChave())) { er.textContent = 'Desbloqueie os telefones com a senha de lançamento.'; return; } j.tel = await cifrar(f, KEY); } else delete j.tel;
   }
   JG.dados.jogadores[nome] = j;
   (JG.dados.pagos[ano()] = JG.dados.pagos[ano()] || {})[nome] = sit;
@@ -6409,7 +6429,7 @@ JG.ACTS.jogSalvar = async () => {
   if (JG.atualizarFotos) JG.atualizarFotos();
   voltar(); toast('💾 Cadastro de ' + nome + ' salvo', '#1B4E8C');
   const r = await JG.persistir('Cadastro de jogador: ' + nome);
-  toast(r.ok ? '✅ Cadastro publicado no GitHub' : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. Conecte o GitHub para publicar.' : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
+  toast(r.ok ? '✅ Cadastro publicado' + JG.TXT.em : (r.motivo === 'sem-token' ? '💾 Salvo neste aparelho. ' + JG.TXT.conecte : '⚠️ ' + (r.msg || 'Não publicou')), r.ok ? '#5aa81a' : '#f59e0b');
   if (JG.ui.tela === 'jog') desenhar();
 };
 JG.cadTestes = {fmtTel};
@@ -6799,6 +6819,428 @@ JG._ia = {normalizar, reconhecer, construir, extrairJson, reduzir};
 })();
 
 /* ══════════════════════════════════════════════════════════════
+   BANCO DE DADOS NA NUVEM (Supabase): login, administradores, jogadores,
+   leitura e gravação. Só entra em ação quando a URL e a chave pública do
+   projeto foram embutidas na montagem; sem elas, tudo funciona como antes (GitHub).
+   Segurança: a chave pública (anon ou publishable) é pública por desenho. Quem decide o que cada
+   pessoa pode ler ou gravar são as funções do banco (supabase_schema.sql), não este arquivo.
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, I = JG._int;
+if (!I) return;
+const {SC, ir, trocar, desenhar, voltar, cab, rod, toast} = I;
+const {$, esc, norm, fmtData} = JG;
+const LS = {sess: 'parebas_sb_sess', est: 'parebas_sb_est'};
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+const clone = o => JSON.parse(JSON.stringify(o));
+const ANON = {logado: false, email: '', admin: false, master: false, jogador: null};
+const pronto = s => typeof s === 'string' && s && !/^__/.test(s);
+
+JG.SB = {
+  cfg(){ const b = JG.SBCFG || {}; return {url: String(pronto(b.url) ? b.url : '').trim().replace(/\/+$/, ''), key: String(pronto(b.key) ? b.key : '').trim()}; },
+  ativo(){ const c = this.cfg(); return /^https:\/\/[^\/\s]+$/i.test(c.url) && c.key.length > 20; }
+};
+JG.eu = Object.assign({}, ANON);
+if (!JG.SB.ativo()) return;               // modo GitHub: nada abaixo roda
+
+document.body.classList.add('jg-sb-on');
+JG.TXT = {em: '', conecte: 'Entre como administrador para publicar.', alvo: 'banco', conecteCurto: 'entre como administrador'};
+
+/* ══ sessão e chamadas HTTP ══ */
+let S = null, renovando = null;
+const lerSessao = () => { try { S = JSON.parse(lsGet(LS.sess) || 'null'); } catch (e) { S = null; } if (S && !S.access_token) S = null; };
+const gravarSessao = s => { S = s || null; lsSet(LS.sess, s ? JSON.stringify(s) : null); };
+const sessDe = j => ({access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: {id: (j.user || {}).id, email: (j.user || {}).email}});
+
+const MSG = {
+  invalid_credentials: 'E-mail ou senha incorretos.',
+  user_already_exists: 'Este e-mail já tem acesso. Use Entrar. Se esqueceu a senha, peça um novo código ao administrador.',
+  email_exists: 'Este e-mail já tem acesso. Use Entrar. Se esqueceu a senha, peça um novo código ao administrador.',
+  weak_password: 'Senha fraca: use ao menos 6 caracteres.',
+  email_address_invalid: 'E-mail inválido.',
+  over_request_rate_limit: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.',
+  over_email_send_rate_limit: 'O limite de e-mails do Supabase foi atingido. Peça um novo código ao administrador.',
+  signup_disabled: 'O Supabase está com o cadastro de novos acessos desativado (Authentication, Sign In / Providers).',
+  email_not_confirmed: 'O Supabase está exigindo confirmação por e-mail. O administrador precisa desativar "Confirm email" (Authentication, Sign In / Providers, Email).'
+};
+function msgErro(st, j){
+  j = j || {}; const ec = j.error_code || (typeof j.code === 'string' ? j.code : ''); if (MSG[ec]) return MSG[ec];
+  const t = String(j.message || j.msg || j.error_description || '');
+  if (st === 401) return /jwt|token/i.test(t) ? 'Sua sessão expirou. Entre de novo.' : (t || 'Acesso não autorizado.');
+  if (st >= 500) return 'O banco de dados está indisponível no momento (erro ' + st + '). Tente de novo em instantes.';
+  return t || ('Erro ' + st);
+}
+async function bruto(caminho, metodo, corpo, token){
+  const c = JG.SB.cfg(), h = {apikey: c.key, 'Content-Type': 'application/json'};
+  if (token) h.Authorization = 'Bearer ' + token;     // nunca a chave pública como Bearer: ela não é um JWT (chaves sb_publishable)
+  let r, txt;
+  try { r = await fetch(c.url + caminho, {method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo), cache: 'no-store'}); txt = await r.text(); }
+  catch (e) { const er = new Error('Sem conexão com o banco de dados.'); er.rede = true; throw er; }
+  let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = {message: txt}; }
+  if (!r.ok) { const er = new Error(msgErro(r.status, j)); er.status = r.status; er.codigo = j && (j.error_code || j.code); throw er; }
+  return j;
+}
+function renovar(){
+  if (!S || !S.refresh_token) return Promise.resolve(false);
+  if (renovando) return renovando;
+  renovando = (async () => {
+    try { const j = await bruto('/auth/v1/token?grant_type=refresh_token', 'POST', {refresh_token: S.refresh_token}); gravarSessao(sessDe(j)); return true; }
+    catch (e) { if (e.rede) return false; gravarSessao(null); definirEu(ANON); try { JG.render(); } catch (x) {} return false; }
+    finally { renovando = null; }
+  })();
+  return renovando;
+}
+async function http(caminho, metodo, corpo){
+  if (!S) return bruto(caminho, metodo, corpo, null);
+  if (S.expires_at - 30 < Date.now() / 1000) { await renovar(); if (!S) return bruto(caminho, metodo, corpo, null); }
+  try { return await bruto(caminho, metodo, corpo, S && S.access_token); }
+  catch (e) {
+    if (e.status === 401 && S) { const ok = await renovar(); if (ok && S) return bruto(caminho, metodo, corpo, S.access_token); if (!S) return bruto(caminho, metodo, corpo, null); }
+    throw e;
+  }
+}
+JG.sbRpc = (fn, args) => http('/rest/v1/rpc/' + fn, 'POST', {args: args || {}});
+
+/* ══ quem sou eu ══ */
+const sigEu = e => [e.logado ? 1 : 0, e.admin ? 1 : 0, e.master ? 1 : 0, e.jogador || ''].join('|');
+const rotulo = e => e.jogador ? e.jogador.split(' ')[0] : e.admin ? 'Admin' : (e.email || 'Conta').split('@')[0];
+function definirEu(e){ JG.eu = Object.assign({}, ANON, e || {}); JG.admin = !!(JG.eu.logado && JG.eu.admin); JG.atualizarConta(); }
+JG.atualizarConta = function(){
+  document.body.classList.add('jg-sb-on'); document.body.classList.toggle('jg-admin-on', !!JG.admin);
+  const e = JG.eu, b = $('jgContaBtn');
+  if (b) { b.textContent = e.logado ? '👤 ' + rotulo(e) : '👤 Entrar'; b.title = e.logado ? 'Minha conta' : 'Entrar no sistema'; }
+  const l = document.querySelector('.jg-bar .jg-pub[data-jg="login"]'); if (l) l.textContent = e.logado ? '👤 Minha conta' : '🔒 Entrar';
+};
+JG.token = () => (S && JG.admin) ? S.access_token : '';
+JG.restaurarSessao = function(){ lerSessao(); const st = lerEstado(); definirEu(S && st && st.eu ? st.eu : ANON); };
+JG.semAdmin = () => { if (JG.eu.logado) toast('Seu acesso é de jogador: só administradores lançam jogos.', '#f59e0b'); else ir('login'); };
+
+/* estado guardado junto do cache: revisão, versões dos dias e cópia do cadastro como está no banco */
+JG.rev = null; JG.vers = {}; JG.remMeta = null; JG.sigEu = null;
+const salvarEstado = () => lsSet(LS.est, JSON.stringify({eu: JG.eu, sig: JG.sigEu, rev: JG.rev, vers: JG.vers, rem: JG.remMeta}));
+function lerEstado(){ try { return JSON.parse(lsGet(LS.est) || 'null'); } catch (e) { return null; } }
+const metaDe = d => clone({jogadores: d.jogadores || {}, pagos: d.pagos || {}, aplicados: d.aplicados || []});
+
+/* ══ leitura ══ */
+const buscarGitHub = JG.buscarRemoto;     // plano B de leitura se o banco estiver fora do ar e não houver cópia no aparelho
+JG.buscarRemoto = async function(){
+  try {
+    const r = await JG.sbRpc('carregar', {rev: JG.rev});
+    const eu = r.eu || ANON;
+    if (S && !eu.logado) { gravarSessao(null); lsSet(LS.est, null); }       // sessão que o servidor não reconhece mais
+    definirEu(eu);
+    if (r.igual) {
+      if (JG.sigEu !== sigEu(JG.eu)) { JG.rev = null; return JG.buscarRemoto(); }   // mudou o papel: precisa dos dados completos
+      JG._mudou = false; JG.fonte = 'nuvem'; salvarEstado(); return true;
+    }
+    const remoto = JG.normalizar(r);
+    JG.vers = r.versoes || {}; JG.remMeta = metaDe(remoto); JG.rev = r.rev; JG.sigEu = sigEu(JG.eu);
+    JG.dados = JG.temPend() ? JG.aplicarPend(remoto) : remoto;
+    JG.fonte = 'nuvem'; JG._mudou = true; JG.salvarCache(); salvarEstado(); return true;
+  } catch (e) {
+    if (JG.fonte !== 'cache') { const ok = await buscarGitHub(); if (ok) { JG.setSync('erro', 'Banco indisponível: mostrando a última cópia publicada no GitHub (somente leitura).'); return true; } JG.fonte = 'nenhuma'; }
+    return false;
+  }
+};
+
+/* ══ gravação ══ */
+const estavel = o => JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((r, x) => { r[x] = v[x]; return r; }, {}) : v);
+function diffMeta(){
+  const loc = JG.dados, rem = JG.remMeta || {jogadores: {}, pagos: {}, aplicados: []}, out = {jogadores: {}, pagos: {}};
+  const pub = o => { const c = Object.assign({}, o); delete c.tel; return estavel(c); };
+  Object.keys(loc.jogadores || {}).forEach(n => {
+    const a = loc.jogadores[n] || {}, b = rem.jogadores[n];
+    if (!b) { out.jogadores[n] = Object.assign({}, a); if (!a.tel) delete out.jogadores[n].tel; return; }
+    const mudouTel = (a.tel || '') !== (b.tel || '');
+    if (pub(a) !== pub(b) || mudouTel) { const o = Object.assign({}, a); if (!mudouTel) delete o.tel; else if (!o.tel) o.tel = ''; out.jogadores[n] = o; }
+  });
+  Object.keys(loc.pagos || {}).forEach(a => Object.keys(loc.pagos[a] || {}).forEach(n => {
+    if (((rem.pagos[a] || {})[n]) !== loc.pagos[a][n]) (out.pagos[a] = out.pagos[a] || {})[n] = loc.pagos[a][n];
+  }));
+  if (estavel(loc.aplicados || []) !== estavel(rem.aplicados || [])) out.aplicados = (loc.aplicados || []).slice();
+  return out;
+}
+JG.sincronizar = async function(msg){
+  if (!JG.temPend()) { JG.setSync('ok', 'Tudo sincronizado.'); return {ok: true, nada: true}; }
+  if (!S || !JG.admin) { JG.setSync('local', 'Salvo só neste aparelho. ' + JG.TXT.conecte); return {ok: false, motivo: 'sem-token'}; }
+  JG.setSync('enviando', 'Enviando ao banco…');
+  const conflitos = [];
+  try {
+    const itens = []; JG.pend.dias.slice().forEach(dt => { const d = JG.dados.dias.find(x => x.data === dt); if (d) itens.push({dt, dia: clone(d)}); else JG.pend.dias = JG.pend.dias.filter(x => x !== dt); });
+    const LOTE = 15, lotes = Math.max(1, Math.ceil(itens.length / LOTE));
+    for (let i = 0; i < lotes; i++) {
+      const parte = itens.slice(i * LOTE, (i + 1) * LOTE), ultimo = i === lotes - 1;
+      const args = {dias: parte.map(x => ({dia: x.dia, versao: JG.vers[x.dt] || null}))};
+      const del = JG.pend.del.slice(), meta = JG.pend.meta && ultimo ? diffMeta() : null;
+      if (ultimo) { args.apagar = del; if (meta) args.meta = meta; }
+      const r = await JG.sbRpc('gravar', args);
+      Object.assign(JG.vers, r.versoes || {}); (r.conflitos || []).forEach(c => conflitos.push(c));
+      parte.forEach(x => { JG.pend.dias = JG.pend.dias.filter(d => d !== x.dt); });
+      if (ultimo) { del.forEach(dt => { delete JG.vers[dt]; }); JG.pend.del = JG.pend.del.filter(x => !del.includes(x)); if (meta) { JG.pend.meta = false; JG.remMeta = metaDe(JG.dados); } }
+      JG.rev = null; JG.salvarCache(); salvarEstado();
+    }
+    await JG.buscarRemoto();                                    // traz também o que outros administradores gravaram
+    let m = 'Salvo no banco.';
+    if (conflitos.length) m = 'Salvo. Atenção: ' + conflitos.map(fmtData).join(', ') + ' havia sido alterado por outro administrador; a versão anterior ficou guardada no histórico do banco.';
+    JG.setSync(conflitos.length ? 'aviso' : 'ok', m);
+    if (conflitos.length) setTimeout(() => toast('⚠️ ' + m, '#f59e0b'), 2200);
+    return {ok: true, conflitos};
+  } catch (e) {
+    let m = e.message || String(e);
+    if (e.rede) m = 'Sem conexão com o banco. O lançamento ficou salvo neste aparelho e será enviado quando houver internet (toque em "Enviar agora").';
+    else if (e.status === 403 || e.status === 401) m = 'O banco recusou a gravação: ' + m;
+    JG.setSync('erro', m); return {ok: false, motivo: 'erro', msg: m};
+  }
+};
+
+/* ══ telefones: no banco ficam protegidos por regra de acesso, não por senha no navegador ══ */
+JG.telDisponivel = () => true; JG.telSenhaPropria = () => true; JG.telDesbloqueado = () => true; JG.telTrancar = () => {};
+JG.telDesbloquear = async () => true; JG._senhaSessao = 'sb';
+JG.telDe = async nome => String(((JG.dados.jogadores || {})[nome] || {}).tel || '');
+
+/* ══ telas: entrar, primeiro acesso, conta ══ */
+const fechar = () => JG.fecharTela();
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const ST = {1: 'Adimplente', 0: 'Inadimplente', 2: 'Convidado'};
+const campo = id => (($(id) || {}).value || '');
+const trava = (sel, sim) => { document.querySelectorAll(sel).forEach(b => { b.disabled = sim; }); };
+
+JG.ACTS.login = () => { if (JG.eu.logado) ir('conta'); else ir('login'); };
+JG.ACTS.conta = () => { JG.ui = {pilha: [], tela: null, params: {}}; ir(JG.eu.logado ? 'conta' : 'login'); };
+SC.login = () => cab('Entrar') + '<div class="jg-sh-b"><p class="jg-dica">Entre com o e-mail e a senha do seu acesso. Jogadores acompanham o próprio desempenho; administradores lançam os jogos.</p>' +
+  '<label class="jg-lb">E-mail</label><input type="email" id="sbEmail" class="jg-in" autocomplete="username" inputmode="email" autocapitalize="off" data-jgfoco data-jgenter="sbEntrar">' +
+  '<label class="jg-lb">Senha</label><input type="password" id="sbSenha" class="jg-in" autocomplete="current-password" data-jgenter="sbEntrar">' +
+  '<div class="jg-erro" id="jgErro"></div>' +
+  '<button class="jg-btn" data-jg="sbTelaCriar">Primeiro acesso (tenho um código de convite)</button>' +
+  '<button class="jg-btn" data-jg="sbTelaEsqueci" style="margin-top:.4rem">Esqueci a senha</button></div>' +
+  rod('<button class="jg-btn" data-jg="fechar">Cancelar</button><button class="jg-btn jg-pri" id="sbBtn" data-jg="sbEntrar">Entrar</button>');
+JG.ACTS.sbTelaCriar = () => ir('criar');
+JG.ACTS.sbTelaEsqueci = () => ir('esqueci');
+async function depoisDeEntrar(){
+  JG.rev = null; JG.sigEu = null; await JG.buscarRemoto(); JG.reaplicar(); JG.atualizarConta();
+  if (JG.admin && JG.temPend()) JG.sincronizar('Jogos: envio das alterações pendentes').then(() => JG.render());
+}
+JG.ACTS.sbEntrar = async () => {
+  const em = campo('sbEmail').trim().toLowerCase(), sn = campo('sbSenha'), er = $('jgErro'); er.textContent = '';
+  if (!EMAIL.test(em)) { er.textContent = 'Informe o e-mail do seu acesso.'; return; }
+  if (!sn) { er.textContent = 'Digite a senha.'; return; }
+  trava('#jgSheet .jg-btn', true);
+  try { const j = await bruto('/auth/v1/token?grant_type=password', 'POST', {email: em, password: sn}); gravarSessao(sessDe(j)); }
+  catch (e) { er.textContent = e.message; trava('#jgSheet .jg-btn', false); return; }
+  await depoisDeEntrar();
+  if (JG.eu.logado && !JG.eu.admin && !JG.eu.jogador) { JG.ui = {pilha: [], tela: null, params: {}}; trocar('vincular', {}); return; }
+  fechar(); toast('Bem-vindo, ' + rotulo(JG.eu));
+  if (JG.eu.jogador && !JG.eu.admin) JG.verMeuDesempenho();
+};
+
+SC.criar = () => cab('Primeiro acesso') + '<div class="jg-sh-b"><p class="jg-dica">Use o código de convite que o administrador do racha enviou. Ele liga o seu acesso ao seu nome de jogador.</p>' +
+  '<label class="jg-lb">Código de convite</label><input id="sbCodigo" class="jg-in" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="XXXXX-XXXXX" data-jgfoco>' +
+  '<label class="jg-lb">E-mail</label><input type="email" id="sbEmail" class="jg-in" autocomplete="username" inputmode="email" autocapitalize="off">' +
+  '<label class="jg-lb">Crie uma senha (mínimo 6 caracteres)</label><input type="password" id="sbSenha" class="jg-in" autocomplete="new-password">' +
+  '<input type="password" id="sbSenha2" class="jg-in" autocomplete="new-password" placeholder="Repita a senha" data-jgenter="sbCriar">' +
+  '<div class="jg-erro" id="jgErro"></div></div>' +
+  rod('<button class="jg-btn" data-jg="voltar">Voltar</button><button class="jg-btn jg-pri" data-jg="sbCriar">Criar acesso</button>');
+JG.ACTS.sbCriar = async () => {
+  const cod = campo('sbCodigo').replace(/[^A-Za-z0-9]/g, '').toUpperCase(), em = campo('sbEmail').trim().toLowerCase(), s1 = campo('sbSenha'), s2 = campo('sbSenha2'), er = $('jgErro'); er.textContent = '';
+  if (cod.length < 8) { er.textContent = 'Digite o código de convite completo.'; return; }
+  if (!EMAIL.test(em)) { er.textContent = 'Informe um e-mail válido.'; return; }
+  if (s1.length < 6) { er.textContent = 'A senha precisa ter ao menos 6 caracteres.'; return; }
+  if (s1 !== s2) { er.textContent = 'As senhas não conferem.'; return; }
+  trava('#jgSheet .jg-btn', true);
+  try {
+    const j = await bruto('/auth/v1/signup', 'POST', {email: em, password: s1});
+    if (!j || !j.access_token) throw new Error(MSG.email_not_confirmed);
+    gravarSessao(sessDe(j));
+  } catch (e) { er.textContent = e.message; trava('#jgSheet .jg-btn', false); return; }
+  let r; try { r = await JG.sbRpc('convite_resgatar', {codigo: cod}); } catch (e) { r = {ok: false, erro: e.message}; }
+  await depoisDeEntrar();
+  if (!r.ok) { JG.ui = {pilha: [], tela: null, params: {}}; trocar('vincular', {erro: 'Seu acesso foi criado, mas o código não valeu: ' + r.erro}); return; }
+  fechar(); toast('Acesso criado. Bem-vindo, ' + rotulo(JG.eu));
+  if (JG.eu.jogador && !JG.eu.admin) JG.verMeuDesempenho();
+};
+
+SC.vincular = p => cab('Ligar ao seu nome') + '<div class="jg-sh-b"><p class="jg-dica">Seu acesso ainda não está ligado a um jogador. Digite o código de convite enviado pelo administrador.</p>' +
+  '<input id="sbCodigo" class="jg-in" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="XXXXX-XXXXX" data-jgfoco data-jgenter="sbVincular">' +
+  '<div class="jg-erro" id="jgErro">' + esc((p && p.erro) || '') + '</div></div>' +
+  rod('<button class="jg-btn" data-jg="sbSair">Sair</button><button class="jg-btn jg-pri" data-jg="sbVincular">Ligar</button>');
+JG.ACTS.sbVincular = async () => {
+  const cod = campo('sbCodigo').replace(/[^A-Za-z0-9]/g, '').toUpperCase(), er = $('jgErro'); er.textContent = '';
+  if (cod.length < 8) { er.textContent = 'Digite o código completo.'; return; }
+  let r; try { r = await JG.sbRpc('convite_resgatar', {codigo: cod}); } catch (e) { er.textContent = e.message; return; }
+  if (!r.ok) { er.textContent = r.erro; return; }
+  await depoisDeEntrar(); fechar(); toast('Pronto: seu acesso está ligado' + (JG.eu.jogador ? ' a ' + JG.eu.jogador : ' como administrador'));
+  if (JG.eu.jogador && !JG.eu.admin) JG.verMeuDesempenho();
+};
+
+SC.esqueci = () => cab('Esqueci a senha') + '<div class="jg-sh-b"><p class="jg-dica">Informe o e-mail do acesso. Se o envio de e-mails estiver ativo no projeto, você recebe um link para criar outra senha.</p>' +
+  '<input type="email" id="sbEmail" class="jg-in" autocomplete="username" inputmode="email" autocapitalize="off" data-jgfoco data-jgenter="sbEsqueci">' +
+  '<div class="jg-dica">Se o e-mail não chegar, peça ao administrador um novo código de convite e use <b>Primeiro acesso</b> com outro e-mail: o código passa o seu nome de jogador para o novo acesso.</div>' +
+  '<div class="jg-erro" id="jgErro"></div><div class="jg-ok" id="jgOkMsg"></div></div>' +
+  rod('<button class="jg-btn" data-jg="voltar">Voltar</button><button class="jg-btn jg-pri" data-jg="sbEsqueci">Enviar link</button>');
+JG.ACTS.sbEsqueci = async () => {
+  const em = campo('sbEmail').trim().toLowerCase(), er = $('jgErro'), ok = $('jgOkMsg'); er.textContent = ''; ok.textContent = '';
+  if (!EMAIL.test(em)) { er.textContent = 'Informe o e-mail do seu acesso.'; return; }
+  try { await bruto('/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), 'POST', {email: em}); ok.textContent = 'Pedido enviado. Se o e-mail estiver cadastrado, o link chega em alguns minutos.'; }
+  catch (e) { er.textContent = e.message; }
+};
+
+SC.senhaNova = p => cab((p && p.rec) ? 'Defina a nova senha' : 'Trocar senha') + '<div class="jg-sh-b">' +
+  '<input type="password" id="sbSenha" class="jg-in" autocomplete="new-password" placeholder="Nova senha (mínimo 6 caracteres)" data-jgfoco>' +
+  '<input type="password" id="sbSenha2" class="jg-in" autocomplete="new-password" placeholder="Repita a nova senha" data-jgenter="sbSalvarSenha">' +
+  '<div class="jg-erro" id="jgErro"></div></div>' + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="sbSalvarSenha">Salvar senha</button>');
+JG.ACTS.sbTrocarSenha = () => ir('senhaNova', {});
+JG.ACTS.sbSalvarSenha = async () => {
+  const a = campo('sbSenha'), b = campo('sbSenha2'), er = $('jgErro'); er.textContent = '';
+  if (a.length < 6) { er.textContent = 'A senha precisa ter ao menos 6 caracteres.'; return; }
+  if (a !== b) { er.textContent = 'As senhas não conferem.'; return; }
+  try { await http('/auth/v1/user', 'PUT', {password: a}); } catch (e) { er.textContent = e.message; return; }
+  toast('Senha alterada'); if (JG.ui.params && JG.ui.params.rec) { await depoisDeEntrar(); fechar(); } else voltar();
+};
+
+SC.conta = () => {
+  const e = JG.eu, ano = JG.anoPadrao(), j = e.jogador ? (JG.dados.jogadores[e.jogador] || {}) : null;
+  let h = cab('Minha conta') + '<div class="jg-sh-b">';
+  h += '<div class="jg-aviso ok"><span><b>' + esc(e.email) + '</b><br>' + (e.master ? 'Administrador master' : e.admin ? 'Administrador' : 'Jogador') + (e.jogador ? ' · ' + esc(e.jogador) : '') + '</span></div>';
+  if (e.jogador) {
+    h += '<div class="jg-lj"><span class="jg-nm">Situação em ' + ano + '</span><b>' + esc(ST[JG.pagoDe(e.jogador, ano)] || '') + '</b></div>';
+    if (j && j.tel) h += '<div class="jg-lj"><span class="jg-nm">Telefone cadastrado</span><b>' + esc(j.tel) + '</b></div>';
+    h += '<button class="jg-btn jg-pri jg-grande" data-jg="sbMeuDesempenho">📈 Ver meu desempenho</button>';
+  } else if (!e.admin) {
+    h += '<div class="jg-aviso warn"><span>Seu acesso ainda não está ligado a um jogador.</span><button class="jg-mini" data-jg="sbTelaVincular">Digitar código</button></div>';
+  } else {
+    h += '<div class="jg-dica">Para ver estatísticas como jogador, peça um código de jogador em Acessos e use-o aqui em "Ligar ao seu nome".</div><button class="jg-btn" data-jg="sbTelaVincular">Ligar ao meu nome de jogador</button>';
+  }
+  if (e.admin) h += '<button class="jg-btn jg-grande" data-jg="sbIrJogos" style="margin-top:.5rem">🗓️ Lançar jogos</button><button class="jg-btn jg-grande" data-jg="acessos" style="margin-top:.5rem">⚙️ Acessos e dados</button>';
+  h += '<button class="jg-btn" data-jg="sbTrocarSenha" style="margin-top:.5rem">🔑 Trocar senha</button></div>';
+  return h + rod('<button class="jg-btn" data-jg="fechar">Fechar</button><button class="jg-btn jg-perigo" data-jg="sbSair">Sair</button>');
+};
+JG.ACTS.sbTelaVincular = () => ir('vincular', {});
+JG.ACTS.sbMeuDesempenho = () => JG.verMeuDesempenho();
+JG.ACTS.sbIrJogos = () => { fechar(); const b = document.querySelector('.tab-btn[onclick*="\'jogos\'"]'); if (b && typeof switchTab === 'function') switchTab('jogos', b); };
+JG.verMeuDesempenho = function(){
+  const n = JG.eu && JG.eu.jogador; if (!n) return;
+  fechar(); if (window.ANALISE) window.ANALISE.pref = n;
+  const b = document.querySelector('.tab-btn[onclick*="\'profile\'"]'); if (b && typeof switchTab === 'function') switchTab('profile', b);
+  try { if (window.renderAnalise) window.renderAnalise(); } catch (e) { console.warn(e); }
+};
+JG.ACTS.sair = JG.ACTS.sbSair = async () => {
+  const q = JG.pend.dias.length + JG.pend.del.length + (JG.pend.meta ? 1 : 0);
+  if (q && !confirm(q + ' alteração(ões) ainda estão só neste aparelho. Se você sair agora, elas ficam guardadas aqui até um administrador entrar de novo. Sair mesmo assim?')) return;
+  try { if (S) await bruto('/auth/v1/logout', 'POST', {}, S.access_token); } catch (e) {}
+  gravarSessao(null); lsSet(LS.est, null); definirEu(ANON); JG.rev = null; JG.sigEu = null; fechar();
+  await JG.buscarRemoto(); JG.reaplicar(); toast('Você saiu', '#1B4E8C');
+};
+
+/* ══ administração: convites, papéis, migração e backup ══ */
+JG.sbAc = {dados: null, erro: '', ultimo: null, carregando: false};
+const siteUrl = () => location.origin + location.pathname;
+JG.ACTS.acessos = I.exigeAdmin(async () => { JG.ui = {pilha: [], tela: null, params: {}}; JG.sbAc.ultimo = null; ir('acessos'); await recarregarAcessos(); });
+async function recarregarAcessos(){
+  JG.sbAc.carregando = true; JG.sbAc.erro = ''; if (JG.ui.tela === 'acessos') desenhar();
+  try { JG.sbAc.dados = await JG.sbRpc('acessos_listar'); } catch (e) { JG.sbAc.erro = e.message; }
+  JG.sbAc.carregando = false; if (JG.ui.tela === 'acessos') desenhar();
+}
+const dtCurta = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR'); };
+SC.acessos = () => {
+  const A = JG.sbAc, D = A.dados;
+  let h = cab('Acessos e dados') + '<div class="jg-sh-b">';
+  if (A.erro) h += '<div class="jg-erro" style="display:block">' + esc(A.erro) + '</div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Convidar jogador</b></div><div class="jg-dica">Gere um código de uso único (vale 7 dias) e envie ao jogador. Com ele, o jogador cria o acesso e passa a ver as próprias estatísticas.</div>' +
+    '<select class="jg-in" id="sbConvJog">' + JG.roster().map(n => '<option>' + esc(n) + '</option>').join('') + '</select>' +
+    '<button class="jg-btn jg-pri" data-jg="sbConviteJog">Gerar código de jogador</button>' +
+    (JG.eu.master ? '<button class="jg-btn" data-jg="sbConviteAdm" style="margin-top:.4rem">Gerar código de administrador</button>' : '') + '<button class="jg-btn" data-jg="jogadores" style="margin-top:.4rem">👥 Cadastrar jogadores</button></div>';
+  if (A.ultimo) {
+    const c = A.ultimo, cod = c.codigo.slice(0, 5) + '-' + c.codigo.slice(5), quem = c.tipo === 'admin' ? 'administrador' : c.jogador;
+    const txt = (c.tipo === 'admin' ? 'Seu acesso de administrador do Perebas: ' : 'Seu acesso ao dashboard do Perebas, ' + c.jogador + ': ') + 'abra ' + siteUrl() + ', toque em "👤 Entrar", depois em "Primeiro acesso" e use o código ' + cod + ' (vale até ' + dtCurta(c.expira_em) + ').';
+    h += '<div class="jg-bl"><div class="jg-bl-h"><b>Código para ' + esc(quem) + '</b></div><div class="jg-codigo" id="sbUltimoCod">' + esc(cod) + '</div><div class="jg-dica">Vale até ' + esc(dtCurta(c.expira_em)) + '. Passe o código só para a pessoa certa.</div>' +
+      '<div class="jg-acoes"><button class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div></div>';
+  }
+  if (A.carregando && !D) h += '<div class="jg-dica">Carregando…</div>';
+  if (D) {
+    if (D.convites.length) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Códigos ativos</b><span class="jg-dica">' + D.convites.length + '</span></div>' + D.convites.map(c => '<div class="jg-ac"><b>' + esc(c.codigo.slice(0, 5) + '-' + c.codigo.slice(5)) + '</b><span class="jg-dica">' + esc(c.tipo === 'admin' ? 'administrador' : c.jogador) + ' · até ' + esc(dtCurta(c.expira_em)) + '</span><button class="jg-mini jg-perigo" data-jg="sbRevogar" data-c="' + esc(c.codigo) + '">Cancelar</button></div>').join('') + '</div>';
+    h += '<div class="jg-bl"><div class="jg-bl-h"><b>Contas</b><span class="jg-dica">' + D.perfis.length + '</span></div>' + D.perfis.map(p => '<div class="jg-ac"><b>' + esc(p.email) + (p.user_id === D.eu_id ? ' (você)' : '') + '</b><span class="jg-dica">' + (p.master ? 'Administrador master' : p.admin ? 'Administrador' : 'Jogador') + (p.jogador ? ' · ' + esc(p.jogador) : ' · sem vínculo') + '</span>' +
+      (JG.eu.master && !p.master ? '<button class="jg-mini" data-jg="sbPapel" data-u="' + esc(p.user_id) + '" data-a="' + (p.admin ? 0 : 1) + '">' + (p.admin ? 'Remover admin' : 'Tornar admin') + '</button>' : '') +
+      (p.jogador && (!p.master || p.user_id === D.eu_id) ? '<button class="jg-mini" data-jg="sbDesvincular" data-u="' + esc(p.user_id) + '">Desvincular</button>' : '') + '</div>').join('') + '</div>';
+  }
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Dados</b></div><div class="jg-dica">Cópia de segurança: o plano gratuito do Supabase não faz backup automático. Baixe o arquivo de vez em quando e guarde com cuidado: ele contém os telefones.</div>' +
+    '<button class="jg-btn" data-jg="sbBackup">💾 Baixar backup (.json)</button>' +
+    '<details class="jg-novo"><summary>Migrar do GitHub (uma vez)</summary><div class="jg-dica">Copia para o banco todos os dias, o cadastro e as situações do arquivo ' + esc(JG.cfg().path) + ' publicado neste site. Dias com a mesma data são substituídos pelos do arquivo.</div><button class="jg-btn jg-perigo" data-jg="sbMigrar">Migrar agora</button></details>' +
+    '<div class="jg-erro" id="jgErro"></div><div class="jg-ok" id="jgOkMsg"></div></div></div>';
+  return h + rod('<button class="jg-btn" data-jg="fechar">Fechar</button>');
+};
+async function acaoAdm(fn, args, depois){
+  try { const r = await JG.sbRpc(fn, args); if (depois) await depois(r); } catch (e) { JG.sbAc.erro = e.message; if (JG.ui.tela === 'acessos') desenhar(); return; }
+  await recarregarAcessos();
+}
+JG.ACTS.sbConviteJog = () => { const n = campo('sbConvJog'); if (!n) { toast('Nenhum jogador cadastrado.', '#f59e0b'); return; } acaoAdm('convite_criar', {tipo: 'jogador', jogador: n}, r => { JG.sbAc.ultimo = r; }); };
+JG.ACTS.sbConviteAdm = () => acaoAdm('convite_criar', {tipo: 'admin'}, r => { JG.sbAc.ultimo = r; });
+JG.ACTS.sbRevogar = d => acaoAdm('convite_revogar', {codigo: d.c}, () => { JG.sbAc.ultimo = null; });
+JG.ACTS.sbPapel = d => { if (+d.a === 0 && !confirm('Remover o acesso de administrador desta conta?')) return; acaoAdm('acesso_alterar', {user_id: d.u, admin: +d.a === 1}, async () => { JG.rev = null; await JG.buscarRemoto(); JG.reaplicar(); }); };
+JG.ACTS.sbDesvincular = d => { if (!confirm('Desligar esta conta do nome de jogador?')) return; acaoAdm('acesso_alterar', {user_id: d.u, desvincular: true}, async () => { JG.rev = null; await JG.buscarRemoto(); }); };
+JG.ACTS.sbCopiar = async d => { try { await navigator.clipboard.writeText(d.t); toast('Mensagem copiada'); } catch (e) { toast('Não consegui copiar. Selecione o código e copie.', '#f59e0b'); } };
+
+JG.ACTS.sbBackup = () => {
+  const blob = new Blob([JG.serializar(JG.dados)], {type: 'application/json'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'perebas_backup_' + JG.hoje() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Backup baixado. Guarde com cuidado: tem telefones.', '#1B4E8C');
+};
+JG.ACTS.sbMigrar = async () => {
+  const er = $('jgErro'), ok = $('jgOkMsg'); er.textContent = ''; ok.textContent = '';
+  if (!confirm('Copiar para o banco os dados do arquivo publicado no GitHub? Dias com a mesma data serão substituídos pelos do arquivo.')) return;
+  let src;
+  try { const r = await fetch(JG.cfg().path + (JG.cfg().path.includes('?') ? '&' : '?') + 'v=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status); src = JG.normalizar(await r.json()); }
+  catch (e) { er.textContent = 'Não consegui ler o arquivo jogos.json deste site (' + (e.message || e) + '). Abra o site publicado (não o arquivo baixado) e tente de novo.'; return; }
+  let tels = 0; Object.keys(src.jogadores).forEach(n => { const t = src.jogadores[n] && src.jogadores[n].tel; if (typeof t === 'string' && /^v\d+\./.test(t)) { tels++; delete src.jogadores[n].tel; } });
+  src.dias.forEach(d => { const i = JG.dados.dias.findIndex(x => x.data === d.data); if (i >= 0) JG.dados.dias[i] = d; else JG.dados.dias.push(d); JG.marcarDia(d.data); });
+  JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1);
+  Object.keys(src.jogadores).forEach(n => { JG.dados.jogadores[n] = Object.assign({}, JG.dados.jogadores[n] || {}, src.jogadores[n]); });
+  Object.keys(src.pagos).forEach(a => { JG.dados.pagos[a] = Object.assign({}, JG.dados.pagos[a] || {}, src.pagos[a]); });
+  JG.dados.aplicados = [...new Set((JG.dados.aplicados || []).concat(src.aplicados || []))].sort((a, b) => a - b);
+  JG.marcarMeta(); ok.textContent = 'Enviando ' + src.dias.length + ' dia(s) e o cadastro…';
+  const r = await JG.persistir('Migração do GitHub para o banco');
+  if (r.ok) { ok.textContent = '✅ Migração concluída: ' + src.dias.length + ' dia(s), ' + Object.keys(src.jogadores).length + ' jogador(es).' + (tels ? ' ' + tels + ' telefone(s) criptografado(s) do modelo antigo não foram copiados: cadastre-os de novo.' : ''); er.textContent = ''; }
+  else { ok.textContent = ''; er.textContent = r.msg || 'Não consegui enviar.'; }
+};
+
+/* ══ link de recuperação de senha e chegada ══ */
+function lerLinkRecuperacao(){
+  const h = location.hash.replace(/^#/, ''); if (!h) return false;
+  const q = new URLSearchParams(h);
+  if (q.get('error_description')) { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => toast('Link inválido ou vencido: peça outro.', '#f59e0b'), 600); return false; }
+  const tok = q.get('access_token'); if (!tok || q.get('type') !== 'recovery') return false;
+  let c = {}; try { c = JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) {}
+  gravarSessao({access_token: tok, refresh_token: q.get('refresh_token') || '', expires_at: +q.get('expires_at') || c.exp || 0, user: {id: c.sub, email: c.email}});
+  history.replaceState(null, '', location.pathname + location.search); return true;
+}
+let consultando = false;
+JG.tick = async function(){
+  if (consultando) return; consultando = true;
+  try { await passo(); } finally { consultando = false; }
+};
+async function passo(){
+  if (document.hidden || (JG.sync && JG.sync.estado === 'enviando')) return;
+  if (JG.temPend() && JG.admin) { await JG.sincronizar('Jogos: envio automático'); JG.render(); return; }
+  const ok = await JG.buscarRemoto(); if (ok && JG._mudou) JG.reaplicar();
+}
+JG.boot = async function(){
+  JG.carregarCache(); JG.restaurarSessao();
+  const rec = lerLinkRecuperacao(); if (rec) { lerSessao(); }
+  const st = lerEstado(); if (st && JG.fonte === 'cache' && S) { JG.rev = st.rev; JG.vers = st.vers || {}; JG.remMeta = st.rem || null; JG.sigEu = st.sig || null; }
+  JG.reaplicar(); JG.atualizarConta();
+  if (rec) { JG.ui = {pilha: [], tela: null, params: {}}; ir('senhaNova', {rec: true}); }
+  const ok = await JG.buscarRemoto(); JG.reaplicar(); JG.atualizarConta();
+  if (JG.temPend() && JG.admin && ok) JG.sincronizar('Jogos: envio das alterações pendentes').then(() => JG.render());
+  let ciclo = 0;                              // consulta a cada 5 s; com envio pendente, nova tentativa só a cada 60 s
+  setInterval(() => { ciclo++; if (!(JG.temPend() && JG.admin) || ciclo % 12 === 0) JG.tick(); }, 5000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) JG.tick(); });
+  window.addEventListener('online', () => JG.tick());
+};
+JG.atualizarConta();
+})();
+
+/* ══════════════════════════════════════════════════════════════
    ANÁLISE INDIVIDUAL DE DESEMPENHO (aba "Análise de Desempenho")
    Por ano (base do dashboard) ou por mês de um ano (aba Jogos do ano).
    ══════════════════════════════════════════════════════════════ */
@@ -7082,7 +7524,7 @@ function opt(list, sel, fmt){ return list.map(v => '<option value="' + esc(v) + 
 A.render = function(){
   const root = $('anaCorpo'); if (!root || typeof rawData === 'undefined' || !rawData.length) return;
   const nomes = A.jogadores();
-  let jog = $('anaJog').value; if (!nomes.includes(jog)) { const a = aggData(filteredData); jog = a.length ? a[0].nome : nomes[0]; }
+  let jog = $('anaJog').value; if (A.pref) { if (nomes.includes(A.pref)) jog = A.pref; A.pref = null; } if (!nomes.includes(jog)) { const a = aggData(filteredData); jog = a.length ? a[0].nome : nomes[0]; }
   $('anaJog').innerHTML = opt(nomes, jog);
   const modo = $('anaModo').value || 'ano';
   const anos = A.anosMes(); let ano = +$('anaAno').value; if (!anos.includes(ano)) ano = anos.length ? anos[anos.length - 1] : 0;
