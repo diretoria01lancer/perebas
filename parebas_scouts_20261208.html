@@ -6590,8 +6590,7 @@ SC.jogEd = () => {
   if (!c.novo && JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Acesso do jogador</b></div><div class="jg-dica">No primeiro acesso, o jogador é levado a criar a própria senha.</div>' +
     '<input type="email" id="cadEmail" class="jg-in" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="E-mail do jogador" value="' + esc(c.email || '') + '">' +
     '<label class="jg-lb">Senha temporária</label><input type="text" id="cadSenhaTemp" class="jg-in" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + JG.senhaProvisoria() + '">' +
-    '<button type="button" class="jg-btn jg-pri" data-jg="sbAcessoTemp">🔑 Vincular com senha temporária</button>' +
-    '<button type="button" class="jg-btn" data-jg="sbVincularEmail" style="margin-top:.4rem">✉️ Enviar link por e-mail</button>' +
+    '<button type="button" class="jg-btn jg-pri" data-jg="sbAcessoTemp">🔑 ' + (c.email ? 'Definir nova senha temporária' : 'Vincular com senha temporária') + '</button>' +
     '<div class="jg-erro" id="jgErroEmail" style="display:block"></div><div class="jg-ok" id="jgOkEmail"></div><div id="cadMsgAcesso"></div></div>';
   h += '<div class="jg-erro" id="jgErro"></div></div>';
   return h + rod('<button class="jg-btn" data-jg="voltar">Cancelar</button><button class="jg-btn jg-pri" data-jg="jogSalvar">Salvar cadastro</button>');
@@ -7223,10 +7222,9 @@ SC.login = () => cab('Entrar') + '<div class="jg-sh-b"><p class="jg-dica">Entre 
   '<label class="jg-lb">Senha</label><input type="password" id="sbSenha" class="jg-in" autocomplete="current-password" data-jgenter="sbEntrar">' +
   '<div class="jg-erro" id="jgErro"></div>' +
   '<button class="jg-btn" data-jg="sbTelaCriar">Criar cadastro</button>' +
-  '<button class="jg-btn" data-jg="sbTelaEsqueci" style="margin-top:.4rem">Esqueci a senha</button></div>' +
+  '<p class="jg-dica" style="margin-top:.5rem">Esqueceu a senha? Peça uma senha temporária ao administrador master.</p></div>' +
   rod('<button class="jg-btn" data-jg="fechar">Cancelar</button><button class="jg-btn jg-pri" id="sbBtn" data-jg="sbEntrar">Entrar</button>');
 JG.ACTS.sbTelaCriar = () => ir('criar');
-JG.ACTS.sbTelaEsqueci = () => ir('esqueci');
 async function depoisDeEntrar(){
   JG.rev = null; JG.sigEu = null; await JG.buscarRemoto(); JG.reaplicar(); JG.atualizarConta();
   if (JG.admin && JG.temPend()) JG.sincronizar('Jogos: envio das alterações pendentes').then(() => JG.render());
@@ -7267,18 +7265,6 @@ JG.ACTS.sbCriar = async () => {
   await depoisDeEntrar();
   JG.ui = {pilha: [], tela: null, params: {}}; trocar('conta', {});
   toast('Cadastro enviado. Aguarde a autorização.');
-};
-
-SC.esqueci = () => cab('Esqueci a senha') + '<div class="jg-sh-b"><p class="jg-dica">Informe o e-mail do acesso. Se o envio de e-mails estiver ativo no projeto, você recebe um link para criar outra senha.</p>' +
-  '<input type="email" id="sbEmail" class="jg-in" autocomplete="username" inputmode="email" autocapitalize="off" data-jgfoco data-jgenter="sbEsqueci">' +
-  '<div class="jg-dica">Se o e-mail não chegar, fale com o administrador master.</div>' +
-  '<div class="jg-erro" id="jgErro"></div><div class="jg-ok" id="jgOkMsg"></div></div>' +
-  rod('<button class="jg-btn" data-jg="voltar">Voltar</button><button class="jg-btn jg-pri" data-jg="sbEsqueci">Enviar link</button>');
-JG.ACTS.sbEsqueci = async () => {
-  const em = campo('sbEmail').trim().toLowerCase(), er = $('jgErro'), ok = $('jgOkMsg'); er.textContent = ''; ok.textContent = '';
-  if (!EMAIL.test(em)) { er.textContent = 'Informe o e-mail do seu acesso.'; return; }
-  try { await bruto('/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), 'POST', {email: em}); ok.textContent = 'Pedido enviado. Se o e-mail estiver cadastrado, o link chega em alguns minutos.'; }
-  catch (e) { er.textContent = e.message; }
 };
 
 SC.senhaNova = p => cab((p && p.prim) ? 'Crie a sua senha' : (p && p.rec) ? 'Defina a nova senha' : 'Trocar senha') + '<div class="jg-sh-b">' +
@@ -7372,9 +7358,9 @@ SC.acessos = () => {
     const opcoes = atual => '<option value="">Sem vínculo</option>' + JG.roster().map(n => '<option' + (n === atual ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
     const pend = D.perfis.filter(p => p.status === 'pendente'), demais = D.perfis.filter(p => p.status !== 'pendente');
     if (JG.eu.master) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Cadastros aguardando autorização</b><span class="jg-dica">' + pend.length + '</span></div>' +
-      (pend.length ? pend.map(p => '<div class="jg-ac"><b>' + esc(p.nome || p.email) + '</b><span class="jg-dica">' + esc(p.email) + '</span>' +
-        '<select class="jg-in" id="jog_' + esc(p.user_id) + '" aria-label="Nome de jogador">' + opcoes('') + '</select>' +
-        '<button class="jg-mini" data-jg="sbAprovar" data-u="' + esc(p.user_id) + '">✅ Autorizar</button><button class="jg-mini jg-perigo" data-jg="sbRecusar" data-u="' + esc(p.user_id) + '">Recusar</button></div>').join('') : '<div class="jg-dica">Nenhum cadastro pendente.</div>') + '</div>';
+      (pend.length ? '<div class="jg-dica">Antes de liberar, confira se a pessoa já está cadastrada, mesmo com outro nome ou apelido.</div>' + pend.map(p => '<div class="jg-ac"><b>' + esc(p.nome || p.email) + '</b><span class="jg-dica">' + esc(p.email) + '</span>' +
+        conferencia(p, D.perfis) +
+        '<button class="jg-mini" data-jg="sbAprovar" data-u="' + esc(p.user_id) + '">✅ Vincular e liberar</button><button class="jg-mini jg-perigo" data-jg="sbRecusar" data-u="' + esc(p.user_id) + '">Recusar</button><div class="jg-erro" id="err_' + esc(p.user_id) + '" style="display:block"></div></div>').join('') : '<div class="jg-dica">Nenhum cadastro pendente.</div>') + '</div>';
     h += '<div class="jg-bl"><div class="jg-bl-h"><b>Contas</b><span class="jg-dica">' + demais.length + '</span></div>' + demais.map(p => { const rec = p.status === 'recusado'; return '<div class="jg-ac"><b>' + esc(p.email) + (p.user_id === D.eu_id ? ' (você)' : '') + '</b><span class="jg-dica">' + esc(rec ? 'Recusado' : (p.master ? 'Administrador master' : p.admin ? 'Administrador' : 'Jogador') + (p.jogador ? ' · ' + p.jogador : ' · sem vínculo')) + '</span>' +
       (JG.eu.master && !rec ? '<select class="jg-in" data-jgch="sbVinculo" data-u="' + esc(p.user_id) + '" aria-label="Nome de jogador">' + opcoes(p.jogador) + '</select>' : '') +
       (JG.eu.master && !p.master && !rec ? '<button class="jg-mini" data-jg="sbPapel" data-u="' + esc(p.user_id) + '" data-a="' + (p.admin ? 0 : 1) + '">' + (p.admin ? 'Remover admin' : 'Tornar admin') + '</button>' : '') +
@@ -7415,7 +7401,41 @@ async function acaoAdm(fn, args, depois){
   await recarregarAcessos();
 }
 const recarregarEu = async () => { JG.rev = null; await JG.buscarRemoto(); JG.reaplicar(); };
-JG.ACTS.sbAprovar = d => acaoAdm('cadastro_decidir', {user_id: d.u, decisao: 'aprovar', jogador: campo('jog_' + d.u)}, recarregarEu);
+/* conferência antes de liberar: nomes parecidos já cadastrados (nome ou apelido) */
+const palavras = t => JG.norm(String(t || '')).split(/[^a-z0-9]+/).filter(w => w.length > 2);
+function parecidos(p){
+  const alvo = palavras(p.nome).concat(palavras(String(p.email || '').split('@')[0]));
+  return JG.roster().map(n => {
+    const dele = [n].concat((JG.dados.jogadores[n] || {}).apelidos || []).flatMap(palavras);
+    const pts = dele.reduce((t, w) => t + (alvo.includes(w) ? 3 : alvo.some(a => (a.length > 3 && w.length > 3 && a.slice(0, 4) === w.slice(0, 4)) || (w.length > 3 && a.includes(w))) ? 1 : 0), 0);
+    return {n, pts};
+  }).filter(x => x.pts > 0).sort((a, b) => b.pts - a.pts).slice(0, 8).map(x => x.n);
+}
+function conferencia(p, perfis){
+  const dono = n => perfis.find(x => x.jogador === n && x.user_id !== p.user_id);
+  const op = n => { const d = dono(n), ap = ((JG.dados.jogadores[n] || {}).apelidos || []); return '<option value="' + esc(n) + '"' + (d ? ' disabled' : '') + '>' + esc(n) + (ap.length ? ' (' + ap.map(esc).join(', ') + ')' : '') + (d ? ' - já tem acesso' : '') + '</option>'; };
+  const sim = parecidos(p), resto = JG.roster().filter(n => !sim.includes(n)).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  return '<span class="jg-dica">' + (sim.length ? '⚠️ Nomes parecidos no cadastro: ' + sim.map(esc).join(', ') : 'Nenhum nome parecido encontrado. Confira a lista completa.') + '</span>' +
+    '<select class="jg-in" id="jog_' + esc(p.user_id) + '" data-nome="' + esc(p.nome || '') + '" aria-label="Jogador correspondente"><option value="">Escolha o jogador correspondente</option>' +
+    (sim.length ? '<optgroup label="Nomes parecidos">' + sim.map(op).join('') + '</optgroup>' : '') + '<optgroup label="Todos os cadastrados">' + resto.map(op).join('') + '</optgroup>' +
+    '<optgroup label="Não está na lista"><option value="__novo__">Jogador novo: criar cadastro</option></optgroup></select>';
+}
+JG.ACTS.sbAprovar = async d => {
+  const sel = $('jog_' + d.u), er = $('err_' + d.u);
+  if (!sel) return acaoAdm('cadastro_decidir', {user_id: d.u, decisao: 'aprovar'}, recarregarEu);   // reativar conta bloqueada
+  er.textContent = ''; let jogador = sel.value;
+  if (!jogador) { er.textContent = 'Escolha o jogador correspondente ou "Jogador novo".'; return; }
+  if (jogador === '__novo__') {
+    jogador = JG.canon(JG.nomeProprio(sel.dataset.nome || ''));
+    if (jogador.length < 2) { er.textContent = 'A conta não informou um nome. Cadastre o jogador primeiro.'; return; }
+    if (JG.roster().some(x => JG.norm(x) === JG.norm(jogador))) { er.textContent = 'Já existe o cadastro "' + jogador + '". Escolha-o na lista.'; return; }
+    if (!confirm('Criar o cadastro de ' + jogador + ' e liberar o acesso?')) return;
+    JG.dados.jogadores[jogador] = {pos: 'MEI'}; JG.marcarMeta();
+    const r = await JG.persistir('Cadastro de jogador: ' + jogador);
+    if (!r.ok) { er.textContent = 'Não consegui salvar o cadastro: ' + (r.msg || 'sem conexão'); return; }
+  } else if (!confirm('Vincular esta conta a ' + jogador + ' e liberar o acesso?')) return;
+  await acaoAdm('cadastro_decidir', {user_id: d.u, decisao: 'aprovar', jogador}, recarregarEu);
+};
 JG.ACTS.sbRecusar = d => { if (!confirm('Negar o acesso desta conta?')) return; acaoAdm('cadastro_decidir', {user_id: d.u, decisao: 'recusar'}, recarregarEu); };
 JG.CHG.sbVinculo = (v, el) => acaoAdm('acesso_alterar', {user_id: el.dataset.u, jogador: v}, recarregarEu);
 const senhaProvisoria = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789', a = new Uint32Array(10); crypto.getRandomValues(a); return Array.from(a, x => c[x % c.length]).join(''); };
@@ -7444,39 +7464,24 @@ JG.ACTS.sbAcessoTemp = async () => {
   try {
     const perfis = (await JG.sbRpc('acessos_listar', {})).perfis;
     const doJogador = perfis.find(p => p.jogador === jogador), doEmail = perfis.find(p => (p.email || '').toLowerCase() === email);
-    if (doJogador || doEmail) throw new Error((doJogador ? jogador + ' já tem acesso (' + doJogador.email + ').' : 'Este e-mail já tem conta.') + ' Não dá para trocar a senha de uma conta existente por aqui.');
-    await JG.sbRpc('usuario_preautorizar', {email, jogador});
-    await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
+    const existente = doJogador || doEmail;
+    if (existente) {   // conta já criada: só o master redefine a senha
+      if ((existente.email || '').toLowerCase() !== email || existente.jogador !== jogador) throw new Error(doJogador ? jogador + ' já tem acesso com o e-mail ' + doJogador.email + '.' : 'Este e-mail já tem conta. O vínculo é feito em "Acessos e dados".');
+      if (!JG.eu.master) throw new Error('Este jogador já tem acesso. Só o administrador master redefine a senha.');
+      if (!confirm('Definir nova senha temporária para ' + jogador + '? A senha atual deixa de valer.')) { trava('#jgSheet .jg-btn', false); return; }
+      await JG.sbRpc('senha_temporaria_definir', {user_id: existente.user_id, senha});
+    } else {
+      await JG.sbRpc('usuario_preautorizar', {email, jogador});
+      await bruto('/auth/v1/signup', 'POST', {email, password: senha, data: {nome: jogador, trocar_senha: true}});
+    }
     JG.cad.email = email;
     const txt = 'Seu acesso ao dashboard do Perebas: abra ' + siteUrl() + ', toque em "Entrar" e use o e-mail ' + email + ' com a senha temporária ' + senha + '. Em seguida o app pedirá a sua senha pessoal.';
-    ok.textContent = 'Acesso criado. Envie os dados somente ao próprio jogador.';
+    ok.textContent = 'Senha temporária definida. Envie os dados somente ao próprio jogador.';
     msg.innerHTML = '<div class="jg-acoes"><button type="button" class="jg-btn" data-jg="sbCopiar" data-t="' + esc(txt) + '">📋 Copiar mensagem</button><a class="jg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp</a></div>';
   } catch (e) { er.textContent = e.message; }
   trava('#jgSheet .jg-btn', false);
 };
 
-/* vincula um e-mail a um jogador já cadastrado e envia o link para criar a senha */
-JG.ACTS.sbVincularEmail = async () => {
-  const jogador = JG.cad.nome, email = campo('cadEmail').trim().toLowerCase(), er = $('jgErroEmail'), ok = $('jgOkEmail'); er.textContent = ''; ok.textContent = '';
-  if (!EMAIL.test(email)) { er.textContent = 'Informe um e-mail válido.'; return; }
-  if (!confirm('Vincular ' + email + ' a ' + jogador + ' e enviar o e-mail para criar a senha?')) return;
-  trava('#jgSheet .jg-btn', true);
-  let vinculado = false;
-  try {
-    const perfis = (await JG.sbRpc('acessos_listar', {})).perfis;
-    const doJogador = perfis.find(p => p.jogador === jogador), doEmail = perfis.find(p => (p.email || '').toLowerCase() === email);
-    if (doJogador && (doJogador.email || '').toLowerCase() !== email) throw new Error(jogador + ' já está ligado ao e-mail ' + doJogador.email + '. O administrador master precisa desligar essa conta em "Acessos e dados".');
-    if (doEmail && doEmail.jogador !== jogador) throw new Error(doEmail.jogador ? 'Este e-mail já está ligado a ' + doEmail.jogador + '.' : 'Este e-mail já tem conta. O administrador master faz o vínculo em "Acessos e dados".');
-    if (!doEmail) {
-      await JG.sbRpc('usuario_preautorizar', {email, jogador});
-      await bruto('/auth/v1/signup', 'POST', {email, password: senhaProvisoria() + senhaProvisoria(), data: {nome: jogador}});   // senha aleatória que ninguém vê
-    }
-    vinculado = true; JG.cad.email = email;
-    await bruto('/auth/v1/recover?redirect_to=' + encodeURIComponent(siteUrl()), 'POST', {email});
-    ok.textContent = 'E-mail enviado. Peça ao jogador para conferir também o spam.';
-  } catch (e) { er.textContent = (vinculado ? 'O e-mail foi vinculado, mas a mensagem não saiu: ' : '') + (/not authorized/i.test(e.message) ? 'o envio de e-mails para jogadores ainda não foi configurado no Supabase (SMTP).' : e.message); }
-  trava('#jgSheet .jg-btn', false);
-};
 JG.ACTS.sbPapel = d => { if (+d.a === 0 && !confirm('Remover o acesso de administrador desta conta?')) return; acaoAdm('acesso_alterar', {user_id: d.u, admin: +d.a === 1}, async () => { JG.rev = null; await JG.buscarRemoto(); JG.reaplicar(); }); };
 JG.ACTS.sbDesvincular = d => { if (!confirm('Desligar esta conta do nome de jogador?')) return; acaoAdm('acesso_alterar', {user_id: d.u, desvincular: true}, async () => { JG.rev = null; await JG.buscarRemoto(); }); };
 JG.ACTS.sbCopiar = async d => { try { await navigator.clipboard.writeText(d.t); toast('Mensagem copiada'); } catch (e) { toast('Não consegui copiar. Selecione o código e copie.', '#f59e0b'); } };
