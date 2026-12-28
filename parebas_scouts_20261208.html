@@ -1047,6 +1047,17 @@ html:not(.dark) .info-tip strong{color:#3f4aa8}
 .jg-cls th,.jg-cls td{display:table-cell!important;border-width:0 0 1px!important;border-style:solid!important;border-color:var(--border)!important;padding:8px 2px!important;letter-spacing:0!important;vertical-align:middle!important}
 .jg-cls th,.jg-cls td{text-align:center!important}
 .jg-cls th:first-child,.jg-cls td:first-child{width:36%!important;padding-left:8px!important;text-align:left!important}
+/* evolução por período: mesmo padrão da classificação do torneio */
+.jg-scroll:has(>.jg-per){border:0;border-radius:0}
+.jg-per{display:table!important;width:100%!important;min-width:100%!important;margin:0!important;background:transparent!important;font-size:.8rem}
+.jg-per thead{display:table-header-group!important}.jg-per tbody{display:table-row-group!important;background:transparent!important}.jg-per tr{display:table-row!important;background:transparent!important}
+.jg-per th,.jg-per td{display:table-cell!important;border-width:0 0 1px!important;border-style:solid!important;border-color:var(--border)!important;padding:8px 6px!important;text-align:center!important;vertical-align:middle!important;color:var(--text)!important}
+.jg-per td{background:transparent!important}
+.jg-per thead th{background:var(--surf2)!important;color:var(--muted)!important;letter-spacing:0!important}
+.jg-per tbody th{background:var(--surf)!important;text-transform:none!important;letter-spacing:0!important;font-size:inherit!important;font-weight:500;box-shadow:none}
+.jg-per tr.jg-grupo th{font-weight:800}
+.jg-per .jg-sticky{text-align:left!important}
+.jg-per td.jg-mel,.jg-per td.jg-nd{color:var(--muted)!important}
 </style>
 </head>
 <body>
@@ -5633,7 +5644,7 @@ function blocoPeriodos(ano){
   h += '<div class="jg-chart"><canvas id="jgChartPer"></canvas></div>';
   if (JG.jog && dados.jog[JG.jog]) h += tabelaJogador(dados, JG.jog);
   else h += tabelaGeral(dados, nomes, M);
-  h += '<div class="jg-nota">Células claras têm menos de ' + JG.MIN_JOGOS + ' jogos no período e não entram na escolha do melhor. ★ marca o melhor período de cada linha.<span class="jg-hint"> Deslize a tabela para o lado para ver todos os períodos.</span></div></div>';
+  h += '<div class="jg-nota">Células apagadas têm menos de ' + JG.MIN_JOGOS + ' jogos no período e não entram na escolha do melhor. ★ marca o melhor período de cada linha.<span class="jg-hint"> Deslize a tabela para o lado para ver todos os períodos.</span></div></div>';
   return h;
 }
 
@@ -5653,7 +5664,7 @@ function linhaSerie(rotulo, serie, met, cls){
 }
 function tabelaGeral(dados, nomes, M){
   const lab = dados.labels.map(l => '<th><span class="jg-lg">' + esc(l) + '</span><span class="jg-sm">' + esc(l.replace(/\/20(\d\d)\b/, '/$1')) + '</span></th>').join('');
-  let h = '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Jogador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
+  let h = '<div class="jg-scroll"><table class="jg-tab jg-per"><thead><tr><th class="jg-sticky">Jogador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
   h += linhaSerie('Grupo', dados.ids.map(i => ({v: M.fn(dados.grupo[i]), pj: dados.grupo[i].pj, i})), JG.met, 'jg-grupo');
   const tot = n => Object.values(dados.jog[n]).reduce((s, x) => s + x.pj, 0);
   nomes.sort((a, b) => tot(b) - tot(a) || a.localeCompare(b, 'pt-BR')).forEach(n => {
@@ -5669,7 +5680,7 @@ function tabelaJogador(dados, nome){
     const s = dados.ids.map(i => {const x = dados.jog[nome][i]; return {v: x ? MET[k].fn(x) : null, pj: x ? x.pj : 0, i};});
     const ex = extremos(s, k); return ex.best ? esc(MET[k].nome) + ': ' + esc(PERS[JG.per].lab(ex.best.i)) : null;
   }).filter(Boolean).slice(0, 3).join(' · ') + '</div>';
-  h += '<div class="jg-scroll"><table class="jg-tab"><thead><tr><th class="jg-sticky">Indicador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
+  h += '<div class="jg-scroll"><table class="jg-tab jg-per"><thead><tr><th class="jg-sticky">Indicador</th>' + lab + '<th>Melhor</th></tr></thead><tbody>';
   Object.keys(MET).forEach(k => {
     h += linhaSerie(esc(MET[k].nome), dados.ids.map(i => {const x = dados.jog[nome][i]; return {v: x ? MET[k].fn(x) : null, pj: x ? x.pj : 0, i};}), k);
   });
