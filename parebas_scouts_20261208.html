@@ -1065,6 +1065,11 @@ html.dark #ptable td{background:#0f1846!important}
 html.dark #ptable th{background:#1b2766!important;color:#c3ccff!important}
 html.dark #ptable th,html.dark #ptable td{border:1px solid rgba(255,255,255,.6)!important}
 html.dark #ptable tbody tr:hover td{background:#1a2560!important}
+/* computador: ocupa a largura da janela; o celular não muda */
+@media screen and (min-width:769px){
+  #dash{max-width:none!important;padding-left:1.5rem!important;padding-right:1.5rem!important}
+  .jg-sheet{max-width:min(1200px,94vw)!important}
+}
 </style>
 </head>
 <body>
