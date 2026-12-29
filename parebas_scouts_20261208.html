@@ -1088,6 +1088,39 @@ html.dark #ptable tbody tr:hover td{background:#1a2560!important}
 .leg-wrap .leg-table th{background:var(--surf2)!important;border:none!important;border-bottom:1px solid var(--border)!important}
 html.dark .leg-wrap .leg-table td,html.dark .leg-wrap .leg-table th{border-bottom:1px solid rgba(255,255,255,.55)!important}
 html.dark .leg-wrap .leg-table td:not(.leg-cod):not(.leg-pts-pos):not(.leg-pts-neg):not(.leg-obs){color:#eef1ff!important}
+/* estrelas e sorteio de times */
+.jg-srt-g{margin:.5rem 0}.jg-srt-g .jg-lb{display:block;margin:0 0 .25rem}
+.jg-stars{display:inline-flex;flex-shrink:0}
+.jg-stars .jg-st{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;min-width:29px;min-height:34px;font-size:1.3rem;line-height:1;color:rgba(140,152,215,.4)!important;cursor:pointer}
+.jg-stars .jg-st.on{color:#f5b301!important}
+.jg-nv{font-size:.68rem;font-weight:800;color:#f5b301;margin-right:.3rem}
+.jg-niv{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;padding:.45rem .2rem;border-bottom:1px solid var(--border)}
+.jg-niv-n{flex:1 1 130px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.jg-niv-n b{font-size:.88rem}
+jg-nota{display:inline-flex;gap:1px;line-height:1;white-space:nowrap;vertical-align:-2px;font-size:1rem}
+jg-e{color:rgba(140,152,215,.4)}jg-e.c{color:#f5b301}
+jg-e.m{background:linear-gradient(90deg,#f5b301 50%,rgba(140,152,215,.4) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jg-voto{display:flex;flex-direction:column;align-items:center}.jg-voto small{font-size:.62rem;font-weight:700;color:var(--muted)}
+.jg-srt-j jg-nota{font-size:.82rem}
+.jg-aj{margin-top:.25rem;max-width:100%;background:var(--surf2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-size:.76rem;font-weight:700}.jg-aj.on{border-color:#f5b301;color:#f5b301}
+.jg-srt-btn{margin:.1rem 0 .4rem}
+.jg-srt-cfg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.jg-srt-l{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--border)}
+.jg-srt-l.fora{opacity:.6}
+.jg-ord{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border-radius:50%;background:var(--surf2);border:1px solid var(--border);font-size:.68rem;font-weight:800}
+.jg-ord:empty{visibility:hidden}
+.jg-li span.jg-ord,.jg-li b.jg-ord{flex:0 0 24px}
+.jg-ic{min-width:36px;min-height:36px;flex-shrink:0;border-radius:8px;border:1px solid var(--border);background:var(--surf2);color:var(--text);cursor:pointer}
+.jg-ic:disabled{opacity:.35;cursor:default}
+.jg-srt-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.5rem}
+.jg-srt-time{min-width:0;border:1px solid var(--border);border-radius:12px;padding:.5rem;background:var(--surf)}
+.jg-srt-j{display:flex;align-items:center;gap:.35rem;width:100%;min-height:44px;margin-top:4px;padding:3px 6px;border-radius:8px;border:1px solid var(--border);background:var(--surf2);color:var(--text);text-align:left;cursor:pointer}
+.jg-srt-j.sel{border-color:#f5b301;box-shadow:inset 0 0 0 2px #f5b301}
+.jg-srt-j em{flex:0 0 26px;font-style:normal;font-size:.6rem;font-weight:800;color:var(--muted)}
+.jg-srt-j span{flex:1;min-width:0;display:flex;flex-direction:column}
+.jg-srt-j b{font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jg-srt-j i{font-style:normal;font-size:.64rem;font-weight:800;color:#d99a00}
+.jg-srt-mv{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
@@ -5557,7 +5590,7 @@ function empateCorte(d){
 const REGRAS = [
   ['Disputa', ['Pontos corridos, com 4 equipes que se enfrentam uma única vez, em confrontos definidos previamente por sorteio.', 'Vitória 3 pontos, empate 1 ponto, derrota 0.', 'As duas equipes melhor classificadas disputam a final, em jogo único. A vencedora é a campeã.']],
   ['Critérios de desempate, na ordem', ['1. Pontos obtidos.', '2. Saldo de gols.', '3. Gols marcados.', '4. Fair Play: cartão amarelo menos 1 ponto; azul menos 2; vermelho indireto (segundo amarelo) menos 3; vermelho direto menos 5; amarelo + vermelho direto menos 5.', '5. Disputa de pênaltis.']],
-  ['Outras regras', ['Jogos de 15 minutos, com intervalo de 5 minutos entre eles.', '7 jogadores em cada equipe.', 'Substituições à vontade, com anuência do árbitro.', 'Goleiros definidos por sorteio antes dos jogos.', 'Tiro inicial definido por sorteio antes dos jogos.', 'Cada time tem um capitão responsável por montar o time.', 'Mínimo de 5 jogadores por time no horário marcado, ou WO = 1×0.', 'Final será decidida por pênaltis.']]
+  ['Outras regras', ['Jogos de 15 minutos, com intervalo de 5 minutos entre eles.', '8 jogadores em cada equipe: 7 na linha e 1 goleiro.', 'Substituições à vontade, com anuência do árbitro.', 'Goleiros definidos por sorteio antes dos jogos.', 'Tiro inicial definido por sorteio antes dos jogos.', 'Cada time tem um capitão responsável por montar o time.', 'Mínimo de 5 jogadores por time no horário marcado, ou WO = 1×0.', 'Final será decidida por pênaltis.']]
 ];
 const legendaRegras = () => '<details class="jg-regras" style="margin:.5rem 0;text-align:left;font-size:.75rem"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-weight:800">!</span><b>Regras e desempates</b></summary><div class="jg-dica" style="margin-top:.4rem">Na tabela: P pontos, J jogos, V vitórias, E empates, D derrotas, SG saldo de gols, GP gols marcados, FP Fair Play.</div>' +
   REGRAS.map(([tit, itens]) => '<div style="margin-top:.5rem"><b>' + tit + '</b>' + itens.map(i => '<div class="jg-dica" style="margin-top:.15rem">' + i + '</div>').join('') + '</div>').join('') + '</details>';
@@ -5914,7 +5947,7 @@ function telaTorneio(){
   const f = JG.form, t = f.torneio, L = LET.slice(0, f.nt), ult = LET[f.nt - 1];
   let h = cab(f.original ? 'Torneio' : 'Novo torneio') + '<div class="jg-sh-b"><label class="jg-lb">Nome do torneio</label><input class="jg-in" maxlength="60" data-jgin="torNome" value="' + esc(t.nome) + '" placeholder="Ex.: Copa de fim de ano">';
   h += '<label class="jg-lb">Data dos jogos (obrigatória)</label><input type="date" id="jgData" class="jg-in" max="' + dataLimite() + '" value="' + esc(f.data) + '" data-jgch="fdata">';
-  h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times</b><span class="jg-dica">de 2 a 4</span></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times</b><span class="jg-dica">de 2 a 4</span></div><button type="button" class="jg-btn jg-grande jg-srt-btn" data-jg="sortear">🎲 Sortear times</button><div class="jg-dica">Ou escolha manualmente:</div>';
   L.forEach(l => { h += '<div class="jg-trow"><input class="jg-in" maxlength="30" data-jgin="torTime" data-l="' + l + '" value="' + esc(t.nomes[l] || '') + '" placeholder="Nome do Time ' + l + '"><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Jogadores (' + f.times[l].length + ')</button></div><div class="jg-chs">' + chips(f.times[l]) + '</div>'; h += '<label class="jg-dica" style="display:block;margin:.3rem 0 .6rem">🧤 Goleiro<select class="jg-in" data-jgch="torGol" data-l="' + l + '">' + opcoesGol((t.gols || {})[l] || '', LET.filter(o => o !== l).reduce((a, o) => a.concat(f.times[o]), [])) + '</select></label>'; });
   h += '<div class="jg-acoes">' + (f.nt < 4 ? '<button class="jg-mini" data-jg="maisTime">＋ Time</button>' : '') + (f.nt > 2 && !f.times[ult].length && !f.partidas.some(p => p.tA === ult || p.tB === ult) ? '<button class="jg-mini" data-jg="menosTime">Remover time</button>' : '') + '</div></div>';
   if (timesDe(f).length >= 2) h += '<div class="jg-bl"><div class="jg-bl-h"><b>Classificação (pontos corridos)</b></div>' + tabelaTorneio(f) + '</div>';
@@ -5940,7 +5973,7 @@ SC.dia = () => {
   if (existe) h += '<div class="jg-aviso warn"><span>Já existe um dia em ' + fmtData(f.data) + '. Ao salvar, ele será substituído.</span><button class="jg-mini" data-jg="carregarExistente">Carregar o existente</button></div>';
   h += (JG.iaBanner ? JG.iaBanner() : '');
   h += '<button class="jg-btn jg-grande jg-ia" data-jg="iaAbrir">✨ Preencher com IA (foto das anotações)</button>';
-  h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times do dia</b><span class="jg-dica">opcional: já preenche as partidas</span></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times do dia</b><span class="jg-dica">opcional: já preenche as partidas</span></div><button type="button" class="jg-btn jg-grande jg-srt-btn" data-jg="sortear">🎲 Sortear times</button><div class="jg-dica">Ou escolha manualmente:</div>';
   LET.slice(0, f.nt).forEach(l => { h += '<div class="jg-trow"><b>Time ' + l + '</b><span class="jg-dica">' + f.times[l].length + '</span><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Selecionar</button></div><div class="jg-chs">' + chips(f.times[l], 'sem jogadores') + '</div>'; });
   h += '<div class="jg-acoes" style="margin:.5rem 0 0">' + (f.nt < 4 ? '<button class="jg-mini" data-jg="maisTime">＋ Time ' + LET[f.nt] + '</button>' : '') + (f.nt > 2 && !f.times[LET[f.nt - 1]].length && !f.partidas.some(p => p.tA === LET[f.nt - 1] || p.tB === LET[f.nt - 1]) ? '<button class="jg-mini" data-jg="menosTime">Remover time ' + LET[f.nt - 1] + '</button>' : '') + '</div></div>';
   h += blocoSel('⏰ Chegaram antes das 7h15 (jogam a 1ª partida)', 'chegaram', f.chegaram) + blocoSel('🚫 Marcou e não foi (MEN, vale pelo dia)', 'men', f.men);
@@ -6017,7 +6050,7 @@ function listaOrdenada(){
   dias.forEach(d => (d.partidas || []).forEach(p => (p.A || []).concat(p.B || []).forEach(n => rec.add(n))));
   const r = JG.roster(); return {rec: r.filter(n => rec.has(n)), outros: r.filter(n => !rec.has(n))};
 }
-const alvoArr = alvo => /^t[A-D]$/.test(alvo) ? JG.form.times[alvo[1]] : (alvo === 'A' || alvo === 'B' || alvo === 'pzmv') ? JG.mf[alvo === 'pzmv' ? 'zmv' : alvo] : JG.form[alvo];
+const alvoArr = alvo => alvo === 'chegada' ? JG.sort.lista : /^t[A-D]$/.test(alvo) ? JG.form.times[alvo[1]] : (alvo === 'A' || alvo === 'B' || alvo === 'pzmv') ? JG.mf[alvo === 'pzmv' ? 'zmv' : alvo] : JG.form[alvo];
 JG.ACTS.sel = d => {
   const alvo = d.alvo, tit = {chegaram: 'Chegaram antes das 7h15', pzmv: 'Zaga menos vazada da partida', men: 'Marcou e não foi', A: 'Jogadores do Time ' + (JG.mf && JG.mf.tA), B: 'Jogadores do Time ' + (JG.mf && JG.mf.tB)}[alvo] || 'Time ' + alvo[1] + ' do dia';
   ir('pick', {alvo, tit});
@@ -6027,11 +6060,11 @@ SC.pick = p => {
   const letraLado = p.alvo === 'A' ? JG.mf.tA : p.alvo === 'B' ? JG.mf.tB : '';
   let {rec, outros} = listaOrdenada();
   if (p.alvo === 'pzmv') { const jogam = new Set(JG.mf.A.concat(JG.mf.B)); rec = rec.filter(n => jogam.has(n)); outros = outros.filter(n => jogam.has(n)); if (!jogam.size) outros = []; }
-  const lin = n => '<label class="jg-li' + (bloq.has(n) ? ' dis' : '') + '" data-nome="' + esc(norm(n)) + '"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '"' + (arr.includes(n) ? ' checked' : '') + (bloq.has(n) ? ' disabled' : '') + '><span>' + esc(n) + '</span><em>' + esc(JG.posDe(n)) + '</em>' + (bloq.has(n) ? '<small>' + (eTime ? 'no time ' + donoRoster(n) : 'no outro time') + '</small>' : (letraLado && donoRoster(n) && donoRoster(n) !== letraLado ? '<small>do time ' + donoRoster(n) + '</small>' : '')) + '</label>';
+  const lin = n => '<label class="jg-li' + (bloq.has(n) ? ' dis' : '') + '" data-nome="' + esc(norm(n)) + '"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '"' + (arr.includes(n) ? ' checked' : '') + (bloq.has(n) ? ' disabled' : '') + '>' + (p.alvo === 'chegada' ? '<b class="jg-ord">' + (arr.includes(n) ? arr.indexOf(n) + 1 : '') + '</b>' : '') + '<span>' + esc(n) + '</span><em>' + esc(JG.posDe(n)) + '</em>' + (bloq.has(n) ? '<small>' + (eTime ? 'no time ' + donoRoster(n) : 'no outro time') + '</small>' : (letraLado && donoRoster(n) && donoRoster(n) !== letraLado ? '<small>do time ' + donoRoster(n) + '</small>' : '')) + '</label>';
   let h = cab(p.tit, '<span class="jg-dica" id="jgCont">' + arr.length + ' selecionado(s)</span>') + '<div class="jg-sh-b">';
   h += '<input type="search" class="jg-in" placeholder="Buscar jogador…" data-jgin="busca" autocomplete="off">';
-  if (p.alvo === 'A' || p.alvo === 'B' || eTime) {
-    h += '<div class="jg-gr">Convidados (jogaram só neste dia)</div>' + arr.filter(JG.ehConvidado).map(n => '<label class="jg-li" data-nome="convidado"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '" checked><span>' + esc(n) + '</span><em>—</em></label>').join('') + '<button class="jg-btn" data-jg="addConv">＋ Convidado</button>';
+  if (p.alvo === 'A' || p.alvo === 'B' || eTime || p.alvo === 'chegada') {
+    h += '<div class="jg-gr">Convidados (jogaram só neste dia)</div>' + arr.filter(JG.ehConvidado).map(n => '<label class="jg-li" data-nome="convidado"><input type="checkbox" data-jg="tg" data-n="' + esc(n) + '" checked>' + (p.alvo === 'chegada' ? '<b class="jg-ord">' + (arr.indexOf(n) + 1) + '</b>' : '') + '<span>' + esc(n) + '</span><em>—</em></label>').join('') + '<button class="jg-btn" data-jg="addConv">＋ Convidado</button>';
   }
   if (rec.length) h += '<div class="jg-gr">Jogaram nos últimos dias</div>' + rec.map(lin).join('');
   h += '<div class="jg-gr">Todos os jogadores</div>' + outros.map(lin).join('');
@@ -6045,11 +6078,13 @@ JG.ACTS.tg = (d, b) => {
   const arr = alvoArr(JG.ui.params.alvo), i = arr.indexOf(d.n);
   if (b.checked && i < 0) arr.push(d.n); else if (!b.checked && i >= 0) arr.splice(i, 1);
   const c = $('jgCont'); if (c) c.textContent = arr.length + ' selecionado(s)';
+  document.querySelectorAll('#jgSheet .jg-li .jg-ord').forEach(o => { const k = arr.indexOf(o.parentNode.querySelector('input').dataset.n); o.textContent = k >= 0 ? k + 1 : ''; });
 };
 JG.ACTS.addConv = () => {
   const usados = [];
   if (JG.form) { Object.keys(JG.form.times || {}).forEach(l => usados.push(...JG.form.times[l])); }
   if (JG.mf) usados.push(...JG.mf.A, ...JG.mf.B);
+  if (JG.ui.params.alvo === 'chegada') usados.push(...JG.sort.lista);
   const arr = alvoArr(JG.ui.params.alvo); arr.push(JG.proxConvidado(usados)); desenhar();
 };
 // checkbox: o clique já alterna; o delegado dispara no click do input
@@ -6530,7 +6565,7 @@ function fmtTel(v){
 const ano = () => JG.anoCad || JG.ano || JG.anoPadrao();
 const apelidosDe = n => ((JG.dados.jogadores[n] || {}).apelidos || []);
 JG.cadFiltro = JG.cadFiltro || 'todos';
-JG.ACTS.jogadores = (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; JG.cadSinal = ''; ir('jog'); carregarSinais(); };
+JG.ACTS.jogadores = (...a) => { if (!JG.admin) { if (JG.semAdmin) JG.semAdmin(); else ir('login'); return; } JG.anoCad = JG.ano || JG.anoPadrao(); JG.ui = {pilha: [], tela: null, params: {}}; JG.cadFiltro = 'todos'; JG.cadMulti = false; JG.cadSinal = ''; ir('jog'); carregarSinais(); JG.carregarNiveis().then(ok => { if (ok && JG.ui.tela === 'jog') JG.redesenhar(); }); };
 /* sinais de acesso de todos os jogadores, só para administradores */
 const SINAIS = [['ativado', '🟢 Ativado pelo usuário'], ['aguardando', '🟡 Aguardando o primeiro acesso'], ['pendente', '🟡 Cadastro aguardando autorização'], ['bloqueado', '🔴 Acesso bloqueado'], ['sem_acesso', '⚪ Sem acesso criado']];
 async function carregarSinais(){
@@ -6560,6 +6595,7 @@ SC.jog = () => {
     '<label class="jg-lb">Situação em ' + ano() + '</label><select class="jg-in" id="cadMSit"><option value="">Manter como está</option><option value="1">Adimplente</option><option value="0">Inadimplente</option><option value="2">Convidado</option></select>' +
     '<label class="jg-lb">Posição</label><select class="jg-in" id="cadMPos"><option value="">Manter como está</option>' + POS.map(p => '<option>' + p + '</option>').join('') + '</select>' +
     '<button class="jg-btn jg-pri jg-grande" data-jg="cadMAplicar" style="margin-top:.6rem">Aplicar aos selecionados</button><div class="jg-erro" id="jgErro"></div></div>';
+  if (!mu) h += '<button class="jg-btn jg-grande" data-jg="niveis">⭐ Níveis dos jogadores (estrelas)</button>';
   const aa = ano(), anosC = JG.anosAba();
   h += '<label class="jg-lb">Ano da situação</label><div class="jg-fls" id="cadAnos">' + anosC.map(a => '<button class="jg-fl' + (a === aa ? ' on' : '') + '" data-jg="cadAno" data-a="' + a + '">' + a + '</button>').join('') + '</div>';
   if (!mu) h += '<details class="jg-novo" id="cadPrep"><summary>Preparar a situação de ' + aa + '</summary><div class="jg-dica" style="margin:.2rem 0 .5rem">Para o começo da temporada. Quem não tem marcação em ' + aa + ' conta como adimplente. Só entram os jogadores que tinham situação ou jogaram em ' + (aa - 1) + '.</div>' +
@@ -6576,7 +6612,7 @@ SC.jog = () => {
   h += L.filter(pass).map(x => '<div class="jg-lj jg-cad' + (mu && JG.cadSel.has(x.n) ? ' sel' : '') + '" data-n="' + esc(x.n) + '" data-nome="' + esc(norm(x.n + ' ' + x.ap.join(' '))) + '">' +
     '<button type="button" class="jg-cad-main" data-jg="' + (mu ? 'cadSel' : 'jogEdit') + '" data-n="' + esc(x.n) + '">' + (mu ? '<span class="jg-ck"></span>' : '') + JG.avatar(x.n) +
     '<span class="jg-cad-n"><b>' + esc(x.n) + '</b>' + (x.ap.length ? '<span class="jg-dica"> “' + x.ap.map(esc).join('”, “') + '”</span>' : '') + (indicadoDe(x.n) ? '<span class="jg-dica" style="display:block">Indicado por ' + esc(indicadoDe(x.n)) + '</span>' : '') + (fs ? '<span class="jg-dica" style="display:block">' + SINAIS.find(o => o[0] === fs)[1] + '</span>' : '') + '</span>' +
-    '<span class="jg-cad-c"><span class="jg-pos">' + esc(x.pos) + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>' + (mu ? '' : flags(x)) + '</div>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
+    '<span class="jg-cad-c">' + (JG.nivelDe(x.n) ? '<span class="jg-nv" title="nível">★' + String(JG.nivelDe(x.n)).replace('.', ',') + '</span>' : '') + '<span class="jg-pos">' + esc(x.pos) + '</span>' + (x.tel ? '<span title="tem telefone">📞</span>' : '') + '</span></button>' + (mu ? '' : flags(x)) + '</div>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
   return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
 };
 JG.cadSel = new Set(); JG.cadMulti = false;
@@ -6632,7 +6668,7 @@ JG.CHG.buscaJ = v => { const q = norm(v); document.querySelectorAll('#jgSheet .j
 
 /* ── ficha ── */
 JG.cad = null;
-JG.ACTS.jogNovo = async () => { await garantirChave(); JG.cad = {novo: true, nome: '', tel: '', travado: false}; ir('jogEd'); };
+JG.ACTS.jogNovo = async () => { await garantirChave(); await JG.carregarNiveis(); JG.cad = {novo: true, nome: '', tel: '', travado: false}; ir('jogEd'); };
 JG.ACTS.jogEdit = async d => {
   const n = d.n, j = JG.dados.jogadores[n] || {}; let tel = '', travado = false;
   if (await garantirChave()) tel = await JG.telDe(n); else if (j.tel) travado = true;
@@ -6640,6 +6676,7 @@ JG.ACTS.jogEdit = async d => {
   if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { const p = (await JG.sbRpc('acessos_listar', {})).perfis.find(x => x.jogador === n); if (p) { email = p.email; conta = p; } } catch (e) {} }
   let situacao = '';
   if (JG.SB && JG.SB.ativo() && JG.eu && JG.eu.admin) { try { situacao = (await JG.sbRpc('acesso_situacao', {jogador: n})).situacao; } catch (e) {} }
+  await JG.carregarNiveis();
   JG.cad = {novo: false, nome: n, tel, travado, email, situacao, conta}; ir('jogEd');
 };
 JG.ACTS.jogNovosIA = () => { JG.cadFiltro = 'novos'; ir('jog'); };
@@ -6678,6 +6715,7 @@ SC.jogEd = () => {
   if (!c.novo) h += '<div class="jg-dica">O nome não pode ser alterado aqui porque está ligado a todas as partidas e estatísticas.</div>';
   h += '<label class="jg-lb">Apelido (separe vários por vírgula)</label><input class="jg-in" id="cadAp" value="' + esc(ap) + '" placeholder="Como aparece na súmula, ex.: Dudu" autocomplete="off">';
   h += '<label class="jg-lb">Posição</label><select class="jg-in" id="cadPos">' + POS.map(p => '<option' + (p === pos ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
+  h += JG.blocoNivelFicha();
   h += '<label class="jg-lb">Indicado para o racha por</label><select class="jg-in" id="cadInd"><option value="">Não informado</option>' +
     [...new Set(JG.roster().concat(j.indicado ? [j.indicado] : []))].filter(x => x !== n).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(x => '<option' + (x === j.indicado ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>';
   h += '<label class="jg-lb">Situação em ' + ano() + '</label><div class="jg-seg tres">' + [[1, 'Adimplente'], [0, 'Inadimplente'], [2, 'Convidado']].map(o => '<label><input type="radio" name="cadAd" value="' + o[0] + '"' + (st === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>' +
@@ -6748,6 +6786,7 @@ JG.ACTS.jogSalvar = async () => {
     if (JG.SB && JG.SB.ativo()) { j.tel = f || ''; } else if (f) { if (!(await garantirChave())) { er.textContent = 'Desbloqueie os telefones com a senha de lançamento.'; return; } j.tel = await cifrar(f, KEY); } else delete j.tel;
   }
   JG.dados.jogadores[nome] = j;
+  JG.salvarNivelFicha(nome);
   (JG.dados.pagos[ano()] = JG.dados.pagos[ano()] || {})[nome] = sit;
   JG.marcarMeta();
   if (JG.iaNovos) JG.iaNovos = JG.iaNovos.filter(x => x !== nome);
@@ -8107,5 +8146,436 @@ A.imprimir = function(){
 window.renderAnalise = A.render;
 })();
 
+/* ══════════════════════════════════════════════════════════════
+   SORTEIO DE TIMES e NÍVEL DOS JOGADORES (estrelas): só administradores
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+const JG = window.JOGOS, I = JG._int;
+if (!I) return;
+const {SC, ir, desenhar, voltar, cab, rod, toast, LET, exigeAdmin} = I;
+const {$, esc, norm} = JG;
+const LS = {niv: 'parebas_niveis', cheg: 'parebas_chegada', hist: 'parebas_sorteios', cfg: 'parebas_sorteio_cfg'};
+const lsLer = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
+const lsGravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const naNuvem = () => !!(JG.SB && JG.SB.ativo());
+function redesenhar(){ const b = document.querySelector('#jgSheet .jg-sh-b'), y = b ? b.scrollTop : 0; desenhar(); const n = document.querySelector('#jgSheet .jg-sh-b'); if (n) n.scrollTop = y; }
+JG.redesenhar = redesenhar;
+
+/* ── estrelas ── */
+JG.niveis = null;   // estrelas em uso (manual ou média dos votos, conforme o critério)
+JG.nivInfo = null;  // {criterio, manual, ajustes, meus, votos, votantes, admins}
+const emVotacao = () => !!(JG.nivInfo && JG.nivInfo.criterio === 'votacao');
+JG.carregarNiveis = async function(){
+  if (!naNuvem()) { JG.niveis = lsLer(LS.niv, {}); JG.nivInfo = {criterio: 'manual'}; return true; }
+  if (!(JG.eu && JG.eu.admin)) { JG.niveis = null; JG.nivInfo = null; return false; }
+  try {
+    const r = await JG.sbRpc('niveis_listar', {}) || {};
+    JG.nivInfo = {criterio: r.criterio || 'manual', manual: r.manual || {}, ajustes: r.ajustes || {}, meus: r.meus || {}, votos: r.votos || {}, votantes: r.votantes || 0, admins: r.admins || 0};
+    JG.niveis = r.niveis || {}; return true;
+  } catch (e) { return false; }
+};
+const nivelDe = n => (JG.niveis && +JG.niveis[n]) || 0;
+JG.nivelDe = nivelDe;
+/* o que o toque nas estrelas altera: o meu voto (votação) ou a nota do jogador (manual) */
+const meuNivel = n => emVotacao() ? +JG.nivInfo.meus[n] || 0 : nivelDe(n);
+JG.definirNivel = async function(n, v){
+  if (!JG.niveis) JG.niveis = {};
+  if (emVotacao()) {
+    const meus = JG.nivInfo.meus, antes = +meus[n] || 0;
+    if (v) meus[n] = v; else delete meus[n];
+    try {
+      const r = await JG.sbRpc('nivel_votar', {jogador: n, estrelas: v});
+      if (r.n) JG.nivInfo.votos[n] = {n: r.n, media: r.media}; else delete JG.nivInfo.votos[n];
+      if (r.nivel) JG.niveis[n] = r.nivel; else delete JG.niveis[n];
+      return true;
+    } catch (e) {
+      if (antes) meus[n] = antes; else delete meus[n];
+      toast('⚠️ Não consegui registrar o voto: ' + (e.message || e), '#e63c41'); return false;
+    }
+  }
+  const antes = nivelDe(n);
+  if (v) JG.niveis[n] = v; else delete JG.niveis[n];
+  if (!naNuvem()) { lsGravar(LS.niv, JG.niveis); return true; }
+  try { await JG.sbRpc('nivel_definir', {jogador: n, estrelas: v}); return true; }
+  catch (e) {
+    if (antes) JG.niveis[n] = antes; else delete JG.niveis[n];
+    toast('⚠️ Não consegui salvar as estrelas de ' + n + ': ' + (e.message || e), '#e63c41'); return false;
+  }
+};
+const fmtN = v => String(v).replace('.', ',');
+/* estrelas só para leitura, com meia estrela (média dos votos) */
+const estrelasFixas = v => '<jg-nota role="img" aria-label="' + fmtN(v) + (v < 2 ? ' estrela' : ' estrelas') + '">' + [1, 2, 3, 4, 5].map(i => '<jg-e' + (v >= i ? ' class="c"' : v >= i - 0.5 ? ' class="m"' : '') + '>★</jg-e>').join('') + '</jg-nota>';
+const ajusteDe = n => (emVotacao() && +((JG.nivInfo.ajustes || {})[n])) || 0;
+function resumoVoto(n){
+  const v = JG.nivInfo && JG.nivInfo.votos && JG.nivInfo.votos[n], e = nivelDe(n);
+  if (ajusteDe(n)) return 'Nota ' + estrelasFixas(e) + ' · ajustada pelo master' + (v ? ' · média ' + Number(v.media).toFixed(1).replace('.', ',') + ' (' + v.n + (v.n === 1 ? ' voto' : ' votos') + ')' : '');
+  if (v) return 'Nota ' + estrelasFixas(e) + ' · média ' + Number(v.media).toFixed(1).replace('.', ',') + ' (' + v.n + (v.n === 1 ? ' voto' : ' votos') + ')';
+  return e ? 'Sem votos, vale a manual ' + estrelasFixas(e) : 'Sem votos';
+}
+const linhaVoto = n => '<span class="jg-dica jg-niv-media" data-n="' + esc(n) + '">' + resumoVoto(n) + '</span>';
+function estrelas(n, v, acao){
+  let h = '<span class="jg-stars" role="group" aria-label="Nível de ' + esc(n) + '">';
+  for (let i = 1; i <= 5; i++) h += '<button type="button" class="jg-st' + (i <= v ? ' on' : '') + '" data-jg="' + acao + '" data-n="' + esc(n) + '" data-v="' + i + '" aria-pressed="' + (i === v) + '" aria-label="' + i + (i > 1 ? ' estrelas' : ' estrela') + '">★</button>';
+  return h + '</span>';
+}
+const pinta = (s, v) => { if (s) s.querySelectorAll('.jg-st').forEach(b => { b.classList.toggle('on', +b.dataset.v <= v); b.setAttribute('aria-pressed', +b.dataset.v === v); }); };
+function selAjuste(n){
+  if (!(emVotacao() && JG.eu && JG.eu.master)) return '';
+  const a = ajusteDe(n);
+  return '<select class="jg-aj' + (a ? ' on' : '') + '" data-jgch="nivAjuste" data-n="' + esc(n) + '" aria-label="Ajustar a nota de ' + esc(n) + '"><option value="">' + (a ? '↩ Voltar à média dos votos' : '✏️ Ajustar nota') + '</option>' +
+    [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(v => '<option value="' + v + '"' + (a === v ? ' selected' : '') + '>' + (a === v ? 'Ajuste: ' : '') + fmtN(v) + (v < 2 ? ' estrela' : ' estrelas') + '</option>').join('') + '</select>';
+}
+function atualizaNota(n){
+  document.querySelectorAll('#jgSheet .jg-niv-media').forEach(e => { if (e.dataset.n === n) e.innerHTML = resumoVoto(n); });
+  document.querySelectorAll('#jgSheet .jg-aj').forEach(e => { if (e.dataset.n === n) e.outerHTML = selAjuste(n); });
+}
+JG.CHG.nivAjuste = async (v, el) => {
+  const n = el.dataset.n; el.disabled = true;
+  try {
+    const r = await JG.sbRpc('nivel_ajustar', {jogador: n, estrelas: +v || 0});
+    if (r.ajuste) JG.nivInfo.ajustes[n] = r.ajuste; else delete JG.nivInfo.ajustes[n];
+    if (!JG.niveis) JG.niveis = {};
+    if (r.nivel) JG.niveis[n] = r.nivel; else delete JG.niveis[n];
+    toast(r.ajuste ? '✅ Nota de ' + n + ' ajustada' : '✅ ' + n + ' voltou à média dos votos');
+  } catch (e) { toast('⚠️ Não consegui ajustar a nota: ' + (e.message || e), '#e63c41'); await JG.carregarNiveis(); }
+  atualizaNota(n);
+};
+JG.ACTS.estrela = async (d, b) => {
+  const n = d.n, v = meuNivel(n) === +d.v ? 0 : +d.v, s = b.closest('.jg-stars');
+  pinta(s, v);
+  const gravou = JG.definirNivel(n, v);
+  if (JG.ui.tela === 'sorteio' && JG.sort.res) { JG.sort.res = null; redesenhar(); }
+  const c = $('nivCont'); if (c) c.textContent = contagem();
+  const ok = await gravou;
+  document.querySelectorAll('#jgSheet .jg-niv-media').forEach(e => { if (e.dataset.n === n) e.innerHTML = resumoVoto(n); });
+  if (c && c.isConnected) c.textContent = contagem();
+  if (!ok) { await JG.carregarNiveis(); redesenhar(); }
+};
+
+/* ── na ficha do jogador ── */
+const nivelFicha = () => JG.cad.estrelas !== undefined ? JG.cad.estrelas : nivelDe(JG.cad.nome);
+JG.blocoNivelFicha = () => {
+  const rot = '<label class="jg-lb">Nível do jogador (estrelas)</label>';
+  if (!JG.niveis) return rot + '<div class="jg-dica">Não consegui carregar as estrelas agora. Feche e abra a ficha de novo.</div>';
+  if (!emVotacao()) return rot + estrelas(JG.cad.nome || '', nivelFicha(), 'fichaEstrela') + '<div class="jg-dica">Usado no sorteio dos times e visível só para administradores. Toque de novo na mesma estrela para limpar.</div>';
+  const n = JG.cad.nome;
+  if (!n || !JG.roster().includes(n)) return rot + '<div class="jg-dica">Critério: votação dos administradores. Salve o cadastro para poder votar.</div>';
+  return rot + '<div class="jg-dica">Critério: votação dos administradores. O seu voto (salva na hora):</div>' + estrelas(n, meuNivel(n), 'estrela') + '<div>' + linhaVoto(n) + '</div>' + selAjuste(n);
+};
+JG.ACTS.fichaEstrela = (d, b) => { const v = nivelFicha() === +d.v ? 0 : +d.v; JG.cad.estrelas = v; pinta(b.closest('.jg-stars'), v); };
+JG.salvarNivelFicha = nome => { const v = JG.cad.estrelas; if (!emVotacao() && v !== undefined && v !== nivelDe(nome)) JG.definirNivel(nome, v); };
+
+/* ── IEG: o mesmo índice do dashboard, com todos os anos ── */
+function mapaIEG(){
+  const m = {};
+  try { const a = aggData(rawData); a.forEach(p => { m[p.nome] = calcIEG(p, a); }); } catch (e) { console.warn('IEG', e); }
+  return m;
+}
+
+/* ── tela com todos os níveis ── */
+const contagem = () => {
+  const t = JG.roster();
+  return emVotacao() ? 'você votou em ' + t.filter(meuNivel).length + ' de ' + t.length : t.filter(nivelDe).length + ' de ' + t.length + ' com estrelas';
+};
+/* jogos por atleta e último ano com um grupo completo, para filtrar quem está ativo */
+function jogosPorAtleta(){
+  const tot = {}, porAno = {};
+  try { rawData.forEach(r => { if (!(r.pj > 0)) return; tot[r.nome] = (tot[r.nome] || 0) + r.pj; (porAno[r.ano] = porAno[r.ano] || new Set()).add(r.nome); }); } catch (e) {}
+  const ano = Object.keys(porAno).map(Number).sort((a, b) => b - a).find(a => porAno[a].size >= 14);
+  return {tot, ano, ativos: ano ? porAno[ano] : new Set()};
+}
+JG.ACTS.niveis = exigeAdmin(async () => {
+  if (!(await JG.carregarNiveis())) { toast('Não consegui carregar as estrelas. Verifique a conexão.', '#e63c41'); return; }
+  JG.nivFiltro = 'todos'; ir('niveis');
+});
+JG.ACTS.nivFiltro = d => { JG.nivFiltro = d.f; desenhar(); };
+JG.CHG.nivCrit = async v => {
+  if (!confirm(v === 'votacao' ? 'Passar para a votação dos administradores? As estrelas passam a ser a média dos votos. Quem não tiver voto mantém a nota manual.' : 'Voltar ao critério manual? As estrelas passam a ser as notas manuais. Os votos ficam guardados.')) { redesenhar(); return; }
+  try { await JG.sbRpc('nivel_criterio_definir', {criterio: v}); toast('✅ Critério salvo: ' + (v === 'votacao' ? 'votação dos administradores' : 'manual')); }
+  catch (e) { toast('⚠️ Não consegui mudar o critério: ' + (e.message || e), '#e63c41'); }
+  await JG.carregarNiveis(); JG.nivFiltro = 'todos'; redesenhar();
+};
+SC.niveis = () => {
+  const vot = emVotacao(), todos = JG.roster(), J = jogosPorAtleta(), sem = todos.filter(n => !meuNivel(n)), ativos = todos.filter(n => J.ativos.has(n));
+  const lista = JG.nivFiltro === 'sem' ? sem : JG.nivFiltro === 'ativos' ? ativos : todos, ieg = mapaIEG();
+  const chip = (k, t) => '<button class="jg-fl' + (JG.nivFiltro === k ? ' on' : '') + '" data-jg="nivFiltro" data-f="' + k + '">' + t + '</button>';
+  let h = cab('Níveis dos jogadores', '<span class="jg-dica" id="nivCont">' + contagem() + '</span>') + '<div class="jg-sh-b">';
+  if (naNuvem()) {
+    h += '<label class="jg-lb">Critério das estrelas</label>';
+    if (JG.eu && JG.eu.master) h += '<div class="jg-seg">' + [['manual', '✍️ Manual'], ['votacao', '🗳️ Votação dos administradores']].map(o => '<label><input type="radio" name="nivCrit" value="' + o[0] + '" data-jgch="nivCrit"' + ((o[0] === 'votacao') === vot ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>';
+    else h += '<div class="jg-dica"><b>' + (vot ? 'Votação dos administradores' : 'Manual') + '</b>, definido pelo administrador master.</div>';
+  }
+  h += '<div class="jg-dica" style="margin:.4rem 0">' + (vot
+    ? JG.nivInfo.votantes + ' de ' + JG.nivInfo.admins + ' administradores já votaram. Toque nas estrelas para dar o seu voto e toque de novo para retirar. A nota do jogador é a média dos votos, de meia em meia estrela. Se ela ficar inadequada, o administrador master pode ajustar, e o ajuste vale até ele voltar à média. O voto de cada um é secreto.'
+    : 'Toque nas estrelas: salva na hora. Visível só para administradores.') + '</div>';
+  h += '<input type="search" class="jg-in" placeholder="Buscar jogador…" data-jgin="buscaJ" autocomplete="off">';
+  h += '<div class="jg-fls">' + chip('todos', 'Todos') + chip('sem', (vot ? 'Sem meu voto' : 'Sem estrelas') + ' <b>' + sem.length + '</b>') + (J.ano ? chip('ativos', 'Jogaram em ' + J.ano + ' <b>' + ativos.length + '</b>') : '') + '</div>';
+  h += lista.map(n => '<div class="jg-lj jg-niv" data-nome="' + esc(norm(n)) + '"><span class="jg-niv-n"><b>' + esc(n) + '</b><span class="jg-dica">' + esc(JG.posDe(n)) + ' · IEG ' + (ieg[n] != null ? ieg[n] : 'sem histórico') + (J.tot[n] ? ' · ' + J.tot[n] + (J.tot[n] === 1 ? ' jogo' : ' jogos') : '') + '</span>' + (vot ? linhaVoto(n) + selAjuste(n) : '') + '</span>' + (vot ? '<span class="jg-voto"><small>seu voto</small>' + estrelas(n, meuNivel(n), 'estrela') + '</span>' : estrelas(n, meuNivel(n), 'estrela')) + '</div>').join('') || '<div class="jg-dica">Nenhum jogador neste filtro.</div>';
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>');
+};
+
+/* ══ sorteio ══ */
+const ORDEM = ['GOL', 'ZAG', 'ALA', 'MEI', 'ATA', '—'];
+const posSorteio = n => { const p = String(JG.posDe(n)).toUpperCase(); return ORDEM.includes(p) ? p : '—'; };
+const embaralha = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const chave = times => times.map(t => t.slice().sort().join(',')).sort().join('|');
+const perms = n => n < 2 ? [[0]] : perms(n - 1).flatMap(p => Array.from({length: n}, (_, i) => p.slice(0, i).concat(n - 1, p.slice(i))));
+
+/* equilíbrio: 1) posições repartidas, 2) defesa e ataque repartidos, 3) soma dos níveis */
+function medir(T){
+  const cont = T.map(t => { const c = {}; t.forEach(j => { c[j.pos] = (c[j.pos] || 0) + 1; }); return c; });
+  const faixa = v => Math.max(...v) - Math.min(...v);
+  let p1 = 0; ['GOL', 'ZAG', 'ALA', 'MEI', 'ATA'].forEach(p => { p1 += Math.max(0, faixa(cont.map(c => c[p] || 0)) - 1); });
+  const p2 = Math.max(0, faixa(cont.map(c => (c.ZAG || 0) + (c.ALA || 0))) - 1) + Math.max(0, faixa(cont.map(c => (c.MEI || 0) + (c.ATA || 0))) - 1);
+  const conta = T.map(t => t.filter(j => !j.semSoma));
+  const soma = conta.map(t => t.reduce((s, j) => s + j.niv, 0));
+  const iguais = conta.every(t => t.length === conta[0].length);
+  const total = conta.reduce((s, t) => s + t.length, 0);
+  const dif = iguais ? faixa(soma) : faixa(soma.map((s, i) => s / (conta[i].length || 1))) * total / T.length;
+  return {p1, p2, dif, c: p1 * 1e8 + p2 * 1e5 + dif};
+}
+/* formas de repartir os goleiros (um por time); com linha desigual, o goleiro vai para o time menor */
+function postos(gols, tam){
+  const vistos = new Set(), out = [];
+  perms(tam.length).forEach(p => {
+    const a = new Array(tam.length).fill(null);
+    gols.forEach((g, i) => { a[p[i]] = g; });
+    const k = a.map(g => g ? g.n : '').join('|');
+    if (!vistos.has(k)) { vistos.add(k); out.push(a); }
+  });
+  const bons = out.filter(a => a.every((g, i) => !g || a.every((h, j) => h || tam[i] <= tam[j])));
+  return bons.length ? bons : out;
+}
+/* jogs = linha; gols = goleiros (no máximo um por time). times/k guardam só a linha, para comparar com o histórico */
+function candidatos(jogs, gols, nt){
+  const achados = new Map(), n = jogs.length;
+  const guarda = (L, a) => {
+    const times = L.map(t => t.map(j => j.n)), k = chave(times), m = medir(L.map((t, i) => a[i] ? [a[i], ...t] : t)), ja = achados.get(k);
+    if (!ja || m.c < ja.m.c - 1e-9 || (m.c <= ja.m.c + 1e-9 && Math.random() < 0.5)) achados.set(k, {k, times, gk: a.map(g => g ? g.n : ''), m});
+  };
+  if (nt === 2 && n <= 18) {                       // dois times: confere todas as divisões possíveis
+    const meta = Math.floor(n / 2), A = [], B = [], opc = postos(gols, [meta, n - meta]);
+    const anda = i => {
+      if (i === n) { opc.forEach(a => guarda([A, B], a)); return; }
+      if (A.length < meta) { A.push(jogs[i]); anda(i + 1); A.pop(); }
+      if (B.length < n - meta && !(n % 2 === 0 && i === 0)) { B.push(jogs[i]); anda(i + 1); B.pop(); }
+    };
+    anda(0);
+  } else {                                          // três ou quatro times: muitas tentativas melhoradas por trocas
+    const base = Math.floor(n / nt), resto = n % nt;
+    for (let r = 0; r < 600; r++) {
+      const ordem = embaralha(ORDEM.slice());
+      const fila = embaralha(jogs.slice()).sort((a, b) => ordem.indexOf(a.pos) - ordem.indexOf(b.pos));
+      const tam = embaralha(Array.from({length: nt}, (_, i) => base + (i < resto ? 1 : 0))), T = tam.map(() => []);
+      let i = 0;
+      fila.forEach(j => { while (T[i].length >= tam[i]) i = (i + 1) % nt; T[i].push(j); i = (i + 1) % nt; });
+      const a = embaralha(postos(gols, tam))[0];
+      const F = T.map((t, x) => a[x] ? [a[x], ...t] : t), ini = a.map(g => g ? 1 : 0);
+      let m = medir(F), mudou = true;
+      while (mudou) {
+        mudou = false;
+        for (let p = 0; p < nt; p++) for (let q = p + 1; q < nt; q++) for (let x = ini[p]; x < F[p].length; x++) for (let y = ini[q]; y < F[q].length; y++) {
+          const u = F[p][x], v = F[q][y]; F[p][x] = v; F[q][y] = u;
+          const m2 = medir(F);
+          if (m2.c < m.c - 1e-9) { m = m2; mudou = true; } else { F[p][x] = u; F[q][y] = v; }
+        }
+      }
+      guarda(F.map((t, x) => t.slice(ini[x])), a);
+    }
+  }
+  return [...achados.values()];
+}
+/* quantos jogadores (presentes nas duas divisões) mudaram de time */
+function mudancas(novo, velho){
+  const nt = Math.max(novo.length, velho.length), onde = new Map();
+  velho.forEach((t, i) => (t || []).forEach(n => onde.set(n, i)));
+  let comuns = 0;
+  const M = Array.from({length: nt}, (_, i) => { const l = new Array(nt).fill(0); (novo[i] || []).forEach(n => { if (onde.has(n)) { l[onde.get(n)]++; comuns++; } }); return l; });
+  const melhor = Math.max(...perms(nt).map(p => p.reduce((s, j, i) => s + M[i][j], 0)));
+  return {comuns, movidos: comuns - melhor};
+}
+/* hist: divisões já usadas, da mais recente para a mais antiga: [{times, peso}] */
+function sortear(jogs, gols, nt, crit, hist, anterior, vistos){
+  const todos = candidatos(jogs, gols, nt), n = jogs.length;
+  const best = todos.reduce((a, b) => b.m.c < a.m.c ? b : a).m;
+  const media = jogs.concat(gols).reduce((s, j) => s + (j.semSoma ? 0 : j.niv), 0) / nt;
+  // com meia estrela em jogo, a folga cai para meia: não aceita 1,5 quando dá para ficar em 0,5
+  const folga = crit === 'ieg' ? Math.max(8, media * 0.02) : jogs.concat(gols).some(j => !j.semSoma && j.niv % 1) ? 0.5 : 1;
+  const faixa = f => todos.filter(x => x.m.p1 === best.p1 && x.m.p2 === best.p2 && x.m.dif <= best.dif + folga * f + 1e-9);
+  const minMov = n >= 8 ? 4 : 2;
+  const difereDoUltimo = x => !anterior || (() => { const d = mudancas(x.times, anterior); return d.comuns < n * 0.6 || d.movidos >= minMov; })();
+  const inedito = x => !vistos.has(x.k) && difereDoUltimo(x) && !hist.some(h => { const d = mudancas(x.times, h.times); return d.comuns >= n * 0.8 && d.movidos < 2; });
+  let pool = faixa(1).filter(inedito), repetiu = false;
+  if (!pool.length) pool = faixa(3).filter(inedito);
+  if (!pool.length) { pool = faixa(1).filter(difereDoUltimo); repetiu = true; }
+  if (!pool.length) { pool = faixa(1); repetiu = true; }
+  const par = {};
+  hist.forEach(h => h.times.forEach(t => { for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const k = [t[i], t[j]].sort().join('\u0001'); par[k] = (par[k] || 0) + h.peso; } }));
+  const rep = x => x.times.reduce((s, t) => { for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) s += par[[t[i], t[j]].sort().join('\u0001')] || 0; return s; }, 0);
+  const rank = pool.map(x => ({x, r: rep(x) + Math.random() * 0.5})).sort((a, b) => a.r - b.r);
+  const escolha = rank[Math.floor(Math.random() * Math.min(rank.length, Math.max(6, Math.ceil(rank.length * 0.1))))].x;
+  const ordem = embaralha(escolha.times.map((_, i) => i));
+  return {k: escolha.k, times: ordem.map(i => (escolha.gk[i] ? [escolha.gk[i]] : []).concat(escolha.times[i])), gk: ordem.map(i => escolha.gk[i]), repetiu};
+}
+JG.sorteioTimes = sortear;
+
+/* divisões que já foram usadas: partidas lançadas e sorteios aplicados neste aparelho */
+function historico(){
+  const out = [], f = JG.form;
+  const junta = (lista, peso, vistas) => { const t = lista.filter(x => x && x.length); if (t.length < 2) return; const k = chave(t); if (vistas.has(k)) return; vistas.add(k); out.push({times: t, peso}); };
+  if (f) junta(LET.map(l => f.times[l]), 1.5, new Set());
+  lsLer(LS.hist, []).slice(0, 8).forEach((h, i) => junta(h.times, 1 / (1 + i * 0.4), new Set()));
+  JG.dados.dias.slice().sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 12).forEach((d, i) => {
+    const vistas = new Set(), peso = 1 / (1 + i * 0.35);
+    if (d.times) junta(Object.values(d.times), peso, vistas);
+    (d.partidas || []).forEach(p => junta([p.A, p.B], peso, vistas));
+  });
+  return out;
+}
+const nivelDoJogo = (linha, crit, gols) => {
+  const ieg = crit === 'ieg' ? mapaIEG() : {};
+  const valor = n => JG.ehConvidado(n) ? null : crit === 'ieg' ? (ieg[n] != null ? ieg[n] : null) : (nivelDe(n) || null);
+  const com = linha.map(valor).filter(v => v != null).sort((a, b) => a - b);
+  const neutro = crit === 'ieg' ? (com.length ? com[Math.floor(com.length / 2)] : 30) : 3;
+  return n => {
+    const gol = gols.includes(n);
+    if (gol && crit === 'ieg') return {n, pos: 'GOL', niv: 0, semSoma: true};   // IEG pesa gols e assistências: não mede goleiro
+    const v = valor(n); return {n, pos: gol ? 'GOL' : posSorteio(n), niv: v != null ? v : neutro, sem: v == null};
+  };
+};
+/* goleiros do sorteio: um campo por time. Quem é GOL no cadastro e chegou entra sozinho; a escolha manual prevalece */
+function goleiros(){
+  const s = JG.sort, reg = s.lista.filter(n => JG.posDe(n) === 'GOL');
+  const usados = new Set(s.gol.slice(0, s.nt).filter((n, i) => n && s.golMan[i]));
+  for (let i = 0; i < s.nt; i++) {
+    if (s.golMan[i]) continue;
+    s.gol[i] = reg.find(n => !usados.has(n)) || '';
+    if (s.gol[i]) usados.add(s.gol[i]);
+  }
+  return s.gol.slice(0, s.nt);
+}
+const assina = (linha, gols) => linha.slice().sort().join('|') + '#' + gols.join('|');
+
+JG.ACTS.sortear = exigeAdmin(async () => {
+  const f = JG.form;
+  await JG.carregarNiveis();
+  const salvo = lsLer(LS.cheg, null), cfg = lsLer(LS.cfg, {});
+  const lista = salvo && salvo.data === f.data && salvo.lista.length ? salvo.lista.slice() : (f.chegaram || []).slice();
+  const mesmo = salvo && salvo.data === f.data;
+  JG.sort = {lista, gol: mesmo && salvo.gol ? salvo.gol.slice() : [], golMan: mesmo && salvo.golMan ? salvo.golMan.slice() : [], crit: cfg.crit === 'ieg' ? 'ieg' : 'estrelas', por: +cfg.por || 7, nt: f.nt, res: null, sel: null, vistos: new Set()};
+  ir('sorteio');
+});
+const guardaCfg = () => lsGravar(LS.cfg, {crit: JG.sort.crit, por: JG.sort.por});
+JG.CHG.srtCrit = v => { JG.sort.crit = v; JG.sort.res = null; guardaCfg(); redesenhar(); };
+JG.CHG.srtNt = v => { JG.sort.nt = +v; JG.sort.res = null; redesenhar(); };
+JG.CHG.srtPor = v => { JG.sort.por = +v; JG.sort.res = null; guardaCfg(); redesenhar(); };
+JG.CHG.srtGol = (v, el) => { const s = JG.sort, i = +el.dataset.i; s.gol[i] = v; s.golMan[i] = true; s.res = null; s.sel = null; redesenhar(); };
+JG.ACTS.srtMarcar = () => ir('pick', {alvo: 'chegada', tit: 'Quem chegou (toque na ordem)'});
+JG.ACTS.srtSobe = d => { const L = JG.sort.lista, i = L.indexOf(d.n); if (i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]]; redesenhar(); };
+JG.ACTS.srtTira = d => { const L = JG.sort.lista, i = L.indexOf(d.n); if (i >= 0) L.splice(i, 1); redesenhar(); };
+
+const rotNivel = (j, crit) => j.semSoma ? 'fora da soma' : j.sem ? 'sem ' + (crit === 'ieg' ? 'histórico' : 'estrelas') : crit === 'ieg' ? 'IEG ' + j.niv : estrelasFixas(j.niv);
+const estrelasSorteio = n => emVotacao() ? '<span class="jg-nv">' + (nivelDe(n) ? estrelasFixas(nivelDe(n)) : 'sem estrelas') + '</span>' : estrelas(n, nivelDe(n), 'estrela');
+function blocoResultado(){
+  const s = JG.sort, f = JG.form, R = s.res, gk = R.gk.filter(Boolean), nivel = nivelDoJogo(R.times.flat().filter(n => !gk.includes(n)), s.crit, gk);
+  const T = R.times.map(t => t.map(nivel).sort((a, b) => ORDEM.indexOf(a.pos) - ORDEM.indexOf(b.pos) || b.niv - a.niv));
+  const conta = T.map(t => t.filter(j => !j.semSoma));
+  const soma = conta.map(t => t.reduce((a, j) => a + j.niv, 0)), media = conta.map((t, i) => t.length ? soma[i] / t.length : 0);
+  const num = v => v.toFixed(1).replace('.', ',');
+  const iguais = conta.every(t => t.length === conta[0].length);
+  const dif = iguais ? Math.max(...soma) - Math.min(...soma) : Math.max(...media) - Math.min(...media);
+  const unid = s.crit === 'ieg' ? (dif === 1 ? ' ponto de IEG' : ' pontos de IEG') : (dif > 0 && dif < 2 ? ' estrela' : ' estrelas');
+  const semGol = R.gk.some(g => !g);
+  let h = '<div id="srtRes"><div class="jg-aviso ' + (R.repetiu || semGol ? 'warn' : 'ok') + '"><span>Diferença entre os times: <b>' + (iguais ? fmtN(dif) : num(dif)) + unid + (iguais ? '' : ' na média') + '</b>.' + (semGol ? ' Há time sem goleiro.' : '') + (R.repetiu ? ' Não há outra divisão equilibrada ainda não usada.' : '') + '</span></div><div class="jg-srt-times">';
+  T.forEach((t, i) => {
+    const l = LET[i], doTime = t.some(j => j.n === s.sel);
+    h += '<div class="jg-srt-time"><div class="jg-bl-h"><b>' + esc(f.torneio ? JG.T.nomeT(f, l) : 'Time ' + l) + '</b></div><div class="jg-dica">' + (t.length - (R.gk[i] ? 1 : 0)) + ' na linha' + (R.gk[i] ? ' + goleiro' : ', sem goleiro') + ' · ' + (s.crit === 'ieg' ? 'IEG médio ' + num(media[i]) : fmtN(soma[i]) + ' estrelas') + '</div>' +
+      t.map(j => '<button type="button" class="jg-srt-j' + (s.sel === j.n ? ' sel' : '') + '" data-jg="srtToca" data-n="' + esc(j.n) + '"><em>' + j.pos + '</em><span><b>' + esc(j.n) + '</b><i>' + rotNivel(j, s.crit) + '</i></span></button>').join('') +
+      (s.sel && !doTime ? '<button type="button" class="jg-mini jg-srt-mv" data-jg="srtMover" data-t="' + i + '">Mover ' + esc(s.sel) + ' para cá</button>' : '') + '</div>';
+  });
+  return h + '</div><div class="jg-dica" style="margin-top:.4rem">Ajuste: toque em um jogador e depois em outro de outro time para trocar os dois. No mesmo time, toque no goleiro e em um jogador de linha para trocar quem vai para o gol.</div></div>';
+}
+SC.sorteio = () => {
+  const s = JG.sort, f = JG.form, gols = goleiros(), gk = gols.filter(Boolean), linha = s.lista.filter(n => !gk.includes(n));
+  const cap = s.nt * s.por, dentro = linha.slice(0, cap), fora = linha.slice(cap);
+  lsGravar(LS.cheg, {data: f.data, lista: s.lista, gol: s.gol, golMan: s.golMan});
+  if (s.res && s.res.base !== assina(dentro, gols)) { s.res = null; s.sel = null; }
+  const ieg = s.crit === 'ieg' ? mapaIEG() : {};
+  const lin = (n, i) => '<div class="jg-srt-l' + (i >= cap ? ' fora' : '') + '"><span class="jg-ord">' + (i + 1) + '</span><span class="jg-niv-n"><b>' + esc(n) + '</b><span class="jg-dica">' + esc(posSorteio(n)) + (s.crit === 'ieg' ? ' · IEG ' + (ieg[n] != null ? ieg[n] : 'sem histórico') : '') + '</span>' +
+    (s.crit === 'estrelas' && JG.niveis && !JG.ehConvidado(n) ? estrelasSorteio(n) : '') + '</span>' +
+    '<button type="button" class="jg-ic" data-jg="srtSobe" data-n="' + esc(n) + '" aria-label="Subir na ordem de chegada"' + (i ? '' : ' disabled') + '>▲</button><button type="button" class="jg-ic" data-jg="srtTira" data-n="' + esc(n) + '" aria-label="Tirar da lista">✕</button></div>';
+  const opc = (de, ate, at) => Array.from({length: ate - de + 1}, (_, i) => '<option' + (de + i === at ? ' selected' : '') + '>' + (de + i) + '</option>').join('');
+  const campoGol = (atual, i) => {
+    const outros = gols.filter((n, k) => n && k !== i), livres = l => l.filter(n => !outros.includes(n));
+    const roster = JG.roster(), cad = livres(roster.filter(n => JG.posDe(n) === 'GOL')), veio = livres(s.lista.filter(n => JG.posDe(n) !== 'GOL')), resto = livres(roster.filter(n => JG.posDe(n) !== 'GOL' && !s.lista.includes(n)));
+    if (atual && !cad.includes(atual) && !veio.includes(atual) && !resto.includes(atual)) veio.unshift(atual);
+    const grupo = (rot, l) => l.length ? '<optgroup label="' + rot + '">' + l.map(n => '<option value="' + esc(n) + '"' + (n === atual ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</optgroup>' : '';
+    return '<div class="jg-srt-g"><label class="jg-lb">Goleiro ' + (i + 1) + '<select class="jg-in" data-jgch="srtGol" data-i="' + i + '"><option value="">Sem goleiro</option>' + grupo('Goleiros cadastrados', cad) + grupo('Quem chegou', veio) + grupo('Outros jogadores', resto) + '</select></label>' +
+      (atual && s.crit === 'estrelas' && JG.niveis && !JG.ehConvidado(atual) ? estrelasSorteio(atual) : '') + '</div>';
+  };
+  let h = cab('Sortear times', '<span class="jg-dica">' + linha.length + ' de linha, ' + gk.length + (gk.length === 1 ? ' goleiro' : ' goleiros') + '</span>') + '<div class="jg-sh-b">';
+  h += '<label class="jg-lb">Nivelar por</label><div class="jg-seg">' + [['estrelas', '⭐ Estrelas'], ['ieg', '📊 IEG']].map(o => '<label><input type="radio" name="srtCrit" value="' + o[0] + '" data-jgch="srtCrit"' + (s.crit === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>';
+  if (s.crit === 'estrelas' && emVotacao()) h += '<div class="jg-dica" style="margin:.35rem 0">Estrelas pela votação dos administradores (média ou ajuste do master).</div>';
+  h += '<div class="jg-srt-cfg"><label class="jg-lb">Times<select class="jg-in" data-jgch="srtNt">' + opc(2, 4, s.nt) + '</select></label><label class="jg-lb">Na linha, por time<select class="jg-in" data-jgch="srtPor">' + opc(4, 11, s.por) + '</select></label></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>🧤 Goleiros</b><span class="jg-dica">1 por time, fora dos ' + cap + '</span></div>' + gols.map(campoGol).join('') + '<div class="jg-dica">' + (s.crit === 'ieg' ? 'No IEG, o goleiro fica fora da soma.' : 'As estrelas do goleiro contam na soma do time.') + ' Quem é GOL no cadastro entra sozinho; se faltar, escolha quem vai para o gol.</div></div>';
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Linha, na ordem de chegada</b><span class="jg-dica">entram os ' + cap + ' primeiros</span></div><button type="button" class="jg-btn jg-grande" data-jg="srtMarcar">＋ Marcar quem chegou (na ordem)</button>';
+  h += dentro.map(lin).join('') + (fora.length ? '<div class="jg-gr">Ficam de fora deste sorteio</div>' + fora.map((n, i) => lin(n, i + cap)).join('') : '') + '</div>';
+  h += '<button type="button" class="jg-btn jg-pri jg-grande" data-jg="srtRodar">🎲 ' + (s.res ? 'Sortear de novo' : 'Sortear times') + '</button><div class="jg-erro" id="jgErro"></div>';
+  if (s.res) h += blocoResultado();
+  return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>' + (s.res ? '<button class="jg-btn jg-pri" data-jg="srtUsar">✅ Usar estes times</button>' : ''));
+};
+JG.ACTS.srtRodar = () => {
+  const s = JG.sort, cap = s.nt * s.por, gols = goleiros(), gk = gols.filter(Boolean), nomes = s.lista.filter(n => !gk.includes(n)).slice(0, cap), er = $('jgErro');
+  er.textContent = '';
+  if (nomes.length < s.nt * 2) { er.textContent = 'Marque pelo menos ' + s.nt * 2 + ' jogadores de linha que chegaram.'; return; }
+  if (s.crit === 'estrelas' && !JG.niveis) { er.textContent = 'Não consegui carregar as estrelas. Feche e abra o sorteio, ou use o IEG.'; return; }
+  const falta = [];
+  if (nomes.length < cap) falta.push('Chegaram ' + nomes.length + ' de linha, menos que ' + cap + '.');
+  if (gk.length < s.nt) falta.push('Há menos goleiros (' + gk.length + ') que times (' + s.nt + ').');
+  if (falta.length && !s.res && !confirm(falta.join(' ') + ' Sortear assim mesmo?')) return;
+  const nivel = nivelDoJogo(nomes, s.crit, gk), ult = lsLer(LS.hist, [])[0];
+  const r = sortear(nomes.map(nivel), gk.map(nivel), s.nt, s.crit, historico(), s.res ? s.res.times : (ult && ult.times), s.vistos);
+  s.vistos.add(r.k);
+  s.res = {times: r.times, gk: r.gk, repetiu: r.repetiu, base: assina(nomes, gols)}; s.sel = null;
+  redesenhar();
+  const el = $('srtRes'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'});
+};
+const moveu = () => { JG.sort.res.repetiu = false; JG.sort.sel = null; redesenhar(); };
+JG.ACTS.srtToca = d => {
+  const s = JG.sort, T = s.res.times, G = s.res.gk, de = n => T.findIndex(t => t.includes(n)), n = d.n, x = s.sel;
+  if (!x || x === n) { s.sel = x === n ? null : n; redesenhar(); return; }
+  const a = de(x), b = de(n);
+  if (a === b) {
+    if (G[a] === x || G[a] === n) { G[a] = G[a] === x ? n : x; moveu(); } else { s.sel = n; redesenhar(); }
+    return;
+  }
+  const eraA = G[a] === x, eraB = G[b] === n;
+  T[a][T[a].indexOf(x)] = n; T[b][T[b].indexOf(n)] = x;
+  if (eraA) G[a] = n;
+  if (eraB) G[b] = x;
+  moveu();
+};
+JG.ACTS.srtMover = d => {
+  const s = JG.sort, T = s.res.times, G = s.res.gk, a = T.findIndex(t => t.includes(s.sel)), b = +d.t;
+  T[a].splice(T[a].indexOf(s.sel), 1); T[b].push(s.sel);
+  if (G[a] === s.sel) { G[a] = ''; if (!G[b]) G[b] = s.sel; }
+  moveu();
+};
+JG.ACTS.srtUsar = () => {
+  const s = JG.sort, f = JG.form, T = s.res.times;
+  if (LET.some(l => (f.times[l] || []).length) && !confirm('Substituir os times já escolhidos por estes?')) return;
+  const G = s.res.gk;
+  LET.forEach((l, i) => { f.times[l] = T[i] ? (G[i] ? [G[i]] : []).concat(T[i].filter(n => n !== G[i])) : []; });
+  f.nt = Math.max(T.length, ...f.partidas.map(p => Math.max(LET.indexOf(p.tA || 'A'), LET.indexOf(p.tB || 'B')) + 1));
+  if (f.torneio) {
+    const g = f.torneio.gols = Object.assign({}, f.torneio.gols || {});
+    LET.forEach((l, i) => { const gol = G[i]; if (gol) g[l] = gol; else if (g[l] && LET.some(o => o !== l && f.times[o].includes(g[l]))) delete g[l]; });
+  }
+  const h = lsLer(LS.hist, []).filter(x => x.data !== f.data); h.unshift({data: f.data, times: LET.slice(0, T.length).map(l => f.times[l].slice())}); lsGravar(LS.hist, h.slice(0, 15));
+  voltar();
+  toast('✅ Times aplicados. Para ajustar, toque em “' + (f.torneio ? 'Jogadores' : 'Selecionar') + '”.' + (f.partidas.length ? ' As partidas já lançadas não mudam.' : ''));
+};
+})();
 </script>
 </body></html>
