@@ -1070,6 +1070,24 @@ html.dark #ptable tbody tr:hover td{background:#1a2560!important}
   #dash{max-width:none!important;padding-left:1.5rem!important;padding-right:1.5rem!important}
   .jg-sheet{max-width:min(1200px,94vw)!important}
 }
+/* computador: do notebook pequeno ao 4K */
+@media screen and (min-width:769px){
+  #hdr-top{flex-wrap:wrap!important}
+  .panel,.panel .card{min-width:0}
+}
+@media screen and (min-width:2200px){html{font-size:137.5%} .jg-sheet{max-width:1600px!important} #dash div:has(>canvas){min-height:540px}}
+@media screen and (min-width:3200px){html{font-size:187.5%} .jg-sheet{max-width:2200px!important} #dash div:has(>canvas){min-height:760px}}
+/* janelas baixas ou estreitas: o cabeçalho rola com a página */
+@media screen and (min-width:769px) and (max-height:650px), screen and (min-width:769px) and (max-width:900px){#dashHeader{position:static!important}}
+/* celular: sem isto a legenda abre presa ao cabeçalho e perde as primeiras linhas */
+@media screen and (max-width:768px){#dashHeader{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* legenda dos scouts no azul das tabelas */
+.leg-wrap .leg-table{display:table!important;width:100%!important;background:transparent!important;border:none!important;border-collapse:collapse!important}
+.leg-wrap .leg-table tr,.leg-wrap .leg-table td{background:var(--surf)!important;border:none!important}
+.leg-wrap .leg-table td{border-bottom:1px solid var(--border)!important}
+.leg-wrap .leg-table th{background:var(--surf2)!important;border:none!important;border-bottom:1px solid var(--border)!important}
+html.dark .leg-wrap .leg-table td,html.dark .leg-wrap .leg-table th{border-bottom:1px solid rgba(255,255,255,.55)!important}
+html.dark .leg-wrap .leg-table td:not(.leg-cod):not(.leg-pts-pos):not(.leg-pts-neg):not(.leg-obs){color:#eef1ff!important}
 </style>
 </head>
 <body>
@@ -2095,6 +2113,18 @@ const TN_MAP={tnRanking:'Ranking',tnAprov:'Aprov',tnDist:'Dist',tnHeat:'Heat',tn
 
 let rawData=[],filteredData=[],charts={},searchQ='',curPage=1;
 const isDark=()=>document.documentElement.classList.contains('dark');
+const escG=()=>innerWidth>=3200?1.7:innerWidth>=2200?1.25:1;
+const fontesAmpliadas=new WeakSet();
+function ampliaGrafico(cfg){
+  const k=escG(); if(k===1) return;
+  const anda=(o,n)=>{ if(!o||typeof o!=='object'||n>7) return;
+    for(const c in o){ const v=o[c];
+      if(c==='font'&&v&&typeof v==='object'&&typeof v.size==='number'){ if(!fontesAmpliadas.has(v)){ o[c]=Object.assign({},v,{size:Math.round(v.size*k)}); fontesAmpliadas.add(o[c]); } }
+      else anda(v,n+1); } };
+  anda(cfg.options,0); ((cfg.data&&cfg.data.datasets)||[]).forEach(d=>anda(d.datalabels,0));
+  const pd=cfg.options&&cfg.options.layout&&cfg.options.layout.padding;
+  if(pd&&typeof pd==='object') for(const c in pd) pd[c]=Math.round(pd[c]*k);
+}
 const gc=()=>({color:isDark()?'#eef1ff':'#0b1233',plugins:{legend:{labels:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}}}},scales:{x:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}},y:{ticks:{color:isDark()?'#8d9be0':'#2b3a8c',font:{size:12}},grid:{color:isDark()?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'}}}});
 /* Gráficos: o rótulo de valor no fim da barra e os nomes longos precisam caber no canvas (celular) */
 function quebraNome(s,max,linhas){
@@ -2123,7 +2153,7 @@ function ajustaGrafico(cfg){
     tk.callback=n<=12 ? (v=>quebraNome(nome(v),15,2)) : (v=>{const s=nome(v);return s.length>15?s.slice(0,14)+'…':s;});
   }
 }
-const mc=(id,cfg)=>{if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;try{ajustaGrafico(cfg);}catch(e){console.warn('ajustaGrafico',e);}charts[id]=new Chart(el,cfg);return charts[id];};
+const mc=(id,cfg)=>{if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;try{ajustaGrafico(cfg);ampliaGrafico(cfg);}catch(e){console.warn('ajustaGrafico',e);}charts[id]=new Chart(el,cfg);return charts[id];};
 const dc=()=>{Object.values(charts).forEach(c=>c&&c.destroy());charts={};};
 const sl=(arr,key)=>{const n=TS[key];return n===0?arr:arr.slice(0,n);};
 
@@ -4953,7 +4983,7 @@ function gerarPDF(modo){
 
 
 window.addEventListener('load',()=>{
-  try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth>768){Chart.defaults.font.size=13;} }catch(e){}
+  try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth>768){Chart.defaults.font.size=Math.round(13*(window.innerWidth>=3200?1.7:window.innerWidth>=2200?1.25:1));} }catch(e){}
   try{ if(window.Chart&&Chart.defaults&&Chart.defaults.font&&window.innerWidth<=768){Chart.defaults.font.size=12;} }catch(e){}
   try{ const found=loadFromStorage(); if(!found) loadEmbedded(); }catch(e){ loadEmbedded(); }
   // Pré-preencher link do Apps Script se não houver vínculo salvo
