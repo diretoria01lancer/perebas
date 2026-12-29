@@ -1077,6 +1077,26 @@ html.dark #ptable tbody tr:hover td{background:#1a2560!important}
 }
 @media screen and (min-width:2200px){html{font-size:137.5%} .jg-sheet{max-width:1600px!important} #dash div:has(>canvas){min-height:540px}}
 @media screen and (min-width:3200px){html{font-size:187.5%} .jg-sheet{max-width:2200px!important} #dash div:has(>canvas){min-height:760px}}
+/* computador: lançamento, sorteio e cadastro usam o monitor inteiro, com as listas em colunas */
+@media screen and (min-width:1000px){
+  .jg-sheet:is([data-tela="dia"],[data-tela="chegLista"],[data-tela="chegPick"],[data-tela="sorteio"],[data-tela="pick"],[data-tela="partida"],[data-tela="jog"],[data-tela="niveis"],[data-tela="acessos"],[data-tela="historico"],[data-tela="iaRev"]){max-width:96vw!important;height:94vh!important}
+  .jg-sheet:is([data-tela="dia"],[data-tela="chegLista"],[data-tela="chegPick"],[data-tela="pick"],[data-tela="partida"],[data-tela="jog"],[data-tela="niveis"],[data-tela="acessos"],[data-tela="historico"]) .jg-sh-b{display:grid;align-content:start;align-items:start;grid-auto-rows:max-content;column-gap:1.5rem}
+  .jg-sheet:is([data-tela="dia"],[data-tela="partida"],[data-tela="acessos"]) .jg-sh-b{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .jg-sheet:is([data-tela="dia"],[data-tela="acessos"]) .jg-sh-b > :not(.jg-bl){grid-column:1/-1}
+  .jg-sheet[data-tela="partida"] .jg-sh-b > :not(.jg-blA,.jg-blB){grid-column:1/-1}
+  .jg-sheet[data-tela="chegLista"] .jg-sh-b{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+  .jg-sheet[data-tela="chegLista"] .jg-sh-b > :not(.jg-chg-l){grid-column:1/-1}
+  .jg-sheet:is([data-tela="chegPick"],[data-tela="pick"]) .jg-sh-b{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .jg-sheet:is([data-tela="chegPick"],[data-tela="pick"]) .jg-sh-b > :not(.jg-li){grid-column:1/-1}
+  .jg-sheet:is([data-tela="jog"],[data-tela="niveis"],[data-tela="historico"]) .jg-sh-b{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+  .jg-sheet:is([data-tela="jog"],[data-tela="niveis"]) .jg-sh-b > :not(.jg-lj){grid-column:1/-1}
+  .jg-sheet[data-tela="historico"] .jg-sh-b > :not(.jg-ac){grid-column:1/-1}
+  .jg-sheet[data-tela="sorteio"] .jg-bl:has(> .jg-srt-l){display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:1.5rem;align-content:start}
+  .jg-sheet[data-tela="sorteio"] .jg-bl:has(> .jg-srt-l) > :not(.jg-srt-l){grid-column:1/-1}
+  .jg-sheet[data-tela="sorteio"] .jg-srt-times{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .jg-sh-f{justify-content:center}
+  .jg-sh-f .jg-btn{max-width:520px}
+}
 /* janelas baixas ou estreitas: o cabeçalho rola com a página */
 @media screen and (min-width:769px) and (max-height:650px), screen and (min-width:769px) and (max-width:900px){#dashHeader{position:static!important}}
 /* celular: sem isto a legenda abre presa ao cabeçalho e perde as primeiras linhas */
@@ -1114,7 +1134,7 @@ jg-e.m{background:linear-gradient(90deg,#f5b301 50%,rgba(140,152,215,.4) 50%);-w
 .jg-chg-l{display:flex;align-items:center;gap:.35rem;padding:.35rem 0;border-bottom:1px solid var(--border)}
 .jg-chg-l.vaga{opacity:.45;padding:.22rem 0}
 .jg-chg-n{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;font-size:.86rem;word-break:break-word}
-.jg-chg-s{font-size:.68rem;color:var(--muted)}.jg-chg-s.ok{color:#5aa81a;font-weight:800}.jg-chg-s.pend{color:#e63c41;font-weight:800}
+.jg-chg-s{font-size:.68rem;color:var(--muted)}.jg-chg-s.ok{color:#5aa81a;font-weight:800}.jg-chg-s.pend{color:#e63c41;font-weight:800}.jg-chg-s.conv{color:#d97706;font-weight:800}.jg-chg-s.vez{color:var(--text);font-weight:700}
 input.jg-chg-h{width:auto;min-width:82px;flex:0 0 auto;min-height:36px;padding:0 4px;margin:0;font-size:16px;text-align:center;color-scheme:dark}
 input.jg-chg-h::-webkit-calendar-picker-indicator{display:none}
 html:not(.dark) input.jg-chg-h{color-scheme:light}
@@ -5855,7 +5875,7 @@ const SC = {};
 function modal(){ return $('jgModal'); }
 function desenhar(){
   const f = SC[JG.ui.tela]; if (!f) return;
-  const sheet = $('jgSheet'); sheet.innerHTML = f(JG.ui.params);
+  const sheet = $('jgSheet'); sheet.dataset.tela = JG.ui.tela; sheet.innerHTML = f(JG.ui.params);
   modal().classList.add('open'); document.body.classList.add('jg-no-scroll');
   const foco = sheet.querySelector('[data-jgfoco]'); if (foco) setTimeout(() => foco.focus(), 30);
 }
@@ -5911,6 +5931,15 @@ function chegRecuperar(f){
   }
   return f;
 }
+/* 1ª partida: adimplentes primeiro, por ordem de chegada; se faltar gente, completam inadimplentes e convidados, também por chegada.
+   Devolve a lista com os k da 1ª partida na frente; o restante segue a ordem de chegada. Goleiros ficam fora desta regra. */
+const chegAdimplente = (n, ano) => !JG.ehConvidado(n) && JG.pagoDe(n, ano) === 1;
+const chegMotivo = (n, ano) => chegAdimplente(n, ano) ? '' : JG.ehConvidado(n) || JG.pagoDe(n, ano) === 2 ? 'convidado' : 'mensalidade pendente';
+function chegPrioridade(nomes, ano, k){
+  const adm = nomes.filter(n => chegAdimplente(n, ano)).slice(0, k);
+  const sel = new Set(adm.concat(nomes.filter(n => !chegAdimplente(n, ano)).slice(0, k - adm.length)));
+  return nomes.filter(n => sel.has(n)).concat(nomes.filter(n => !sel.has(n)));
+}
 function chegDerivar(f){ f.chegaram = uniq(f.chegada.filter(e => chegAntes(e) && !JG.ehConvidado(e.n)).map(e => e.n)); }
 function chegMudou(){ const f = JG.form; f.chegTocada = true; chegDerivar(f); chegGuardar(f); }
 /* dia que já tinha só a marcação de 7h15: esses nomes entram na lista, sem hora */
@@ -5922,7 +5951,7 @@ function chegDaIA(f, ordem, antes){
   antes.forEach(n => { const e = f.chegada.find(x => x.n === n); if (!e) f.chegada.push(chegNova(n, '', 1)); else if (!e.h) e.a = 1; });
   f.chegTocada = true; chegDerivar(f); chegGuardar(f);
 }
-JG.chegada = {linha: chegLinha, iniciar: chegIniciar, mudou: chegMudou, daIA: chegDaIA};
+JG.chegada = {linha: chegLinha, iniciar: chegIniciar, mudou: chegMudou, daIA: chegDaIA, prioridade: chegPrioridade, motivo: chegMotivo};
 
 function blocoChegada(f){
   const L = f.chegada, nl = chegLinha(L).length, gk = L.length - nl, n7 = L.filter(chegAntes).length;
@@ -5932,23 +5961,24 @@ function blocoChegada(f){
 const chegSit = e => e.h || e.a ? (chegAntes(e) ? 'antes das 7h15' : 'depois das 7h15') : 'sem hora';
 SC.chegLista = () => {
   const f = JG.form, L = f.chegada, linha = chegLinha(L), gols = L.filter(e => e.g), por = chegPor(), ano = +f.data.slice(0, 4);
+  const ordem = chegPrioridade(linha.map(e => e.n), ano, 2 * por), jogo1 = new Set(ordem.slice(0, 2 * por)), resto = ordem.slice(2 * por);
+  const vez = n => { if (jogo1.has(n)) return chegAdimplente(n, ano) ? '1ª partida' : '1ª partida, completando'; const k = resto.indexOf(n); return k < por ? '3º time' : k < 2 * por ? '4º time' : 'depois do 4º time'; };
   const lin = (e, ord) => {
-    const i = L.indexOf(e), pend = !JG.ehConvidado(e.n) && JG.pagoDe(e.n, ano) === 0, dn = ' data-n="' + esc(e.n) + '"';
+    const i = L.indexOf(e), motivo = e.g ? '' : chegMotivo(e.n, ano), dn = ' data-n="' + esc(e.n) + '"';
     return '<div class="jg-chg-l"><span class="jg-ord">' + ord + '</span><span class="jg-chg-n"><b>' + esc(e.n) + '</b><span class="jg-chg-s' + (chegAntes(e) ? ' ok' : '') + '">' + chegSit(e) + '</span>' +
-      (pend ? '<span class="jg-chg-s pend">mensalidade pendente</span>' : '') +
+      (e.g ? '' : '<span class="jg-chg-s vez">' + vez(e.n) + '</span>') + (motivo ? '<span class="jg-chg-s ' + (motivo === 'convidado' ? 'conv' : 'pend') + '">' + motivo + '</span>' : '') +
       (e.h ? '' : '<button type="button" class="jg-mini" data-jg="chegAntes"' + dn + '>' + (e.a ? 'Desmarcar 7h15' : 'Marcar antes das 7h15') + '</button>') + '</span>' +
       '<input type="time" class="jg-in jg-chg-h" data-jgch="chegHora" data-i="' + i + '" value="' + esc(e.h) + '" aria-label="Hora de chegada de ' + esc(e.n) + '">' +
       '<button type="button" class="jg-ic" data-jg="chegSobe"' + dn + ' aria-label="Subir na ordem">▲</button>' +
       '<button type="button" class="jg-ic' + (e.g ? ' on' : '') + '" data-jg="chegGol"' + dn + ' aria-label="' + (e.g ? 'Voltar para a linha' : 'Marcar como goleiro') + '">🧤</button>' +
       '<button type="button" class="jg-ic" data-jg="chegTira"' + dn + ' aria-label="Tirar da lista">✕</button></div>';
   };
-  const grupos = {0: '1ª partida: 1º ao ' + por * 2 + 'º', [por * 2]: '3º time: ' + (por * 2 + 1) + 'º ao ' + por * 3 + 'º', [por * 3]: '4º time: ' + (por * 3 + 1) + 'º ao ' + por * 4 + 'º', [por * 4]: 'Depois do 4º time'};
   let h = cab('Lista de chegada', '<span class="jg-dica">' + linha.length + ' de ' + CHEG_VAGAS + '</span>') + '<div class="jg-sh-b">';
   h += '<div class="jg-dica">' + fmtData(f.data) + ' · <b id="chgN7">' + L.filter(chegAntes).length + '</b> antes das 7h15 · ' + gols.length + (gols.length === 1 ? ' goleiro' : ' goleiros') + '</div>';
   if (f.data !== hoje()) h += '<div class="jg-aviso warn"><span>A data não é a de hoje: o horário fica em branco. Informe a hora ou marque quem chegou antes das 7h15.</span></div>';
   h += '<button type="button" class="jg-btn jg-pri jg-grande" style="margin-top:.5rem" data-jg="chegRegistrar">＋ Registrar chegada</button>';
+  h += '<div class="jg-dica" style="margin-top:.5rem">1ª partida: adimplentes primeiro, por ordem de chegada. Se faltar gente, completam inadimplentes e convidados que chegaram antes.</div><div class="jg-gr">Ordem de chegada</div>';
   for (let i = 0; i < Math.max(CHEG_VAGAS, linha.length); i++) {
-    if (grupos[i]) h += '<div class="jg-gr">' + grupos[i] + '</div>';
     h += linha[i] ? lin(linha[i], i + 1) : '<div class="jg-chg-l vaga"><span class="jg-ord">' + (i + 1) + '</span><span class="jg-dica">vaga</span></div>';
   }
   if (gols.length) h += '<div class="jg-gr">🧤 Goleiros (fora da numeração)</div>' + gols.map(e => lin(e, 'G')).join('');
@@ -6150,11 +6180,11 @@ JG.ACTS.salvarDia = async () => {
     dia.torneio = {nome: tor.nome.trim(), nomes: Object.assign({}, tor.nomes), gols, desp: (tor.desp || []).filter(Boolean)};
   }
   if (!tor && f.chegada.length && (f.chegTocada || f.chegBase !== '[]')) dia.chegada = chegLimpa(f.chegada);
-  /* 1ª partida: com lista, valem os primeiros da ordem (pendência financeira perde a vez); sem lista, quem chegou antes das 7h15 */
+  /* 1ª partida: com lista, adimplentes primeiro e depois a ordem de chegada; sem lista, quem chegou antes das 7h15 */
   const p1 = dia.partidas.length ? dia.partidas[0].A.concat(dia.partidas[0].B) : [];
-  const devem = dia.chegada ? chegLinha(dia.chegada).slice(0, 2 * chegPor()).filter(e => JG.ehConvidado(e.n) || JG.pagoDe(e.n, +dia.data.slice(0, 4)) !== 0).map(e => e.n) : dia.chegaram;
+  const devem = dia.chegada ? chegPrioridade(chegLinha(dia.chegada).map(e => e.n), +dia.data.slice(0, 4), 2 * chegPor()).slice(0, 2 * chegPor()) : dia.chegaram;
   const fora = p1.length ? devem.filter(n => !p1.includes(n)) : [];
-  if (fora.length && !confirm((dia.chegada ? 'Pela ordem de chegada, estes deveriam estar na 1ª partida: ' : 'Quem chega antes das 7h15 joga a 1ª partida, mas estes não estão nela: ') + fora.join(', ') + '. Salvar mesmo assim?')) return;
+  if (fora.length && !confirm((dia.chegada ? 'Pela prioridade (adimplentes e depois ordem de chegada), estes deveriam estar na 1ª partida: ' : 'Quem chega antes das 7h15 joga a 1ª partida, mas estes não estão nela: ') + fora.join(', ') + '. Salvar mesmo assim?')) return;
   const outro = JG.dados.dias.find(x => x.data === dia.data && x.data !== f.original);
   if (outro && !confirm('Já existe um dia em ' + fmtData(dia.data) + '. Substituir?')) return;
   if (f.original && f.original !== dia.data) { JG.dados.dias = JG.dados.dias.filter(x => x.data !== f.original); JG.marcarDel(f.original); }
@@ -8704,6 +8734,11 @@ const sincroniza = () => {
 };
 const deLinha = gk => { const s = JG.sort; return s.lista.filter(n => !gk.includes(n) && !(s.golLista && s.golLista.has(n))); };
 
+/* no dia normal, a 1ª partida dá prioridade aos adimplentes; o 3º e o 4º times entram na ordem de chegada, sem sorteio */
+const anoJogo = () => +String(JG.form.data).slice(0, 4);
+const ordemSorteio = gk => { const s = JG.sort, l = deLinha(gk); return s.dia ? JG.chegada.prioridade(l, anoJogo(), 2 * s.por) : l; };
+const soPrimeira = () => JG.sort.dia && JG.sort.nt > 2;
+const marca = (nomes, gols) => assina(nomes, gols) + (soPrimeira() ? '/' + nomes.slice(2 * JG.sort.por).join('|') : '');
 const rotIdade = n => faixaDe(n) ? ' · ' + rotFaixa(n) : '';
 const rotNivel = (j, crit) => j.semSoma ? 'fora da soma' : j.sem ? 'sem ' + (crit === 'ieg' ? 'histórico' : 'estrelas') : crit === 'ieg' ? 'IEG ' + j.niv : estrelasFixas(j.niv);
 const estrelasSorteio = n => emVotacao() ? '<span class="jg-nv">' + (nivelDe(n) ? estrelasFixas(nivelDe(n)) : 'sem estrelas') + '</span>' : estrelas(n, nivelDe(n), 'estrela');
@@ -8712,16 +8747,17 @@ function blocoResultado(){
   const T = R.times.map(t => t.map(nivel).sort((a, b) => ORDEM.indexOf(a.pos) - ORDEM.indexOf(b.pos) || b.niv - a.niv));
   const conta = T.map(t => t.filter(j => !j.semSoma));
   const soma = conta.map(t => t.reduce((a, j) => a + j.niv, 0)), media = conta.map((t, i) => t.length ? soma[i] / t.length : 0);
+  const extra = s.dia && T.length > 2, so = l => extra ? l.slice(0, 2) : l;
   const num = v => v.toFixed(1).replace('.', ',');
-  const iguais = conta.every(t => t.length === conta[0].length);
-  const dif = iguais ? Math.max(...soma) - Math.min(...soma) : Math.max(...media) - Math.min(...media);
+  const iguais = so(conta).every(t => t.length === conta[0].length);
+  const dif = iguais ? Math.max(...so(soma)) - Math.min(...so(soma)) : Math.max(...so(media)) - Math.min(...so(media));
   const unid = s.crit === 'ieg' ? (dif === 1 ? ' ponto de IEG' : ' pontos de IEG') : (dif > 0 && dif < 2 ? ' estrela' : ' estrelas');
   const semGol = R.gk.some(g => !g);
   const linhaT = T.map(t => t.filter(j => !j.gol)), idades = linhaT.map(t => t.filter(j => j.id != null));
   const usaId = s.idade && idades.some(t => t.length);
   const porFaixa = FAIXAS.map((x, k) => idades.map(t => t.filter(j => j.id === k).length));
-  const txtId = !usaId ? '' : porFaixa.every(l => Math.max(...l) - Math.min(...l) <= 1) ? ' Faixas de idade repartidas.' : ' Não deu para repartir todas as faixas de idade por igual.';
-  let h = '<div id="srtRes"><div class="jg-aviso ' + (R.repetiu || semGol ? 'warn' : 'ok') + '"><span>Diferença entre os times: <b>' + (iguais ? fmtN(dif) : num(dif)) + unid + (iguais ? '' : ' na média') + '</b>.' + txtId + (semGol ? ' Há time sem goleiro.' : '') + (R.repetiu ? ' Não há outra divisão equilibrada ainda não usada.' : '') + '</span></div><div class="jg-srt-times">';
+  const txtId = !usaId ? '' : porFaixa.every(l => Math.max(...so(l)) - Math.min(...so(l)) <= 1) ? ' Faixas de idade repartidas.' : ' Não deu para repartir todas as faixas de idade por igual.';
+  let h = '<div id="srtRes"><div class="jg-aviso ' + (R.repetiu || semGol ? 'warn' : 'ok') + '"><span>Diferença entre os times' + (extra ? ' da 1ª partida' : '') + ': <b>' + (iguais ? fmtN(dif) : num(dif)) + unid + (iguais ? '' : ' na média') + '</b>.' + txtId + (semGol ? ' Há time sem goleiro.' : '') + (R.repetiu ? ' Não há outra divisão equilibrada ainda não usada.' : '') + '</span></div><div class="jg-srt-times">';
   T.forEach((t, i) => {
     const l = LET[i], doTime = t.some(j => j.n === s.sel);
     h += '<div class="jg-srt-time"><div class="jg-bl-h"><b>' + esc(f.torneio ? JG.T.nomeT(f, l) : 'Time ' + l) + '</b></div><div class="jg-dica">' + (t.length - (R.gk[i] ? 1 : 0)) + ' na linha' + (R.gk[i] ? ' + goleiro' : ', sem goleiro') + ' · ' + (s.crit === 'ieg' ? 'IEG médio ' + num(media[i]) : fmtN(soma[i]) + ' estrelas') + '</div>' +
@@ -8735,18 +8771,20 @@ function blocoResultado(){
     h += '<table class="jg-cls jg-fxt" style="margin-top:.5rem!important;font-size:.76rem;border-collapse:collapse"><tr><th>Idade (linha)</th>' + T.map((t, i) => '<th>' + esc(f.torneio ? JG.T.nomeT(f, LET[i]) : 'Time ' + LET[i]) + '</th>').join('') + '</tr>' +
       FAIXAS.map((x, k) => tr(x, porFaixa[k])).join('') + (semId.some(Boolean) ? tr('Sem idade', semId) : '') + '</table>';
   }
-  return h + '<div class="jg-dica" style="margin-top:.4rem">Ajuste: toque em um jogador e depois em outro de outro time para trocar os dois. No mesmo time, toque no goleiro e em um jogador de linha para trocar quem vai para o gol.</div></div>';
+  return h + (extra ? '<div class="jg-dica" style="margin-top:.4rem">Só a 1ª partida (times A e B) é sorteada. Os demais times entram por ordem de chegada.</div>' : '') + '<div class="jg-dica" style="margin-top:.4rem">Ajuste: toque em um jogador e depois em outro de outro time para trocar os dois. No mesmo time, toque no goleiro e em um jogador de linha para trocar quem vai para o gol.</div></div>';
 }
 SC.sorteio = () => {
   const s = JG.sort, f = JG.form; sincroniza();
-  const gols = goleiros(), gk = gols.filter(Boolean), linha = deLinha(gk);
-  const cap = s.nt * s.por, dentro = linha.slice(0, cap), fora = linha.slice(cap);
+  const gols = goleiros(), gk = gols.filter(Boolean), linha = ordemSorteio(gk);
+  const cap = s.nt * s.por, dentro = linha.slice(0, cap), fora = linha.slice(cap), jogo1 = soPrimeira() ? dentro.slice(0, 2 * s.por) : dentro;
+  const ano = anoJogo(), chegada = s.dia ? JG.chegada.linha(f.chegada).map(e => e.n) : [], posCheg = n => chegada.indexOf(n) + 1;
   lsGravar(LS.cheg, {data: f.data, lista: s.lista, gol: s.gol, golMan: s.golMan});
-  if (s.res && s.res.base !== assina(dentro, gols)) { s.res = null; s.sel = null; }
+  if (s.res && s.res.base !== marca(dentro, gols)) { s.res = null; s.sel = null; }
   const ieg = s.crit === 'ieg' ? mapaIEG() : {};
-  const lin = (n, i) => '<div class="jg-srt-l' + (i >= cap ? ' fora' : '') + '"><span class="jg-ord">' + (i + 1) + '</span><span class="jg-niv-n"><b>' + esc(n) + '</b><span class="jg-dica">' + esc(posSorteio(n)) + rotIdade(n) + (s.crit === 'ieg' ? ' · IEG ' + (ieg[n] != null ? ieg[n] : 'sem histórico') : '') + '</span>' +
+  const porque = (n, i) => { const m = s.dia ? JG.chegada.motivo(n, ano) : ''; if (!m) return ''; return '<span class="jg-chg-s ' + (m === 'convidado' ? 'conv' : 'pend') + '">' + m + (i < 2 * s.por ? ': completa a 1ª partida' : posCheg(n) <= 2 * s.por ? ': cede a vez a adimplente' : '') + '</span>'; };
+  const lin = (n, i) => '<div class="jg-srt-l' + (i >= cap ? ' fora' : '') + '"><span class="jg-ord">' + (s.dia ? posCheg(n) : i + 1) + '</span><span class="jg-niv-n"><b>' + esc(n) + '</b>' + porque(n, i) + '<span class="jg-dica">' + esc(posSorteio(n)) + rotIdade(n) + (s.crit === 'ieg' ? ' · IEG ' + (ieg[n] != null ? ieg[n] : 'sem histórico') : '') + '</span>' +
     (s.crit === 'estrelas' && JG.niveis && !JG.ehConvidado(n) ? estrelasSorteio(n) : '') + '</span>' +
-    '<button type="button" class="jg-ic" data-jg="srtSobe" data-n="' + esc(n) + '" aria-label="Subir na ordem de chegada"' + (i ? '' : ' disabled') + '>▲</button><button type="button" class="jg-ic" data-jg="srtTira" data-n="' + esc(n) + '" aria-label="Tirar da lista">✕</button></div>';
+    '<button type="button" class="jg-ic" data-jg="srtSobe" data-n="' + esc(n) + '" aria-label="Subir na ordem de chegada"' + ((s.dia ? posCheg(n) > 1 : i) ? '' : ' disabled') + '>▲</button><button type="button" class="jg-ic" data-jg="srtTira" data-n="' + esc(n) + '" aria-label="Tirar da lista">✕</button></div>';
   const opc = (de, ate, at) => Array.from({length: ate - de + 1}, (_, i) => '<option' + (de + i === at ? ' selected' : '') + '>' + (de + i) + '</option>').join('');
   const campoGol = (atual, i) => {
     const outros = gols.filter((n, k) => n && k !== i), livres = l => l.filter(n => !outros.includes(n));
@@ -8759,13 +8797,14 @@ SC.sorteio = () => {
   let h = cab('Sortear times', '<span class="jg-dica">' + linha.length + ' de linha, ' + gk.length + (gk.length === 1 ? ' goleiro' : ' goleiros') + '</span>') + '<div class="jg-sh-b">';
   h += '<label class="jg-lb">Nivelar por</label><div class="jg-seg">' + [['estrelas', '⭐ Estrelas'], ['ieg', '📊 IEG']].map(o => '<label><input type="radio" name="srtCrit" value="' + o[0] + '" data-jgch="srtCrit"' + (s.crit === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>').join('') + '</div>';
   if (s.crit === 'estrelas' && emVotacao()) h += '<div class="jg-dica" style="margin:.35rem 0">Estrelas pela votação dos administradores (média ou ajuste do master).</div>';
-  const semIdade = dentro.filter(n => !faixaDe(n)).length;
+  const semIdade = jogo1.filter(n => !faixaDe(n)).length;
   h += '<label class="jg-chk"><input type="checkbox" data-jgch="srtIdade"' + (s.idade ? ' checked' : '') + '> Equilibrar a idade dos times</label>';
-  if (s.idade && dentro.length && semIdade) h += '<div class="jg-dica">' + (semIdade === dentro.length ? 'Nenhum jogador de linha com idade informada: a idade não entra neste sorteio. Preencha em Níveis dos jogadores ou na ficha.' : semIdade + ' de ' + dentro.length + ' de linha sem idade informada: ficam fora da conta de idade.') + '</div>';
+  if (s.idade && jogo1.length && semIdade) h += '<div class="jg-dica">' + (semIdade === jogo1.length ? 'Nenhum jogador de linha com idade informada: a idade não entra neste sorteio. Preencha em Níveis dos jogadores ou na ficha.' : semIdade + ' de ' + jogo1.length + ' de linha sem idade informada: ficam fora da conta de idade.') + '</div>';
   h += '<div class="jg-srt-cfg"><label class="jg-lb">Times<select class="jg-in" data-jgch="srtNt">' + opc(2, 4, s.nt) + '</select></label><label class="jg-lb">Na linha, por time<select class="jg-in" data-jgch="srtPor">' + opc(4, 11, s.por) + '</select></label></div>';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>🧤 Goleiros</b><span class="jg-dica">1 por time, fora dos ' + cap + '</span></div>' + gols.map(campoGol).join('') + '<div class="jg-dica">' + (s.crit === 'ieg' ? 'No IEG, o goleiro fica fora da soma.' : 'As estrelas do goleiro contam na soma do time.') + ' Quem é GOL no cadastro entra sozinho; se faltar, escolha quem vai para o gol.</div></div>';
-  h += '<div class="jg-bl"><div class="jg-bl-h"><b>Linha, na ordem de chegada</b><span class="jg-dica">entram os ' + cap + ' primeiros</span></div><button type="button" class="jg-btn jg-grande" data-jg="srtMarcar">' + (s.dia ? '📋 Abrir a lista de chegada' : '＋ Marcar quem chegou (na ordem)') + '</button>';
-  h += dentro.map(lin).join('') + (fora.length ? '<div class="jg-gr">Ficam de fora deste sorteio</div>' + fora.map((n, i) => lin(n, i + cap)).join('') : '');
+  h += '<div class="jg-bl"><div class="jg-bl-h"><b>' + (s.dia ? 'Linha para o sorteio' : 'Linha, na ordem de chegada') + '</b><span class="jg-dica">' + (s.dia ? 'adimplentes primeiro' : 'entram os ' + cap + ' primeiros') + '</span></div>' + (s.dia ? '<div class="jg-dica" style="margin-bottom:.4rem">1ª partida: adimplentes, por ordem de chegada. Se faltar gente, completam inadimplentes e convidados que chegaram antes. O número é a posição na chegada.</div>' : '') + '<button type="button" class="jg-btn jg-grande" data-jg="srtMarcar">' + (s.dia ? '📋 Abrir a lista de chegada' : '＋ Marcar quem chegou (na ordem)') + '</button>';
+  const trecho = (rot, de, ate) => dentro.length > de ? '<div class="jg-gr">' + rot + '</div>' + dentro.slice(de, ate).map((n, i) => lin(n, i + de)).join('') : '';
+  h += (s.dia ? trecho('1ª partida', 0, 2 * s.por) + trecho('3º time, por ordem de chegada', 2 * s.por, 3 * s.por) + trecho('4º time, por ordem de chegada', 3 * s.por, 4 * s.por) : dentro.map(lin).join('')) + (fora.length ? '<div class="jg-gr">Ficam de fora deste sorteio</div>' + fora.map((n, i) => lin(n, i + cap)).join('') : '');
   if (s.dia && s.excl.size) h += '<div class="jg-gr">Tirados deste sorteio (toque para voltar)</div><div class="jg-acoes">' + [...s.excl].map(n => '<button type="button" class="jg-mini" data-jg="srtVolta" data-n="' + esc(n) + '">' + esc(n) + '</button>').join('') + '</div>';
   h += '</div>';
   h += '<button type="button" class="jg-btn jg-pri jg-grande" data-jg="srtRodar">🎲 ' + (s.res ? 'Sortear de novo' : 'Sortear times') + '</button><div class="jg-erro" id="jgErro"></div>';
@@ -8773,18 +8812,23 @@ SC.sorteio = () => {
   return h + '</div>' + rod('<button class="jg-btn" data-jg="voltar">Fechar</button>' + (s.res ? '<button class="jg-btn jg-pri" data-jg="srtUsar">✅ Usar estes times</button>' : ''));
 };
 JG.ACTS.srtRodar = () => {
-  const s = JG.sort, cap = s.nt * s.por, gols = goleiros(), gk = gols.filter(Boolean), nomes = deLinha(gk).slice(0, cap), er = $('jgErro');
+  const s = JG.sort, cap = s.nt * s.por, gols = goleiros(), gk = gols.filter(Boolean), nomes = ordemSorteio(gk).slice(0, cap), er = $('jgErro');
   er.textContent = '';
   if (nomes.length < s.nt * 2) { er.textContent = 'Marque pelo menos ' + s.nt * 2 + ' jogadores de linha que chegaram.'; return; }
   if (s.crit === 'estrelas' && !JG.niveis) { er.textContent = 'Não consegui carregar as estrelas. Feche e abra o sorteio, ou use o IEG.'; return; }
+  const extra = soPrimeira();
+  if (extra && nomes.length < 2 * s.por + s.nt - 2) { er.textContent = 'Para ' + s.nt + ' times, a lista precisa de mais de ' + 2 * s.por + ' jogadores de linha. Sorteie 2 times.'; return; }
   const falta = [];
   if (nomes.length < cap) falta.push('Chegaram ' + nomes.length + ' de linha, menos que ' + cap + '.');
   if (gk.length < s.nt) falta.push('Há menos goleiros (' + gk.length + ') que times (' + s.nt + ').');
   if (falta.length && !s.res && !confirm(falta.join(' ') + ' Sortear assim mesmo?')) return;
   const nivel = nivelDoJogo(nomes, s.crit, gk), ult = lsLer(LS.hist, [])[0];
-  const r = sortear(nomes.map(nivel), gk.map(nivel), s.nt, s.crit, historico(), s.res ? s.res.times : (ult && ult.times), s.vistos);
+  const antes = s.res ? s.res.times : (ult && ult.times);
+  const r = extra ? sortear(nomes.slice(0, 2 * s.por).map(nivel), gk.slice(0, 2).map(nivel), 2, s.crit, historico(), antes && antes.slice(0, 2), s.vistos)
+    : sortear(nomes.map(nivel), gk.map(nivel), s.nt, s.crit, historico(), antes, s.vistos);
+  if (extra) for (let i = 2; i < s.nt; i++) { const g = gk[i] || ''; r.times[i] = (g ? [g] : []).concat(nomes.slice(i * s.por, (i + 1) * s.por)); r.gk[i] = g; }
   s.vistos.add(r.k);
-  s.res = {times: r.times, gk: r.gk, repetiu: r.repetiu, base: assina(nomes, gols)}; s.sel = null;
+  s.res = {times: r.times, gk: r.gk, repetiu: r.repetiu, base: marca(nomes, gols)}; s.sel = null;
   redesenhar();
   const el = $('srtRes'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'});
 };
