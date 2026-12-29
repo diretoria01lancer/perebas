@@ -517,6 +517,7 @@ details.jg-mes > summary{padding:.75rem .85rem;font-weight:800;cursor:pointer;mi
 .jg-acoes{display:flex;gap:.4rem;margin-left:auto}
 .jg-lin{font-size:.74rem;line-height:1.5;margin:.15rem 0}
 .jg-p{border:1px solid var(--border);border-radius:10px;padding:.5rem .65rem;margin:.45rem 0;background:var(--surf2)}
+.jg-obs{margin:.3rem 0 .1rem}
 .jg-p-h{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.25rem}
 .jg-res{white-space:nowrap;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid var(--border)}
 .jg-res.jr-A{color:#0ea5e9;border-color:#0ea5e988}.jg-res.jr-B{color:#f97316;border-color:#f9731688}.jg-res.jr-E{color:#a3a3a3}.jg-res.jr-N{color:#e63c41}
@@ -5378,7 +5379,7 @@ JG.normalizar = function(j){
   d.aplicados = Array.isArray(j.aplicados) ? j.aplicados.map(Number) : [];
   d.dias = (Array.isArray(j.dias) ? j.dias : []).filter(x => x && JG.dataValida(x.data)).map(x => ({
     data: x.data, chegaram: x.chegaram || [], men: x.men || [], chegada: Array.isArray(x.chegada) ? x.chegada.filter(e => e && e.n).map(e => Object.assign({}, e)) : [],
-    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, p.fim ? {fim: 1} : {}, p.wo ? {wo: 1} : {}, p.golA ? {golA: String(p.golA)} : {}, p.golB ? {golB: String(p.golB)} : {}, p.nA ? {nA: String(p.nA), nB: String(p.nB || '')} : {}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {}, p.id ? {id: String(p.id), c: +p.c || 0} : {})),
+    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, p.fim ? {fim: 1} : {}, p.wo ? {wo: 1} : {}, p.golA ? {golA: String(p.golA)} : {}, p.golB ? {golB: String(p.golB)} : {}, p.nA ? {nA: String(p.nA), nB: String(p.nB || '')} : {}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {}, p.id ? {id: String(p.id), c: +p.c || 0} : {}, p.por ? {por: String(p.por).slice(0, 40)} : {}, p.ed ? {ed: String(p.ed).slice(0, 40)} : {})),
     _times: x.times, _torneio: x.torneio,
     _zmvDia: x.zmv || []
   , ...(x.sync ? {sync: x.sync} : {})})).map(x => { // formato antigo (ZMV por dia) passa para a 1ª partida
@@ -5386,7 +5387,7 @@ JG.normalizar = function(j){
     delete x._zmvDia;
     const tm = {}; ['A', 'B', 'C', 'D'].forEach(l => { const a = x._times && Array.isArray(x._times[l]) ? x._times[l] : []; if (a.length) tm[l] = a.slice(); });
     delete x._times; if (Object.keys(tm).length) x.times = tm;
-    if (x._torneio && typeof x._torneio === 'object') x.torneio = {nome: String(x._torneio.nome || 'Torneio'), nomes: Object.assign({}, x._torneio.nomes), gols: Object.assign({}, x._torneio.gols), desp: (x._torneio.desp || []).slice()};
+    if (x._torneio && typeof x._torneio === 'object') x.torneio = {nome: String(x._torneio.nome || 'Torneio'), nomes: Object.assign({}, x._torneio.nomes), gols: Object.assign({}, x._torneio.gols), desp: (x._torneio.desp || []).slice(), ...(x._torneio.por ? {por: String(x._torneio.por).slice(0, 40)} : {})};
     delete x._torneio;
     return x;
   }).sort((a, b) => a.data < b.data ? -1 : 1);
@@ -5711,10 +5712,12 @@ function blocoTorneios(ano){
   let h = '<div class="jg-sec' + (ts.length ? '' : ' jg-adm') + '"><div class="jg-sec-h"><b>🏆 Torneios de ' + ano + '</b><button class="jg-btn jg-pri jg-adm" data-jg="novoTorneio">＋ Novo torneio</button></div>';
   ts.forEach(d => {
     const c = campeao(d);
-    h += '<div class="jg-dia"><div class="jg-dia-h"><b>' + esc(d.torneio.nome) + '</b><span class="jg-dica">' + fmtData(d.data) + (c ? ' · Campeão: ' + esc(c) : ' · em andamento') + '</span><span class="jg-adm jg-acoes"><button class="jg-mini" data-jg="editarDia" data-d="' + d.data + '">Abrir</button></span></div>' + tabelaTorneio(d) + destaquesTorneio(d) + '</div>';
+    h += '<div class="jg-dia"><div class="jg-dia-h"><b>' + esc(d.torneio.nome) + '</b><span class="jg-dica">' + fmtData(d.data) + (c ? ' · Campeão: ' + esc(c) : ' · em andamento') + '</span><span class="jg-adm jg-acoes"><button class="jg-mini" data-jg="editarDia" data-d="' + d.data + '">Abrir</button></span></div>' + JG.obsTor(d.torneio) + tabelaTorneio(d) + destaquesTorneio(d) + '</div>';
   });
   return h + '</div>';
 }
+JG.obsPor = p => (p && (p.por || p.ed)) ? '<div class="jg-dica jg-obs">📝 Obs.: ' + [p.por ? 'lançada por ' + esc(p.por) : '', p.ed ? 'alterada por ' + esc(p.ed) : ''].filter(Boolean).join(' · ') + '</div>' : '';
+JG.obsTor = t => (t && t.por) ? '<div class="jg-dica jg-obs">📝 Obs.: torneio lançado por ' + esc(t.por) + '</div>' : '';
 JG.T = {nomeT, timesDe, classificacao, paresFaltando, campeao, tabelaTorneio, destaquesTorneio, empateCorte};
 function resumoAno(ano){
   const dias = JG.diasDoAno(ano), P = JG.agregar(dias);
@@ -5832,14 +5835,14 @@ function listaPartidas(ano){
     ds.forEach(d => {
       const jogs = new Set(); d.partidas.forEach(p => (p.A || []).concat(p.B || []).forEach(n => jogs.add(n)));
       h += '<div class="jg-dia"><div class="jg-dia-h"><b>' + diaSemana(d.data) + ' ' + fmtData(d.data) + (d.torneio ? ' · 🏆 ' + esc(d.torneio.nome) : '') + '</b><span class="jg-dica">' + d.partidas.length + ' partida(s) · ' + jogs.size + ' jogadores</span>' +
-        '<span class="jg-adm jg-acoes"><button class="jg-mini" data-jg="editarDia" data-d="' + d.data + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirDia" data-d="' + d.data + '">Excluir</button></span></div>';
+        '<span class="jg-adm jg-acoes"><button class="jg-mini" data-jg="editarDia" data-d="' + d.data + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirDia" data-d="' + d.data + '">Excluir</button></span></div>' + JG.obsTor(d.torneio);
       const lst = (rot, a) => (a && a.length) ? '<div class="jg-lin"><b>' + rot + ':</b> ' + a.map(esc).join(', ') + '</div>' : '';
       h += ((d.chegada || []).length ? '<details class="jg-chg-h-d"><summary>📋 Lista de chegada (' + d.chegada.length + ')</summary><div class="jg-lin">' + (() => { let k = 0; return d.chegada.map(e => (e.g ? '🧤 ' : (++k) + 'º ') + esc(e.n) + (e.h ? ' ' + e.h : '')).join(' · '); })() + '</div></details>' : '') + lst('⏰ Antes das 7h15', d.chegaram) + lst('🚫 Marcou e não foi', d.men) + Object.keys(d.times || {}).sort().map(l => { const g = d.torneio && d.torneio.gols && d.torneio.gols[l]; return lst('👥 ' + esc(nomeT(d, l)), g ? ['🧤 ' + g].concat(d.times[l].filter(n => n !== g)) : d.times[l]); }).join('');
       d.partidas.forEach((p, i) => {
         const [ga, gb] = placar(p), pl = (ga + gb) ? ga + ' × ' + gb : '';
         h += '<div class="jg-p"><div class="jg-p-h"><b>' + (p.fim ? '🏆 Final' : 'Jogo ' + (p.n || i + 1)) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + (p.wo ? ' (WO)' : '') + '</span>' + (pl ? '<span class="jg-pl">' + pl + '</span>' : '') + (p.pen ? '<span class="jg-dica">🥅 Pênaltis: ' + esc(p.pen === 'A' ? (p.nA || 'Time ' + (p.tA || 'A')) : (p.nB || 'Time ' + (p.tB || 'B'))) + '</span>' : '') + '</div>' +
           '<div class="jg-times"><div class="jg-t jg-tA"><b>' + esc(p.nA || p.tA || 'A') + '</b> ' + (p.A || []).map(esc).join(', ') + '</div><div class="jg-t jg-tB"><b>' + esc(p.nB || p.tB || 'B') + '</b> ' + (p.B || []).map(esc).join(', ') + '</div></div>' +
-          '<div class="jg-evs">' + chipsEv(p) + '</div>' + ((p.zmv || []).length ? '<div class="jg-lin">🛡️ <b>Zaga menos vazada:</b> ' + p.zmv.map(esc).join(', ') + '</div>' : '') + '</div>';
+          '<div class="jg-evs">' + chipsEv(p) + '</div>' + ((p.zmv || []).length ? '<div class="jg-lin">🛡️ <b>Zaga menos vazada:</b> ' + p.zmv.map(esc).join(', ') + '</div>' : '') + JG.obsPor(p) + '</div>';
       });
       h += '</div>';
     });
@@ -6142,7 +6145,7 @@ function blocoDesempate(f){
 }
 function telaTorneio(){
   const f = JG.form, t = f.torneio, L = LET.slice(0, f.nt), ult = LET[f.nt - 1];
-  let h = cab(f.original ? 'Torneio' : 'Novo torneio') + '<div class="jg-sh-b"><label class="jg-lb">Nome do torneio</label><input class="jg-in" maxlength="60" data-jgin="torNome" value="' + esc(t.nome) + '" placeholder="Ex.: Copa de fim de ano">';
+  let h = cab(f.original ? 'Torneio' : 'Novo torneio') + '<div class="jg-sh-b"><label class="jg-lb">Nome do torneio</label><input class="jg-in" maxlength="60" data-jgin="torNome" value="' + esc(t.nome) + '" placeholder="Ex.: Copa de fim de ano">' + JG.obsTor(t);
   h += '<label class="jg-lb">Data dos jogos (obrigatória)</label><input type="date" id="jgData" class="jg-in" max="' + dataLimite() + '" value="' + esc(f.data) + '" data-jgch="fdata">';
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>👥 Times</b><span class="jg-dica">de 2 a 4</span></div><button type="button" class="jg-btn jg-grande jg-srt-btn" data-jg="sortear">🎲 Sortear times</button><div class="jg-dica">Ou escolha manualmente:</div>';
   L.forEach(l => { h += '<div class="jg-trow"><input class="jg-in" maxlength="30" data-jgin="torTime" data-l="' + l + '" value="' + esc(t.nomes[l] || '') + '" placeholder="Nome do Time ' + l + '"><button class="jg-mini" data-jg="sel" data-alvo="t' + l + '">Jogadores (' + f.times[l].length + ')</button></div><div class="jg-chs">' + chips(f.times[l]) + '</div>'; h += '<label class="jg-dica" style="display:block;margin:.3rem 0 .6rem">🧤 Goleiro<select class="jg-in" data-jgch="torGol" data-l="' + l + '">' + opcoesGol((t.gols || {})[l] || '', LET.filter(o => o !== l).reduce((a, o) => a.concat(f.times[o]), [])) + '</select></label>'; });
@@ -6151,7 +6154,7 @@ function telaTorneio(){
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Jogos</b><span class="jg-dica">' + f.partidas.length + '</span></div>';
   f.partidas.forEach((p, i) => {
     const [ga, gb] = JG.placar(p);
-    h += '<div class="jg-p"><div class="jg-p-h"><b>' + (p.fim ? '🏆 Final' : 'Jogo ' + (i + 1)) + '</b><span class="jg-dica">' + esc(nomeT(f, p.tA)) + ' ' + ga + ' × ' + gb + ' ' + esc(nomeT(f, p.tB)) + '</span></div><div class="jg-acoes"><button class="jg-mini" data-jg="editarPartida" data-i="' + i + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirPartida" data-i="' + i + '">Excluir</button></div></div>';
+    h += '<div class="jg-p"><div class="jg-p-h"><b>' + (p.fim ? '🏆 Final' : 'Jogo ' + (i + 1)) + '</b><span class="jg-dica">' + esc(nomeT(f, p.tA)) + ' ' + ga + ' × ' + gb + ' ' + esc(nomeT(f, p.tB)) + '</span></div>' + JG.obsPor(p) + '<div class="jg-acoes"><button class="jg-mini" data-jg="editarPartida" data-i="' + i + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirPartida" data-i="' + i + '">Excluir</button></div></div>';
   });
   const falta = paresFaltando(f), temFinal = f.partidas.some(p => p.fim);
   if (timesDe(f).length < 2) h += '<div class="jg-dica">Escolha os jogadores de pelo menos dois times para liberar os jogos.</div>';
@@ -6179,7 +6182,7 @@ SC.dia = () => {
   h += '<div class="jg-bl"><div class="jg-bl-h"><b>Partidas do dia</b><span class="jg-dica">' + f.partidas.length + '</span></div>';
   if (!f.partidas.length) h += '<div class="jg-dica">Nenhuma partida ainda.</div>';
   f.partidas.forEach((p, i) => {
-    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + (p.wo ? ' (WO)' : '') + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' +
+    h += '<div class="jg-p"><div class="jg-p-h"><b>Jogo ' + (i + 1) + '</b><span class="jg-res jr-' + (p.res || 'N') + '">' + esc(JG.resTxt(p.res, p)) + (p.wo ? ' (WO)' : '') + '</span><span class="jg-dica">' + (p.tA || 'A') + ' × ' + (p.tB || 'B') + ' · ' + (p.A || []).length + ' × ' + (p.B || []).length + ' jogadores</span>' + (p.pen ? '<span class="jg-dica">🥅 pênaltis: ' + (p.pen === 'A' ? p.tA || 'A' : p.tB || 'B') + '</span>' : '') + '</div>' + JG.obsPor(p) +
       '<div class="jg-acoes"><button class="jg-mini" data-jg="editarPartida" data-i="' + i + '">Editar</button><button class="jg-mini jg-perigo" data-jg="excluirPartida" data-i="' + i + '">Excluir</button></div></div>';
   });
   h += '<button class="jg-btn jg-grande" data-jg="novaPartida">＋ Nova partida</button></div>';
@@ -6204,7 +6207,7 @@ JG.ACTS.salvarDia = async () => {
   const sem = f.partidas.findIndex(p => !(p.A || []).length || !(p.B || []).length || !p.res);
   if (sem >= 0) return err('O jogo ' + (sem + 1) + ' precisa ter jogadores nos dois times e um resultado.');
   const dia = {data: f.data, chegaram: uniq(f.chegaram), men: uniq(f.men),
-    partidas: f.partidas.map((p, i) => Object.assign((p.pen && p.res === 'E' && (tor ? p.fim : i === 0 && f.nt > 2)) ? {pen: p.pen} : {}, tor ? Object.assign({nA: nomeT(f, p.tA), nB: nomeT(f, p.tB)}, p.fim ? {fim: 1} : {}, p.golA ? {golA: p.golA} : {}, p.golB ? {golB: p.golB} : {}, p.wo ? {wo: 1} : {}) : {}, {n: i + 1, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res, zmv: uniq((p.zmv || []).filter(n => p.A.includes(n) || p.B.includes(n))), ev: limpaEv(p)}))};
+    partidas: f.partidas.map((p, i) => Object.assign((p.pen && p.res === 'E' && (tor ? p.fim : i === 0 && f.nt > 2)) ? {pen: p.pen} : {}, tor ? Object.assign({nA: nomeT(f, p.tA), nB: nomeT(f, p.tB)}, p.fim ? {fim: 1} : {}, p.golA ? {golA: p.golA} : {}, p.golB ? {golB: p.golB} : {}, p.wo ? {wo: 1} : {}) : {}, p.por ? {por: p.por} : {}, p.ed ? {ed: p.ed} : {}, {n: i + 1, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res, zmv: uniq((p.zmv || []).filter(n => p.A.includes(n) || p.B.includes(n))), ev: limpaEv(p)}))};
   const tm = {}; LET.forEach(l => { const a = uniq(f.times[l] || []); if (a.length) tm[l] = a; });
   const dupl = uniq(LET.reduce((s, l) => s.concat(tm[l] || []), []).filter((n, i, a) => a.indexOf(n) !== i));
   if (dupl.length) return err('Jogador em dois times do dia: ' + dupl.join(', ') + '. Para um jogador trocar de time, ajuste só na partida.');
@@ -6214,6 +6217,7 @@ JG.ACTS.salvarDia = async () => {
     const conflito = uniq(Object.keys(gols).filter(l => LET.some(o => o !== l && (tm[o] || []).includes(gols[l]))).map(l => gols[l]));
     if (conflito.length) return err('Goleiro que também é jogador de outro time: ' + conflito.join(', ') + '.');
     dia.torneio = {nome: tor.nome.trim(), nomes: Object.assign({}, tor.nomes), gols, desp: (tor.desp || []).filter(Boolean)};
+    const autor = tor.por || (f.original ? '' : JG.autorEu()); if (autor) dia.torneio.por = autor;
   }
   if (!tor && f.chegada.length && (f.chegTocada || f.chegBase !== '[]')) dia.chegada = chegLimpa(f.chegada);
   /* 1ª partida: com lista, adimplentes primeiro e depois a ordem de chegada; sem lista, quem chegou antes das 7h15 */
@@ -6258,6 +6262,15 @@ function limpaEv(p){
   });
   return out;
 }
+/* observação de autoria: quem lançou fica gravado; se outro administrador mudar a partida, aparece também quem alterou */
+JG.autorEu = () => String((JG.eu && JG.eu.jogador) || 'Administrador').slice(0, 40);
+const autorConteudo = x => canonJ([x.tA || 'A', x.tB || 'B', (x.A || []).slice().sort(), (x.B || []).slice().sort(), x.res || '', x.pen || '', x.wo ? 1 : 0, x.fim ? 1 : 0, (x.zmv || []).slice().sort(), limpaEv(x), x.golA || '', x.golB || '']);
+function autorMarcar(p, ant){
+  if (!ant) { p.por = JG.autorEu(); return p; }
+  if (ant.por) p.por = ant.por; if (ant.ed) p.ed = ant.ed;
+  if (autorConteudo(ant) !== autorConteudo(p)) { const eu = JG.autorEu(); if (eu !== p.por) p.ed = eu; else delete p.ed; }
+  return p;
+}
 function registrarNomes(dia){
   const todos = new Set(dia.chegaram.concat(dia.men, (dia.chegada || []).map(e => e.n)));
   Object.keys(dia.times || {}).forEach(l => dia.times[l].forEach(n => todos.add(n)));
@@ -6290,7 +6303,7 @@ function docDe(dia){
   return d;
 }
 function partidaSalva(p){
-  return Object.assign((p.pen && p.res === 'E') ? {pen: p.pen} : {}, p.id ? {id: p.id, c: p.c} : {}, {tA: p.tA || 'A', tB: p.tB || 'B', A: (p.A || []).slice(), B: (p.B || []).slice(), res: p.res || '',
+  return Object.assign((p.pen && p.res === 'E') ? {pen: p.pen} : {}, p.id ? {id: p.id, c: p.c} : {}, p.por ? {por: p.por} : {}, p.ed ? {ed: p.ed} : {}, {tA: p.tA || 'A', tB: p.tB || 'B', A: (p.A || []).slice(), B: (p.B || []).slice(), res: p.res || '',
     zmv: uniq((p.zmv || []).filter(n => (p.A || []).includes(n) || (p.B || []).includes(n))), ev: limpaEv(p)});
 }
 function darIds(f){ f.partidas.forEach((p, i) => { if (!p.id) { p.id = novoId(); p.c = Date.now() + i; } }); }
@@ -6327,7 +6340,9 @@ function juntar(loc, rem){
   });
   new Set([].concat(Object.keys(rem.it), Object.keys(loc.it), Object.keys(rem.k), Object.keys(loc.k))).forEach(key => {
     const a = loc.k[key] || 0, b = rem.k[key] || 0;
-    const v = a > b ? loc.it[key] : b > a ? rem.it[key] : (rem.it[key] !== undefined ? rem.it[key] : loc.it[key]);
+    let v = a > b ? loc.it[key] : b > a ? rem.it[key] : (rem.it[key] !== undefined ? rem.it[key] : loc.it[key]);
+    /* quem lançou não se perde quando um aparelho com a versão anterior regrava o dia */
+    if (key[0] === 'p' && v && !v.por) { const autor = (loc.it[key] || {}).por || (rem.it[key] || {}).por; if (autor) v = Object.assign({por: autor}, v); }
     if (v !== undefined) out.it[key] = v;
     if (a || b) out.k[key] = Math.max(a, b);
   });
@@ -6592,7 +6607,7 @@ JG.ACTS.letra = d => {
   if (ros.length) m[lado] = ros.filter(n => !m[outro].includes(n));
   m.erro = ''; desenhar();
 };
-JG.ACTS.editarPartida = d => { darIds(JG.form); const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, id: p.id, c: p.c, wo: p.wo || 0, golA: p.golA || '', golB: p.golB || '', fim: p.fim || 0, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
+JG.ACTS.editarPartida = d => { darIds(JG.form); const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, id: p.id, c: p.c, orig: clone(p), wo: p.wo || 0, golA: p.golA || '', golB: p.golB || '', fim: p.fim || 0, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
 const EVN = {g: ['⚽', 'Gol'], gc: ['🙃', 'Gol contra'], cam: ['🟨', 'Cartão amarelo'], caz: ['🟦', 'Cartão azul'], cav: ['🟥', 'Cartão vermelho']};
 function tokensEv(n){
   const e = JG.mf.ev[n] || {}, t = [];
@@ -6675,6 +6690,7 @@ JG.ACTS.concluirPartida = () => {
   }
   p.id = m.id || novoId(); p.c = m.c || Math.max(Date.now(), ...lista.map(x => (x.c || 0) + 1));
   const onde = m.id ? lista.findIndex(x => x.id === m.id) : m.idx;
+  autorMarcar(p, onde >= 0 ? lista[onde] : m.orig);
   if (onde >= 0) lista[onde] = p; else lista.push(p);
   voltar();
 };
@@ -6878,7 +6894,7 @@ JG.CHG.arq = (v, el) => {
 };
 JG.ACTS.confImp = async () => {
   const r = JG.imp; if (!r || !r.dias.length) return;
-  r.dias.forEach(d => { JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.data); JG.dados.dias.push(d); JG.marcarDia(d.data); });
+  r.dias.forEach(d => { d.partidas.forEach(p => { p.por = JG.autorEu(); }); JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.data); JG.dados.dias.push(d); JG.marcarDia(d.data); });
   JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1);
   Object.keys(r.novos).forEach(n => { JG.dados.jogadores[n] = {pos: r.novos[n]}; });
   Object.keys(r.pagos).forEach(a => { JG.dados.pagos[a] = Object.assign(JG.dados.pagos[a] || {}, r.pagos[a]); });
@@ -7626,7 +7642,7 @@ JG.ACTS.iaAplicar = () => {
   if (novosAp) JG.marcarMeta();
   const semData = JG.vivoTrocarData ? JG.vivoTrocarData(atual, st.data) : ''; if (semData) { er.textContent = semData; return; }
   atual.data = st.data; atual.times = Object.assign({A: [], B: [], C: [], D: []}, f.times); atual.men = f.men; atual.nt = f.nt; if (atual.torneio) atual.chegaram = f.chegaram; else JG.chegada.daIA(atual, f.ordem, f.chegaram);
-  atual.partidas = f.partidas.map(p => clone(p));
+  atual.partidas = f.partidas.map(p => Object.assign(clone(p), {por: JG.autorEu()}));
   const i = JG.ui.pilha.map(x => x.tela).lastIndexOf('dia'); if (i >= 0) JG.ui.pilha.length = i;
   trocar('dia'); toast('✨ Dia preenchido pela IA. ' + (criados.length ? criados.length + ' jogador(es) novo(s) cadastrado(s): complete o cadastro. ' : '') + 'Revise e toque em Salvar dia.', '#1B4E8C');
 };
