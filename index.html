@@ -1137,6 +1137,7 @@ jg-e.m{background:linear-gradient(90deg,#f5b301 50%,rgba(140,152,215,.4) 50%);-w
 .jg-chg-s{font-size:.68rem;color:var(--muted)}.jg-chg-s.ok{color:#5aa81a;font-weight:800}.jg-chg-s.pend{color:#e63c41;font-weight:800}.jg-chg-s.conv{color:#d97706;font-weight:800}.jg-chg-s.vez{color:var(--text);font-weight:700}
 input.jg-chg-h{width:auto;min-width:82px;flex:0 0 auto;min-height:36px;padding:0 4px;margin:0;font-size:16px;text-align:center;color-scheme:dark}
 input.jg-chg-h::-webkit-calendar-picker-indicator{display:none}
+.jg-vivo span{display:block;font-weight:800;margin-top:.15rem}.jg-chg-hm{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.1rem 0 .2rem}.jg-chg-hm label{font-size:.8rem;font-weight:800}
 html:not(.dark) input.jg-chg-h{color-scheme:light}
 .jg-chg-l .jg-ic{min-width:32px;padding:0}.jg-ic.on{border-color:#5aa81a;background:#5aa81a33}
 button.jg-chg-p{width:100%;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);text-align:left;font-family:inherit}
@@ -5377,10 +5378,10 @@ JG.normalizar = function(j){
   d.aplicados = Array.isArray(j.aplicados) ? j.aplicados.map(Number) : [];
   d.dias = (Array.isArray(j.dias) ? j.dias : []).filter(x => x && JG.dataValida(x.data)).map(x => ({
     data: x.data, chegaram: x.chegaram || [], men: x.men || [], chegada: Array.isArray(x.chegada) ? x.chegada.filter(e => e && e.n).map(e => Object.assign({}, e)) : [],
-    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, p.fim ? {fim: 1} : {}, p.wo ? {wo: 1} : {}, p.golA ? {golA: String(p.golA)} : {}, p.golB ? {golB: String(p.golB)} : {}, p.nA ? {nA: String(p.nA), nB: String(p.nB || '')} : {}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {})),
+    partidas: (x.partidas || []).map((p, i) => Object.assign({n: p.n || i + 1, tA: /^[A-D]$/.test(p.tA) ? p.tA : 'A', tB: /^[A-D]$/.test(p.tB) ? p.tB : 'B', A: p.A || [], B: p.B || [], res: p.res || '', zmv: (p.zmv || []).slice(), ev: p.ev || {}}, p.fim ? {fim: 1} : {}, p.wo ? {wo: 1} : {}, p.golA ? {golA: String(p.golA)} : {}, p.golB ? {golB: String(p.golB)} : {}, p.nA ? {nA: String(p.nA), nB: String(p.nB || '')} : {}, (p.pen === 'A' || p.pen === 'B') ? {pen: p.pen} : {}, p.id ? {id: String(p.id), c: +p.c || 0} : {})),
     _times: x.times, _torneio: x.torneio,
     _zmvDia: x.zmv || []
-  })).map(x => { // formato antigo (ZMV por dia) passa para a 1ª partida
+  , ...(x.sync ? {sync: x.sync} : {})})).map(x => { // formato antigo (ZMV por dia) passa para a 1ª partida
     if (x._zmvDia.length && x.partidas.length) x.partidas[0].zmv = [...new Set(x.partidas[0].zmv.concat(x._zmvDia))];
     delete x._zmvDia;
     const tm = {}; ['A', 'B', 'C', 'D'].forEach(l => { const a = x._times && Array.isArray(x._times[l]) ? x._times[l] : []; if (a.length) tm[l] = a.slice(); });
@@ -5882,7 +5883,7 @@ function desenhar(){
 function ir(t, p){ if (JG.ui.tela) JG.ui.pilha.push({tela: JG.ui.tela, params: JG.ui.params}); JG.ui.tela = t; JG.ui.params = p || {}; desenhar(); }
 function trocar(t, p){ JG.ui.tela = t; JG.ui.params = p || {}; desenhar(); }
 function voltar(){ const p = JG.ui.pilha.pop(); if (p) { JG.ui.tela = p.tela; JG.ui.params = p.params; desenhar(); } else fechar(); }
-function fechar(){ JG.ui = {pilha: [], tela: null, params: {}}; modal().classList.remove('open'); document.body.classList.remove('jg-no-scroll'); $('jgSheet').innerHTML = ''; }
+function fechar(){ if (JG.aoFechar) JG.aoFechar(); JG.ui = {pilha: [], tela: null, params: {}}; modal().classList.remove('open'); document.body.classList.remove('jg-no-scroll'); $('jgSheet').innerHTML = ''; }
 JG.fecharTela = fechar;
 const cab = (titulo, extra) => '<div class="jg-sh-h"><button class="jg-x" data-jg="voltar" aria-label="Voltar">←</button><b>' + esc(titulo) + '</b>' + (extra || '') + '</div>';
 const rod = html => '<div class="jg-sh-f">' + html + '</div>';
@@ -5956,7 +5957,7 @@ JG.chegada = {linha: chegLinha, iniciar: chegIniciar, mudou: chegMudou, daIA: ch
 function blocoChegada(f){
   const L = f.chegada, nl = chegLinha(L).length, gk = L.length - nl, n7 = L.filter(chegAntes).length;
   return '<div class="jg-bl" id="chgBloco"><div class="jg-bl-h"><b>📋 Lista de chegada</b><span class="jg-dica">' + nl + ' de ' + CHEG_VAGAS + '</span></div><button type="button" class="jg-btn jg-grande jg-srt-btn" data-jg="chegAbrir">' + (L.length ? '📋 Abrir a lista' : '＋ Registrar chegadas') + '</button><div class="jg-dica">' +
-    (L.length ? n7 + ' antes das 7h15 · ' + gk + (gk === 1 ? ' goleiro.' : ' goleiros.') : 'Antes de definir os times, registre quem chega, na ordem. A hora é anotada sozinha.') + (f.chegRec ? ' Lista recuperada deste aparelho, ainda não salva.' : '') + '</div></div>';
+    (L.length ? n7 + ' antes das 7h15 · ' + gk + (gk === 1 ? ' goleiro.' : ' goleiros.') : 'Antes de definir os times, registre quem chega, na ordem. A hora é anotada sozinha e pode ser corrigida.') + (f.chegRec ? ' Lista recuperada deste aparelho, ainda não salva.' : '') + '</div></div>';
 }
 const chegSit = e => e.h || e.a ? (chegAntes(e) ? 'antes das 7h15' : 'depois das 7h15') : 'sem hora';
 SC.chegLista = () => {
@@ -5977,13 +5978,13 @@ SC.chegLista = () => {
   h += '<div class="jg-dica">' + fmtData(f.data) + ' · <b id="chgN7">' + L.filter(chegAntes).length + '</b> antes das 7h15 · ' + gols.length + (gols.length === 1 ? ' goleiro' : ' goleiros') + '</div>';
   if (f.data !== hoje()) h += '<div class="jg-aviso warn"><span>A data não é a de hoje: o horário fica em branco. Informe a hora ou marque quem chegou antes das 7h15.</span></div>';
   h += '<button type="button" class="jg-btn jg-pri jg-grande" style="margin-top:.5rem" data-jg="chegRegistrar">＋ Registrar chegada</button>';
-  h += '<div class="jg-dica" style="margin-top:.5rem">1ª partida: adimplentes primeiro, por ordem de chegada. Se faltar gente, completam inadimplentes e convidados que chegaram antes.</div><div class="jg-gr">Ordem de chegada</div>';
+  h += '<div class="jg-dica" style="margin-top:.5rem">1ª partida: adimplentes primeiro, por ordem de chegada. Se faltar gente, completam inadimplentes e convidados que chegaram antes.</div><div class="jg-dica">Para corrigir, toque na hora. O nome muda de posição conforme o novo horário.</div><div class="jg-gr">Ordem de chegada</div>';
   for (let i = 0; i < Math.max(CHEG_VAGAS, linha.length); i++) {
     h += linha[i] ? lin(linha[i], i + 1) : '<div class="jg-chg-l vaga"><span class="jg-ord">' + (i + 1) + '</span><span class="jg-dica">vaga</span></div>';
   }
   if (gols.length) h += '<div class="jg-gr">🧤 Goleiros (fora da numeração)</div>' + gols.map(e => lin(e, 'G')).join('');
   if (L.length) h += '<div class="jg-acoes" style="margin-top:.8rem"><button type="button" class="jg-mini jg-perigo" data-jg="chegLimpar">Limpar lista</button></div>';
-  h += '<div class="jg-dica" style="margin-top:.5rem">A lista fica neste aparelho até você tocar em Salvar dia.</div></div>';
+  h += '<div class="jg-dica" style="margin-top:.5rem">' + (ehVivo(f) ? 'A lista vai para o link sozinha, e os outros administradores a veem em poucos segundos.' : 'A lista fica neste aparelho até você tocar em Salvar dia.') + '</div></div>';
   return h + rod('<button class="jg-btn jg-pri jg-grande" data-jg="voltar">Concluir</button>');
 };
 SC.chegPick = () => {
@@ -5991,22 +5992,39 @@ SC.chegPick = () => {
   const lin = n => '<button type="button" class="jg-li jg-chg-p" data-jg="chegAdd" data-n="' + esc(n) + '" data-nome="' + esc(norm(n)) + '"><span>' + esc(n) + '</span><em>' + esc(JG.posDe(n)) + '</em></button>';
   const r = rec.filter(n => !ja.has(n)), o = outros.filter(n => !ja.has(n));
   let h = cab('Quem chegou', '<span class="jg-dica">próximo: ' + (chegLinha(f.chegada).length + 1) + 'º</span>') + '<div class="jg-sh-b">';
+  const man = JG.chegHoraMan || '', auto = f.data === hoje() ? 'automática' : 'sem hora';
+  h += '<div class="jg-chg-hm"><label for="chgHoraMan">Hora da chegada</label><input type="time" id="chgHoraMan" class="jg-in jg-chg-h" data-jgch="chegHoraMan" value="' + esc(man) + '">' +
+    '<span class="jg-dica" id="chgModo">' + (man ? 'informada' : auto) + '</span><button type="button" class="jg-mini" id="chgAuto" data-jg="chegHoraAuto"' + (man ? '' : ' hidden') + '>' + (f.data === hoje() ? 'Usar automática' : 'Limpar') + '</button></div>';
+  h += '<div class="jg-dica" style="margin-bottom:.4rem">Lançando depois do racha? Informe a hora e toque em quem chegou nela.</div>';
   h += '<input type="search" class="jg-in" id="chgBusca" placeholder="Buscar jogador…" data-jgin="busca" autocomplete="off">';
-  h += '<div class="jg-aviso ok" id="chgUlt"><span>' + esc(JG.chegUlt || 'Toque no nome na hora em que o jogador chegar.') + '</span></div>';
+  h += '<div class="jg-aviso ok" id="chgUlt"><span>' + esc(JG.chegUlt || 'Toque no nome de quem chegou. Sem hora informada, ' + (f.data === hoje() ? 'o app grava a do aparelho.' : 'o nome entra sem horário.')) + '</span></div>';
   h += '<button type="button" class="jg-mini" data-jg="chegConv">＋ Convidado</button>';
   if (r.length) h += '<div class="jg-gr">Jogaram nos últimos dias</div>' + r.map(lin).join('');
   h += '<div class="jg-gr">Todos os jogadores</div>' + o.map(lin).join('');
   h += '<details class="jg-novo"><summary>＋ Novo jogador</summary><input class="jg-in" id="jgNovoNome" placeholder="Nome (como no dashboard)"><select class="jg-in" id="jgNovoPos"><option>ATA</option><option selected>MEI</option><option>ALA</option><option>ZAG</option><option>GOL</option></select><button type="button" class="jg-btn" data-jg="chegNovo">Cadastrar e registrar</button></details><div class="jg-erro" id="jgErro"></div></div>';
   return h + rod('<button class="jg-btn jg-pri jg-grande" data-jg="voltar">Ver a lista</button>');
 };
+/* recoloca pela hora só o nome informado; a ordem dos demais (inclusive os ajustes com ▲) não muda */
+function chegPosicionar(n){
+  const L = JG.form.chegada, i = L.findIndex(e => e.n === n); if (i < 0 || !L[i].h) return false;
+  const e = L[i], resto = L.filter(x => x !== e), par = x => !!x.g === !!e.g && !!x.h;
+  let ini = 0, fim = resto.findIndex(x => par(x) && x.h > e.h); if (fim < 0) fim = resto.length;
+  resto.forEach((x, k) => { if (par(x) && x.h <= e.h) ini = k + 1; });
+  const novo = ini <= fim ? Math.min(Math.max(i, ini), fim) : fim;
+  if (novo === i) return false;
+  L.splice(i, 1); L.splice(novo, 0, e); return true;
+}
 function chegIncluir(n){
-  const f = JG.form; if (f.chegada.some(e => e.n === n)) return;
-  const e = chegNova(n, f.data === hoje() ? agoraHM() : ''); f.chegada.push(e); chegMudou();
-  JG.chegUlt = '✅ ' + (e.g ? 'Goleiro' : chegLinha(f.chegada).length + 'º') + ': ' + n + (e.h ? ', ' + e.h + ', ' + chegSit(e) : ', sem hora');
+  const f = JG.form; if (f.chegada.some(e => e.n === n)) { JG.chegUlt = 'ℹ️ ' + n + ' já está na lista.'; return; }
+  const man = JG.chegHoraMan || '', e = chegNova(n, man || (f.data === hoje() ? agoraHM() : '')); f.chegada.push(e);
+  if (man) chegPosicionar(e.n);
+  chegMudou();
+  const linha = chegLinha(f.chegada);
+  JG.chegUlt = '✅ ' + (e.g ? 'Goleiro' : (linha.findIndex(x => x.n === e.n) + 1) + 'º') + ': ' + n + (e.h ? ', ' + e.h + ', ' + chegSit(e) : ', sem hora');
 }
 const chegItem = n => JG.form.chegada.findIndex(e => e.n === n);
-JG.ACTS.chegAbrir = exigeAdmin(() => { const f = JG.form; chegIniciar(f); JG.chegUlt = ''; ir('chegLista'); if (!f.chegada.length) ir('chegPick'); });
-JG.ACTS.chegRegistrar = () => { JG.chegUlt = ''; ir('chegPick'); };
+JG.ACTS.chegAbrir = exigeAdmin(() => { const f = JG.form; chegIniciar(f); JG.chegUlt = ''; JG.chegHoraMan = ''; ir('chegLista'); if (!f.chegada.length) ir('chegPick'); });
+JG.ACTS.chegRegistrar = () => { JG.chegUlt = ''; JG.chegHoraMan = ''; ir('chegPick'); };
 JG.ACTS.chegAdd = d => { const buscava = !!(($('chgBusca') || {}).value); chegIncluir(d.n); desenhar(); if (buscava) { const b = $('chgBusca'); if (b) b.focus(); } };
 JG.ACTS.chegConv = () => {
   const usados = JG.form.chegada.map(e => e.n); LET.forEach(l => usados.push(...(JG.form.times[l] || []))); JG.form.partidas.forEach(p => usados.push(...(p.A || []), ...(p.B || [])));
@@ -6035,7 +6053,24 @@ JG.CHG.chegHora = (v, el) => {
   const l = el.closest('.jg-chg-l'), s = l.querySelector('.jg-chg-s'), b = l.querySelector('[data-jg="chegAntes"]');
   s.textContent = chegSit(e); s.classList.toggle('ok', chegAntes(e)); if (b && v) b.remove();
   const n = $('chgN7'); if (n) n.textContent = JG.form.chegada.filter(chegAntes).length;
+  chegEditados.add(e.n);
 };
+JG.CHG.chegHoraMan = v => {
+  JG.chegHoraMan = v; const m = $('chgModo'), b = $('chgAuto');
+  if (m) m.textContent = v ? 'informada' : JG.form.data === hoje() ? 'automática' : 'sem hora'; if (b) b.hidden = !v;
+};
+JG.ACTS.chegHoraAuto = () => { JG.chegHoraMan = ''; desenhar(); };
+const chegEditados = new Set(), campoHora = x => !!(x && x.matches && x.matches('.jg-chg-l input.jg-chg-h'));
+document.addEventListener('focusout', ev => {
+  if (!campoHora(ev.target)) return;
+  setTimeout(() => {
+    if (campoHora(document.activeElement) || !chegEditados.size || !JG.form) return;   // ainda corrigindo outro horário
+    let mudou = false; chegEditados.forEach(n => { mudou = chegPosicionar(n) || mudou; }); chegEditados.clear();
+    if (!mudou) return;
+    chegMudou(); if (JG.ui.tela === 'chegLista') JG.redesenhar(); toast('Lista reordenada pela hora.');
+  }, 250);
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && campoHora(ev.target)) ev.target.blur(); });
 
 const prepForm = f => {
   f.chegada = chegLimpa(f.chegada); f.chegBase = JSON.stringify(f.chegada);
@@ -6047,7 +6082,7 @@ const prepForm = f => {
 const nomeT = (d, l) => JG.T.nomeT(d, l), timesDe = d => JG.T.timesDe(d), classificacao = d => JG.T.classificacao(d), paresFaltando = d => JG.T.paresFaltando(d), campeao = d => JG.T.campeao(d), tabelaTorneio = d => JG.T.tabelaTorneio(d);
 const donoRoster = n => LET.find(l => (JG.form.times[l] || []).includes(n)) || '';
 const diaVazio = () => prepForm({data: hoje(), chegaram: [], men: [], partidas: [], original: null});
-JG.ACTS.novoDia = exigeAdmin(() => { JG.form = chegRecuperar(diaVazio()); JG.ui = {pilha: [], tela: null, params: {}}; ir('dia'); });
+JG.ACTS.novoDia = exigeAdmin(() => { JG.form = vivoAbrir(hoje()); JG.ui = {pilha: [], tela: null, params: {}}; VIVO.enviado = ''; vivoStatus(''); ir('dia'); vivoAgendar(100); });
 JG.ACTS.novoTorneio = exigeAdmin(() => { JG.form = diaVazio(); JG.form.torneio = {nome: '', nomes: {}}; JG.form.data = ''; /* quem lança informa a data dos jogos */ JG.ui = {pilha: [], tela: null, params: {}}; ir('dia'); });
 JG.CHG.torNome = v => { JG.form.torneio.nome = v; };
 JG.CHG.torTime = (v, el) => { JG.form.torneio.nomes[el.dataset.l] = v; };
@@ -6069,11 +6104,11 @@ JG.ACTS.torJogo = d => {
 };
 JG.ACTS.editarDia = exigeAdmin(d => {
   const x = JG.dados.dias.find(y => y.data === d.d); if (!x) return;
-  JG.form = prepForm(clone(x)); JG.form.original = x.data; chegRecuperar(JG.form); JG.ui = {pilha: [], tela: null, params: {}}; ir('dia');
+  JG.form = prepForm(clone(x)); JG.form.original = x.data; if (!x.torneio && vivoPode()) vivoPreparar(JG.form, x); chegRecuperar(JG.form); JG.ui = {pilha: [], tela: null, params: {}}; VIVO.enviado = ''; vivoStatus(''); ir('dia'); vivoAgendar(100);
 });
 JG.ACTS.excluirDia = exigeAdmin(d => {
   if (!confirm('Excluir todas as partidas de ' + fmtData(d.d) + '? Isso não pode ser desfeito pelo dashboard.')) return;
-  JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.d); JG.marcarDel(d.d);
+  JG.dados.dias = JG.dados.dias.filter(x => x.data !== d.d); JG.marcarDel(d.d); vivoPor(d.d, null); chegEsquecer(d.d);
   JG.persistir('Jogos: exclusão do dia ' + fmtData(d.d)).then(r => toast(r.ok ? '🗑️ Dia excluído e publicado' : '🗑️ Dia excluído neste aparelho', r.ok ? '#5aa81a' : '#f59e0b'));
 });
 
@@ -6129,8 +6164,9 @@ function telaTorneio(){
 }
 SC.dia = () => {
   if (JG.form.torneio) { return telaTorneio(); }
-  const f = JG.form, existe = JG.dados.dias.find(x => x.data === f.data && x.data !== f.original);
-  let h = cab(f.original ? 'Editar dia' : 'Lançar dia') + '<div class="jg-sh-b">';
+  const f = JG.form, vivo = ehVivo(f), existe = JG.dados.dias.find(x => x.data === f.data && x.data !== f.original && (!vivo || x.torneio));
+  let h = cab(f.original && !f.novo ? 'Editar dia' : 'Lançar dia') + '<div class="jg-sh-b">';
+  if (vivo) h += '<div class="jg-aviso ok jg-vivo" id="jgVivo"><div><b>🔄 Lançamento em conjunto.</b> Lista, times e partidas vão para o link sozinhos, somados aos dos outros administradores. <span>' + esc(VIVO.status) + '</span></div></div>';
   h += '<label class="jg-lb">Data do dia</label><input type="date" id="jgData" class="jg-in" value="' + esc(f.data) + '" data-jgch="fdata">';
   if (existe) h += '<div class="jg-aviso warn"><span>Já existe um dia em ' + fmtData(f.data) + '. Ao salvar, ele será substituído.</span><button class="jg-mini" data-jg="carregarExistente">Carregar o existente</button></div>';
   h += (JG.iaBanner ? JG.iaBanner() : '');
@@ -6148,10 +6184,10 @@ SC.dia = () => {
   });
   h += '<button class="jg-btn jg-grande" data-jg="novaPartida">＋ Nova partida</button></div>';
   h += '<div class="jg-erro" id="jgErro"></div></div>';
-  return h + rod('<button class="jg-btn" data-jg="fechar">Cancelar</button><button class="jg-btn jg-pri" data-jg="salvarDia">Salvar dia</button>');
+  return h + rod('<button class="jg-btn" data-jg="fechar">' + (vivo ? 'Fechar' : 'Cancelar') + '</button><button class="jg-btn jg-pri" data-jg="salvarDia">Salvar dia</button>');
 };
-JG.CHG.fdata = v => { const f = JG.form; f.data = v; if (!f.torneio) { if (!f.original && !f.chegada.length) chegRecuperar(f); else if (f.chegTocada) chegGuardar(f); } desenhar(); };
-JG.ACTS.carregarExistente = () => { const x = JG.dados.dias.find(y => y.data === JG.form.data); if (x) { JG.form = prepForm(clone(x)); JG.form.original = x.data; chegRecuperar(JG.form); desenhar(); } };
+JG.CHG.fdata = v => { const f = JG.form; if (!f.torneio && f.jt && f.novo && vivoPode()) return vivoMudarData(f, v); f.data = v; if (!f.torneio) { if (!f.original && !f.chegada.length) chegRecuperar(f); else if (f.chegTocada) chegGuardar(f); } desenhar(); };
+JG.ACTS.carregarExistente = () => { const x = JG.dados.dias.find(y => y.data === JG.form.data); if (x) { JG.form = prepForm(clone(x)); JG.form.original = x.data; if (!x.torneio && vivoPode()) vivoPreparar(JG.form, x); chegRecuperar(JG.form); desenhar(); } };
 JG.ACTS.excluirPartida = d => { if (confirm('Excluir o jogo ' + (+d.i + 1) + ' deste dia?')) { JG.form.partidas.splice(+d.i, 1); desenhar(); } };
 
 JG.ACTS.salvarDia = async () => {
@@ -6164,7 +6200,7 @@ JG.ACTS.salvarDia = async () => {
     if (timesDe(f).length < 2) return err('Escolha os jogadores de pelo menos dois times.');
     if (JG.dados.dias.some(x => x.data === f.data && x.data !== f.original)) return err('Já há um lançamento nesta data. Escolha outra data para o torneio.');
   }
-  if (!tor && !f.partidas.length && !confirm(f.chegada.length ? 'Salvar o dia sem partidas? A lista de chegada fica guardada e você continua depois em "Carregar o existente".' : 'Este dia não tem partidas. Salvar mesmo assim (só com 7h15, ZMV e MEN)?')) return;
+  if (!tor && !f.partidas.length && !confirm(f.chegada.length ? 'Salvar o dia sem partidas? A lista de chegada fica guardada e você continua depois em "Lançar partidas do dia", na mesma data.' : 'Este dia não tem partidas. Salvar mesmo assim (só com 7h15, ZMV e MEN)?')) return;
   const sem = f.partidas.findIndex(p => !(p.A || []).length || !(p.B || []).length || !p.res);
   if (sem >= 0) return err('O jogo ' + (sem + 1) + ' precisa ter jogadores nos dois times e um resultado.');
   const dia = {data: f.data, chegaram: uniq(f.chegaram), men: uniq(f.men),
@@ -6185,9 +6221,27 @@ JG.ACTS.salvarDia = async () => {
   const devem = dia.chegada ? chegPrioridade(chegLinha(dia.chegada).map(e => e.n), +dia.data.slice(0, 4), 2 * chegPor()).slice(0, 2 * chegPor()) : dia.chegaram;
   const fora = p1.length ? devem.filter(n => !p1.includes(n)) : [];
   if (fora.length && !confirm((dia.chegada ? 'Pela prioridade (adimplentes e depois ordem de chegada), estes deveriam estar na 1ª partida: ' : 'Quem chega antes das 7h15 joga a 1ª partida, mas estes não estão nela: ') + fora.join(', ') + '. Salvar mesmo assim?')) return;
-  const outro = JG.dados.dias.find(x => x.data === dia.data && x.data !== f.original);
+  const emConjunto = !tor && f.jt && vivoPode();
+  const outro = JG.dados.dias.find(x => x.data === dia.data && x.data !== f.original && (!(emConjunto && f.novo) || x.torneio));
   if (outro && !confirm('Já existe um dia em ' + fmtData(dia.data) + '. Substituir?')) return;
   if (f.original && f.original !== dia.data) { JG.dados.dias = JG.dados.dias.filter(x => x.data !== f.original); JG.marcarDel(f.original); }
+  if (emConjunto) {                                        // o dia é somado ao que já está no banco, nunca substituído às cegas
+    carimbar(f); const movido = f.original && f.original !== dia.data, ant = vivoLer()[dia.data];
+    vivoPor(dia.data, {dia: diaDoDoc(dia.data, f.jt.base), pendente: true, pub: !!((ant && ant.pub) || (f.original && !movido)), forcar: !ehVivo(f), em: Date.now()});
+    registrarNomes(dia); JG.marcarMeta(); chegEsquecer(dia.data); if (f.original) chegEsquecer(f.original);
+    f.fechado = true; JG.ano = +dia.data.slice(0, 4); JG.anoManual = true; fechar();
+    const i = JG.dados.dias.findIndex(x => x.data === dia.data), local = JG.normalizar({dias: [diaDoDoc(dia.data, f.jt.base)]}).dias[0];
+    if (i < 0) JG.dados.dias.push(local); else JG.dados.dias[i] = local;
+    JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1);
+    await JG.persistir('Jogos: ' + fmtData(dia.data));
+    let ok = false, msg = '';
+    try { for (let t = 0; VIVO.rodando && t < 40; t++) await new Promise(r => setTimeout(r, 250)); VIVO.rodando = true; const r = await vivoSincronizar(dia.data); ok = !!r.ok; msg = r.msg || ''; }
+    catch (e) { msg = e.rede ? 'sem internet; sobe quando a conexão voltar.' : (e.message || String(e)); }
+    finally { VIVO.rodando = false; }
+    JG.reaplicar();
+    toast(ok ? '✅ Dia salvo e publicado' + JG.TXT.em : '⚠️ Salvo neste aparelho, mas não publicou: ' + msg, ok ? '#5aa81a' : '#f59e0b');
+    return;
+  }
   JG.dados.dias = JG.dados.dias.filter(x => x.data !== dia.data); JG.dados.dias.push(dia);
   JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1);
   registrarNomes(dia); JG.marcarDia(dia.data); JG.marcarMeta(); chegEsquecer(dia.data); if (f.original) chegEsquecer(f.original);
@@ -6210,6 +6264,244 @@ function registrarNomes(dia){
   dia.partidas.forEach(p => p.A.concat(p.B).forEach(n => todos.add(n)));
   todos.forEach(n => { if (!JG.ehConvidado(n) && !JG.dados.jogadores[n]) JG.dados.jogadores[n] = {pos: JG.posDe(n)}; });
 }
+
+/* ══ lançamento em conjunto: o dia vai para o banco sozinho e soma o que cada administrador lança ══ */
+const VIVO_LS = 'parebas_vivo', VIVO_ESPERA = 2500;
+const canonJ = o => JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((r, x) => { r[x] = v[x]; return r; }, {}) : v);
+const novoId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const vivoPode = () => !!(JG.eu && JG.eu.admin && JG.sbRpc);
+/* vale ao vivo: o dia aberto em "Lançar partidas do dia" e o de hoje aberto em "Editar"; dias antigos seguem o Salvar */
+const ehVivo = f => !!(f && f.jt && !f.torneio && vivoPode() && dataValida(f.data) && (f.novo || f.data === hoje()) && !JG.dados.dias.some(x => x.data === f.data && x.torneio));
+const completa = p => !!((p.A || []).length && (p.B || []).length && p.res);
+const ordPartida = (a, b) => (a.c || 0) - (b.c || 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const docVazio = () => ({it: {}, ordem: [], k: {}, ord: 0});
+const temItens = d => Object.keys(d.it).length > 0;
+const canonDoc = d => canonJ({it: d.it, ordem: d.ordem, k: d.k, ord: d.ord});
+const idsAntigos = l => (l || []).forEach((p, i) => { if (!p.id) { p.id = 'j' + i; p.c = i + 1; } });
+/* o dia vira uma relação plana de itens (chegada, times, 7h15, MEN e partidas), cada um com a hora da última alteração */
+function docDe(dia){
+  const d = docVazio(), it = d.it; if (!dia) return d;
+  (dia.chegada || []).forEach(e => { it['c|' + e.n] = Object.assign({}, e.h ? {h: e.h} : {}, e.a ? {a: 1} : {}, e.g ? {g: 1} : {}); d.ordem.push(e.n); });
+  Object.keys(dia.times || {}).forEach(l => (dia.times[l] || []).forEach(n => { it['t|' + n] = l; }));
+  (dia.men || []).forEach(n => { it['m|' + n] = 1; });
+  if (!(dia.chegada || []).length) (dia.chegaram || []).forEach(n => { it['g|' + n] = 1; });
+  (dia.partidas || []).forEach((p, i) => { const q = partidaSalva(p); if (!q.id) { q.id = 'j' + i; q.c = i + 1; } it['p|' + q.id] = q; });
+  const s = dia.sync || {}; d.k = Object.assign({}, s.k); d.ord = s.ord || 0;
+  return d;
+}
+function partidaSalva(p){
+  return Object.assign((p.pen && p.res === 'E') ? {pen: p.pen} : {}, p.id ? {id: p.id, c: p.c} : {}, {tA: p.tA || 'A', tB: p.tB || 'B', A: (p.A || []).slice(), B: (p.B || []).slice(), res: p.res || '',
+    zmv: uniq((p.zmv || []).filter(n => (p.A || []).includes(n) || (p.B || []).includes(n))), ev: limpaEv(p)});
+}
+function darIds(f){ f.partidas.forEach((p, i) => { if (!p.id) { p.id = novoId(); p.c = Date.now() + i; } }); }
+function docDoForm(f){
+  const comLista = f.chegada.length && (f.chegTocada || f.chegBase !== '[]');
+  darIds(f);
+  const tm = {}; LET.forEach(l => { const a = uniq(f.times[l] || []); if (a.length) tm[l] = a; });
+  return docDe({chegada: comLista ? chegLimpa(f.chegada) : [], chegaram: f.chegaram, men: f.men, times: tm, partidas: f.partidas.filter(completa)});
+}
+function diaDoDoc(data, d){
+  const dia = {data, chegaram: [], men: [], partidas: []}, tm = {}, ch = [];
+  d.ordem.forEach(n => { const e = d.it['c|' + n]; if (e) ch.push(Object.assign({n, h: e.h || ''}, e.a ? {a: 1} : {}, e.g ? {g: 1} : {})); });
+  Object.keys(d.it).forEach(k => { const t = k[0], n = k.slice(2);
+    if (t === 't') (tm[d.it[k]] = tm[d.it[k]] || []).push(n); else if (t === 'm') dia.men.push(n); else if (t === 'g') dia.chegaram.push(n); });
+  dia.partidas = Object.keys(d.it).filter(k => k[0] === 'p').map(k => d.it[k]).sort(ordPartida).map((p, i) => Object.assign({}, p, {n: i + 1}));
+  if (ch.length) { dia.chegada = ch; dia.chegaram = uniq(ch.filter(e => chegAntes(e) && !JG.ehConvidado(e.n)).map(e => e.n)); }
+  if (Object.keys(tm).length) dia.times = tm;
+  if (Object.keys(d.k).length || d.ord) dia.sync = {k: d.k, ord: d.ord};
+  return dia;
+}
+function inserirPorHora(ordem, nomes, it){
+  nomes.forEach(n => { const e = it['c|' + n]; let j = e.h ? ordem.findIndex(m => { const x = it['c|' + m]; return !!x.g === !!e.g && x.h && x.h > e.h; }) : -1; if (j < 0) ordem.push(n); else ordem.splice(j, 0, n); });
+  return ordem;
+}
+/* junta o que está neste aparelho com o que está no banco: em cada item vale a alteração mais recente */
+function juntar(loc, rem){
+  const out = docVazio();
+  /* partida gravada sem identificador (app antigo em outro aparelho): reconhece pelo conteúdo para não duplicar */
+  const sig = p => canonJ([p.tA, p.tB, p.A.slice().sort(), p.B.slice().sort(), p.res, p.ev]);
+  const meus = Object.keys(loc.it).filter(k => k[0] === 'p' && !rem.it[k]);
+  Object.keys(rem.it).filter(k => /^p\|j\d+$/.test(k) && !loc.it[k]).forEach(k => {
+    const i = meus.findIndex(m => sig(loc.it[m]) === sig(rem.it[k])); if (i < 0) return;
+    const m = meus.splice(i, 1)[0]; rem = Object.assign({}, rem, {it: Object.assign({}, rem.it, {[m]: loc.it[m]})}); delete rem.it[k];
+  });
+  new Set([].concat(Object.keys(rem.it), Object.keys(loc.it), Object.keys(rem.k), Object.keys(loc.k))).forEach(key => {
+    const a = loc.k[key] || 0, b = rem.k[key] || 0;
+    const v = a > b ? loc.it[key] : b > a ? rem.it[key] : (rem.it[key] !== undefined ? rem.it[key] : loc.it[key]);
+    if (v !== undefined) out.it[key] = v;
+    if (a || b) out.k[key] = Math.max(a, b);
+  });
+  out.ord = Math.max(loc.ord, rem.ord);
+  const base = loc.ord > rem.ord ? loc : rem, outro = base === loc ? rem : loc, tem = n => out.it['c|' + n] !== undefined;
+  out.ordem = base.ordem.filter(tem);
+  inserirPorHora(out.ordem, outro.ordem.filter(n => tem(n) && !out.ordem.includes(n)), out.it);
+  return out;
+}
+/* compara o formulário com a última situação conhecida e carimba o que este administrador mudou */
+function carimbar(f){
+  const v = f.jt, base = v.base, atual = docDoForm(f), agora = Date.now(); let mudou = false;
+  new Set(Object.keys(base.it).concat(Object.keys(atual.it))).forEach(key => {
+    if (canonJ(base.it[key]) === canonJ(atual.it[key])) return;
+    v.k[key] = Math.max(agora, (v.k[key] || 0) + 1); mudou = true;
+  });
+  const esperado = inserirPorHora(base.ordem.filter(n => atual.it['c|' + n]), atual.ordem.filter(n => !base.it['c|' + n]), atual.it);
+  if (canonJ(esperado) !== canonJ(atual.ordem)) { v.ord = Math.max(agora, v.ord + 1); mudou = true; }
+  atual.k = Object.assign({}, v.k); atual.ord = v.ord; v.base = atual;
+  return mudou;
+}
+/* leva para o formulário o que veio do banco, sem mexer em partida ainda incompleta */
+function docParaForm(f, d){
+  const dia = diaDoDoc(f.data, d);
+  if (d.ordem.length || f.jt.base.ordem.length) { f.chegada = chegLimpa(dia.chegada || []); if (f.chegada.length) f.chegTocada = true; }
+  LET.forEach(l => { const novo = (dia.times || {})[l] || [], tinha = (f.times[l] || []).filter(n => novo.includes(n)); f.times[l] = tinha.concat(novo.filter(n => !tinha.includes(n))); });
+  f.men = f.men.filter(n => dia.men.includes(n)).concat(dia.men.filter(n => !f.men.includes(n)));
+  if (f.chegada.length) chegDerivar(f); else f.chegaram = f.chegaram.filter(n => dia.chegaram.includes(n)).concat(dia.chegaram.filter(n => !f.chegaram.includes(n)));
+  const prontas = dia.partidas.map(p => Object.assign({}, p));
+  f.partidas.forEach((p, i) => { if (!completa(p)) prontas.splice(Math.min(i, prontas.length), 0, p); }); f.partidas = prontas;
+  let nt = f.nt; LET.forEach((l, i) => { if (f.times[l].length) nt = Math.max(nt, i + 1); }); f.partidas.forEach(p => { nt = Math.max(nt, LET.indexOf(p.tA) + 1, LET.indexOf(p.tB) + 1); }); f.nt = nt;
+}
+function vivoPreparar(f, x){
+  const s = (x && x.sync) || {}; delete f.sync; idsAntigos(f.partidas);
+  f.jt = {k: Object.assign({}, s.k), ord: s.ord || 0, base: docVazio()};
+  const d = docDoForm(f); d.k = Object.assign({}, f.jt.k); d.ord = f.jt.ord; f.jt.base = d;
+}
+const vivoLer = () => { try { return JSON.parse(localStorage.getItem(VIVO_LS) || '{}') || {}; } catch (e) { return {}; } };
+const vivoEscrever = o => { try { localStorage.setItem(VIVO_LS, JSON.stringify(o)); } catch (e) {} };
+const vivoPor = (data, st) => { const o = vivoLer(); if (st) o[data] = st; else delete o[data];
+  Object.keys(o).forEach(k => { if (!o[k].pendente && (Date.now() - (o[k].em || 0)) > 3 * 864e5) delete o[k]; }); vivoEscrever(o); };
+/* formulário de uma data: se já houver lançamento nela, abre o que existe (é assim que o segundo administrador entra) */
+function vivoAbrir(data){
+  const x = JG.dados.dias.find(y => y.data === data && !y.torneio), f = x ? prepForm(clone(x)) : diaVazio(); f.data = data;
+  if (!vivoPode()) return chegRecuperar(f);
+  if (x) f.original = data;
+  const st = vivoLer()[data];
+  f.novo = true; f.criado = !x && !(st && st.pub);   // criado = o dia começou neste aparelho, nesta tela
+  vivoPreparar(f, x);
+  if (st && st.pendente) { const m = juntar(docDe(st.dia), f.jt.base); docParaForm(f, m); m.k = Object.assign({}, m.k); f.jt.k = Object.assign({}, m.k); f.jt.ord = m.ord; const b = docDoForm(f); b.k = m.k; b.ord = m.ord; f.jt.base = b; if (f.chegada.length) f.chegRec = true; }
+  else if (!st) chegRecuperar(f);
+  return f;
+}
+const VIVO = {cache: null, rodando: false, timer: null, status: ''};
+function vivoStatus(t){ if (t !== undefined) VIVO.status = t; const el = $('jgVivo'); if (el) el.querySelector('span').textContent = VIVO.status; }
+const formAberto = () => !!(JG.form && !JG.form.fechado && JG.ui.tela && modal().classList.contains('open'));
+const digitando = () => { const a = document.activeElement; return ['dia', 'chegLista'].includes(JG.ui.tela) && !!(a && $('jgSheet').contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox'); };
+/* guarda no aparelho o que acabou de ser lançado (vale também sem internet) */
+function vivoAnotar(f){
+  if (!ehVivo(f)) return;
+  if (!carimbar(f)) return;
+  const d = f.jt.base, ant = vivoLer()[f.data];
+  if (!temItens(d) && !(ant && ant.pub) && !f.original) return;
+  vivoPor(f.data, {dia: diaDoDoc(f.data, d), pendente: true, pub: !!((ant && ant.pub) || f.original), em: Date.now()});
+}
+async function vivoBaixar(){
+  const r = await JG.sbRpc('carregar', {rev: VIVO.cache ? VIVO.cache.rev : null});
+  if (!(r.eu && r.eu.admin)) throw new Error('Entre novamente como administrador para enviar o lançamento.');
+  if (!r.igual) { const n = JG.normalizar(r); VIVO.cache = {rev: r.rev, dias: n.dias.reduce((o, x) => { o[x.data] = x; return o; }, {}), versoes: r.versoes || {}}; }
+  return VIVO.cache;
+}
+/* uma data: baixa o que está no banco, junta com o que há aqui e devolve o resultado */
+async function vivoSincronizar(data){
+  const c = await vivoBaixar(), rem = c.dias[data] || null;
+  const aqui = formAberto() && JG.form.data === data && ehVivo(JG.form) ? JG.form : null;
+  if (aqui) vivoAnotar(aqui);
+  const f = aqui && !digitando() ? aqui : null;           // com um campo em edição, envia mas não mexe na tela
+  const st = vivoLer()[data] || (f ? {dia: diaDoDoc(data, f.jt.base), pendente: false, pub: !!f.original} : null);
+  if (!st) return {ok: true};
+  if (rem && rem.torneio) return {ok: false, msg: 'Há um torneio nessa data.'};
+  if (!rem && st.pub && !st.forcar) {               // apagado ou mudado de data por outro administrador: não recria
+    vivoPor(data, null); chegEsquecer(data); JG.dados.dias = JG.dados.dias.filter(x => x.data !== data); JG.salvarCache();
+    if (f) { f.fechado = true; fechar(); toast('Este lançamento foi excluído ou mudou de data em outro aparelho.', '#f59e0b'); }
+    JG.reaplicar(); return {ok: false, excluido: true};
+  }
+  const loc = docDe(st.dia), R = docDe(rem), m = juntar(loc, R);
+  if (aqui) { if (!rem) aqui.jt.enviou = true; else if (!aqui.jt.enviou) aqui.criado = false; }
+  if (f) {
+    const antes = canonDoc(f.jt.base);
+    docParaForm(f, m); f.jt.k = Object.assign({}, m.k); f.jt.ord = m.ord; const b = docDoForm(f); b.k = Object.assign({}, m.k); b.ord = m.ord; f.jt.base = b;
+    if (rem) { f.original = data; }
+    if (canonDoc(f.jt.base) !== antes) {
+      if (JG.ui.tela === 'dia' || JG.ui.tela === 'chegLista') JG.redesenhar();
+      if (canonDoc(m) !== canonDoc(loc)) toast('🔄 Atualizado com o lançamento de outro administrador', '#1B4E8C');
+    }
+  }
+  const dia = diaDoDoc(data, m), precisa = (!rem && temItens(m)) || (!!rem && canonDoc(m) !== canonDoc(R));
+  if (precisa) {
+    registrarNomesVivo(dia);
+    const r = await JG.sbRpc('gravar', {dias: [{dia, versao: c.versoes[data] || null}]});
+    c.dias[data] = dia; c.versoes[data] = (r.versoes || {})[data]; JG.vers = JG.vers || {}; JG.vers[data] = c.versoes[data];
+    c.rev = r.rev === c.rev + 1 ? r.rev : null;     // se outro gravou no meio, baixa tudo de novo na próxima volta
+    VIVO.enviado = agoraHM(); if (aqui) aqui.chegRec = false;
+  }
+  const agora = vivoLer()[data], mudouNoMeio = !!(agora && agora.pendente && canonDoc(docDe(agora.dia)) !== canonDoc(loc));
+  if (!mudouNoMeio) { if (precisa || rem) { vivoPor(data, {dia, pendente: false, pub: true, em: Date.now()}); chegEsquecer(data); } else vivoPor(data, null); }
+  else if (precisa || rem) { agora.pub = true; vivoPor(data, agora); }
+  if (precisa || rem) {
+    const i = JG.dados.dias.findIndex(x => x.data === data), novo = JG.normalizar({dias: [dia]}).dias[0];
+    if (i < 0 || canonJ(JG.dados.dias[i]) !== canonJ(novo)) {
+      if (i < 0) { JG.dados.dias.push(novo); JG.dados.dias.sort((a, b) => a.data < b.data ? -1 : 1); } else JG.dados.dias[i] = novo;
+      JG.salvarCache(); if (!formAberto()) JG.reaplicar();
+    }
+  }
+  return {ok: true, gravou: precisa};
+}
+function registrarNomesVivo(dia){
+  const antes = Object.keys(JG.dados.jogadores).length;
+  registrarNomes(dia);
+  if (Object.keys(JG.dados.jogadores).length !== antes) JG.marcarMeta();
+  if (JG.pend.meta) setTimeout(() => JG.sincronizar('Cadastro: jogadores novos'), 0);   // cadastro novo sobe junto, para os outros verem a posição
+}
+async function vivoCiclo(){
+  if (VIVO.rodando) { vivoAgendar(); return; }
+  if (!vivoPode() || document.hidden) return;
+  if (formAberto()) vivoAnotar(JG.form);
+  const datas = Object.keys(vivoLer()).filter(d => vivoLer()[d].pendente);
+  if (formAberto() && ehVivo(JG.form) && !datas.includes(JG.form.data)) datas.push(JG.form.data);
+  if (!datas.length) return;
+  VIVO.rodando = true;
+  try {
+    for (const d of datas) { const r = await vivoSincronizar(d); if (r.msg) vivoStatus(r.msg); else vivoStatus(VIVO.enviado ? 'Último envio às ' + VIVO.enviado + '.' : ''); }
+  } catch (e) {
+    vivoStatus(e.rede ? 'Sem internet: guardado neste aparelho, sobe quando a conexão voltar.' : 'Não enviou: ' + (e.message || e));
+  } finally { VIVO.rodando = false; }
+}
+function vivoAgendar(ms){ clearTimeout(VIVO.timer); VIVO.timer = setTimeout(vivoCiclo, ms === undefined ? VIVO_ESPERA : ms); }
+['click', 'change'].forEach(ev => document.addEventListener(ev, e => { if (formAberto() && $('jgSheet').contains(e.target)) vivoAgendar(); }, true));
+setInterval(vivoCiclo, 5000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (formAberto()) vivoAnotar(JG.form); } else vivoAgendar(200); });
+window.addEventListener('pagehide', () => { if (formAberto()) vivoAnotar(JG.form); });
+/* ao fechar a tela do lançamento, o que falta sobe na hora */
+JG.aoFechar = () => {
+  const f = JG.form; if (!f || f.fechado || !JG.ui.tela) return;
+  if (ehVivo(f)) { vivoAnotar(f); vivoAgendar(100); }
+  f.fechado = true;
+};
+function vivoMudarData(f, v){
+  if (!dataValida(v)) { f.data = v; return desenhar(); }
+  if (v === f.data) return;
+  const outro = JG.dados.dias.find(x => x.data === v), tem = temItens(docDoForm(f));
+  if (!tem || !f.criado) {                                 // dia que já existia fica como está: só abre a outra data
+    vivoAnotar(f); JG.form = vivoAbrir(v); desenhar(); return vivoAgendar(100);
+  }
+  if (outro) { alert('Já existe um lançamento em ' + fmtData(v) + '. Para mexer nele, feche esta tela e abra em Jogos do ano, botão Editar.'); return desenhar(); }
+  const antiga = f.data;
+  if (vivoNoLink(f) && !confirm('O que já foi lançado em ' + fmtData(antiga) + ' passa para ' + fmtData(v) + '. Continuar?')) return desenhar();
+  vivoAnotar(f); vivoSair(f); f.data = v;
+  vivoPor(v, {dia: diaDoDoc(v, f.jt.base), pendente: true, pub: false, em: Date.now()});
+  desenhar(); vivoAgendar(100);
+}
+const vivoNoLink = f => !!(((vivoLer()[f.data] || {}).pub) || f.original);
+function vivoSair(f){
+  const antiga = f.data, noLink = vivoNoLink(f);
+  vivoPor(antiga, null); chegEsquecer(antiga); f.original = null;
+  if (noLink) { JG.dados.dias = JG.dados.dias.filter(x => x.data !== antiga); JG.marcarDel(antiga); if (VIVO.cache) VIVO.cache.rev = null; JG.persistir('Jogos: lançamento movido de ' + fmtData(antiga)); }
+}
+/* a leitura por IA pode trazer outra data: devolve o motivo quando não dá para mudar */
+JG.vivoTrocarData = (f, data) => {
+  if (!(f.jt && f.novo && !f.torneio && vivoPode()) || data === f.data) return '';
+  if (JG.dados.dias.some(x => x.data === data)) return 'Já existe um lançamento em ' + fmtData(data) + '. Troque primeiro a data na tela do dia, para abrir esse lançamento.';
+  if (f.criado) vivoSair(f); else { vivoAnotar(f); f.original = null; }
+  f.jt = {k: {}, ord: 0, base: docVazio()}; f.criado = true; return '';
+};
 
 /* ══ Seletor de jogadores ══ */
 function listaOrdenada(){
@@ -6290,7 +6582,8 @@ JG.ACTS.maisTime = () => { if (JG.form.nt < 4) JG.form.nt++; desenhar(); };
 JG.ACTS.menosTime = () => { if (JG.form.nt > 2) JG.form.nt--; desenhar(); };
 JG.ACTS.novaPartida = () => {
   const f = JG.form, par = proxPar(f), tA = par[0], tB = par[1];
-  JG.mf = {idx: -1, pen: '', sug: f.partidas.length > 0 && f.nt > 2, tA, tB, A: f.times[tA].slice(), B: f.times[tB].filter(n => !f.times[tA].includes(n)), res: '', zmv: [], ev: {}, evt: null, msg: '', erro: ''}; ir('partida');
+  darIds(f);
+  JG.mf = {idx: -1, vistos: f.partidas.map(p => p.id), pen: '', sug: f.partidas.length > 0 && f.nt > 2, tA, tB, A: f.times[tA].slice(), B: f.times[tB].filter(n => !f.times[tA].includes(n)), res: '', zmv: [], ev: {}, evt: null, msg: '', erro: ''}; ir('partida');
 };
 JG.ACTS.letra = d => {
   const m = JG.mf, lado = d.lado, outro = lado === 'A' ? 'B' : 'A', L = d.l;
@@ -6299,7 +6592,7 @@ JG.ACTS.letra = d => {
   if (ros.length) m[lado] = ros.filter(n => !m[outro].includes(n));
   m.erro = ''; desenhar();
 };
-JG.ACTS.editarPartida = d => { const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, wo: p.wo || 0, golA: p.golA || '', golB: p.golB || '', fim: p.fim || 0, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
+JG.ACTS.editarPartida = d => { darIds(JG.form); const p = JG.form.partidas[+d.i]; JG.mf = {idx: +d.i, id: p.id, c: p.c, wo: p.wo || 0, golA: p.golA || '', golB: p.golB || '', fim: p.fim || 0, pen: p.pen || '', sug: false, tA: p.tA || 'A', tB: p.tB || 'B', A: p.A.slice(), B: p.B.slice(), res: p.res || '', zmv: (p.zmv || []).slice(), ev: clone(p.ev || {}), evt: null, msg: '', erro: ''}; ir('partida'); };
 const EVN = {g: ['⚽', 'Gol'], gc: ['🙃', 'Gol contra'], cam: ['🟨', 'Cartão amarelo'], caz: ['🟦', 'Cartão azul'], cav: ['🟥', 'Cartão vermelho']};
 function tokensEv(n){
   const e = JG.mf.ev[n] || {}, t = [];
@@ -6375,7 +6668,14 @@ JG.ACTS.concluirPartida = () => {
   const comPen = m.res === 'E' && (JG.form.torneio ? !!m.fim : ehPrimeira(m) && JG.form.nt > 2);
   if (comPen && !m.pen) { m.erro = JG.form.torneio ? 'Final empatada: informe quem venceu nos pênaltis.' : 'Empate no 1º jogo: informe quem venceu nos pênaltis para definir quem fica.'; return desenhar(); }
   const p = Object.assign(comPen ? {pen: m.pen} : {}, m.wo ? {wo: 1} : {}, m.golA && m.A.includes(m.golA) ? {golA: m.golA} : {}, m.golB && m.B.includes(m.golB) ? {golB: m.golB} : {}, {tA: m.tA, tB: m.tB, A: m.A.slice(), B: m.B.slice(), res: m.res, fim: JG.form.torneio && m.fim ? 1 : 0, nA: JG.form.torneio ? nomeT(JG.form, m.tA) : '', nB: JG.form.torneio ? nomeT(JG.form, m.tB) : '', zmv: m.zmv.filter(n => m.A.includes(n) || m.B.includes(n)), ev: limpaEv(m)});
-  if (m.idx >= 0) JG.form.partidas[m.idx] = p; else JG.form.partidas.push(p);
+  const lista = JG.form.partidas, aoVivo = !m.wo && !JG.form.torneio && ehVivo(JG.form);
+  if (aoVivo && m.idx < 0) {
+    const novos = lista.filter(x => x.id && !(m.vistos || []).includes(x.id));
+    if (novos.length && !confirm('Outro administrador lançou ' + (novos.length === 1 ? 'um jogo' : novos.length + ' jogos') + ' enquanto você preenchia. Confira para não lançar o mesmo jogo duas vezes. Gravar este como outro jogo?')) return voltar();
+  }
+  p.id = m.id || novoId(); p.c = m.c || Math.max(Date.now(), ...lista.map(x => (x.c || 0) + 1));
+  const onde = m.id ? lista.findIndex(x => x.id === m.id) : m.idx;
+  if (onde >= 0) lista[onde] = p; else lista.push(p);
   voltar();
 };
 
@@ -7324,6 +7624,7 @@ JG.ACTS.iaAplicar = () => {
     const j = JG.dados.jogadores[n.sel] = JG.dados.jogadores[n.sel] || {pos: JG.posDe(n.sel)}; j.apelidos = j.apelidos || [];
     if (!j.apelidos.some(a => norm(a) === norm(raw))) { j.apelidos.push(raw); novosAp++; } } });
   if (novosAp) JG.marcarMeta();
+  const semData = JG.vivoTrocarData ? JG.vivoTrocarData(atual, st.data) : ''; if (semData) { er.textContent = semData; return; }
   atual.data = st.data; atual.times = Object.assign({A: [], B: [], C: [], D: []}, f.times); atual.men = f.men; atual.nt = f.nt; if (atual.torneio) atual.chegaram = f.chegaram; else JG.chegada.daIA(atual, f.ordem, f.chegaram);
   atual.partidas = f.partidas.map(p => clone(p));
   const i = JG.ui.pilha.map(x => x.tela).lastIndexOf('dia'); if (i >= 0) JG.ui.pilha.length = i;
